@@ -5,6 +5,7 @@ import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { CANALES_TIENDA } from "@/lib/telegram";
+import { SeccionClics, SeccionEnviar, SeccionRedes } from "./Secciones";
 
 /** Secciones de la app (orden de la barra inferior y de la lateral). */
 const SECCIONES = [
@@ -17,12 +18,7 @@ const SECCIONES = [
 type Seccion = (typeof SECCIONES)[number]["id"];
 
 /** Qué fase del plan trae cada sección (PLAN_CHOLLESLA_CONTROL.md). */
-const PENDIENTE: Record<Exclude<Seccion, "inicio">, string> = {
-  clics: "Clics por día, canal, tienda y producto, con avisos por Telegram (fases 2 y 3).",
-  redes: "Seguidores, vistas e interacciones de cada red; TikTok y Pinterest se anotan a mano (fase 5).",
-  calendario: "Vídeos y anuncios programados y publicados en cada red (fase 6).",
-  enviar: "Mensajes a los canales de Telegram con vista previa y confirmación (fase 6).",
-};
+const PENDIENTE = "Vídeos y anuncios programados y publicados en cada red (fase 6). Necesita una tabla nueva en Supabase, y Supabase solo deja entrar con GitHub: se activa cuando GitHub devuelva la cuenta.";
 
 const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
 
@@ -291,14 +287,20 @@ function Panel({ sesion }: { sesion: Session }) {
             <section className="ctl-card" style={{ "--n": 3 } as React.CSSProperties}>
               <h2>Lo que viene <span className="ctl-fase">Plan</span></h2>
               <div className="ctl-vacio">
-                Clics, visitas, ingresos y automatizaciones se añaden por fases. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
+                Clics, redes y envío a Telegram ya funcionan. Calendario, visitas (GA4) y automatizaciones llegan cuando vuelva GitHub. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
               </div>
             </section>
           </div>
+        ) : seccion === "clics" ? (
+          <SeccionClics token={sesion.access_token} primera={primera} />
+        ) : seccion === "redes" ? (
+          <SeccionRedes token={sesion.access_token} primera={primera} />
+        ) : seccion === "enviar" ? (
+          <SeccionEnviar token={sesion.access_token} primera={primera} />
         ) : (
           <section className="ctl-card">
             <h2>{SECCIONES[indice].texto} <span className="ctl-fase">En construcción</span></h2>
-            <div className="ctl-vacio">{PENDIENTE[seccion]}</div>
+            <div className="ctl-vacio">{PENDIENTE}</div>
           </section>
         )}
       </main>
