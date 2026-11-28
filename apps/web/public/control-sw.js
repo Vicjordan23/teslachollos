@@ -1,7 +1,7 @@
 // Service worker de Chollesla Control. Vive en la raíz para poder registrarse con alcance «/control» (sin barra final).
 // Solo guarda la pantalla «sin conexión» y los iconos. Los datos privados nunca se guardan en caché.
-const CACHE = "control-v1";
-const PREVIO = ["/control/sin-red.html", "/control/icono-192.png"];
+const CACHE = "control-v2";
+const PREVIO = ["/control/sin-red", "/control/icono-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PREVIO)).then(() => self.skipWaiting()));
@@ -19,5 +19,5 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   // Solo las páginas: si no hay red, se enseña la pantalla «sin conexión».
   if (e.request.mode !== "navigate") return;
-  e.respondWith(fetch(e.request).catch(() => caches.match("/control/sin-red.html")));
+  e.respondWith(fetch(e.request).catch(() => caches.match("/control/sin-red")));
 });
