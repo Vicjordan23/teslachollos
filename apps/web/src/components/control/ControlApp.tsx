@@ -27,6 +27,15 @@ const PENDIENTE: Record<Exclude<Seccion, "inicio">, string> = {
 const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
 
 interface Canal { id: string; suscriptores: number | null }
+interface Avisos {
+  bot: boolean;
+  activo: boolean;
+  ultimoError: { mensaje: string; fecha: string | null } | null;
+  eventos: { creado: string; canal: string; tipo: "alta" | "baja" }[] | null;
+  aviso: string | null;
+}
+
+const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
 const Icono = ({ children }: { children: React.ReactNode }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -126,8 +135,25 @@ function Panel({ sesion }: { sesion: Session }) {
   const [estado, setEstado] = useState<"cargando" | "ok" | "no-admin" | "error">("cargando");
   const [canales, setCanales] = useState<Canal[]>([]);
   const [cuando, setCuando] = useState<Date | null>(null);
+  const [avisos, setAvisos] = useState<Avisos | null>(null);
+  const [accion, setAccion] = useState<{ ocupado: boolean; texto: string }>({ ocupado: false, texto: "" });
+  const auth = { Authorization: `Bearer ${sesion.access_token}` };
+
+  const cargarAvisos = useCallback(async () => {
+    const r = await fetch("/api/control/telegram", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" }).catch(() => null);
+    if (r?.ok) setAvisos((await r.json()) as Avisos);
+  }, [sesion.access_token]);
+
+  const pedirAvisos = async (tipo: "activar" | "probar") => {
+    setAccion({ ocupado: true, texto: "" });
+    const r = await fetch("/api/control/telegram", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ accion: tipo }) }).catch(() => null);
+    const j = (await r?.json().catch(() => ({}))) as { error?: string };
+    setAccion({ ocupado: false, texto: r?.ok ? "Hecho: mira el chat de @teslaaccesorios_bot." : (j.error ?? "No se pudo.") });
+    void cargarAvisos();
+  };
 
   const cargar = useCallback(async () => {
+    void cargarAvisos();
     try {
       const r = await fetch("/api/admin/redes", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" });
       if (r.status === 403) return setEstado("no-admin");
@@ -140,7 +166,7 @@ function Panel({ sesion }: { sesion: Session }) {
     } catch {
       setEstado("error");
     }
-  }, [sesion.access_token]);
+  }, [sesion.access_token, cargarAvisos]);
 
   useEffect(() => {
     // Carga inicial: el estado se actualiza cuando responde la API, no en el cuerpo del efecto.
@@ -169,6 +195,10 @@ function Panel({ sesion }: { sesion: Session }) {
   const principal = canales.find((c) => c.id === "principal")?.suscriptores ?? null;
   const tiendas = canales.filter((c) => c.id !== "principal");
   const maxTienda = Math.max(1, ...tiendas.map((c) => c.suscriptores ?? 0));
+  const hoy = diaMadrid(new Date());
+  const delPrincipal = (avisos?.eventos ?? []).filter((e) => e.canal.toLowerCase() === "teslaaccesorios");
+  const altasHoy = delPrincipal.filter((e) => e.tipo === "alta" && diaMadrid(e.creado) === hoy).length;
+  const bajasHoy = delPrincipal.filter((e) => e.tipo === "baja" && diaMadrid(e.creado) === hoy).length;
   const marca = (
     <div className="ctl-brand">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,7 +237,16 @@ function Panel({ sesion }: { sesion: Session }) {
             <section className="ctl-card ctl-ancha" style={{ "--n": 0 } as React.CSSProperties}>
               <h2>Suscriptores · t.me/teslaaccesorios</h2>
               <div className="ctl-big">{estado === "cargando" ? "…" : principal ?? "—"}</div>
-              <p className="ctl-nota" style={{ marginTop: 6 }}>Sin contarte a ti ni al bot. Altas, bajas y evolución llegan en la fase 1.</p>
+              <p className="ctl-nota" style={{ marginTop: 6 }}>
+                {avisos?.eventos ? (
+                  <>
+                    <span style={{ color: "var(--c-ok)" }}>▲ {altasHoy} {altasHoy === 1 ? "alta" : "altas"} hoy</span>{" "}
+                    <span style={{ color: "var(--c-bad)" }}>▼ {bajasHoy} {bajasHoy === 1 ? "baja" : "bajas"}</span> · sin contarte a ti ni al bot
+                  </>
+                ) : (
+                  "Sin contarte a ti ni al bot. Las altas y bajas se cuentan desde que se activan los avisos."
+                )}
+              </p>
               {principal !== null && (
                 <>
                   <div className="ctl-fila" style={{ marginTop: 12 }}><span>Meta: 100 suscriptores</span><span>{Math.min(100, principal)} %</span></div>
@@ -231,6 +270,20 @@ function Panel({ sesion }: { sesion: Session }) {
               <div className="ctl-upd">{cuando ? `Actualizado a las ${hora(cuando)}` : ""}</div>
             </section>
             <section className="ctl-card" style={{ "--n": 2 } as React.CSSProperties}>
+              <h2>
+                Avisos de Telegram
+                <span className="ctl-fase" style={{ color: avisos?.activo ? "var(--c-ok)" : "var(--c-warn)" }}>{avisos?.activo ? "✓ Activos" : "◷ Sin activar"}</span>
+              </h2>
+              <p className="ctl-nota">Mensaje privado de @teslaaccesorios_bot con cada alta en el canal principal. Se guardan altas y bajas de los 8 canales, sin datos de la persona.</p>
+              {avisos?.aviso && <p className="ctl-error">{avisos.aviso}</p>}
+              {avisos?.ultimoError && <p className="ctl-error">Último error de Telegram: {avisos.ultimoError.mensaje}</p>}
+              <div style={{ display: "flex", gap: 8 }}>
+                {!avisos?.activo && <button className="ctl-btn" disabled={accion.ocupado || !avisos?.bot} onClick={() => void pedirAvisos("activar")}>Activar avisos</button>}
+                <button className="ctl-btn sec" disabled={accion.ocupado || !avisos?.bot} onClick={() => void pedirAvisos("probar")}>Enviar prueba</button>
+              </div>
+              {accion.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{accion.texto}</p>}
+            </section>
+            <section className="ctl-card" style={{ "--n": 3 } as React.CSSProperties}>
               <h2>Lo que viene <span className="ctl-fase">Plan</span></h2>
               <div className="ctl-vacio">
                 Clics, visitas, ingresos y automatizaciones se añaden por fases. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
