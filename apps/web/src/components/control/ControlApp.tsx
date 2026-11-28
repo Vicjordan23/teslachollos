@@ -86,7 +86,12 @@ function Entrar() {
     if (!sb) return setError("Las cuentas no están activas en este entorno.");
     setOcupado(true);
     setError("");
-    const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false } });
+    try {
+      localStorage.setItem("chollesla:volver", "/control"); // el enlace del correo vuelve aquí tras /auth/confirmar
+    } catch {
+      /* nada */
+    }
+    const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/auth/confirmar` } });
     setOcupado(false);
     if (error) setError(error.status === 429 ? "Demasiados intentos. Espera unos minutos." : "No se pudo enviar el código. Revisa el correo.");
     else setPaso("codigo");
@@ -110,7 +115,7 @@ function Entrar() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" width={56} height={56} />
           <h1>Chollesla Control</h1>
-          <p className="ctl-nota">Acceso privado. Te enviamos un código de 6 dígitos al correo de administrador.</p>
+          <p className="ctl-nota">Acceso privado. Te enviamos al correo de administrador un enlace (y un código de 6 dígitos si el correo lo incluye).</p>
           <input className="ctl-input" type="email" required autoComplete="email" placeholder="tu@email.com" aria-label="Correo" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!CUENTAS_ACTIVAS} />
           <button className="ctl-btn" disabled={ocupado || !CUENTAS_ACTIVAS}>{ocupado ? "Enviando…" : "Enviar código"}</button>
           {error && <p className="ctl-error" role="alert">{error}</p>}
@@ -118,7 +123,7 @@ function Entrar() {
       ) : (
         <form onSubmit={comprobar}>
           <h1>Escribe el código</h1>
-          <p className="ctl-nota">Lo hemos enviado a <b>{email}</b>. Si no llega en un par de minutos, mira en spam.</p>
+          <p className="ctl-nota">Lo hemos enviado a <b>{email}</b>. Pulsa el enlace del correo en este mismo navegador o escribe aquí el código. Si no llega en un par de minutos, mira en spam.</p>
           <input className="ctl-input codigo" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,8}" maxLength={8} aria-label="Código de 6 dígitos" value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} autoFocus />
           <button className="ctl-btn" disabled={ocupado || codigo.length < 6}>{ocupado ? "Comprobando…" : "Entrar"}</button>
           {error && <p className="ctl-error" role="alert">{error}</p>}
