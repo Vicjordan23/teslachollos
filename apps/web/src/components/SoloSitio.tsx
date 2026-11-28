@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 
-/** Rutas de la app privada Chollesla Control: llevan su propio marco, sin la cabecera ni el pie de la web. */
+/** Rutas de la app privada Chollesla Admin: llevan su propio marco, sin la cabecera ni el pie de la web. */
 export function esControl(ruta: string | null): boolean {
-  return ruta === "/control" || (ruta?.startsWith("/control/") ?? false);
+  return ["/control", "/admin"].some((r) => ruta === r || (ruta?.startsWith(`${r}/`) ?? false));
 }
 
 /** Pinta su contenido (cabecera, pie, analítica…) en toda la web salvo en /control. */

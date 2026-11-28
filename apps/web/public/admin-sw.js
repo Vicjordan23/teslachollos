@@ -1,6 +1,6 @@
-// Service worker de Chollesla Control. Vive en la raíz para poder registrarse con alcance «/control» (sin barra final).
+// Service worker de Chollesla Admin. Vive en la raíz para poder registrarse con alcance «/admin» (sin barra final).
 // Solo guarda la pantalla «sin conexión» y los iconos. Los datos privados nunca se guardan en caché.
-const CACHE = "control-v2";
+const CACHE = "admin-v1";
 const PREVIO = ["/control/sin-red", "/control/icono-192.png"];
 
 self.addEventListener("install", (e) => {

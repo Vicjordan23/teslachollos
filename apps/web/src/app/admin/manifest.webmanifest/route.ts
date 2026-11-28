@@ -1,16 +1,16 @@
-/** Manifiesto de la app privada: solo cubre /control, así la web pública no se ofrece como app. */
+/** Manifiesto de la app privada: solo cubre /admin, así la web pública no se ofrece como app. */
 export const dynamic = "force-static";
 
 export function GET() {
   return new Response(
     JSON.stringify({
-      id: "/control",
-      name: "Chollesla Control",
-      short_name: "Control",
-      description: "Panel privado de Chollesla: suscriptores, clics, redes y automatizaciones.",
+      id: "/admin",
+      name: "Chollesla Admin",
+      short_name: "Admin",
+      description: "Panel privado de Chollesla: suscriptores, afiliados, redes y moderación.",
       lang: "es-ES",
-      start_url: "/control",
-      scope: "/control",
+      start_url: "/admin",
+      scope: "/admin",
       display: "standalone",
       orientation: "portrait",
       background_color: "#000000",

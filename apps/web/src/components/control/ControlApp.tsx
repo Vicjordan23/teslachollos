@@ -5,20 +5,16 @@ import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { CANALES_TIENDA } from "@/lib/telegram";
-import { SeccionClics, SeccionEnviar, SeccionRedes } from "./Secciones";
+import { SeccionAfiliados, SeccionModeracion, SeccionRedes } from "./Secciones";
 
 /** Secciones de la app (orden de la barra inferior y de la lateral). */
 const SECCIONES = [
   { id: "inicio", texto: "Inicio", icono: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /> },
-  { id: "clics", texto: "Clics", icono: <><path d="M9 9l11 4-5 2-2 5z" /><path d="M4 4l2 2M9 2v3M2 9h3" /></> },
+  { id: "afiliados", texto: "Afiliados", icono: <><path d="M9 9l11 4-5 2-2 5z" /><path d="M4 4l2 2M9 2v3M2 9h3" /></> },
   { id: "redes", texto: "Redes", icono: <><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8" /></> },
-  { id: "calendario", texto: "Calendario", icono: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></> },
-  { id: "enviar", texto: "Enviar", icono: <><path d="M21 3L10 14" /><path d="M21 3l-7 18-4-7-7-4z" /></> },
+  { id: "moderacion", texto: "Moderar", icono: <><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></> },
 ] as const;
 type Seccion = (typeof SECCIONES)[number]["id"];
-
-/** Qué fase del plan trae cada sección (PLAN_CHOLLESLA_CONTROL.md). */
-const PENDIENTE = "Vídeos y anuncios programados y publicados en cada red (fase 6). Necesita una tabla nueva en Supabase, y Supabase solo deja entrar con GitHub: se activa cuando GitHub devuelva la cuenta.";
 
 const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
 
@@ -55,7 +51,7 @@ export function ControlApp() {
   const [sesion, setSesion] = useState<Session | null | undefined>(undefined);
 
   useEffect(() => {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/control-sw.js", { scope: "/control" }).catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin-sw.js", { scope: "/admin" }).catch(() => {});
     const sb = supabase();
     if (!sb) return queueMicrotask(() => setSesion(null));
     sb.auth.getSession().then(({ data }) => setSesion(data.session));
@@ -83,7 +79,7 @@ function Entrar() {
     setOcupado(true);
     setError("");
     try {
-      localStorage.setItem("chollesla:volver", "/control"); // el enlace del correo vuelve aquí tras /auth/confirmar
+      localStorage.setItem("chollesla:volver", "/admin"); // el enlace del correo vuelve aquí tras /auth/confirmar
     } catch {
       /* nada */
     }
@@ -110,7 +106,7 @@ function Entrar() {
         <form onSubmit={pedir}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" width={56} height={56} />
-          <h1>Chollesla Control</h1>
+          <h1>Chollesla Admin</h1>
           <p className="ctl-nota">Acceso privado. Te enviamos al correo de administrador un enlace (y un código de 6 dígitos si el correo lo incluye).</p>
           <input className="ctl-input" type="email" required autoComplete="email" placeholder="tu@email.com" aria-label="Correo" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!CUENTAS_ACTIVAS} />
           <button className="ctl-btn" disabled={ocupado || !CUENTAS_ACTIVAS}>{ocupado ? "Enviando…" : "Enviar código"}</button>
@@ -132,6 +128,11 @@ function Entrar() {
 
 function Panel({ sesion }: { sesion: Session }) {
   const [seccion, setSeccion] = useState<Seccion>("inicio");
+  useEffect(() => {
+    // /admin/afiliados y /admin/redes redirigen aquí con #seccion.
+    const h = location.hash.slice(1);
+    if (SECCIONES.some((s) => s.id === h)) queueMicrotask(() => setSeccion(h as Seccion));
+  }, []);
   const [primera, setPrimera] = useState(true);
   const [estado, setEstado] = useState<"cargando" | "ok" | "no-admin" | "error">("cargando");
   const [canales, setCanales] = useState<Canal[]>([]);
@@ -204,7 +205,7 @@ function Panel({ sesion }: { sesion: Session }) {
     <div className="ctl-brand">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" alt="" />
-      <div><b>Chollesla</b><small>Control</small></div>
+      <div><b>Chollesla</b><small>Admin</small></div>
     </div>
   );
 
@@ -287,21 +288,16 @@ function Panel({ sesion }: { sesion: Session }) {
             <section className="ctl-card" style={{ "--n": 3 } as React.CSSProperties}>
               <h2>Lo que viene <span className="ctl-fase">Plan</span></h2>
               <div className="ctl-vacio">
-                Clics, redes y envío a Telegram ya funcionan. Calendario, visitas (GA4) y automatizaciones llegan cuando vuelva GitHub. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
+                Afiliados, redes y moderación están en sus pestañas. Visitas (GA4) y estado de las automatizaciones llegan cuando vuelva GitHub. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
               </div>
             </section>
           </div>
-        ) : seccion === "clics" ? (
-          <SeccionClics token={sesion.access_token} primera={primera} />
+        ) : seccion === "afiliados" ? (
+          <SeccionAfiliados token={sesion.access_token} primera={primera} />
         ) : seccion === "redes" ? (
           <SeccionRedes token={sesion.access_token} primera={primera} />
-        ) : seccion === "enviar" ? (
-          <SeccionEnviar token={sesion.access_token} primera={primera} />
         ) : (
-          <section className="ctl-card">
-            <h2>{SECCIONES[indice].texto} <span className="ctl-fase">En construcción</span></h2>
-            <div className="ctl-vacio">{PENDIENTE}</div>
-          </section>
+          <SeccionModeracion token={sesion.access_token} usuario={sesion.user.id} primera={primera} />
         )}
       </main>
 
