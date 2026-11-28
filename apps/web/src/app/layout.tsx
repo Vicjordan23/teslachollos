@@ -17,6 +17,7 @@ import { HUBS_VERSION } from "@/lib/contenido";
 import "./globals.css";
 import { TELEGRAM } from "@/lib/telegram";
 import { CintaCanales, ContadorPrincipal } from "@/components/ContadoresTelegram";
+import { SoloSitio } from "@/components/SoloSitio";
 
 // Estilo minimalista oscuro (24/11/2026): Montserrat, alternativa libre a la tipografía de Tesla.
 const cuerpo = Montserrat({ variable: "--font-cuerpo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <SoloSitio>
         <ContadorPrincipal />
         <a
           href={TELEGRAM}
@@ -187,9 +189,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </nav>
         </header>
+        </SoloSitio>
 
         <div className="flex flex-1 flex-col">{children}</div>
 
+        <SoloSitio>
         <footer className="border-t border-borde bg-superficie px-4 py-6 text-sm text-texto-suave">
           <div className="mx-auto flex max-w-[1250px] flex-col gap-2">
             <p>Chollesla no es una web oficial de Tesla ni está relacionada con Tesla, Inc.</p>
@@ -223,6 +227,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <Analitica />
+        </SoloSitio>
         <Suspense fallback={null}>
           <CierraMenus />
         </Suspense>
