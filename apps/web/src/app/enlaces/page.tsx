@@ -6,7 +6,21 @@ import { cholloPorSlug } from "@/datos/chollos";
 import { metaPagina } from "@/lib/seo";
 
 /** Página para el enlace de la bio (TikTok, Instagram, YouTube): los productos de cada vídeo, el más reciente primero. */
-const VIDEOS = [
+const ULTIMOS = [
+  "inflador-digital-de-neumaticos-astroai",
+  "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20",
+  "hub-usb-4-en-1-para-la-guantera",
+  "cargador-portatil-tipo-2-con-enchufe-schuko-y-pantalla-5-m",
+  "guardabarros-wigoo",
+  "soporte-de-movil-magsafe-spigen",
+  "organizador-de-consola-central-con-flocado",
+  "protector-de-pantalla-mate-spigen-ez-fit-15-4",
+  "parasol-de-techo-vion",
+  "alfombrilla-de-maletero-3w",
+  "set-de-6-alfombrillas-para-model-y-juniper",
+];
+
+const ANTERIORES = [
   "pack-completo-de-parasoles-para-model-y-juniper-jowua",
   "streamer-ambient-light-for-model-y-y-juniper-model-3-3-highland-led-st",
   "model-y-juniper-power-frunk-kit-remote-control-tesla-electric-frunk-ki",
@@ -31,11 +45,13 @@ export const metadata: Metadata = metaPagina({
 });
 
 export default function Enlaces() {
-  const productos = VIDEOS.flatMap((s) => cholloPorSlug(s) ?? []);
+  const ultimos = ULTIMOS.flatMap((s) => cholloPorSlug(s) ?? []);
+  const anteriores = ANTERIORES.flatMap((s) => cholloPorSlug(s) ?? []);
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
       <h1 className="text-2xl font-semibold sm:text-3xl">Lo que sale en nuestros vídeos</h1>
-      <TiraChollos titulo="Productos de los vídeos" etiqueta="Productos de los vídeos" lista={productos} prioridad={2} />
+      <TiraChollos titulo="De los últimos vídeos" etiqueta="De los últimos vídeos" lista={ultimos} prioridad={2} />
+      <TiraChollos titulo="De vídeos anteriores" etiqueta="De vídeos anteriores" lista={anteriores} />
       <AvisoTelegram />
       <section className="flex flex-col gap-3">
         <h2 className="text-2xl font-semibold">Guías de compra</h2>
