@@ -10,7 +10,7 @@ import { TiraChollos } from "@/components/TiraChollos";
 import { CHOLLOS, chollosDeVersion, chollosDeVersionCategoria, finalDe, formatoFecha, ordenar, primeros, resumen, ULTIMA_REVISION, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable } from "@/datos/textos";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
-import { GUIA_POR_SLUG, GUIAS, type BloqueGuia, type Guia } from "@/lib/guias";
+import { GUIA_POR_SLUG, GUIAS, guiasRelacionadas, type BloqueGuia, type Guia } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
@@ -87,7 +87,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   const base = g.version ? chollosDeVersion(g.version) : bloques[0] ? listaDelBloque(bloques[0].b) : CHOLLOS;
   const r = resumen(base);
   const hub = g.version ? HUBS_VERSION[g.version] : undefined;
-  const otras = GUIAS.filter((x) => x.slug !== g.slug).slice(0, 4);
+  const otras = guiasRelacionadas(g);
 
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">

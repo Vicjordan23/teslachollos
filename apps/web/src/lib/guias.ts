@@ -1254,6 +1254,74 @@ export const GUIAS: Guia[] = [
       PREGUNTA_AFILIADO,
     ],
   },
+  {
+    slug: "wall-connector-o-wallbox-para-cargar-tesla-en-casa",
+    titulo: "Wall Connector o wallbox para cargar tu Tesla en casa: 7, 11 o 22 kW",
+    h1: "Wall Connector o wallbox: cómo cargar tu Tesla en casa",
+    descripcion:
+      "Qué instalar en casa para cargar un Tesla en España: Wall Connector, wallbox Tipo 2 o cargador portátil, y por qué 22 kW no carga más rápido que 11 kW en un Model 3 o Model Y.",
+    resumen: "Wall Connector, wallbox o cargador portátil, y qué potencia tiene sentido en casa.",
+    intro: [
+      "Para cargar en casa hay tres caminos: el Wall Connector, que es el punto de carga de Tesla; un wallbox de otra marca con conector Tipo 2; o un cargador portátil que se enchufa a una toma adecuada. Los tres cargan en corriente alterna.",
+      "Antes de mirar potencias conviene saber el límite del coche: los Model 3 y Model Y vendidos en Europa admiten como máximo 11 kW en corriente alterna (confírmalo en la ficha técnica de tu versión). Un punto de 22 kW no los carga más deprisa. Y en una vivienda con suministro monofásico el tope práctico suele estar en torno a 7,4 kW, según la potencia contratada.",
+    ],
+    comoElegir: [
+      "Mira tu suministro: monofásico o trifásico y qué potencia tienes contratada. De eso depende más la velocidad que del aparato.",
+      "Elige potencia con sentido: en monofásico, hasta 7,4 kW; en trifásico, 11 kW es el máximo que aprovecha un Model 3 o Model Y.",
+      "La instalación de un punto fijo en España la hace un instalador autorizado (instrucción ITC-BT-52). Pide presupuesto antes de comprar el aparato.",
+      "En garaje comunitario, informa a la comunidad antes de instalar.",
+      "Un cargador portátil sirve para empezar o para viajar, pero revisa que la toma esté preparada para horas de carga continua y no uses alargadores.",
+      "Comprueba la longitud del cable respecto a dónde aparcas y el grado de protección si queda a la intemperie.",
+    ],
+    bloques: [
+      { titulo: "Wallbox y puntos de carga", categoria: "carga", buscar: "wall ?box|wall ?connector|punto de carga|estaci[oó]n de carga" },
+      { titulo: "Cargadores portátiles", categoria: "carga", buscar: "cargador.*port[aá]til|portable.*charger|schuko|\\bcee\\b" },
+      { titulo: "Cables Tipo 2", categoria: "carga", buscar: "(tipo|type) ?2" },
+      { titulo: "Carga con más descuento", categoria: "carga", orden: "descuento" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Merece la pena un punto de carga de 22 kW para un Tesla?",
+        respuesta:
+          "Para un Model 3 o Model Y no carga más rápido: el coche limita la corriente alterna a 11 kW como máximo. Solo tiene sentido si va a cargar otro coche que admita más y la instalación lo permite.",
+      },
+      {
+        pregunta: "¿Necesito el Wall Connector de Tesla o vale otro wallbox?",
+        respuesta:
+          "Vale cualquier punto de carga con conector Tipo 2 bien instalado. La diferencia está en funciones como la gestión desde la aplicación, el reparto de potencia con la casa o la longitud del cable: compáralas en la ficha de cada modelo.",
+      },
+      {
+        pregunta: "¿Puedo instalar el punto de carga yo mismo?",
+        respuesta:
+          "No es recomendable ni legal para un punto fijo: en España debe hacerlo un instalador autorizado, que revisa el cableado y las protecciones y entrega la documentación.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
 ];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
+
+/**
+ * Guías para «Sigue leyendo»: primero las que comparten categorías (y versión) y, en empate, las siguientes
+ * de la lista en orden circular, para que todas reciban enlaces y no solo las primeras.
+ */
+export function guiasRelacionadas(guia: Guia, cuantas = 4): Guia[] {
+  const categorias = (g: Guia) => new Set(g.bloques.flatMap((b) => (b.categoria ? [b.categoria] : [])));
+  const suyas = categorias(guia);
+  const desde = GUIAS.findIndex((g) => g.slug === guia.slug);
+  const parecido = (g: Guia) => {
+    const otras = categorias(g);
+    const comunes = [...suyas].filter((c) => otras.has(c)).length;
+    // Proporción de categorías compartidas: una guía de 6 categorías no gana a una específica solo por tamaño.
+    const base = comunes / (new Set([...suyas, ...otras]).size || 1);
+    return base + (guia.version && g.version === guia.version ? 0.25 : 0);
+  };
+  const circular = [...GUIAS.slice(desde + 1), ...GUIAS.slice(0, desde)];
+  const ordenadas = circular.map((g) => ({ g, n: parecido(g) })).sort((a, b) => b.n - a.n);
+  // Un hueco queda siempre para la siguiente de la lista: así ninguna guía se queda sin enlaces entrantes.
+  const elegidas = ordenadas.slice(0, cuantas - 1).map((x) => x.g);
+  const resto = circular.filter((g) => !elegidas.includes(g));
+  return [...elegidas, ...resto.slice(0, 1)];
+}
