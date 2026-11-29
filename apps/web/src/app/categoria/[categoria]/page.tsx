@@ -10,6 +10,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
+import { guiasDeCategoria } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
@@ -31,6 +32,12 @@ const PREGUNTAS_ALFOMBRILLAS = [
     respuesta: "Mostramos el precio final con el código de descuento de cada tienda ya aplicado. Confirma el importe en el carrito antes de pagar.",
   },
 ];
+
+/** Títulos propios de las categorías con búsquedas en Google. */
+const TITULOS: Partial<Record<IdCategoria, string>> = {
+  carga: "Cargadores y cables para Tesla Model 3 y Model Y",
+  volante: "Volante Tesla: fundas, yoke y accesorios Model 3 y Y",
+};
 
 // Solo existen las rutas generadas en el build; el resto da 404.
 export const dynamicParams = false;
@@ -54,7 +61,7 @@ export async function generateMetadata({ params }: PageProps<"/categoria/[catego
       ruta: `/categoria/${id}`,
     });
   }
-  const titulo = `${nombreCategoria(id)} para Tesla Model 3 y Model Y en oferta`;
+  const titulo = TITULOS[id] ?? `${nombreCategoria(id)} para Tesla Model 3 y Model Y en oferta`;
   const descripcion = `${n.toLocaleString("es-ES")} chollos de ${nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y con el precio final tras el código de descuento. Compara Amazon, AliExpress y tiendas oficiales.`;
   return metaPagina({ titulo, descripcion, ruta: `/categoria/${id}` });
 }
@@ -63,6 +70,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
   const id = valida((await params).categoria);
   if (!id) notFound();
   const lista = chollosDeCategoria(id);
+  const guias = guiasDeCategoria(id);
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
       <Migas migas={[{ nombre: nombreCategoria(id), ruta: `/categoria/${id}` }]} />
@@ -110,6 +118,20 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
       </section>
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/categoria/${id}`} prefijo={`/categoria/${id}`} />
+      {guias.length > 0 && (
+        <section className="flex max-w-3xl flex-col gap-2">
+          <h2 className="text-2xl font-semibold">Guías de compra</h2>
+          <ul className="list-disc space-y-1 pl-5">
+            {guias.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guias/${g.slug}`} className="font-medium text-verde-boton hover:underline">
+                  {g.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {id === "alfombrillas" && <Faq preguntas={PREGUNTAS_ALFOMBRILLAS} />}
     </main>
   );

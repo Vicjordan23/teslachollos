@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, nombreCategoria, nombreVersion, porcentajeAhorro, precioFinal, TIENDAS, versionesDe, VERSIONES } from "@chollesla/core";
+import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe, nombreCategoria, nombreVersion, porcentajeAhorro, precioFinal, TIENDAS, versionesDe, VERSIONES } from "@chollesla/core";
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha } from "@/datos/chollos";
+import { CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable, textoDe, textoPropio } from "@/datos/textos";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -20,6 +20,23 @@ import { acortar, metaPagina } from "@/lib/seo";
 import { TiraChollos } from "@/components/TiraChollos";
 import { FichaRetirada } from "@/components/FichaRetirada";
 import { retiradoPorSlug, RETIRADOS } from "@/datos/retirados";
+
+/**
+ * Seis productos de la misma categoría: primero los compatibles, recorriendo la lista desde la ficha actual.
+ * El último hueco es siempre el siguiente de la lista, para que todas las fichas indexables reciban enlaces.
+ */
+function relacionadosDe(c: CholloOficial): CholloOficial[] {
+  const lista = chollosDeCategoria(c.categoria);
+  const desde = lista.findIndex((x) => x.slug === c.slug);
+  const circular = [...lista.slice(desde + 1), ...lista.slice(0, desde)];
+  const indexables = circular.filter(fichaIndexable);
+  const base = indexables.length >= 6 ? indexables : circular;
+  const suyos = modelosDe(c.modelos);
+  const compatibles = base.filter((x) => modelosDe(x.modelos).some((m) => suyos.includes(m)));
+  const elegidos = compatibles.filter((x) => x !== base[0]).slice(0, 5);
+  const resto = base.filter((x) => !elegidos.includes(x));
+  return [...elegidos, ...resto.slice(0, 6 - elegidos.length)];
+}
 
 // Solo existen las rutas generadas en el build; el resto da 404.
 export const dynamicParams = false;
@@ -104,7 +121,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
     { nombre: acortar(c.titulo, 80), url: `${SITIO}/chollo/${c.slug}` },
   ]);
   const hubsCompatibles = Object.values(HUBS_VERSION).filter((h) => compatibles.includes(h.version) && compatibles.length < VERSIONES.length);
-  const relacionados = chollosDeCategoria(c.categoria).filter((x) => x.slug !== c.slug).slice(0, 6);
+  const relacionados = relacionadosDe(c);
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6">

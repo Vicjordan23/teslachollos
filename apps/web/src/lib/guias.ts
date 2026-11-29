@@ -1299,6 +1299,110 @@ export const GUIAS: Guia[] = [
       PREGUNTA_AFILIADO,
     ],
   },
+  {
+    slug: "volante-yoke-para-tesla",
+    titulo: "Volante yoke y deportivo para Tesla Model 3 y Model Y: qué revisar",
+    h1: "Volante yoke o deportivo para tu Tesla: qué revisar antes de comprar",
+    descripcion:
+      "Volantes tipo yoke, en forma de D y fundas para Tesla Model 3 y Model Y: compatibilidad, airbag, calefacción y trámites antes de cambiarlo, con precio final.",
+    resumen: "Yoke, forma de D o funda: compatibilidad, airbag y trámites antes de cambiar el volante.",
+    intro: [
+      "En el catálogo hay dos formas muy distintas de cambiar el tacto del volante: sustituirlo entero por uno tipo yoke o deportivo, o poner una funda o un embellecedor encima del original.",
+      "Cambiar el volante afecta a un elemento de seguridad. Antes de comprar uno, consulta en tu estación de ITV o con un taller si ese cambio se considera una reforma y qué documentación exige.",
+    ],
+    comoElegir: [
+      "Compatibilidad: comprueba modelo, versión y año. Highland, Juniper y las versiones anteriores no comparten necesariamente volante.",
+      "Airbag y mandos: revisa en la ficha qué piezas se conservan del volante original y cuáles incluye el nuevo.",
+      "Funciones: si tu coche tiene volante calefactable o intermitentes en el volante, confirma que el repuesto los mantiene.",
+      "Montaje: al intervenir el airbag, encarga la instalación a un taller.",
+      "Si solo quieres otro tacto o proteger el original, una funda no sustituye ninguna pieza.",
+    ],
+    bloques: [
+      { titulo: "Volantes yoke y deportivos", categoria: "volante", buscar: "^(?!.*(funda|cubierta|marco|revestimiento|marcador|moldura|embellecedor|kit|luz|luces|iluminaci|mesa|escritorio)).*(yoke|yugo|volante.{0,60}(cyber|fibra de carbono|forma de d|napa|alcantara|calefac))" },
+      { titulo: "Fundas de volante", categoria: "volante", buscar: "(funda|cubierta).{0,30}volante" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Puedo poner un volante yoke en mi Tesla?",
+        respuesta:
+          "Depende de la compatibilidad de la pieza y de la normativa. Cambiar el volante puede considerarse una reforma del vehículo: confírmalo en la ITV antes de comprarlo y consulta también a tu seguro.",
+      },
+      {
+        pregunta: "¿Puedo montarlo yo?",
+        respuesta: "No es recomendable. El volante aloja el airbag y una manipulación incorrecta puede ser peligrosa: acude a un taller.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
+  {
+    slug: "palanca-de-intermitentes-tesla-model-3-highland",
+    titulo: "Palanca de intermitentes para Tesla Model 3 Highland y Model Y: opciones",
+    h1: "Palanca de intermitentes y de cambios para tu Tesla",
+    descripcion:
+      "Kits de palanca de intermitentes y de cambio de marchas para Tesla Model 3 Highland y Model Y: qué comprobar de compatibilidad e instalación, con precio final.",
+    resumen: "Recuperar la palanca de intermitentes: compatibilidad, instalación y opciones con precio final.",
+    version: "model-3-highland",
+    intro: [
+      "El Model 3 Highland llegó con los intermitentes en botones del volante. Hay kits que añaden una palanca, tanto de la propia Tesla como de otras marcas.",
+      "No son piezas universales: cambian según el modelo, la versión y a veces el año, y algunas incluyen también el cambio de marchas.",
+    ],
+    comoElegir: [
+      "Comprueba que la ficha nombre tu modelo y versión exactos.",
+      "Mira qué mandos añade: intermitentes, cambio de marchas o ambos.",
+      "Revisa cómo se instala (con o sin desmontaje) y pregunta a un taller si no tienes experiencia.",
+      "Antes de comprar un kit de terceros, consulta cómo afecta a la garantía y compáralo con la opción oficial de Tesla.",
+    ],
+    bloques: [
+      { titulo: "Palancas para Model 3 y Model Y", categoria: "electronica", buscar: "^(?!.*(cubierta|funda|base giratoria|embellecedor|pegatina|pantalla)).*(palanca.{0,60}(cambio|intermitente|marchas|giro)|stalk)" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Existe una opción oficial de Tesla?",
+        respuesta: "Tesla ha ofrecido en su tienda un reequipamiento de palanca para el Model 3. Consulta en shop.tesla.com si está disponible para tu coche y qué incluye.",
+      },
+      {
+        pregunta: "¿Sirve cualquier kit?",
+        respuesta: "No. Elige solo uno que indique tu modelo, versión y año.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
+  {
+    slug: "guardabarros-para-tesla-model-3-y-model-y",
+    titulo: "Guardabarros para Tesla Model 3 y Model Y: cuál elegir",
+    h1: "Guardabarros para tu Tesla Model 3 o Model Y",
+    descripcion:
+      "Guardabarros para Tesla Model 3 Highland y Model Y Juniper: compatibilidad, montaje con o sin taladrar y opciones con precio final.",
+    resumen: "Faldillas contra barro y gravilla: compatibilidad, montaje y precios.",
+    intro: [
+      "Los guardabarros o faldillas reducen la gravilla, el barro y el agua que las ruedas lanzan contra los bajos y los laterales.",
+      "Van a medida: la forma del paso de rueda cambia entre modelos y versiones.",
+    ],
+    comoElegir: [
+      "Compatibilidad: comprueba que la ficha nombre tu modelo y versión (Highland, Juniper, Model Y L o anteriores).",
+      "Montaje: mira si se anuncia sin perforar y qué tornillos o grapas incluye.",
+      "Piezas: confirma si el juego trae las cuatro ruedas.",
+      "Altura: un guardabarros muy bajo puede rozar en bordillos y rampas.",
+    ],
+    bloques: [
+      { titulo: "Guardabarros para Tesla", categoria: "exterior", buscar: "^(?!.*(moldura|embellecedor|insignia|esquinas)).*(guardabarros|faldillas|mud ?flaps?)" },
+      { titulo: "Exterior para Model Y Juniper", version: "model-y-juniper", categoria: "exterior" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Hay que taladrar para montarlos?",
+        respuesta: "Depende del juego: muchos se anuncian sin perforación y aprovechan puntos de anclaje existentes. Compruébalo en la ficha.",
+      },
+      {
+        pregunta: "¿Valen los mismos para Highland y Juniper?",
+        respuesta: "Solo si la ficha nombra los dos. Si menciona uno, no des por hecho que sirve para el otro.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
 ];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
@@ -1324,4 +1428,13 @@ export function guiasRelacionadas(guia: Guia, cuantas = 4): Guia[] {
   const elegidas = ordenadas.slice(0, cuantas - 1).map((x) => x.g);
   const resto = circular.filter((g) => !elegidas.includes(g));
   return [...elegidas, ...resto.slice(0, 1)];
+}
+
+/** Guías de una categoría para enlazarlas desde su página: primero las más centradas en ella. */
+export function guiasDeCategoria(categoria: string, cuantas = 5): Guia[] {
+  return GUIAS.map((g) => ({ g, peso: g.bloques.filter((b) => b.categoria === categoria).length / (g.bloques.length || 1) }))
+    .filter((x) => x.peso > 0)
+    .sort((a, b) => b.peso - a.peso)
+    .slice(0, cuantas)
+    .map((x) => x.g);
 }
