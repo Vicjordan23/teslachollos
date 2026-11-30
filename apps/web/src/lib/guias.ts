@@ -53,6 +53,41 @@ const PREGUNTA_AFILIADO: PreguntaFrecuente = {
 
 const GUIAS_BASE: Guia[] = [
   {
+    slug: "regalos-para-quien-tiene-un-tesla",
+    titulo: "Regalos para quien tiene un Tesla: ideas desde menos de 20 €",
+    h1: "Qué regalar a alguien que tiene un Tesla",
+    descripcion:
+      "Ideas de regalo de Navidad para dueños de un Tesla Model 3 o Model Y: llaveros, inflador, soporte de móvil, parasoles y cargador, con su precio.",
+    resumen: "Ideas de regalo para un Tesla, desde menos de 20 €, y qué preguntar antes de comprar.",
+    intro: [
+      "Acertar con un regalo de Navidad para un Tesla es más fácil si empiezas por lo que menos depende del modelo: un inflador, una bolsa para el cable o un llavero. Lo que va a medida (parasoles, alfombrillas, organizadores) pide saber el modelo y el año.",
+      "Aquí tienes ideas de Amazon ordenadas por tipo de regalo. Antes de pedirlo, mira en la ficha la fecha de entrega y las condiciones de devolución, sobre todo si es para una fecha concreta.",
+    ],
+    comoElegir: [
+      "Averigua con disimulo si es un Model 3 o un Model Y y de qué año: Highland (Model 3 desde 2024) y Juniper (Model Y desde 2025) usan piezas distintas.",
+      "Si no puedes saberlo, elige regalos que no dependan del modelo, como el inflador o la bolsa del cable de carga.",
+      "Los cargadores y cables en Europa son Tipo 2. Antes de regalar uno, intenta saber si ya tiene uno y qué enchufe tiene en casa.",
+      "Compra con margen y comprueba el plazo de devolución por si la pieza no encaja o ya la tenía.",
+    ],
+    bloques: [
+      { titulo: "Detalles por menos de 20 €", tienda: "amazon", maxEuros: 20, buscar: "llavero|pedales|bolsa para el cable|soporte de pared|gancho|organizador de consola central con flocado" },
+      { titulo: "Regalos útiles para el día a día", tienda: "amazon", maxEuros: 45, buscar: "inflador|hub usb 4 en 1|soporte de móvil|tapones de válvula" },
+      { titulo: "Contra el sol y el frío", tienda: "amazon", maxEuros: 75, buscar: "parasol (de parabrisas|de techo|coche delantero)|cryoshade|funda para el volante" },
+      { titulo: "Un regalo grande", tienda: "amazon", maxEuros: 130, buscar: "cargador portátil|^cable de carga tipo 2|alfombrilla de maletero" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Qué regalo vale para cualquier Tesla?",
+        respuesta: "Los que no van a medida, como un inflador de neumáticos o una bolsa para el cable de carga. Aun así, revisa en la ficha la compatibilidad que indica el vendedor.",
+      },
+      {
+        pregunta: "¿Y si no sé el modelo ni el año?",
+        respuesta: "Pregunta a alguien cercano o elige un regalo que no vaya a medida. En alfombrillas, parasoles y organizadores no conviene adivinar.",
+      },
+      PREGUNTA_AFILIADO,
+    ],
+  },
+  {
     slug: "accesorios-imprescindibles-model-y-juniper",
     titulo: "Accesorios imprescindibles para Tesla Model Y Juniper: guía de compra",
     h1: "Qué accesorios comprar para tu Tesla Model Y Juniper",
