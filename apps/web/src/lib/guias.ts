@@ -905,6 +905,7 @@ const GUIAS_BASE: Guia[] = [
     intro: [
       "Las fundas protegen la tapicería de roces, manchas y del desgaste diario, y mantienen mejor el valor del coche. En un Tesla es importante elegir bien: los asientos incluyen calefacción y airbags laterales que la funda no debe estorbar.",
       "Lo más seguro es una funda específica para tu modelo y año. Las universales pueden costar menos pero se mueven y arrugan.",
+      "Si buscas fundas de asiento para Tesla Model 3, fíjate primero en el año: varias tiendas venden variantes distintas para el Model 3 anterior y para el Highland (2024 en adelante), y para el Model Y Juniper.",
     ],
     comoElegir: [
       "Comprueba modelo, año y número de plazas (cinco plazas o siete en Model Y) en la ficha.",
@@ -919,6 +920,10 @@ const GUIAS_BASE: Guia[] = [
       { titulo: "Fundas de asiento más baratas", categoria: "asientos", orden: "barato" },
     ],
     preguntas: [
+      {
+        pregunta: "¿Una funda para el Model 3 anterior vale para el Highland?",
+        respuesta: "No lo des por hecho. Revisa los años que indica la ficha y elige la variante de tu coche antes de comprar; si no menciona el Highland, pregunta a la tienda.",
+      },
       {
         pregunta: "¿Una funda interfiere con los airbags laterales?",
         respuesta: "Una funda mal diseñada puede hacerlo. Elige una que indique expresamente compatibilidad con los airbags laterales de tu modelo.",
