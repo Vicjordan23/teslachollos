@@ -41,10 +41,19 @@ export async function chatDeVic(): Promise<number | null> {
   return creador;
 }
 
-/** Suscriptores del canal principal sin contar a Vic ni al bot. */
-export async function suscriptoresPrincipal(): Promise<number | null> {
-  const r = await bot<number>("getChatMemberCount", { chat_id: `@${CANAL_PRINCIPAL}` });
-  return typeof r.result === "number" ? Math.max(0, r.result - 2) : null;
+/**
+ * Canales cuyas altas avisan a Vic. «propios» = miembros que no son suscriptores y se restan del total.
+ * El de recetas tiene a Vic, su bot publicador y @teslaaccesorios_bot (debe ser administrador para recibir las altas).
+ */
+export const CANALES_CON_AVISO: Record<string, { propios: number; sinContar: string }> = {
+  [CANAL_PRINCIPAL]: { propios: 2, sinContar: "sin contarte a ti ni al bot" },
+  recetasdeairfryer_es: { propios: 3, sinContar: "sin contarte a ti ni a los bots" },
+};
+
+/** Suscriptores de un canal sin contar los miembros propios. */
+export async function suscriptores(canal: string, propios: number): Promise<number | null> {
+  const r = await bot<number>("getChatMemberCount", { chat_id: `@${canal}` });
+  return typeof r.result === "number" ? Math.max(0, r.result - propios) : null;
 }
 
 export async function avisarAVic(texto: string): Promise<Respuesta<unknown>> {

@@ -1,5 +1,5 @@
 import { servicio } from "@/lib/supabase-servidor";
-import { avisarAVic, CANAL_PRINCIPAL, chatDeVic, claveWebhook, HAY_BOT, suscriptoresPrincipal, tipoCambio } from "@/lib/telegram-bot";
+import { avisarAVic, CANALES_CON_AVISO, chatDeVic, claveWebhook, HAY_BOT, suscriptores, tipoCambio } from "@/lib/telegram-bot";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ interface Cambio { chat: { id: number; username?: string }; old_chat_member?: Mi
 
 /**
  * Webhook del bot (allowed_updates: ["chat_member"]). Guarda altas y bajas de los canales (solo canal, tipo y hora:
- * ningún dato de la persona) y avisa a Vic por privado de cada alta del canal principal. No cuenta al bot ni a Vic.
+ * ningún dato de la persona) y avisa a Vic por privado de cada alta de los canales de CANALES_CON_AVISO. Ignora bots y a Vic.
  */
 export async function POST(req: Request) {
   if (!HAY_BOT() || req.headers.get("x-telegram-bot-api-secret-token") !== (await claveWebhook())) {
@@ -23,9 +23,11 @@ export async function POST(req: Request) {
   const canal = c.chat.username ?? String(c.chat.id);
   await servicio("telegram_altas", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ canal, tipo }) });
 
-  if (canal.toLowerCase() === CANAL_PRINCIPAL && tipo === "alta") {
-    const total = await suscriptoresPrincipal();
-    await avisarAVic(`🔔 Nuevo suscriptor en t.me/${CANAL_PRINCIPAL}${total !== null ? `\nAhora sois ${total} (sin contarte a ti ni al bot).` : ""}`);
+  const nombre = canal.toLowerCase();
+  const aviso = CANALES_CON_AVISO[nombre];
+  if (aviso && tipo === "alta") {
+    const total = await suscriptores(nombre, aviso.propios);
+    await avisarAVic(`🔔 Nuevo suscriptor en t.me/${nombre}${total !== null ? `\nAhora sois ${total} (${aviso.sinContar}).` : ""}`);
   }
   return new Response("ok");
 }
