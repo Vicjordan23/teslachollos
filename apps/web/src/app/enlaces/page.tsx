@@ -7,6 +7,7 @@ import { metaPagina } from "@/lib/seo";
 
 /** Página para el enlace de la bio (TikTok, Instagram, YouTube): los productos de cada vídeo, el más reciente primero. */
 const ULTIMOS = [
+  "tira-led-para-el-maletero-delantero-vhuhseda",
   "inflador-digital-de-neumaticos-astroai",
   "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20",
   "hub-usb-4-en-1-para-la-guantera",
