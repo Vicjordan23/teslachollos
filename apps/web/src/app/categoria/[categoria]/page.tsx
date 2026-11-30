@@ -108,8 +108,9 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
           elementos: primeros(lista, 24).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
         })}
       />
-      <section className="flex flex-col gap-3">
-        <h1 className="text-2xl font-semibold sm:text-3xl">{nombreCategoria(id)} para tu Tesla</h1>
+      <h1 className="text-2xl font-semibold sm:text-3xl">{nombreCategoria(id)} para tu Tesla</h1>
+      {/* En el móvil el texto va debajo de los productos (max-sm:order), sin cambiar el orden del HTML. */}
+      <section className="flex flex-col gap-3 max-sm:order-1">
         <p className="text-texto-suave">
           {lista.length.toLocaleString("es-ES")} chollos de {nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y, ordenados con el precio final ya calculado tras el código de descuento.
         </p>
@@ -140,12 +141,14 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
               </span>
             ))}
         </p>
-        <Filtros filtro={{ categoria: id }} />
       </section>
+      <Filtros filtro={{ categoria: id }} />
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/categoria/${id}`} prefijo={`/categoria/${id}`} />
-      <ListaGuias titulo="Guías para elegir bien" guias={guias} />
-      {PREGUNTAS_CATEGORIA[id] && <Faq preguntas={PREGUNTAS_CATEGORIA[id]!} />}
+      <div className="flex flex-col gap-5 max-sm:order-2">
+        <ListaGuias titulo="Guías para elegir bien" guias={guias} />
+        {PREGUNTAS_CATEGORIA[id] && <Faq preguntas={PREGUNTAS_CATEGORIA[id]!} />}
+      </div>
     </main>
   );
 }
