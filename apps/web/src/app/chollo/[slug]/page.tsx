@@ -18,6 +18,8 @@ import { EtiquetasModelo } from "@/components/EtiquetasModelo";
 import { SITIO } from "@/lib/sitio";
 import { acortar, metaPagina } from "@/lib/seo";
 import { TiraChollos } from "@/components/TiraChollos";
+import { ListaGuias } from "@/components/ListaGuias";
+import { guiasDeProducto } from "@/lib/guias";
 import { FichaRetirada } from "@/components/FichaRetirada";
 import { retiradoPorSlug, RETIRADOS } from "@/datos/retirados";
 
@@ -293,6 +295,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
       <div className="max-w-3xl">
         <Faq preguntas={texto.faq} titulo="Preguntas frecuentes sobre este producto" />
       </div>
+      <ListaGuias titulo="Guías relacionadas" guias={guiasDeProducto(c)} />
       <TiraChollos titulo={`Más ${nombreCategoria(c.categoria).toLowerCase()} para tu Tesla`} etiqueta="Chollos relacionados" lista={relacionados} />
     </main>
   );

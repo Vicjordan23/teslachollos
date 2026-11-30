@@ -1,10 +1,11 @@
 import type { IdCategoria, IdTienda, IdVersion, PreguntaFrecuente } from "@chollesla/core";
 import type { IdOrden } from "@/datos/chollos";
+import { GUIAS_MEJORES } from "./guias-mejores";
 
 /**
  * Guías de compra (páginas editoriales). El texto son consejos generales verdaderos para cualquier unidad;
  * los números (productos, precios, fechas) y los productos de cada bloque se calculan en la página con el catálogo real.
- * Sin puntuaciones ni opiniones inventadas: no hay rankings de «mejores», solo una selección con precio final.
+ * Sin puntuaciones ni opiniones inventadas: las guías «mejores X» (30/11/2026) son selecciones con precio final, no rankings probados.
  */
 
 export interface BloqueGuia {
@@ -50,7 +51,7 @@ const PREGUNTA_AFILIADO: PreguntaFrecuente = {
     "Sí. Si compras desde uno de nuestros enlaces, la tienda nos paga una pequeña comisión y a ti no te cuesta nada más. Es lo que mantiene la web gratuita. Los productos se eligen por el catálogo y el precio, no por la comisión.",
 };
 
-export const GUIAS: Guia[] = [
+const GUIAS_BASE: Guia[] = [
   {
     slug: "accesorios-imprescindibles-model-y-juniper",
     titulo: "Accesorios imprescindibles para Tesla Model Y Juniper: guía de compra",
@@ -176,8 +177,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "cargadores-y-cables-para-tesla",
-    titulo: "Cargadores y cables para Tesla Model 3 y Model Y: guía de compra",
-    h1: "Cargadores y cables para Tesla: cómo elegir",
+    titulo: "Mejores cargadores y cables para Tesla Model 3 y Model Y",
+    h1: "Mejores cargadores y cables para tu Tesla",
     descripcion:
       "Cómo elegir cable, cargador y adaptadores para tu Tesla Model 3 o Model Y en España: conector Tipo 2, potencia y longitud, con precio final y ofertas.",
     resumen: "Cable Tipo 2, cargador portátil y adaptadores: qué mirar antes de comprar y opciones con precio final.",
@@ -215,8 +216,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "alfombrillas-para-tesla-model-3-y-model-y",
-    titulo: "Alfombrillas para Tesla Model 3 y Model Y: TPE, 3D y juegos completos",
-    h1: "Alfombrillas para Tesla Model 3 y Model Y: cómo elegir (TPE, 3D y juegos)",
+    titulo: "Mejores alfombrillas para Tesla Model 3 y Model Y (TPE y 3D)",
+    h1: "Mejores alfombrillas para Tesla Model 3 y Model Y: cómo elegir",
     descripcion:
       "Cómo elegir alfombrillas para tu Tesla Model 3 o Model Y: de maletero, TPE o 3D, a medida por versión, con el precio final y qué piezas lleva cada juego.",
     resumen: "Ajuste a medida, material y qué juego comprar para el Model 3 y el Model Y, con precios finales.",
@@ -281,8 +282,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "alfombrillas-de-maletero-tesla",
-    titulo: "Alfombrillas de maletero para Tesla Model Y y Model 3: cuál elegir",
-    h1: "Alfombrillas para el maletero de tu Tesla",
+    titulo: "Mejores alfombrillas de maletero para Tesla Model Y y Model 3",
+    h1: "Mejores alfombrillas para el maletero de tu Tesla",
     descripcion:
       "Alfombrillas de maletero y frunk para Tesla Model Y Juniper y Model 3 Highland: qué piezas hay, cómo comprobar que encajan y precio final de cada una.",
     resumen: "Maletero, subsuelo, frunk y laterales: qué pieza protege cada zona y cuál encaja en tu versión.",
@@ -323,8 +324,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "organizadores-y-almacenaje-para-tesla",
-    titulo: "Organizadores y almacenaje para Tesla: consola, maletero y frunk",
-    h1: "Organizadores y almacenaje para tu Tesla",
+    titulo: "Mejores organizadores para Tesla: consola, maletero y frunk",
+    h1: "Mejores organizadores y almacenaje para tu Tesla",
     descripcion:
       "Organizadores de consola, maletero y frunk para Tesla Model 3 y Model Y: cómo elegir los que encajan y opciones con el precio final.",
     resumen: "Organizadores de consola, maletero y frunk: qué encaja y opciones con precio final.",
@@ -362,8 +363,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "protectores-de-pantalla-para-tesla",
-    titulo: "Protectores de pantalla para Tesla Model 3 y Model Y: guía de compra",
-    h1: "Protectores de pantalla para Tesla: cómo elegir",
+    titulo: "Mejores protectores de pantalla para Tesla Model 3 y Model Y",
+    h1: "Mejores protectores de pantalla para tu Tesla",
     descripcion:
       "Cómo elegir el protector de pantalla de tu Tesla Model 3 o Model Y: cristal templado, acabado mate o brillo y tamaño, con precio final y opciones por versión.",
     resumen: "Cristal templado, mate o brillo y tamaño exacto: cómo elegir el protector de la pantalla del Tesla.",
@@ -441,8 +442,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "tapacubos-para-tesla-model-3-y-model-y",
-    titulo: "Tapacubos para Tesla Model 3 y Model Y: cómo elegirlos",
-    h1: "Tapacubos para tu Tesla: cómo elegir los que encajan",
+    titulo: "Mejores tapacubos para Tesla Model 3 y Model Y",
+    h1: "Mejores tapacubos para tu Tesla: cuáles encajan",
     descripcion:
       "Cómo elegir los tapacubos de tu Tesla Model 3 o Model Y: diámetro de llanta, ajuste y montaje, con opciones del catálogo y precio final.",
     resumen: "Diámetro de llanta, ajuste y montaje: cómo elegir los tapacubos del Tesla.",
@@ -480,8 +481,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "soportes-de-movil-para-tesla",
-    titulo: "Soportes de móvil para Tesla Model 3 y Model Y: guía de compra",
-    h1: "Soportes de móvil para tu Tesla: cómo elegir",
+    titulo: "Mejores soportes de móvil para Tesla Model 3 y Model Y",
+    h1: "Mejores soportes de móvil para tu Tesla",
     descripcion:
       "Cómo elegir el soporte de móvil de tu Tesla Model 3 o Model Y: imán o MagSafe, dónde colocarlo y qué comprobar, con precio final.",
     resumen: "Imán, MagSafe o pinza, y dónde colocarlo sin tapar nada: cómo elegir el soporte de móvil del Tesla.",
@@ -519,8 +520,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "luz-ambiental-y-led-para-tesla",
-    titulo: "Luz ambiental y LED para Tesla Model 3 y Model Y: guía de compra",
-    h1: "Luz ambiental y LED para tu Tesla: cómo elegir",
+    titulo: "Mejores luces ambientales y LED para Tesla Model 3 y Model Y",
+    h1: "Mejores luces ambientales y LED para tu Tesla",
     descripcion:
       "Cómo elegir luces de ambiente, tiras LED y luces de cortesía para tu Tesla Model 3 o Model Y: conexión, compatibilidad y opciones con el precio final.",
     resumen: "Luces de ambiente, tiras LED y luces de umbral: cómo se conectan y qué comprobar antes de comprar.",
@@ -789,8 +790,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "parasol-para-tesla-model-3-y-model-y",
-    titulo: "Parasol para Tesla Model 3 y Model Y: cómo elegirlo y precios",
-    h1: "Parasol para tu Tesla: cómo elegir el de parabrisas o el de techo de cristal",
+    titulo: "Mejores parasoles para Tesla Model 3 y Model Y",
+    h1: "Mejores parasoles para tu Tesla: parabrisas y techo de cristal",
     descripcion:
       "Guía para elegir parasol en un Tesla Model 3 o Model Y: parabrisas o techo panorámico, ajuste a medida y precio final con el código de cada tienda.",
     resumen: "Parabrisas o techo de cristal: qué parasol encaja con tu Tesla y qué comprobar antes de comprarlo.",
@@ -861,8 +862,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "dashcam-y-modo-centinela-para-tesla",
-    titulo: "Dashcam y modo Centinela para Tesla: memorias USB, SSD y accesorios",
-    h1: "Dashcam y modo Centinela en tu Tesla: qué necesitas para grabar",
+    titulo: "Mejores memorias y accesorios para el modo Centinela Tesla",
+    h1: "Mejores accesorios para la dashcam y el modo Centinela",
     descripcion:
       "Qué comprar para grabar con la dashcam y el modo Centinela de tu Tesla: memoria USB o SSD, hub USB y cámaras, con el precio final y qué comprobar.",
     resumen: "Memorias, SSD, hubs USB y cámaras para grabar con la dashcam y el modo Centinela.",
@@ -896,8 +897,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "fundas-de-asiento-para-tesla-model-3-y-model-y",
-    titulo: "Fundas de asiento para Tesla Model 3 y Model Y: cómo elegirlas",
-    h1: "Fundas de asiento para tu Tesla: qué comprobar antes de comprar",
+    titulo: "Mejores fundas de asiento para Tesla Model 3 y Model Y",
+    h1: "Mejores fundas de asiento para tu Tesla",
     descripcion:
       "Cómo elegir fundas de asiento para Tesla Model 3 y Model Y: ajuste a medida, airbags laterales y calefacción, con el precio final de cada tienda.",
     resumen: "Fundas de asiento a medida: ajuste, airbags y calefacción antes de comprar.",
@@ -1371,8 +1372,8 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "guardabarros-para-tesla-model-3-y-model-y",
-    titulo: "Guardabarros para Tesla Model 3 y Model Y: cuál elegir",
-    h1: "Guardabarros para tu Tesla Model 3 o Model Y",
+    titulo: "Mejores guardabarros para Tesla Model 3 y Model Y",
+    h1: "Mejores guardabarros para tu Tesla Model 3 o Model Y",
     descripcion:
       "Guardabarros para Tesla Model 3 Highland y Model Y Juniper: compatibilidad, montaje con o sin taladrar y opciones con precio final.",
     resumen: "Faldillas contra barro y gravilla: compatibilidad, montaje y precios.",
@@ -1404,6 +1405,8 @@ export const GUIAS: Guia[] = [
     ],
   },
 ];
+
+export const GUIAS: Guia[] = [...GUIAS_BASE, ...GUIAS_MEJORES.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_CODIGO] }))];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 
@@ -1437,4 +1440,22 @@ export function guiasDeCategoria(categoria: string, cuantas = 5): Guia[] {
     .sort((a, b) => b.peso - a.peso)
     .slice(0, cuantas)
     .map((x) => x.g);
+}
+
+/**
+ * Guías para enlazar desde una ficha: primero aquellas cuyo bloque principal busca algo que aparece en el título
+ * (p. ej. «pedales») y después las de su categoría.
+ */
+export function guiasDeProducto(producto: { titulo: string; categoria: string }, cuantas = 3): Guia[] {
+  const porTitulo = GUIAS.filter((g) => {
+    const b = g.bloques[0];
+    return Boolean(b?.buscar) && (!b!.categoria || b!.categoria === producto.categoria) && new RegExp(b!.buscar!, "i").test(producto.titulo);
+  });
+  const resto = guiasDeCategoria(producto.categoria, cuantas).filter((g) => !porTitulo.includes(g));
+  return [...porTitulo, ...resto].slice(0, cuantas);
+}
+
+/** Guías de selección («mejores X»). */
+export function guiasMejores(): Guia[] {
+  return GUIAS.filter((g) => g.titulo.includes("ejores"));
 }

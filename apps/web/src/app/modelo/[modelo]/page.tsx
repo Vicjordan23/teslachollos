@@ -5,6 +5,8 @@ import { CATEGORIAS, formatoEuros, MODELOS_WEB, jsonLdColeccion, nombreModelo, t
 import { Faq } from "@/components/Faq";
 import { Filtros } from "@/components/Filtros";
 import { JsonLd } from "@/components/JsonLd";
+import { ListaGuias } from "@/components/ListaGuias";
+import { GUIAS, guiasMejores } from "@/lib/guias";
 import { Migas } from "@/components/Migas";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
@@ -81,10 +83,21 @@ export default async function PaginaModelo({ params }: PageProps<"/modelo/[model
             .
           </p>
         )}
+        <nav aria-label="Categorías" className="flex flex-wrap gap-2">
+          {CATEGORIAS.filter((c) => c.id !== "otros" && lista.some((x) => x.categoria === c.id)).map((c) => (
+            <Link key={c.id} href={`/categoria/${c.id}`} className="rounded-full border border-borde bg-superficie px-4 py-1.5 text-sm hover:border-verde-boton">
+              {c.nombre}
+            </Link>
+          ))}
+        </nav>
         <Filtros filtro={{ modelo: id }} />
       </section>
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/modelo/${id}`} prefijo={`/modelo/${id}`} />
+      <ListaGuias
+        titulo={`Guías para tu Tesla ${nombreModelo(id)}`}
+        guias={[...new Set([...GUIAS.filter((g) => versiones.some((v) => v.version === g.version)), ...guiasMejores()])].slice(0, 6)}
+      />
     </main>
   );
 }
@@ -136,6 +149,11 @@ function HubVersion({ id }: { id: string }) {
           </Link>
         </div>
       ))}
+
+      <ListaGuias
+        titulo={`Los mejores accesorios para ${hub.nombre}: guías`}
+        guias={[...new Set([...GUIAS.filter((g) => g.version === hub.version), ...guiasMejores().filter((g) => g.bloques.some((b) => !b.version || b.version === hub.version))])].slice(0, 12)}
+      />
 
       <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Más páginas útiles</h2>

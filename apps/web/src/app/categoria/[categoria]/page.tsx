@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATEGORIAS, jsonLdColeccion, nombreCategoria, type IdCategoria } from "@chollesla/core";
 import { Faq } from "@/components/Faq";
+import { ListaGuias } from "@/components/ListaGuias";
 import { Filtros } from "@/components/Filtros";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
@@ -33,10 +34,35 @@ const PREGUNTAS_ALFOMBRILLAS = [
   },
 ];
 
+/** Preguntas de las categorías que ya aparecen en Google. */
+const PREGUNTAS_CATEGORIA: Partial<Record<IdCategoria, { pregunta: string; respuesta: string }[]>> = {
+  alfombrillas: PREGUNTAS_ALFOMBRILLAS,
+  asientos: [
+    { pregunta: "¿Las fundas de asiento afectan a los airbags?", respuesta: "Elige fundas que indiquen compatibilidad con airbags laterales y con tu modelo y año; una funda genérica puede tapar la zona por la que se despliegan." },
+    { pregunta: "¿Valen las mismas fundas para Model 3 y Model Y?", respuesta: "No siempre. La forma de respaldos y reposacabezas cambia entre modelos y generaciones: usa las fichas que nombren el tuyo." },
+    { pregunta: "¿Funcionan con asientos calefactados y ventilados?", respuesta: "El calor llega amortiguado según el material; en asientos ventilados conviene tejido perforado." },
+  ],
+  volante: [
+    { pregunta: "¿Funda o volante nuevo para el Tesla?", respuesta: "La funda es barata y reversible. Cambiar el volante es una modificación mayor que afecta al airbag y puede afectar a la garantía y a la ITV: consúltalo antes." },
+    { pregunta: "¿Es el mismo volante en Highland y Juniper que en los anteriores?", respuesta: "No. Los modelos renovados cambian forma y mandos, así que los accesorios son específicos." },
+  ],
+  pantalla: [
+    { pregunta: "¿Protector mate o brillante para la pantalla Tesla?", respuesta: "El mate reduce reflejos y huellas a cambio de algo de nitidez; el brillante conserva la imagen de serie." },
+    { pregunta: "¿Qué tamaño de protector necesito?", respuesta: "Depende del modelo y el año, y los renovados tienen además pantalla trasera. Comprueba la medida y el año en la ficha." },
+  ],
+  iluminacion: [
+    { pregunta: "¿Las luces ambientales se instalan sin cortar cables?", respuesta: "Muchas son de conectar para una generación concreta, pero exigen desmontar embellecedores. Mira las instrucciones antes de comprar." },
+    { pregunta: "¿Se controlan desde la pantalla del coche?", respuesta: "Solo los kits que lo indican; otros usan una aplicación o un botón propio." },
+  ],
+};
+
 /** Títulos propios de las categorías con búsquedas en Google. */
 const TITULOS: Partial<Record<IdCategoria, string>> = {
   carga: "Cargadores y cables para Tesla Model 3 y Model Y",
   volante: "Volante Tesla: fundas, yoke y accesorios Model 3 y Y",
+  asientos: "Fundas de asiento Tesla Model 3 y Model Y en oferta",
+  pantalla: "Protector de pantalla Tesla Model 3 y Model Y en oferta",
+  iluminacion: "Luz ambiental y LED para Tesla Model 3 y Model Y",
 };
 
 // Solo existen las rutas generadas en el build; el resto da 404.
@@ -118,21 +144,8 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
       </section>
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/categoria/${id}`} prefijo={`/categoria/${id}`} />
-      {guias.length > 0 && (
-        <section className="flex max-w-3xl flex-col gap-2">
-          <h2 className="text-2xl font-semibold">Guías de compra</h2>
-          <ul className="list-disc space-y-1 pl-5">
-            {guias.map((g) => (
-              <li key={g.slug}>
-                <Link href={`/guias/${g.slug}`} className="font-medium text-verde-boton hover:underline">
-                  {g.h1}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {id === "alfombrillas" && <Faq preguntas={PREGUNTAS_ALFOMBRILLAS} />}
+      <ListaGuias titulo="Guías para elegir bien" guias={guias} />
+      {PREGUNTAS_CATEGORIA[id] && <Faq preguntas={PREGUNTAS_CATEGORIA[id]!} />}
     </main>
   );
 }
