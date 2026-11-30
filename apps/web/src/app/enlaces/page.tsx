@@ -7,6 +7,8 @@ import { metaPagina } from "@/lib/seo";
 
 /** Página para el enlace de la bio (TikTok, Instagram, YouTube): los productos de cada vídeo, el más reciente primero. */
 const ULTIMOS = [
+  "lantu-protector-de-pantalla-mate-15-4-para-model-3-2024-2026-y-model-y",
+  "lantu-protector-de-pantalla-mate-16-para-model-3-2027-y-model-y-2026-2",
   "tira-led-para-el-maletero-delantero-vhuhseda",
   "inflador-digital-de-neumaticos-astroai",
   "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20",
