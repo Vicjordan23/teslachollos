@@ -79,12 +79,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href={TELEGRAM}
           target="_blank"
           rel="noopener"
-          className="flex items-center justify-center gap-4 bg-gradient-to-r from-[#1c93d1] via-[#2aabee] to-[#1c93d1] px-4 py-3 text-white hover:brightness-110"
+          className="flex items-center justify-center gap-4 bg-gradient-to-r from-[#1c93d1] via-[#2aabee] to-[#1c93d1] px-4 py-2 text-white hover:brightness-110 sm:py-3"
         >
-          <Image src="/telegram.webp" alt="" width={64} height={64} unoptimized className="size-12 shrink-0 sm:size-16" />
+          <Image src="/telegram.webp" alt="" width={64} height={64} unoptimized className="size-9 shrink-0 sm:size-16" />
           <span className="flex flex-col text-left leading-tight sm:flex-row sm:items-center sm:gap-5">
-            <span className="font-display text-xl font-bold uppercase tracking-wide sm:text-3xl">Únete a la comunidad Chollesla</span>
-            <span className="text-sm font-medium opacity-95 sm:text-lg">En Telegram: un chollo cada 30 minutos y un canal por tienda</span>
+            <span className="font-display text-base font-bold uppercase tracking-wide sm:text-3xl">Únete a la comunidad Chollesla</span>
+            <span className="text-xs font-medium opacity-95 sm:text-lg">En Telegram: un chollo cada 30 minutos y un canal por tienda</span>
           </span>
           <span className="hidden shrink-0 rounded-full bg-white px-6 py-2.5 font-display text-lg font-bold uppercase text-[#1c93d1] shadow-lg sm:block">
             Unirme gratis →
@@ -96,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex max-w-[1250px] items-center gap-3 px-4 py-3">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
               <Image src="/icon.svg" alt="" width={36} height={36} priority />
-              <span className="font-display text-3xl font-bold uppercase tracking-[0.12em]">chollesla</span>
+              <span className="font-display text-2xl font-bold uppercase tracking-[0.06em] sm:text-3xl sm:tracking-[0.12em]">chollesla</span>
             </Link>
             <details className="group relative hidden shrink-0 md:block">
               <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-white/35 bg-superficie px-4 text-sm font-bold marker:hidden">
@@ -115,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </details>
             <CajaBusqueda className="hidden min-w-0 flex-1 sm:block" />
-            <div className="ml-auto flex items-center gap-3 sm:ml-0">
+            <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-3">
               <Link href="/alertas" className="hidden shrink-0 items-center gap-2 px-3 text-sm font-bold hover:text-verde-boton lg:flex">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4" />
@@ -135,9 +135,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto max-w-[1250px] px-4 pb-3 sm:hidden">
             <CajaBusqueda />
           </div>
-          <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-2 px-4 pb-3 text-sm font-bold">
+          <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-1.5 px-4 pb-3 text-xs font-bold sm:gap-2 sm:text-sm">
             <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#ff3d1f] px-4 py-2 text-white marker:hidden hover:brightness-110">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#ff3d1f] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
                 Categorías <span aria-hidden className="text-xs">▾</span>
               </summary>
               <div className={DESPLEGABLE}>
@@ -149,10 +149,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </details>
             <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#2f7dff] px-4 py-2 text-white marker:hidden hover:brightness-110">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#2f7dff] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
                 Modelos <span aria-hidden className="text-xs">▾</span>
               </summary>
-              <div className={DESPLEGABLE.replace("w-60", "w-80")}>
+              <div className={DESPLEGABLE.replace("w-60", "w-80 max-w-[calc(100vw-2rem)]")}>
                 {MODELOS_WEB.map((m) => (
                   <div key={m.id} className="flex flex-col">
                     <Link href={`/modelo/${m.id}`} className={ENLACE_MENU}>
@@ -179,12 +179,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link
                 key={m.href}
                 href={m.href}
-                className={`shrink-0 rounded px-4 py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#a855f7] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
+                className={`shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#a855f7] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
               >
                 {m.texto}
               </Link>
             ))}
-            <a href={TELEGRAM} target="_blank" rel="noopener" className="shrink-0 rounded bg-[#2aabee] px-4 py-2 text-white hover:brightness-110">
+            <a href={TELEGRAM} target="_blank" rel="noopener" className="shrink-0 rounded bg-[#2aabee] px-3 py-1.5 sm:px-4 sm:py-2 text-white hover:brightness-110">
               Telegram
             </a>
           </nav>

@@ -10,11 +10,12 @@ import { supabase } from "@/lib/supabase";
 /** Botón de la cabecera: «Entrar» o el alias. */
 export function BotonCuenta() {
   const { sesion, alias } = useEstado();
-  const clase = "flex shrink-0 items-center gap-2 px-3 py-1.5 text-sm font-bold hover:text-verde-boton";
+  const clase = "flex shrink-0 items-center gap-2 px-1 py-1.5 text-sm font-bold hover:text-verde-boton sm:px-3";
   if (!sesion) {
     return (
       <Link href="/entrar" className={clase}>
-        Regístrate / Inicia sesión
+        <span className="sm:hidden">Entrar</span>
+        <span className="hidden sm:inline">Regístrate / Inicia sesión</span>
       </Link>
     );
   }
