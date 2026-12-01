@@ -53,6 +53,7 @@ interface Programa { clics: number; pedidos: number; ventas: number; comision: n
 interface Fila { clics: number; programa: Programa | null }
 interface DatosAfiliados {
   periodo: string;
+  visitas?: { entradas: number | null; paginas: number | null };
   fechaDesde: string;
   fechaHasta: string;
   dias: (Fila & { dia: string })[];
@@ -63,6 +64,8 @@ interface DatosAfiliados {
   resumenes: Ingreso[];
   ultimos: Record<string, string>;
 }
+
+const cuenta = (n: number | null | undefined) => (n == null ? "—" : num(n));
 
 /** Cifra de la tienda: «—» si no hay dato; «≥» si la tienda ocultó parte del periodo. */
 function dato(c: Fila, campo: "pedidos" | "ventas" | "comision"): string {
@@ -136,6 +139,8 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
       <section className="ctl-card ctl-ancha" style={n(0)}>
         <h2>Resumen {listos ? (unDia ? `· ${diaCorto(listos.fechaDesde)}` : `· ${diaCorto(listos.fechaDesde)} – ${diaCorto(listos.fechaHasta)}`) : ""}</h2>
         <div className="ctl-kpis">
+          <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.entradas) : "…"}</div><small>visitas</small></div>
+          <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.paginas) : "…"}</div><small>páginas vistas</small></div>
           <div><div className="ctl-big">{listos ? num(listos.total.clics) : "…"}</div><small>clics en la web</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "pedidos") : "…"}</div><small>pedidos</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "comision") : "…"}</div><small>comisión</small></div>
@@ -152,7 +157,7 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
         )}
         <div className="ctl-upd">
           {cuando ? `Actualizado a las ${hora(cuando)}. ` : "Cargando… "}
-          «Clics web» son los botones «Ir al chollo» de chollesla.es (sin robots ni tus visitas). Pedidos y comisión: lo que anotas de cada programa; «—» es sin dato y «≥» que la tienda ocultó parte.
+          Visitas, páginas vistas y clics los cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots que no ejecutan la página. Hasta el 1/12 los clics incluían robots y no se contaban visitas. Google Analytics solo cuenta a quien acepta las cookies, así que dará menos. Pedidos y comisión: lo que anotas de cada programa; «—» es sin dato y «≥» que la tienda ocultó parte.
           {listos && Object.keys(listos.ultimos).length > 0 && ` Último día anotado: ${Object.entries(listos.ultimos).map(([t, d]) => `${t} ${diaCorto(d)}`).join(" · ")}.`}
         </div>
       </section>

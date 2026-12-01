@@ -9,6 +9,17 @@ export function esRobot(userAgent: string | null): boolean {
 }
 
 /**
+ * Solo cuenta lo que envía una página de la propia web desde el navegador. Los robots que piden las direcciones
+ * directamente (sin ejecutar la página) no mandan estas cabeceras.
+ */
+export function desdeLaWeb(request: Request): boolean {
+  const sitio = request.headers.get("sec-fetch-site");
+  if (sitio) return sitio === "same-origin";
+  const origen = request.headers.get("origin");
+  return !!origen && URL.canParse(origen) && new URL(origen).host === (request.headers.get("host") ?? new URL(request.url).host);
+}
+
+/**
  * Anota un clic en «Ir al chollo»: qué chollo y qué tienda. Ni IP ni identificadores de la persona.
  * Nunca falla hacia fuera: si Supabase no responde, el clic sigue su camino.
  */
@@ -24,4 +35,12 @@ export async function registrarClic(clic: { slug: string; tienda: string | null;
   } catch {
     /* sin registro, pero la persona llega a la tienda */
   }
+}
+
+/** Marca de las filas que son páginas vistas (se guardan en la misma tabla que los clics). */
+export const TIENDA_VISITA = "_visita";
+
+/** Anota una página vista: solo la ruta y si es la entrada a la web. Sin IP, cookies ni identificadores. */
+export async function registrarVisita(ruta: string, entrada: boolean, cabeceras: Headers) {
+  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: entrada ? "entrada" : null }, cabeceras);
 }

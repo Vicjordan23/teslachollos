@@ -89,7 +89,7 @@ export default async function FichaComunidad({ params }: PageProps<"/c/[slug]">)
             publicó; la comunidad lo puede reportar si no es correcto.
           </p>
           {salida && c.estado === "publicado" && (
-            <a href={salida} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(c.slug, c.titulo, c.tienda, salida)} className="mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover">
+            <a href={salida} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(c.slug, c.titulo, c.tienda)} className="mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover">
               Ir al chollo{tienda ? ` en ${tienda.nombre}` : ""}
             </a>
           )}

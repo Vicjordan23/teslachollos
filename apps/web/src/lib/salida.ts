@@ -12,15 +12,11 @@ export function enlaceSalida(slug: string, enlace: ResultadoEnlace, enlaceAfilia
   return enlace.tienda === "amazon" ? enlace.url : `/ir/${slug}`;
 }
 
-/**
- * Atributos del enlace «Ir al chollo»: datos para el evento de Analytics y, en los enlaces directos (Amazon),
- * el aviso `ping` con el que el navegador nos deja anotar el clic. Los demás pasan por /ir, que ya lo anota.
- */
-export function atributosSalida(slug: string, titulo: string, tienda: string | null, salida: string) {
+/** Atributos del enlace «Ir al chollo»: con ellos la web anota el clic y manda el evento de Analytics. */
+export function atributosSalida(slug: string, titulo: string, tienda: string | null) {
   return {
     "data-ir-slug": slug,
     "data-ir-titulo": titulo.slice(0, 120),
     "data-ir-tienda": tienda ?? "",
-    ...(salida.startsWith("/ir/") ? {} : { ping: `/api/clic/${slug}` }),
   };
 }

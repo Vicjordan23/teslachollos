@@ -1,11 +1,10 @@
 import { aplicarAfiliado } from "@chollesla/core";
 import { cholloPorSlug } from "@/datos/chollos";
-import { registrarClic } from "@/lib/clics";
 import { leer } from "@/lib/supabase-servidor";
 
 const CABECERAS = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" };
 
-/** Salida a la tienda: 302 al enlace con el afiliado de Vic. El clic se anota (chollo y tienda, nada de la persona) en Supabase y en los registros del Worker. */
+/** Salida a la tienda: 302 al enlace con el afiliado de Vic. Deja constancia en los registros del Worker; el recuento del panel lo avisa el navegador a /api/clic. */
 export async function GET(request: Request, { params }: RouteContext<"/ir/[slug]">) {
   const { slug } = await params;
   // Oficiales: del catálogo; de la comunidad: de Supabase (enlace ya guardado con el afiliado de Vic).
@@ -20,7 +19,6 @@ export async function GET(request: Request, { params }: RouteContext<"/ir/[slug]
     return new Response("Este chollo ya no está.", { status: 404, headers: { ...CABECERAS, "Content-Type": "text/plain; charset=utf-8" } });
   }
   console.log(JSON.stringify({ evento: "clic", slug, tienda: c.tienda }));
-  await registrarClic({ slug, tienda: c.tienda, titulo: c.titulo }, request.headers);
   // AliExpress: enlace de afiliado generado por su API (solo se acepta si es de s.click.aliexpress.com).
   const destino = "afiliado" in c && c.afiliado?.startsWith("https://s.click.aliexpress.com/") ? c.afiliado : enlace.url;
   return new Response(null, { status: 302, headers: { ...CABECERAS, Location: destino } });

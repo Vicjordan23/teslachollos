@@ -119,7 +119,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
                 href={salida}
                 rel="sponsored nofollow noopener"
                 target="_blank"
-                {...atributosSalida(chollo.slug, chollo.titulo, tienda?.id ?? null, salida)}
+                {...atributosSalida(chollo.slug, chollo.titulo, tienda?.id ?? null)}
                 className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded bg-ficha-boton px-5 py-2.5 text-sm font-extrabold text-white hover:bg-ficha-boton-hover sm:px-6 sm:py-3 sm:text-base"
               >
                 Ir al chollo

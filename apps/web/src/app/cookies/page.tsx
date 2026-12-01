@@ -30,6 +30,10 @@ export default function Cookies() {
         afiliados. Las gestiona la tienda con su propia política.
       </p>
       <p>
+        Además, la web lleva un recuento propio de páginas vistas y de pulsaciones en «Ir al chollo». No usa cookies ni
+        identificadores y no guarda tu dirección IP: solo la página o el producto y la hora.
+      </p>
+      <p>
         Si algún día añadimos otras cookies que no sean técnicas, actualizaremos esta página y te pediremos permiso antes.
         Más información en la{" "}
         <Link href="/privacidad">política de privacidad</Link>.

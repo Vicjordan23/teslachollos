@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { NO_MEDIR } from "@/lib/no-medir";
 
 /** Contenedor de Google Tag Manager (analítica). Solo se carga si la persona lo acepta. */
@@ -14,6 +15,16 @@ function leer(): string | null {
   } catch {
     return null;
   }
+}
+
+/** Aviso al recuento propio (sin cookies ni identificadores). No cuenta navegadores automáticos ni los excluidos. */
+function avisar(ruta: string, cuerpo?: string) {
+  try {
+    if (navigator.webdriver || localStorage.getItem(NO_MEDIR) === "1") return;
+  } catch {
+    /* sin almacenamiento: se cuenta igual */
+  }
+  navigator.sendBeacon?.(ruta, cuerpo);
 }
 
 /** Aplica `?medir=no|si` y dice si este navegador está excluido. Renueva la cookie en cada visita. */
@@ -66,11 +77,28 @@ export function Analitica() {
     setDecidido(guardado !== null);
   }, []);
 
+  const ruta = usePathname();
+  const primera = useRef(true);
+
   useEffect(() => {
-    // Evento para Google Analytics (vía Tag Manager) cuando alguien pulsa «Ir al chollo». Solo se envía si aceptó las cookies.
+    // Página vista, un instante después para que `?medir=no` ya esté aplicado.
+    // «Entrada» = primera página de la visita y se llega desde fuera de la web.
+    const t = setTimeout(() => {
+      const entrada = primera.current && !document.referrer.startsWith(window.location.origin);
+      primera.current = false;
+      avisar("/api/visita", `${ruta}\n${entrada ? "entrada" : ""}`);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [ruta]);
+
+  useEffect(() => {
+    // Clic en «Ir al chollo»: se anota siempre en el recuento propio; a Google Analytics solo si aceptó las cookies.
     const alPulsar = (e: MouseEvent) => {
       const enlace = (e.target as Element | null)?.closest?.("a[data-ir-slug]") as HTMLAnchorElement | null;
-      if (!enlace || leer() !== "si" || localStorage.getItem(NO_MEDIR) === "1") return;
+      // Pulsado de verdad (no por un programa) con el botón principal o, en auxclick, con el central.
+      if (!enlace || !e.isTrusted || e.button !== (e.type === "auxclick" ? 1 : 0)) return;
+      avisar(`/api/clic/${enlace.dataset.irSlug}`);
+      if (leer() !== "si" || localStorage.getItem(NO_MEDIR) === "1") return;
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer ?? [];
       w.dataLayer.push({
@@ -81,7 +109,11 @@ export function Analitica() {
       });
     };
     document.addEventListener("click", alPulsar);
-    return () => document.removeEventListener("click", alPulsar);
+    document.addEventListener("auxclick", alPulsar);
+    return () => {
+      document.removeEventListener("click", alPulsar);
+      document.removeEventListener("auxclick", alPulsar);
+    };
   }, []);
 
   function decidir(valor: "si" | "no") {

@@ -187,7 +187,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               href={salida}
               rel="sponsored nofollow noopener"
               target="_blank"
-              {...atributosSalida(c.slug, c.titulo, c.tienda, salida)}
+              {...atributosSalida(c.slug, c.titulo, c.tienda)}
               className="mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover"
             >
               Ir al chollo en {t.nombre}

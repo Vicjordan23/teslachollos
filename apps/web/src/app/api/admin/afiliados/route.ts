@@ -1,4 +1,5 @@
 import { comprobarAdmin } from "@/lib/admin";
+import { TIENDA_VISITA } from "@/lib/clics";
 import { esResumen, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
@@ -9,15 +10,25 @@ interface ClicChollo extends Clic {
 
 const respuesta = (cuerpo: object, status = 200) => Response.json(cuerpo, { status, headers: { "Cache-Control": "no-store" } });
 
+/** Número de filas que cumplen el filtro, sin traerlas (Supabase devuelve como mucho 1.000 por petición). */
+async function contar(filtro: string): Promise<number | null> {
+  const r = await servicio(`clics_ir?select=id&${filtro}`, { method: "HEAD", headers: { Prefer: "count=exact" } });
+  const n = Number(r?.headers.get("content-range")?.split("/")[1]);
+  return r?.ok && Number.isFinite(n) ? n : null;
+}
+
 /** Resumen para el panel: clics en «Ir al chollo» e ingresos de afiliados del periodo, por día, tienda y chollo. Solo administradores. */
 export async function GET(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
   const per = periodo(new URL(req.url).searchParams.get("periodo") ?? "");
-  const [rc, ri] = await Promise.all([
-    servicio(`clics_ir?select=creado,slug,tienda,titulo&creado=gte.${per.desde}&creado=lt.${per.hasta}&order=creado.desc&limit=50000`),
+  const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
+  const [rc, ri, paginas, entradas] = await Promise.all([
+    servicio(`clics_ir?select=creado,slug,tienda,titulo&${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})&order=creado.desc&limit=50000`),
     // Todos los ingresos: además de los del periodo hacen falta los resúmenes y la última fecha cargada de cada tienda.
     servicio("ingresos_afiliados?select=*&order=fecha.desc&limit=5000"),
+    contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
+    contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=eq.entrada`),
   ]);
   if (!rc?.ok || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
   const clics = (await rc.json()) as ClicChollo[];
@@ -34,6 +45,7 @@ export async function GET(req: Request) {
 
   return respuesta({
     periodo: per.etiqueta,
+    visitas: { entradas, paginas },
     fechaDesde: per.fechaDesde,
     fechaHasta: per.fechaHasta,
     ...tablas(clics, todos, per.fechaDesde, per.fechaHasta),
