@@ -33,6 +33,7 @@ const ANTERIORES = [
 ];
 
 const GUIAS_DESTACADAS = [
+  { slug: "tesla-sin-bateria-como-salir", texto: "Sin batería contigo dentro: cómo salir" },
   { slug: "black-friday-tesla-2026-hansshow-codigo-victor", texto: "Black Friday: 20 % en Hansshow con VICTOR" },
   { slug: "primera-semana-con-tu-tesla-checklist", texto: "Tu primera semana con un Tesla" },
   { slug: "accesorios-imprescindibles-model-y-juniper", texto: "Imprescindibles para el Model Y Juniper" },
