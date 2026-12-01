@@ -37,6 +37,14 @@ export interface Guia {
   preguntas: PreguntaFrecuente[];
   /** Versión a la que se refiere la guía, para enlazar al hub. */
   version?: IdVersion;
+  /** Título de la lista de `comoElegir` si no es una guía de compra. */
+  tituloLista?: string;
+  /** Aviso destacado bajo la introducción. */
+  aviso?: string;
+  /** Enlaces a las fuentes oficiales consultadas. */
+  fuentes?: { texto: string; url: string }[];
+  /** Otra guía que se enlaza destacada bajo la introducción. */
+  destacada?: { slug: string; texto: string };
 }
 
 const PREGUNTA_CODIGO: PreguntaFrecuente = {
@@ -1261,6 +1269,7 @@ const GUIAS_BASE: Guia[] = [
     slug: "primera-semana-con-tu-tesla-checklist",
     titulo: "Primera semana con tu Tesla: lista de ajustes y accesorios básicos",
     h1: "Tu primera semana con un Tesla: la lista",
+    destacada: { slug: "tesla-sin-bateria-como-salir", texto: "Antes de necesitarlo: cómo salir de tu Tesla si se queda sin batería contigo dentro" },
     descripcion:
       "Checklist para tu primera semana con un Tesla Model 3 o Model Y: revisión de entrega, llave, carga en casa y accesorios básicos con precio final.",
     resumen: "Qué revisar, qué configurar y qué comprar (y qué puede esperar) los primeros siete días.",
@@ -1293,6 +1302,50 @@ const GUIAS_BASE: Guia[] = [
       },
       PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
+    ],
+  },
+  {
+    slug: "tesla-sin-bateria-como-salir",
+    titulo: "Tu Tesla sin batería contigo dentro: cómo salir",
+    h1: "Tu Tesla sin batería contigo dentro: cómo salir",
+    descripcion:
+      "Cómo abrir las puertas de un Tesla Model 3 o Model Y sin electricidad: palanca manual delantera y cable trasero donde exista, según el manual oficial.",
+    resumen: "Palanca delantera y apertura trasera cuando el coche no tiene alimentación, según modelo y año.",
+    aviso:
+      "Chollesla no es una web oficial de Tesla. Esto resume el manual del propietario, consultado el 1 de diciembre de 2026: los pasos cambian según modelo y año, así que manda el manual de tu coche. Si hay peligro, llama al 112.",
+    intro: [
+      "Si el coche se queda sin alimentación, el botón de la puerta no responde. Para ese caso, poco probable, hay una apertura manual. Es solo para emergencias o cuando sea necesario: la ventanilla puede no bajar sola al abrir y se puede dañar la ventanilla o el guarnecido.",
+      "Puerta delantera: tira hacia arriba de la palanca de apertura manual situada delante de los botones de las ventanillas.",
+      "Puerta trasera en los manuales actuales de Model 3 y Model Y: en la parte inferior del bolsillo de la puerta hay una ranura delante de la tapa de desbloqueo. Mete el dedo, levanta la tapa y tira del cable mecánico hacia delante.",
+      "Puerta trasera en el Model Y 2020-2024: solo según equipamiento, porque no todos tienen apertura manual trasera. En los que la tienen, retira la alfombrilla del fondo del bolsillo, pulsa la pestaña roja para quitar la tapa de acceso y tira del cable hacia delante.",
+      "Model 3 2017-2023: según su manual, el desbloqueo manual solo está en las puertas delanteras.",
+    ],
+    tituloLista: "Qué hacer hoy, antes de necesitarlo",
+    comoElegir: [
+      "Abre en el manual de tu modelo y año el apartado «Apertura de puertas sin electricidad».",
+      "Localiza en tu coche la palanca delantera. No la uses si el coche tiene alimentación: para eso está el botón de la puerta.",
+      "Mira si tus puertas traseras tienen la tapa de acceso. Si no la tienen, quien viaje detrás tendrá que salir por otra puerta.",
+      "Explícaselo a quien use el coche o viaje a menudo en él.",
+      "No uses la apertura manual con el vehículo en movimiento.",
+    ],
+    fuentes: [
+      { texto: "Manual del Model 3 (actual): apertura de puertas sin electricidad", url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-A7A60DC7-E476-4A86-9C9C-10F4A276AB8B.html" },
+      { texto: "Manual del Model Y (actual): apertura de puertas sin electricidad", url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-A7A60DC7-E476-4A86-9C9C-10F4A276AB8B.html" },
+      { texto: "Manual del Model 3 2017-2023: apertura de puertas sin electricidad", url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-EA692A77-9F5B-44C4-B291-444263199337.html" },
+      { texto: "Manual del Model Y 2020-2024: apertura de puertas sin electricidad", url: "https://www.tesla.com/ownersmanual/2020_2024_modely/es_es/GUID-AAD769C7-88A3-4695-987E-0E00025F64E0.html" },
+    ],
+    bloques: [],
+    preguntas: [
+      {
+        pregunta: "¿Todos los Tesla tienen apertura manual en las puertas traseras?",
+        respuesta:
+          "No. El manual del Model Y 2020-2024 avisa de que no todos los vehículos la tienen, y el del Model 3 2017-2023 indica que solo está en las puertas delanteras. Comprueba el manual de tu coche.",
+      },
+      {
+        pregunta: "¿Puedo usar la palanca manual en el día a día?",
+        respuesta:
+          "El manual pide usarla solo cuando el coche no tenga alimentación o cuando sea necesario. Con el coche alimentado, abre con el botón de la puerta: con la apertura manual la ventanilla puede no bajar y dañarse.",
+      },
     ],
   },
   {

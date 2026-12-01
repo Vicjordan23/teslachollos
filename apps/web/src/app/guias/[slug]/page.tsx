@@ -93,14 +93,16 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías de compra", ruta: "/guias" }, { nombre: g.h1, ruta: `/guias/${g.slug}` }]} />
       <JsonLdArticulo g={g} />
-      <JsonLd
-        datos={jsonLdColeccion({
-          url: `${SITIO}/guias/${g.slug}`,
-          nombre: g.h1,
-          descripcion: g.descripcion,
-          elementos: bloques.flatMap((x) => primeros(x.lista, 3)).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
-        })}
-      />
+      {bloques.length > 0 && (
+        <JsonLd
+          datos={jsonLdColeccion({
+            url: `${SITIO}/guias/${g.slug}`,
+            nombre: g.h1,
+            descripcion: g.descripcion,
+            elementos: bloques.flatMap((x) => primeros(x.lista, 3)).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
+          })}
+        />
+      )}
 
       <section className="flex max-w-3xl flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">{g.h1}</h1>
@@ -109,15 +111,23 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
             {p}
           </p>
         ))}
-        <p>
-          En el catálogo hay ahora <strong>{r.total.toLocaleString("es-ES")}</strong> productos relacionados, desde{" "}
-          <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong>, en {r.tiendas.length} tiendas. Precios revisados el{" "}
-          {formatoFecha(ULTIMA_REVISION)}.
-        </p>
+        {g.aviso && <p className="rounded-lg border border-current/20 p-3 text-sm font-medium">{g.aviso}</p>}
+        {g.destacada && (
+          <Link href={`/guias/${g.destacada.slug}`} className="w-fit font-medium text-verde-boton hover:underline">
+            {g.destacada.texto} →
+          </Link>
+        )}
+        {g.bloques.length > 0 && (
+          <p>
+            En el catálogo hay ahora <strong>{r.total.toLocaleString("es-ES")}</strong> productos relacionados, desde{" "}
+            <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong>, en {r.tiendas.length} tiendas. Precios revisados el{" "}
+            {formatoFecha(ULTIMA_REVISION)}.
+          </p>
+        )}
       </section>
 
       <section className="flex max-w-3xl flex-col gap-2">
-        <h2 className="text-2xl font-semibold">Qué mirar antes de comprar</h2>
+        <h2 className="text-2xl font-semibold">{g.tituloLista ?? "Qué mirar antes de comprar"}</h2>
         <ul className="list-disc space-y-1 pl-5 text-texto-suave">
           {g.comoElegir.map((t) => (
             <li key={t.slice(0, 30)}>{t}</li>
@@ -140,6 +150,21 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
           </div>
         );
       })}
+
+      {g.fuentes && (
+        <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
+          <h2 className="text-2xl font-semibold text-texto">Manual oficial de Tesla</h2>
+          <ul className="list-disc space-y-1 pl-5">
+            {g.fuentes.map((f) => (
+              <li key={f.url}>
+                <a href={f.url} target="_blank" rel="noopener noreferrer" className="font-medium text-verde-boton hover:underline">
+                  {f.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Sigue leyendo</h2>
