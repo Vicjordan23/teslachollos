@@ -7,13 +7,16 @@ import { metaPagina } from "@/lib/seo";
 
 /** Página para el enlace de la bio (TikTok, Instagram, YouTube): los productos de cada vídeo, el más reciente primero. */
 const ULTIMOS = [
+  "inflador-digital-de-neumaticos-astroai",
+  "protector-de-umbral-del-maletero-spigen",
+  "organizador-de-frunk-con-divisores-spigen-pack-de-2",
+  "soporte-de-pared-graft-para-cable-de-carga-tipo-2",
   "carga-ultrarrapida-45-w-con-dos-cables-usb-c-retractiles",
   "lantu-funda-de-respaldo-para-segunda-fila-para-tesla-model-y-2025-2026",
   "funda-exterior-de-10-capas-para-model-y",
   "lantu-protector-de-pantalla-mate-15-4-para-model-3-2024-2026-y-model-y",
   "lantu-protector-de-pantalla-mate-16-para-model-3-2027-y-model-y-2026-2",
   "tira-led-para-el-maletero-delantero-vhuhseda",
-  "inflador-digital-de-neumaticos-astroai",
   "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20",
   "hub-usb-4-en-1-para-la-guantera",
   "cargador-portatil-tipo-2-con-enchufe-schuko-y-pantalla-5-m",
