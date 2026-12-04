@@ -27,7 +27,7 @@ async function resolver(params: PageProps<"/tienda/[tienda]/pagina/[n]">["params
 export async function generateMetadata({ params }: PageProps<"/tienda/[tienda]/pagina/[n]">): Promise<Metadata> {
   const r = await resolver(params);
   return r
-    ? { title: `Chollos de ${TIENDAS[r.id].nombre} para Tesla, página ${r.num}`, alternates: { canonical: `/tienda/${r.id}/pagina/${r.num}` } }
+    ? { title: `Chollos de ${TIENDAS[r.id].nombre} para Tesla, página ${r.num}`, alternates: { canonical: `/tienda/${r.id}/pagina/${r.num}` }, robots: { index: false, follow: true } }
     : {};
 }
 

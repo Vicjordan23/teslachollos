@@ -27,7 +27,7 @@ async function resolver(params: PageProps<"/modelo/[modelo]/pagina/[n]">["params
 export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]/pagina/[n]">): Promise<Metadata> {
   const r = await resolver(params);
   return r
-    ? metaPagina({ titulo: `Accesorios para Tesla ${nombreModelo(r.id)}, página ${r.num}`, descripcion: `Página ${r.num} de accesorios compatibles con el Tesla ${nombreModelo(r.id)} con el precio final tras el código de descuento.`, ruta: `/modelo/${r.id}/pagina/${r.num}` })
+    ? metaPagina({ titulo: `Accesorios para Tesla ${nombreModelo(r.id)}, página ${r.num}`, descripcion: `Página ${r.num} de accesorios compatibles con el Tesla ${nombreModelo(r.id)} con el precio final tras el código de descuento.`, ruta: `/modelo/${r.id}/pagina/${r.num}`, noindex: true })
     : {};
 }
 

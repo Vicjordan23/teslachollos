@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Legal } from "@/components/Legal";
 
-export const metadata: Metadata = { title: "Condiciones de uso", alternates: { canonical: "/condiciones" } };
+export const metadata: Metadata = { title: "Condiciones de uso", alternates: { canonical: "/condiciones" }, robots: { index: false, follow: true } };
 
 export default function Condiciones() {
   return (

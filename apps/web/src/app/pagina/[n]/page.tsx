@@ -20,7 +20,7 @@ function numero(n: string): number | null {
 
 export async function generateMetadata({ params }: PageProps<"/pagina/[n]">): Promise<Metadata> {
   const n = numero((await params).n);
-  return n ? metaPagina({ titulo: `Chollos en accesorios para Tesla, página ${n}`, descripcion: `Página ${n} del catálogo de accesorios para Tesla Model 3 y Model Y con el precio final tras el código de descuento.`, ruta: `/pagina/${n}` }) : {};
+  return n ? metaPagina({ titulo: `Chollos en accesorios para Tesla, página ${n}`, descripcion: `Página ${n} del catálogo de accesorios para Tesla Model 3 y Model Y con el precio final tras el código de descuento.`, ruta: `/pagina/${n}`, noindex: true }) : {};
 }
 
 export default async function PaginaListado({ params }: PageProps<"/pagina/[n]">) {

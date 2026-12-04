@@ -755,6 +755,50 @@ const GUIAS_BASE: Guia[] = [
     ],
   },
   {
+    slug: "tesla-wall-connector-precio-potencia-alternativas",
+    titulo: "Tesla Wall Connector: precio, potencia y alternativas en España",
+    h1: "Tesla Wall Connector: cuánto cuesta, qué potencia da y qué alternativas hay",
+    descripcion:
+      "Todo sobre el Tesla Wall Connector en España: potencia real (7 u 11 kW), instalación, qué mira el instalador y wallbox alternativos con precio final.",
+    resumen: "Wall Connector de Tesla o wallbox alternativo: potencia real, instalación y precio final.",
+    intro: [
+      "El Wall Connector es el cargador de pared de Tesla. Es una opción cómoda, pero no es la única: hay wallbox de otras marcas con conector Tipo 2 que cargan igual de rápido y a veces cuestan menos.",
+      "Antes de comprar nada conviene saber dos cosas: la potencia que admite tu coche y la que permite tu instalación. Cargar más rápido de lo que acepta el cargador interno del coche no sirve de nada.",
+    ],
+    comoElegir: [
+      "Mira la potencia máxima de carga en corriente alterna de tu coche: en la mayoría de Model 3 y Model Y en Europa son 11 kW. Compruébalo en la ficha de tu versión.",
+      "Averigua si tu instalación es monofásica (hasta unos 7 kW) o trifásica (11 kW o más). Es lo que limita la potencia en casa.",
+      "En un garaje comunitario o con contrato de poca potencia, un wallbox con gestión dinámica de potencia evita saltos del diferencial.",
+      "La instalación de un punto de recarga debe hacerla un instalador autorizado, con circuito propio y protecciones. No es un enchufe más.",
+      "Elige conector Tipo 2 y comprueba que el cable llegue cómodo hasta la toma del coche: 5 metros suelen bastar, 7 dan margen.",
+      "Si buscas control por app, programación horaria o lector RFID, mira que esas funciones vengan incluidas en la ficha.",
+    ],
+    bloques: [
+      { titulo: "Wall Connector y wallbox de pared", categoria: "carga", buscar: "wall ?connector|wallbox|cargador de pared" },
+      { titulo: "Cargadores portátiles Tipo 2", categoria: "carga", buscar: "portátil|portatil|portable" },
+      { titulo: "Carga más barata", categoria: "carga", orden: "barato" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Qué diferencia hay entre el Wall Connector y otro wallbox?",
+        respuesta:
+          "Los dos entregan corriente alterna al cargador interno del coche, que es quien limita la velocidad. La diferencia suele estar en el diseño, la app, las funciones extra y el precio, no en la rapidez de carga.",
+      },
+      {
+        pregunta: "¿Cuántos kW necesito para cargar en casa?",
+        respuesta:
+          "Los que admita tu coche y tu instalación, el menor de los dos. Con instalación monofásica se suele cargar a unos 7 kW y con trifásica puedes llegar a 11 kW si tu coche lo admite.",
+      },
+      {
+        pregunta: "¿Puedo instalarlo yo mismo?",
+        respuesta:
+          "No es recomendable: un punto de recarga necesita circuito dedicado y protecciones, y debe instalarlo un profesional autorizado. Pide presupuesto a un instalador antes de comprar el cargador.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
+  {
     slug: "regalos-para-duenos-de-tesla",
     titulo: "Regalos para dueños de Tesla: ideas por presupuesto",
     h1: "Qué regalar a quien tiene un Tesla: ideas por presupuesto",

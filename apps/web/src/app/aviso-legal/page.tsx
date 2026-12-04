@@ -4,7 +4,7 @@ import { AVISO_AMAZON } from "@chollesla/core";
 import { Dato, Legal } from "@/components/Legal";
 import { TITULAR } from "@/lib/titular";
 
-export const metadata: Metadata = { title: "Aviso legal", alternates: { canonical: "/aviso-legal" } };
+export const metadata: Metadata = { title: "Aviso legal", alternates: { canonical: "/aviso-legal" }, robots: { index: false, follow: true } };
 
 export default function AvisoLegal() {
   const t = TITULAR;

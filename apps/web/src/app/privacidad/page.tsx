@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Dato, Legal } from "@/components/Legal";
 import { TITULAR } from "@/lib/titular";
 
-export const metadata: Metadata = { title: "Política de privacidad", alternates: { canonical: "/privacidad" } };
+export const metadata: Metadata = { title: "Política de privacidad", alternates: { canonical: "/privacidad" }, robots: { index: false, follow: true } };
 
 export default function Privacidad() {
   const t = TITULAR;
