@@ -799,6 +799,51 @@ const GUIAS_BASE: Guia[] = [
     ],
   },
   {
+    slug: "volante-para-tesla-model-3-y-model-y-fibra-de-carbono-alcantara",
+    titulo: "Volante para Tesla Model 3 y Model Y: fibra de carbono, alcantara y más",
+    h1: "Volante para Tesla Model 3 y Model Y: qué tipos hay y cuál encaja",
+    descripcion:
+      "Volantes de recambio y molduras para Tesla Model 3 Highland y Model Y Juniper: fibra de carbono, alcantara, nappa y calefactados, con el precio final.",
+    resumen: "Volante de fibra de carbono, alcantara o nappa para tu Tesla: tipos, compatibilidad y precio final.",
+    intro: [
+      "El volante es lo que más tocas del coche, y por eso es una de las mejoras interiores más buscadas. Hay desde un simple kit de molduras de fibra de carbono hasta un volante completo de recambio en alcantara o cuero nappa.",
+      "No todos son iguales: unos se pegan sobre el volante original y otros lo sustituyen entero. Mira bien qué incluye cada uno y para qué versión y año está hecho.",
+    ],
+    comoElegir: [
+      "Distingue entre kit de molduras (se pega sobre el volante original) y volante completo (sustituye al de serie).",
+      "Comprueba la versión y el año: el volante del Model 3 Highland y del Model Y Juniper no es el mismo que el de los modelos anteriores.",
+      "Material: la fibra de carbono real aporta rigidez y aspecto deportivo; el alcantara y el nappa mejoran el agarre y el tacto.",
+      "Si el volante es completo, confirma que el vendedor indica compatibilidad con los mandos, el airbag y los sensores del volante.",
+      "Si quieres calefacción en el volante, comprueba que figure expresamente en la ficha y que sea compatible con tu coche.",
+      "Pregunta por la devolución: con una pieza tan personal, conviene poder devolverla si no encaja.",
+    ],
+    bloques: [
+      { titulo: "Volantes para Model Y Juniper", version: "model-y-juniper", categoria: "volante" },
+      { titulo: "Volantes para Model 3 Highland", version: "model-3-highland", categoria: "volante" },
+      { titulo: "Volantes de fibra de carbono", categoria: "volante", buscar: "carbon|carbono" },
+      { titulo: "Volantes más baratos", categoria: "volante", orden: "barato" },
+    ],
+    preguntas: [
+      {
+        pregunta: "¿Puedo cambiar el volante de mi Tesla por uno de otra marca?",
+        respuesta:
+          "Es posible con volantes hechos para tu versión, pero es una pieza con airbag y mandos. Elige un vendedor que indique la compatibilidad y, ante la duda, pide que lo monte un taller.",
+      },
+      {
+        pregunta: "¿Qué diferencia hay entre un kit de molduras y un volante completo?",
+        respuesta:
+          "El kit se pega sobre el volante original y solo cambia el aspecto. El volante completo sustituye al de serie, por lo que cambia también el agarre y el tacto, y exige más cuidado en la compatibilidad.",
+      },
+      {
+        pregunta: "¿La fibra de carbono es mejor que el alcantara?",
+        respuesta:
+          "Depende de lo que busques: la fibra de carbono es más deportiva y rígida; el alcantara y el nappa dan más agarre y un tacto más cálido.",
+      },
+      PREGUNTA_CODIGO,
+      PREGUNTA_AFILIADO,
+    ],
+  },
+  {
     slug: "regalos-para-duenos-de-tesla",
     titulo: "Regalos para dueños de Tesla: ideas por presupuesto",
     h1: "Qué regalar a quien tiene un Tesla: ideas por presupuesto",

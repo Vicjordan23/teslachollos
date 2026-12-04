@@ -1,6 +1,7 @@
 import { crearContexto, datosDelTitulo, generarTextoFicha, jaccard, shingles, textoPlano, UMBRAL_DUPLICADO, validarTextoFicha, type TextoFicha } from "@chollesla/core";
 import opiniones from "./opiniones.json";
 import PROPIOS from "./textos-propios.json";
+import IMPRESIONES from "./slugs-con-impresiones.json";
 import { CHOLLOS, MIN_DESCRIPCION, type CholloOficial } from "./chollos";
 
 /**
@@ -69,7 +70,18 @@ export function fichaIndexable(c: CholloOficial): boolean {
   if (duplicadas.has(c.slug)) return false;
   if (validarTextoFicha(textoDe(c)).length > 0) return false;
   if (c.categoria === "otros" && c.descripcion.trim().length < MIN_DESCRIPCION) return false;
-  return OLEADA_INDEXACION >= 2 || tieneDatosPropios(c);
+  return OLEADA_INDEXACION >= 2 || tieneContenidoReal(c) || CON_IMPRESIONES.has(c.slug);
+}
+
+/** Fichas que Google ya mostró (Search Console, 20/11-02/12/2026): se mantienen indexables aunque su texto sea plantilla. */
+const CON_IMPRESIONES = new Set<string>(IMPRESIONES as string[]);
+
+/**
+ * Contenido real (04/12/2026, recorte por Search Console): descripción escrita por la tienda, opiniones de compradores
+ * o texto propio. Datos sueltos del título (medidas, potencia) ya no bastan: Google bajó el sitio con ~1.500 fichas plantilla.
+ */
+export function tieneContenidoReal(c: CholloOficial): boolean {
+  return textoPropio(c.slug).length > 0 || c.descripcion.trim().length >= MIN_DESCRIPCION || (c.tienda === "amazon" && Boolean(OPINIONES[c.id]));
 }
 
 /** Cuántas fichas pasan la puerta (para informes). */
