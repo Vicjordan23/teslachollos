@@ -52,7 +52,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
         className="relative h-48 w-full shrink-0 overflow-hidden rounded-sm bg-white sm:h-auto sm:min-h-52 sm:w-52 sm:self-stretch"
       >
         {foto && (
-          <Image src={foto} alt="" fill priority={prioridad} sizes="(max-width: 640px) 100vw, 208px" className="object-contain p-2 transition-transform duration-500 group-hover:scale-105" />
+          <Image src={foto} alt={chollo.titulo} fill priority={prioridad} sizes="(max-width: 640px) 100vw, 208px" className="object-contain p-2 transition-transform duration-500 group-hover:scale-105" />
         )}
       </Link>
 

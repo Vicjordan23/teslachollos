@@ -721,4 +721,123 @@ export const GUIAS_MEJORES: Guia[] = [
       { pregunta: "¿Se pueden quitar?", respuesta: "Las que se encajan, sí; las pegadas se pueden retirar pero pueden dejar adhesivo y exigen cuidado." },
     ],
   },
+  {
+    slug: "mejores-alfombrillas-para-model-y-juniper",
+    titulo: "Mejores alfombrillas para el Tesla Model Y Juniper (2026)",
+    h1: "Mejores alfombrillas para el Model Y Juniper",
+    descripcion: "Alfombrillas de TPE y goma para el Tesla Model Y Juniper (2025 en adelante): delanteras, juego completo y maletero, con precio final en cada tienda.",
+    resumen: "Alfombrillas a medida del Model Y Juniper: juegos completos, maletero y precio final.",
+    version: "model-y-juniper",
+    intro: [
+      "El suelo del Model Y Juniper cambió respecto al Legacy, así que una alfombrilla de la generación anterior no tiene por qué encajar. Lo primero es que la ficha nombre el Juniper (2025 en adelante).",
+      CRITERIO,
+    ],
+    comoElegir: [
+      "Comprueba el año y la versión en la ficha: Juniper, Legacy y Standard no comparten suelo.",
+      "Cuenta las piezas: algunos juegos son solo delanteras y otros llevan traseras, maletero y frunk. Compara el total, no el precio de una pieza.",
+      "Prefiere borde elevado y base antideslizante: retienen el agua y el barro y no se mueven bajo el pedal.",
+      "Confirma que el material no huela fuerte y que se pueda lavar con agua y jabón neutro.",
+    ],
+    bloques: [
+      { titulo: "Alfombrillas para Model Y Juniper", version: "model-y-juniper", categoria: "alfombrillas" },
+      { titulo: "Alfombrillas del Juniper por menos de 60 €", version: "model-y-juniper", categoria: "alfombrillas", maxEuros: 60, orden: "barato" },
+    ],
+    preguntas: [
+      { pregunta: "¿Valen las alfombrillas del Model Y Legacy en el Juniper?", respuesta: "Normalmente no: el suelo cambió con la renovación. Elige las que indiquen Juniper o 2025 en adelante." },
+      { pregunta: "¿Qué es mejor, TPE o goma?", respuesta: "El TPE suele ser más ligero y sin olor; la goma gruesa aguanta bien el uso intensivo. Lo importante es el ajuste y el borde elevado." },
+    ],
+  },
+  {
+    slug: "mejores-alfombrillas-para-model-3-highland",
+    titulo: "Mejores alfombrillas para el Tesla Model 3 Highland (2026)",
+    h1: "Mejores alfombrillas para el Model 3 Highland",
+    descripcion: "Alfombrillas de TPE para el Tesla Model 3 Highland (2024 en adelante): delanteras, juegos de seis piezas y maletero, con precio final.",
+    resumen: "Alfombrillas a medida del Model 3 Highland, con piezas y precio final.",
+    version: "model-3-highland",
+    intro: [
+      "El Model 3 Highland trae un suelo distinto al del Legacy. Antes de comprar, comprueba que la ficha indique Highland o 2024 en adelante, y decide si quieres solo las delanteras o el juego completo.",
+      CRITERIO,
+    ],
+    comoElegir: [
+      "Confirma que la ficha nombra el Model 3 Highland y no solo «Model 3».",
+      "Mira cuántas piezas lleva el juego y si incluye el maletero y el frunk.",
+      "Busca borde alto y tres capas con base antideslizante, para que no se desplace al frenar.",
+      "Pregunta por la garantía: algunos vendedores dan doce meses.",
+    ],
+    bloques: [
+      { titulo: "Alfombrillas para Model 3 Highland", version: "model-3-highland", categoria: "alfombrillas" },
+      { titulo: "Alfombrillas del Highland por menos de 60 €", version: "model-3-highland", categoria: "alfombrillas", maxEuros: 60, orden: "barato" },
+    ],
+    preguntas: [
+      { pregunta: "¿Sirven las del Model 3 Legacy?", respuesta: "Normalmente no: el suelo y el maletero cambiaron con el Highland. Elige las que indiquen Highland." },
+      { pregunta: "¿Cómo se limpian?", respuesta: "Se sacan, se lavan con agua y jabón neutro y se dejan secar antes de volver a colocarlas." },
+    ],
+  },
+  {
+    slug: "mejores-organizadores-de-consola-para-tesla",
+    titulo: "Mejores organizadores de consola central para Tesla (2026)",
+    h1: "Mejores organizadores de consola central para tu Tesla",
+    descripcion: "Organizadores de consola para el Tesla Model Y Juniper y el Model 3 Highland: silicona, flocado, cajas ocultas y precio final.",
+    resumen: "Organizadores de consola: material, compartimentos y compatibilidad, con precio final.",
+    intro: [
+      "La consola central del Tesla es amplia pero sin separaciones: monedas, cables y gafas se mueven y hacen ruido. Un organizador a medida lo ordena y suele evitar los golpeteos.",
+      CRITERIO,
+    ],
+    comoElegir: [
+      "Comprueba que sea para tu versión: los del Juniper y el Highland no encajan en el Legacy.",
+      "Mira el material: silicona suave o flocado reducen el ruido; el plástico liso suena más.",
+      "Revisa que conserve el hueco de los portavasos para vasos grandes si lo usas.",
+      "Valora si incluye caja oculta o bandeja para lo que no quieres que se vea.",
+    ],
+    bloques: [
+      { titulo: "Organizadores de consola central", buscar: "organizador.{0,40}(consola|central)|consola.{0,30}organizador" },
+      { titulo: "Organizadores de consola por menos de 30 €", buscar: "organizador.{0,40}(consola|central)|consola.{0,30}organizador", maxEuros: 30, orden: "barato" },
+    ],
+    preguntas: [
+      { pregunta: "¿Valen para todos los Tesla?", respuesta: "No. Son a medida de cada generación; elige el de tu versión y año." },
+      { pregunta: "¿Hace falta herramientas para instalarlo?", respuesta: "Casi todos se colocan encajándolos o con adhesivo, sin herramientas. Confírmalo en la ficha." },
+    ],
+  },
+  {
+    slug: "mejores-cubiertas-de-emblema-para-tesla",
+    titulo: "Mejores cubiertas de emblema para Tesla Model 3 y Model Y",
+    h1: "Mejores cubiertas y letras para los emblemas de tu Tesla",
+    descripcion: "Cubiertas de emblema delantero y trasero para Tesla Model 3 y Model Y: acabados en carbono o negro mate, adhesivo y precio final.",
+    resumen: "Cubiertas de emblema: acabado, adhesivo y compatibilidad, con precio final.",
+    intro: [
+      "Los emblemas delantero y trasero son de lo primero que se personaliza. Hay cubiertas con acabado de carbono o negro mate que se pegan sobre el emblema original y lo protegen de roces.",
+      CRITERIO,
+    ],
+    comoElegir: [
+      "Comprueba el modelo y el año: el emblema del Highland no es igual que el del Legacy.",
+      "Mira cómo se fija: un adhesivo precortado facilita colocarlo recto.",
+      "Distingue carbono real de acabado imitación: la ficha debe decirlo expresamente.",
+      "Limpia y seca la superficie antes de pegar, y evita hacerlo con frío intenso.",
+    ],
+    bloques: [{ titulo: "Cubiertas de emblema", buscar: "emblema|emblem|logo" }],
+    preguntas: [
+      { pregunta: "¿Dañan la pintura?", respuesta: "Bien colocadas no, pero un adhesivo fuerte puede dejar marca al retirarlo con el tiempo." },
+      { pregunta: "¿Se pueden quitar?", respuesta: "Sí, aunque conviene calentarlas con cuidado para despegarlas sin dañar el emblema original." },
+    ],
+  },
+  {
+    slug: "mejores-accesorios-tesla-por-menos-de-10-euros",
+    titulo: "Los mejores accesorios para Tesla por menos de 10 € (2026)",
+    h1: "Accesorios para Tesla por menos de 10 €",
+    descripcion: "Accesorios útiles para Tesla Model 3 y Model Y por menos de 10 € de precio final: fundas, protectores y pequeños extras.",
+    resumen: "Pequeños extras para tu Tesla por menos de 10 €, con precio final.",
+    intro: [
+      "No todo tiene que costar mucho: hay pequeños accesorios que mejoran el uso diario por menos de diez euros. Aquí tienes los del catálogo con precio final por debajo de ese importe.",
+      CRITERIO,
+    ],
+    comoElegir: [
+      "Fíjate primero en la compatibilidad: algunos accesorios baratos son para una sola generación.",
+      "Desconfía de fichas sin medidas ni material; lo barato solo compensa si cumple.",
+      "Suma el envío cuando la tienda no lo incluya: el precio final es el que cuenta.",
+    ],
+    bloques: [{ titulo: "Accesorios por menos de 10 €", maxEuros: 10, orden: "barato" }],
+    preguntas: [
+      { pregunta: "¿Merece la pena lo más barato?", respuesta: "En accesorios pequeños sí, siempre que la ficha indique tu modelo y año. En piezas que afectan a la seguridad, mejor invertir más." },
+    ],
+  },
 ];
