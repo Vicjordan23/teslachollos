@@ -27,6 +27,7 @@ interface Avisos {
   aviso: string | null;
 }
 
+const META = 200;
 const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
 const Icono = ({ children }: { children: React.ReactNode }) => (
@@ -146,7 +147,7 @@ function Panel({ sesion }: { sesion: Session }) {
     if (r?.ok) setAvisos((await r.json()) as Avisos);
   }, [sesion.access_token]);
 
-  const pedirAvisos = async (tipo: "activar" | "probar") => {
+  const pedirAvisos = async (tipo: "activar") => {
     setAccion({ ocupado: true, texto: "" });
     const r = await fetch("/api/control/telegram", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ accion: tipo }) }).catch(() => null);
     const j = (await r?.json().catch(() => ({}))) as { error?: string };
@@ -154,8 +155,15 @@ function Panel({ sesion }: { sesion: Session }) {
     void cargarAvisos();
   };
 
+  const [hoyWeb, setHoyWeb] = useState<{ entradas: number | null; paginas: number | null; clics: number } | null>(null);
   const cargar = useCallback(async () => {
     void cargarAvisos();
+    void fetch("/api/admin/afiliados?periodo=hoy", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" })
+      .then((x) => (x.ok ? x.json() : null))
+      .then((j: { visitas?: { entradas: number | null; paginas: number | null }; total?: { clics: number } } | null) => {
+        if (j) setHoyWeb({ entradas: j.visitas?.entradas ?? null, paginas: j.visitas?.paginas ?? null, clics: j.total?.clics ?? 0 });
+      })
+      .catch(() => {});
     try {
       const r = await fetch("/api/admin/redes", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" });
       if (r.status === 403) return setEstado("no-admin");
@@ -202,11 +210,11 @@ function Panel({ sesion }: { sesion: Session }) {
   const altasHoy = delPrincipal.filter((e) => e.tipo === "alta" && diaMadrid(e.creado) === hoy).length;
   const bajasHoy = delPrincipal.filter((e) => e.tipo === "baja" && diaMadrid(e.creado) === hoy).length;
   const marca = (
-    <div className="ctl-brand">
+    <a className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" alt="" />
       <div><b>Chollesla</b><small>Admin</small></div>
-    </div>
+    </a>
   );
 
   return (
@@ -251,8 +259,8 @@ function Panel({ sesion }: { sesion: Session }) {
               </p>
               {principal !== null && (
                 <>
-                  <div className="ctl-fila" style={{ marginTop: 12 }}><span>Meta: 100 suscriptores</span><span>{Math.min(100, principal)} %</span></div>
-                  <div className="ctl-bar rojo"><span style={{ "--v": Math.min(1, principal / 100) } as React.CSSProperties} /></div>
+                  <div className="ctl-fila" style={{ marginTop: 12 }}><span>Meta: {META} suscriptores</span><span>{Math.min(100, Math.round((principal / META) * 100))} %</span></div>
+                  <div className="ctl-bar rojo"><span style={{ "--v": Math.min(1, principal / META) } as React.CSSProperties} /></div>
                 </>
               )}
               <div className="ctl-upd">{estado === "error" ? "No se pudo leer Telegram. Pulsa actualizar." : cuando ? `Actualizado a las ${hora(cuando)} · t.me (público)` : "Cargando…"}</div>
@@ -281,15 +289,17 @@ function Panel({ sesion }: { sesion: Session }) {
               {avisos?.ultimoError && <p className="ctl-error">Último error de Telegram: {avisos.ultimoError.mensaje}</p>}
               <div style={{ display: "flex", gap: 8 }}>
                 {!avisos?.activo && <button className="ctl-btn" disabled={accion.ocupado || !avisos?.bot} onClick={() => void pedirAvisos("activar")}>Activar avisos</button>}
-                <button className="ctl-btn sec" disabled={accion.ocupado || !avisos?.bot} onClick={() => void pedirAvisos("probar")}>Enviar prueba</button>
               </div>
               {accion.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{accion.texto}</p>}
             </section>
             <section className="ctl-card" style={{ "--n": 3 } as React.CSSProperties}>
-              <h2>Lo que viene <span className="ctl-fase">Plan</span></h2>
-              <div className="ctl-vacio">
-                Afiliados, redes y moderación están en sus pestañas. Visitas (GA4) y estado de las automatizaciones llegan cuando vuelva GitHub. Aquí solo se muestran cifras reales: lo que aún no está conectado sale vacío, nunca inventado.
+              <h2>Hoy en la web</h2>
+              <div className="ctl-lista">
+                <div className="ctl-li"><span>Visitas (entradas)</span><b>{hoyWeb?.entradas ?? "—"}</b></div>
+                <div className="ctl-li"><span>Páginas vistas</span><b>{hoyWeb?.paginas ?? "—"}</b></div>
+                <div className="ctl-li"><span>Clics en «Ir al chollo»</span><b>{hoyWeb ? hoyWeb.clics : "—"}</b></div>
               </div>
+              <div className="ctl-upd">{hoyWeb ? "Datos de hoy, en directo" : "Cargando…"}</div>
             </section>
           </div>
         ) : seccion === "afiliados" ? (

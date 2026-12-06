@@ -101,7 +101,7 @@ function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"], ["365", "1 año"]];
 
 export function SeccionAfiliados({ token, primera }: { token: string; primera: boolean }) {
-  const [periodo, setPeriodo] = useState("30");
+  const [periodo, setPeriodo] = useState("hoy");
   const { datos, error, cuando, cargar } = useDatos<DatosAfiliados>(`/api/admin/afiliados?periodo=${periodo}`, token);
   const [aviso, setAviso] = useState("");
   const listos = datos && datos.periodo === periodo ? datos : null;
@@ -285,14 +285,15 @@ export function SeccionRedes({ token, primera }: { token: string; primera: boole
           <section className="ctl-card" style={n(i + 1)} key={r.id}>
             <h2>{r.texto}</h2>
             <div className="ctl-big">{m ? num(m.seguidores) : "—"}</div>
-            <p className="ctl-nota">{m ? `seguidores · vistas ${num(m.vistas)} · interacciones ${num(m.interacciones)}` : "Sin datos todavía: anótalos abajo."}</p>
-            <div className="ctl-upd">{m ? `Dato del ${diaCorto(m.fecha)} (anotado a mano)` : ""}</div>
+            <p className="ctl-nota">{m ? `seguidores · vistas ${num(m.vistas)} · interacciones ${num(m.interacciones)}` : "Aún sin datos: se rellenan solos con la próxima carga diaria."}</p>
+            <div className="ctl-upd">{m ? `Dato del ${diaCorto(m.fecha)} (Metricool)` : ""}</div>
           </section>
         );
       })}
 
       <section className="ctl-card ctl-ancha" style={n(6)}>
-        <h2>Anotar cifras de una red</h2>
+        <details>
+        <summary style={{ cursor: "pointer" }}><h2 style={{ display: "inline" }}>Corregir cifras a mano (opcional)</h2></summary>
         {datos?.aviso && <p className="ctl-error">{datos.aviso}</p>}
         <form onSubmit={guardar} className="ctl-form">
           <label className="ctl-campo">
@@ -311,7 +312,8 @@ export function SeccionRedes({ token, primera }: { token: string; primera: boole
           <button className="ctl-btn" disabled={guardado.ocupado}>{guardado.ocupado ? "Guardando…" : "Guardar"}</button>
         </form>
         {guardado.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{guardado.texto}</p>}
-        <div className="ctl-upd">Facebook e Instagram se leerán solos con su API cuando vuelva GitHub (fase 5). Un campo vacío se guarda como «sin dato».</div>
+        </details>
+        <div className="ctl-upd">Telegram se lee solo y en directo. Las demás redes se rellenan automáticamente cada día desde Metricool.</div>
       </section>
     </div>
   );
