@@ -285,8 +285,8 @@ export function SeccionRedes({ token, primera }: { token: string; primera: boole
           <section className="ctl-card" style={n(i + 1)} key={r.id}>
             <h2>{r.texto}</h2>
             <div className="ctl-big">{m ? num(m.seguidores) : "—"}</div>
-            <p className="ctl-nota">{m ? `seguidores · vistas ${num(m.vistas)} · interacciones ${num(m.interacciones)}` : "Aún sin datos: se rellenan solos con la próxima carga diaria."}</p>
-            <div className="ctl-upd">{m ? `Dato del ${diaCorto(m.fecha)} (Metricool)` : ""}</div>
+            <p className="ctl-nota">{m ? `seguidores · vistas ${num(m.vistas)} · interacciones ${num(m.interacciones)}` : "Sin datos todavía."}</p>
+            <div className="ctl-upd">{m ? `Dato del ${diaCorto(m.fecha)} (anotado a mano)` : ""}</div>
           </section>
         );
       })}
@@ -313,7 +313,7 @@ export function SeccionRedes({ token, primera }: { token: string; primera: boole
         </form>
         {guardado.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{guardado.texto}</p>}
         </details>
-        <div className="ctl-upd">Telegram se lee solo y en directo. Las demás redes se rellenan automáticamente cada día desde Metricool.</div>
+        <div className="ctl-upd">Telegram se lee solo y en directo. Las demás redes aún no se leen solas: sus cifras se anotan arriba, en «Corregir cifras a mano».</div>
       </section>
     </div>
   );
