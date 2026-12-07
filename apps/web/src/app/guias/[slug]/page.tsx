@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIAS, formatoEuros, jsonLdColeccion } from "@chollesla/core";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
+import { Comparativa } from "@/components/Comparativa";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
@@ -125,6 +126,8 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
           </p>
         )}
       </section>
+
+      {g.comparativa && <Comparativa datos={g.comparativa} />}
 
       <section className="flex max-w-3xl flex-col gap-2">
         <h2 className="text-2xl font-semibold">{g.tituloLista ?? "Qué mirar antes de comprar"}</h2>

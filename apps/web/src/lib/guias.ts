@@ -1,5 +1,6 @@
 import type { IdCategoria, IdTienda, IdVersion, PreguntaFrecuente } from "@chollesla/core";
 import type { IdOrden } from "@/datos/chollos";
+import { GUIAS_COMPARATIVAS } from "./guias-comparativas";
 import { GUIAS_MEJORES } from "./guias-mejores";
 
 /**
@@ -34,6 +35,8 @@ export interface Guia {
   intro: string[];
   comoElegir: string[];
   bloques: BloqueGuia[];
+  /** Productos concretos comparados o analizados; cada fila es [etiqueta, valor por producto]. */
+  comparativa?: { slugs: string[]; nombres: string[]; filas: string[][]; suma?: boolean };
   preguntas: PreguntaFrecuente[];
   /** Versión a la que se refiere la guía, para enlazar al hub. */
   version?: IdVersion;
@@ -1588,7 +1591,7 @@ const GUIAS_BASE: Guia[] = [
   },
 ];
 
-export const GUIAS: Guia[] = [...GUIAS_BASE, ...GUIAS_MEJORES.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_CODIGO] }))];
+export const GUIAS: Guia[] = [...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_CODIGO] }))];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 
@@ -1628,13 +1631,14 @@ export function guiasDeCategoria(categoria: string, cuantas = 5): Guia[] {
  * Guías para enlazar desde una ficha: primero aquellas cuyo bloque principal busca algo que aparece en el título
  * (p. ej. «pedales») y después las de su categoría.
  */
-export function guiasDeProducto(producto: { titulo: string; categoria: string }, cuantas = 3): Guia[] {
+export function guiasDeProducto(producto: { titulo: string; categoria: string; slug?: string }, cuantas = 3): Guia[] {
+  const propias = GUIAS.filter((g) => g.comparativa?.slugs.includes(producto.slug ?? ""));
   const porTitulo = GUIAS.filter((g) => {
     const b = g.bloques[0];
     return Boolean(b?.buscar) && (!b!.categoria || b!.categoria === producto.categoria) && new RegExp(b!.buscar!, "i").test(producto.titulo);
   });
   const resto = guiasDeCategoria(producto.categoria, cuantas).filter((g) => !porTitulo.includes(g));
-  return [...porTitulo, ...resto].slice(0, cuantas);
+  return [...new Set([...propias, ...porTitulo, ...resto])].slice(0, cuantas);
 }
 
 /** Guías de selección («mejores X»). */
