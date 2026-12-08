@@ -153,13 +153,13 @@ function Panel({ sesion }: { sesion: Session }) {
     void cargarAvisos();
   };
 
-  const [hoyWeb, setHoyWeb] = useState<{ entradas: number | null; paginas: number | null; clics: number } | null>(null);
+  const [hoyWeb, setHoyWeb] = useState<{ entradas: number | null; paginas: number | null; clics: number; cestas: number } | null>(null);
   const cargar = useCallback(async () => {
     void cargarAvisos();
     void fetch("/api/admin/afiliados?periodo=hoy", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" })
       .then((x) => (x.ok ? x.json() : null))
-      .then((j: { visitas?: { entradas: number | null; paginas: number | null }; total?: { clics: number } } | null) => {
-        if (j) setHoyWeb({ entradas: j.visitas?.entradas ?? null, paginas: j.visitas?.paginas ?? null, clics: j.total?.clics ?? 0 });
+      .then((j: { visitas?: { entradas: number | null; paginas: number | null }; total?: { clics: number; cestas: number } } | null) => {
+        if (j) setHoyWeb({ entradas: j.visitas?.entradas ?? null, paginas: j.visitas?.paginas ?? null, clics: j.total?.clics ?? 0, cestas: j.total?.cestas ?? 0 });
       })
       .catch(() => {});
     try {
@@ -295,7 +295,8 @@ function Panel({ sesion }: { sesion: Session }) {
               <div className="ctl-lista">
                 <div className="ctl-li"><span>Visitas (entradas)</span><b>{hoyWeb?.entradas ?? "—"}</b></div>
                 <div className="ctl-li"><span>Páginas vistas</span><b>{hoyWeb?.paginas ?? "—"}</b></div>
-                <div className="ctl-li"><span>Clics en «Ir al chollo»</span><b>{hoyWeb ? hoyWeb.clics : "—"}</b></div>
+                <div className="ctl-li"><span>Clics en «Ir al chollo»</span><b>{hoyWeb ? hoyWeb.clics - hoyWeb.cestas : "—"}</b></div>
+                <div className="ctl-li"><span>Añadidos a la cesta de Amazon</span><b>{hoyWeb ? hoyWeb.cestas : "—"}</b></div>
               </div>
               <div className="ctl-upd">{hoyWeb ? "Datos de hoy, en directo" : "Cargando…"}</div>
             </section>

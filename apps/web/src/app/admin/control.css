@@ -82,9 +82,9 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-kpis .ctl-big { font-size: clamp(26px, 7vw, 40px); }
 .ctl-kpis small { color: var(--c-muted); font-size: 12px; }
 .ctl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.ctl-seis { min-width: 560px; }
-.ctl-seis .ctl-tr { grid-template-columns: 1.3fr repeat(5, 1fr); }
-.ctl-seis .ctl-tr > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.ctl-siete { min-width: 640px; }
+.ctl-siete .ctl-tr { grid-template-columns: 1.3fr repeat(6, 1fr); }
+.ctl-siete .ctl-tr > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .ctl-total { font-weight: 600; border-top: 1px solid var(--c-ink2); }
 .ctl-plegable { margin-top: 14px; }
 .ctl-plegable summary { cursor: pointer; color: var(--c-ink2); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 0; }

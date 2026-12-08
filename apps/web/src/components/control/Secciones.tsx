@@ -50,7 +50,7 @@ function useDatos<T>(url: string, token: string) {
 
 interface Ingreso { id: number; fecha: string; tienda: string; clics_tienda: number; pedidos: number; ventas_cents: number; comision_cents: number; estado: string; notas: string | null }
 interface Programa { clics: number; pedidos: number; ventas: number; comision: number; incompleto: boolean }
-interface Fila { clics: number; programa: Programa | null }
+interface Fila { clics: number; cestas: number; programa: Programa | null }
 interface DatosAfiliados {
   periodo: string;
   visitas?: { entradas: number | null; paginas: number | null };
@@ -59,7 +59,7 @@ interface DatosAfiliados {
   dias: (Fila & { dia: string })[];
   tiendas: (Fila & { tienda: string })[];
   total: Fila;
-  chollos: { slug: string; titulo: string | null; tienda: string | null; clics: number }[];
+  chollos: { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }[];
   ingresos: Ingreso[];
   resumenes: Ingreso[];
   ultimos: Record<string, string>;
@@ -79,6 +79,7 @@ function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila 
   const celdas = (c: Fila) => (
     <>
       <b role="cell">{num(c.clics)}</b>
+      <b role="cell">{num(c.cestas)}</b>
       <span role="cell">{c.programa ? num(c.programa.clics) : "—"}</span>
       <span role="cell">{dato(c, "pedidos")}</span>
       <span role="cell">{dato(c, "ventas")}</span>
@@ -87,8 +88,8 @@ function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila 
   );
   return (
     <div className="ctl-scroll">
-      <div className="ctl-tabla ctl-seis" role="table">
-        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics web</span><span role="columnheader">Clics tienda</span><span role="columnheader">Pedidos</span><span role="columnheader">Ventas</span><span role="columnheader">Comisión</span></div>
+      <div className="ctl-tabla ctl-siete" role="table">
+        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics web</span><span role="columnheader">A la cesta</span><span role="columnheader">Clics tienda</span><span role="columnheader">Pedidos</span><span role="columnheader">Ventas</span><span role="columnheader">Comisión</span></div>
         {filas.map((f) => (
           <div className="ctl-tr" role="row" key={f.clave}><span role="cell">{f.nombre}</span>{celdas(f)}</div>
         ))}
@@ -142,6 +143,7 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
           <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.entradas) : "…"}</div><small>visitas</small></div>
           <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.paginas) : "…"}</div><small>páginas vistas</small></div>
           <div><div className="ctl-big">{listos ? num(listos.total.clics) : "…"}</div><small>clics en la web</small></div>
+          <div><div className="ctl-big">{listos ? num(listos.total.cestas) : "…"}</div><small>de ellos, a la cesta</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "pedidos") : "…"}</div><small>pedidos</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "comision") : "…"}</div><small>comisión</small></div>
         </div>
@@ -183,7 +185,7 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
           {(listos?.chollos ?? []).slice(0, 15).map((c, i) => (
             <div className="ctl-fila ctl-top10" key={c.slug}>
               <a href={`/chollo/${c.slug}`} target="_blank" rel="noreferrer"><small className="ctl-sub">{i + 1}.</small> {c.titulo ?? c.slug}<small className="ctl-sub"> · {c.tienda ?? "—"}</small></a>
-              <b>{c.clics}</b>
+              <b>{c.clics}{c.cestas > 0 && <small className="ctl-sub"> ({c.cestas} cesta)</small>}</b>
             </div>
           ))}
           {listos && !listos.chollos.length && <div className="ctl-vacio">Sin clics en este periodo.</div>}
