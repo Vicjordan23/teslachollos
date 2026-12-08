@@ -29,7 +29,7 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 - Tanda 11: Hansshow 90. Total propios: 1019 (quedan 359 de Hansshow).
 
 ## Siguiente
-- Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
+- Hecho el 08/12/2026: las 2064 fichas tienen texto propio. Para fichas nuevas, usar los pasos de abajo. Ojo: el 08/12 el sitemap aún mostraba 1825 fichas (/chollo/); debería subir a unas 2064 tras el siguiente despliegue.
 
 ## Cómo seguir
 1. `node scripts/textos-fichas-pendientes.cjs <tienda> 0 90` lista las fichas pendientes (slug|categoría|título|modelos|descripción si no es plantilla).
