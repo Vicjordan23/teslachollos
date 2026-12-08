@@ -43,3 +43,5 @@ Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Mo
 - Tanda 13: Hansshow 90 (exterior: frunk, alerones, cámaras, faldillas). Total propios: 1199 (quedan 179 de Hansshow).
 
 - Tanda 14: Hansshow 90 (exterior, electrónica, soportes, iluminación). Total propios: 1289 (quedan 89 de Hansshow).
+
+- Tanda 15: Hansshow 89 (iluminación y otros). Hansshow terminado. Total propios: 1378.
