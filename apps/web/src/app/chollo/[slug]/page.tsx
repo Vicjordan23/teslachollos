@@ -6,6 +6,7 @@ import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
+import { TELEGRAM } from "@/lib/telegram";
 import { bajadaDe, urgenciaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable, textoDe, textoPropio } from "@/datos/textos";
 import { Faq } from "@/components/Faq";
@@ -220,11 +221,19 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               Añadir a la cesta de Amazon (y decidir después)
             </a>
           )}
+          <a
+            href={TELEGRAM}
+            target="_blank"
+            rel="noopener"
+            className="flex w-fit items-center gap-2 rounded-full border-2 border-[#229ED9] px-5 py-2 text-base font-semibold text-[#229ED9] hover:bg-[#229ED9] hover:text-white"
+          >
+            📢 ¿Aún no te decides? Mira las bajadas de precio de cada día en Telegram
+          </a>
           <CompartirFicha ruta={`/chollo/${c.slug}`} titulo={c.titulo} />
           <Reportar slug={c.slug} />
         </div>
       </article>
-      <AvisoTelegram />
+      <AvisoTelegram texto="Si este u otro accesorio baja de precio, lo publicamos allí con el precio final y el enlace directo." />
       {propio.length > 0 && (
         <section aria-label="Antes de comprar este modelo" className="flex max-w-3xl flex-col gap-2">
           <h2 className="text-2xl font-semibold">Antes de comprar este modelo</h2>

@@ -7,6 +7,7 @@ import { SelectorTiendas } from "@/components/SelectorTiendas";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
 import Link from "next/link";
+import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { CHOLLOS, pagina, totalPaginas } from "@/datos/chollos";
 import { Faq } from "@/components/Faq";
 import { metaPagina } from "@/lib/seo";
@@ -52,6 +53,7 @@ export default function Inicio() {
       </section>
       <Rejilla chollos={pagina(CHOLLOS, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(CHOLLOS)} base="/" prefijo="" />
+      <AvisoTelegram />
       <section className="flex max-w-3xl flex-col gap-3 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Accesorios para tu Tesla, con el precio final</h2>
         <p>

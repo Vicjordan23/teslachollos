@@ -8,6 +8,7 @@ import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
 import { chollosDeCategoria, chollosDeVersionCategoria, pagina, primeros, totalPaginas } from "@/datos/chollos";
 import Link from "next/link";
+import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
@@ -150,6 +151,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
       <Filtros filtro={{ categoria: id }} />
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/categoria/${id}`} prefijo={`/categoria/${id}`} />
+      <AvisoTelegram />
       <div className="flex flex-col gap-5 max-sm:order-2">
         <ListaGuias titulo="Guías para elegir bien" guias={guias} />
         {PREGUNTAS_CATEGORIA[id] && <Faq preguntas={PREGUNTAS_CATEGORIA[id]!} />}
