@@ -51,3 +51,5 @@ Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Mo
 - Tanda 17: Yeslak 95 (volante, pantalla, interior, organización). Total propios: 1568 (quedan 312 de Yeslak).
 
 - Tanda 18: Yeslak 95 (organización, tapacubos, alerones). Total propios: 1663 (quedan 217 de Yeslak).
+
+- Tanda 19: Yeslak 110 (exterior: espejos, tapacubos, difusores, labios). Total propios: 1773 (quedan 107 de Yeslak).
