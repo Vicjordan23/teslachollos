@@ -26,6 +26,8 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 
 - Tanda 10: Tesery 105 (resto). Tesery terminado. Total propios: 929.
 
+- Tanda 11: Hansshow 90. Total propios: 1019 (quedan 359 de Hansshow).
+
 ## Siguiente
 - Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
 
