@@ -4,19 +4,17 @@ import { Bangers } from "next/font/google";
 
 const letra = Bangers({ subsets: ["latin"], weight: "400" });
 
-/**
- * La web carga los precios nuevos una vez al día, a las 9:50 de Madrid (lo lanza cron-job.org).
- * El «schedule» cada 3 horas de GitHub no llegó a ejecutarse, así que no se anuncia.
- */
-const MINUTO_MADRID = 9 * 60 + 50;
+/** La web carga los precios nuevos a estas horas de Madrid (lo lanza cron-job.org: «50 6,9,12,15,18,21 * * *»). */
+const MINUTOS_MADRID = [6, 9, 12, 15, 18, 21].map((h) => h * 60 + 50);
 
 const madrid = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
-/** Milisegundos hasta las próximas 9:50 de Madrid (las noches de cambio de hora puede bailar una hora). */
+/** Milisegundos hasta la próxima actualización (las noches de cambio de hora puede bailar una hora). */
 function falta(ahora: Date): number {
   const [h = 0, m = 0, s = 0] = madrid.format(ahora).split(":").map(Number);
-  const segundos = MINUTO_MADRID * 60 - (h * 3600 + m * 60 + s);
-  return (segundos > 0 ? segundos : segundos + 86400) * 1000;
+  const ya = h * 3600 + m * 60 + s;
+  const hoy = MINUTOS_MADRID.map((x) => x * 60).find((x) => x > ya);
+  return ((hoy ?? MINUTOS_MADRID[0]! * 60 + 86400) - ya) * 1000;
 }
 
 const dos = (n: number) => String(n).padStart(2, "0");
@@ -55,7 +53,7 @@ export function CuentaAtrasPrecios({ compacta = false }: { compacta?: boolean })
     >
       <div className="flex flex-col">
         <span className={`${letra.className} text-2xl tracking-wide sm:text-4xl`}>⏱ Los precios se revisan otra vez en</span>
-        <span className="text-sm font-semibold sm:text-base">Cada mañana, sobre las 9:50, actualizamos los precios: si una oferta te interesa, no la dejes para luego.</span>
+        <span className="text-sm font-semibold sm:text-base">De día actualizamos los precios cada 3 horas: si una oferta te interesa, no la dejes para luego.</span>
       </div>
       <span
         className={`${letra.className} rounded-xl border-[5px] border-black bg-[#E31937] px-4 text-6xl leading-tight tracking-widest text-white tabular-nums [text-shadow:3px_3px_0_#000] sm:text-7xl`}

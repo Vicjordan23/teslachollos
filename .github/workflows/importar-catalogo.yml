@@ -1,6 +1,6 @@
 name: Importar catálogo oficial
 
-# Lo lanza cron-job.org cada día a las 9:50 (hora de Madrid) con un POST a /dispatches (el cron propio de GitHub se quitó el 23/11/2026: no corría a tiempo).
+# Lo lanza cron-job.org cada 3 horas, de 6:50 a 21:50 (hora de Madrid), con un POST a /dispatches (el cron propio de GitHub se quitó el 23/11/2026: no corría a tiempo).
 # Antes: cada día, una hora después de que el agente de Telegram actualice los precios (tesla-telegram, 07:30 UTC), copia el
 # catálogo con los precios nuevos a apps/web/src/datos/oficiales.json y lo sube a main (Cloudflare despliega solo).
 # Los productos que llevan más de 10 días sin precio (agotados o retirados) ya no traen precio y desaparecen de la web.
@@ -9,10 +9,7 @@ name: Importar catálogo oficial
 # Vicjordan23/tesla-telegram, que es privado. Sin él, esta acción avisa y no hace nada.
 on:
   workflow_dispatch:
-  # 08/12/2026: además, cada 3 horas (07:00 a 22:00 Madrid), 40 min después de cada actualización de precios.
-  # Si GitHub lo retrasa no pasa nada: cron-job.org sigue lanzándolo a las 9:50.
-  schedule:
-    - cron: "0 6-21/3 * * *"
+  # El horario (cada 3 horas) lo lanza cron-job.org: el «schedule» de GitHub no se ejecutaba.
 
 permissions:
   contents: write
