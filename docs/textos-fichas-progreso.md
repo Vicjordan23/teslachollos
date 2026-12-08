@@ -55,3 +55,5 @@ Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Mo
 - Tanda 19: Yeslak 110 (exterior: espejos, tapacubos, difusores, labios). Total propios: 1773 (quedan 107 de Yeslak).
 
 - Tanda 20: Yeslak 107 (electrónica, soportes, iluminación, otros). Yeslak terminado. Total propios: 1880.
+
+- Tanda 21: Jowua 80 (carga y adaptadores, alfombrillas, asientos, interior). Total propios: 1960 (quedan 72 de Jowua).

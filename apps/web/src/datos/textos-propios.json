@@ -7519,5 +7519,325 @@
   "toallas-absorbentes-de-microfibra-para-lavado-de-autos-para-tesla": [
     "Toallas de microfibra absorbentes para secar el coche después del lavado.",
     "Lávalas sin suavizante para que sigan absorbiendo bien."
+  ],
+  "adaptador-ccs2-ac-tipo2-a-j1772-jowua": [
+    "Adaptador de Jowua para cargar un coche con conector J1772 en un punto de recarga Tipo 2 de corriente alterna.",
+    "El J1772 es el conector de Norteamérica: un Tesla comprado en España ya usa Tipo 2 y no lo necesita."
+  ],
+  "adaptador-ccs2-ac-tipo2-a-tpc-nacs-jowua": [
+    "Adaptador de Jowua para cargar en puntos Tipo 2 de alterna un Tesla con conector NACS.",
+    "Sirve para Teslas de especificación americana; los de España ya llevan Tipo 2 de serie."
+  ],
+  "adaptador-combinado-ccs1-a-ccs2-dc-ac-jowua": [
+    "Adaptador de Jowua entre CCS1 y CCS2 que funciona en carga rápida y lenta.",
+    "En España no hay cargadores CCS1: solo tiene sentido si viajas o llevas un coche de otro mercado."
+  ],
+  "adaptador-combinado-ccs2-a-ccs1-dc-ac-jowua": [
+    "Adaptador de Jowua para que un coche con conector CCS1 cargue en redes CCS2, tanto rápidas como lentas.",
+    "Útil solo para coches importados de Norteamérica que circulen por Europa."
+  ],
+  "adaptador-de-carga-ccs1-a-nacs-dc-ac-jowua": [
+    "Adaptador de Jowua entre CCS1 y NACS para carga rápida y lenta.",
+    "Ambos conectores son de Norteamérica: no sirve para un Tesla europeo. La tienda pide comprobar antes que el coche admita el protocolo CCS."
+  ],
+  "adaptador-de-j1772-a-ccs2-ac-tipo2-antitiron-tesla-jowua": [
+    "Adaptador de Jowua con bloqueo antirrobo para cargar un coche Tipo 2 en un cargador J1772.",
+    "Los cargadores J1772 son de Norteamérica y parte de Asia; en España no los encontrarás."
+  ],
+  "adaptador-de-j1772-a-tpc-nacs-jowua": [
+    "Adaptador de Jowua para cargar un Tesla con NACS en un cargador J1772.",
+    "Es un producto para Estados Unidos y Canadá; en España no tiene uso."
+  ],
+  "adaptador-de-tpc-nacs-a-ccs2-ac-tipo2-jowua": [
+    "Adaptador de Jowua para cargar un coche Tipo 2 en un cargador de pared con conector NACS, solo en corriente alterna.",
+    "Pensado para quien tiene un cargador americano en casa; con un cargador europeo no hace falta."
+  ],
+  "adaptador-de-tpc-nacs-a-j1772-jowua": [
+    "Adaptador de Jowua para cargar un coche J1772 en un cargador con conector NACS.",
+    "Producto para Norteamérica: ni el conector ni el cargador son habituales en España."
+  ],
+  "adaptador-de-usb-c-a-encendedor-de-coche-jowua": [
+    "Cable de Jowua que convierte un puerto USB-C en una toma de mechero de 45 W.",
+    "Útil en coches que ya no traen toma de 12 V, pero no conectes aparatos que pasen de 45 W."
+  ],
+  "adaptador-de-viaje-gan-de-65w-jowua": [
+    "Cargador de viaje GaN de 65 W de Jowua con clavijas para distintos países.",
+    "Comprueba que incluya la clavija europea si lo vas a usar en casa."
+  ],
+  "adaptador-usb-c-a-usb-a-datos-otg-jowua": [
+    "Adaptador de Jowua de USB-C a USB-A con datos, para los puertos USB-C de la consola del Tesla.",
+    "Permite conectar un pendrive USB-A, por ejemplo para música o grabaciones."
+  ],
+  "adaptador-usb-c-a-usb-a-solo-energia-jowua": [
+    "Adaptador de Jowua de USB-C a USB-A que solo da corriente, para los USB-C de la consola del Tesla.",
+    "No transmite datos: sirve para cargar, no para pendrives."
+  ],
+  "cable-de-carga-magnetico-usb-c-a-usb-c-0-4m-1m-1-8m-jowua": [
+    "Cable magnético USB-C de Jowua en 0,4, 1 o 1,8 metros, con cintas para sujetarlo en la consola del Model 3 Highland.",
+    "Elige la longitud según el asiento desde el que vayas a cargar."
+  ],
+  "cable-de-carga-usb-c-a-dc-magnetico-de-100w-jowua": [
+    "Cable magnético de Jowua de USB-C a conector DC con carga PD de hasta 100 W.",
+    "Pensado para portátiles con conector redondo; comprueba que la punta encaje en el tuyo."
+  ],
+  "cable-de-extension-para-model-3-2024-model-y-juniper-2025-cybertruck-j": [
+    "Alargador de Jowua para Model 3 desde 2024, Model Y Juniper desde 2025 y Cybertruck, pensado para sus soportes de móvil 6D.",
+    "Va escondido bajo la alfombrilla para que no se vean cables."
+  ],
+  "cable-usb-c-a-dc-de-3-m-para-starlink-mini-jowua": [
+    "Cable de 3 metros de Jowua para alimentar una antena Starlink Mini desde el USB-C del Tesla.",
+    "Útil para tener internet en zonas sin cobertura móvil."
+  ],
+  "cable-usb-c-en-forma-de-l-1-75m-3m-jowua": [
+    "Cable USB-C acodado en L de Jowua, de 1,75 o 3 metros, pensado para la consola del Tesla.",
+    "La versión corta va bien para la consola de Model 3 e Y de 2018 a 2024."
+  ],
+  "cargador-de-63w-para-patinete-electrico-plegable-jowua": [
+    "Cargador de 63 W para el patinete eléctrico plegable de Jowua.",
+    "Solo sirve para ese patinete: no es un accesorio para el coche."
+  ],
+  "cargador-de-84w-para-patinete-electrico-plegable-jowua": [
+    "Cargador de 84 W para el patinete eléctrico plegable de Jowua.",
+    "Revisa qué versión de patinete tienes para elegir entre el de 63 y el de 84 W."
+  ],
+  "cargador-de-coche-3-en-1-tipo-c-jowua": [
+    "Cargador de coche 3 en 1 con salidas USB-C de Jowua.",
+    "Mira en la ficha qué potencia da cada salida."
+  ],
+  "cargador-de-coche-de-165-w-con-pd-3-1-jowua": [
+    "Cargador de coche de Jowua de 165 W con carga rápida USB PD 3.1.",
+    "Con esa potencia puede cargar portátiles grandes, siempre que la toma del coche lo aguante."
+  ],
+  "compresor-de-aire-portatil-con-kit-de-carga-jowua": [
+    "Compresor de aire portátil de Jowua para revisar y ajustar la presión de las ruedas, con kit de carga.",
+    "La presión correcta para tu Tesla está en la pegatina del marco de la puerta."
+  ],
+  "juego-de-adaptadores-de-carga-ccs2-a-nacs-dc-ac-jowua": [
+    "Juego de adaptadores de Jowua para cargar un Tesla con conector NACS en puntos CCS2, rápidos y lentos.",
+    "Solo para Teslas de especificación americana: los europeos ya traen CCS2."
+  ],
+  "juego-de-adaptadores-sentry-dashcam-otg-usb-a-a-tipo-c-lightning-jowua": [
+    "Adaptadores de Jowua para ver las grabaciones del Centinela y la dashcam del pendrive en un iPhone, iPad o portátil.",
+    "Así revisas un incidente sin esperar a llegar a casa."
+  ],
+  "kit-de-carga-tesla-para-smart-watch-jowua": [
+    "Kit de Jowua con dos adaptadores USB para cargar el reloj inteligente en el Tesla.",
+    "Comprueba que tu cargador de reloj sea USB-A."
+  ],
+  "luz-led-portatil-compatible-con-carga-inalambrica-magsafe-jowua": [
+    "Luz LED portátil de Jowua que se carga en una base inalámbrica MagSafe.",
+    "Útil para buscar algo en el coche o en el maletero de noche."
+  ],
+  "mando-de-juegos-para-tesla-con-carga-inalambrica-jowua": [
+    "Mando de Jowua para jugar en la pantalla del Tesla, con carga inalámbrica.",
+    "Los juegos del Tesla solo funcionan con el coche aparcado."
+  ],
+  "power-dock-base-de-carga-de-accesorios-para-tesla-jowua": [
+    "Base de carga de Jowua para los AirPods y otros accesorios dentro del Tesla, sin cables sueltos.",
+    "Mira qué accesorios admite antes de comprarla."
+  ],
+  "solucion-de-conector-movil-j1772-para-tesla-jowua": [
+    "Base de Jowua para viajar con el conector móvil J1772 del Tesla y cargar fuera de casa.",
+    "J1772 es el estándar de Norteamérica; en España el cargador móvil usa Tipo 2."
+  ],
+  "soporte-para-cable-de-carga-ccs2-ac-tipo-2-jowua": [
+    "Soporte de Jowua para colgar la manguera de carga Tipo 2 en la pared.",
+    "Al guardar la pistola de carga, se desgasta menos y el cable no queda por el suelo."
+  ],
+  "alfombrilla-de-silicona-para-consola-central-model-y-juniper-jowua": [
+    "Alfombrilla de silicona de Jowua a medida para el fondo de la consola central del Model Y Juniper.",
+    "Evita ruidos y se lava fácilmente."
+  ],
+  "alfombrillas-de-todo-tiempo-para-model-3-highland-jowua": [
+    "Alfombrillas de Jowua para todo tiempo del Model 3 Highland desde 2024.",
+    "Protegen el suelo del barro, la nieve y el agua."
+  ],
+  "alfombrillas-de-todo-tiempo-para-model-y-juniper-jowua": [
+    "Alfombrillas de Jowua para todo tiempo del Model Y Juniper desde 2025.",
+    "Pensadas para usarlas todo el año."
+  ],
+  "model-3-2018-2023-alfombrillas-todo-clima-jowua": [
+    "Alfombrillas de Jowua con bordes elevados para el Model 3 de 2018 a 2023 con volante a la izquierda.",
+    "Solo encajan en el Model 3 Legacy, no en el Highland."
+  ],
+  "model-3-2018-2023-tapetes-de-maletero-para-todo-clima-jowua": [
+    "Alfombrillas de maletero de Jowua para el Model 3 de 2018 a 2023.",
+    "Los bordes elevados retienen la suciedad y el agua."
+  ],
+  "model-y-2021-2024-juego-de-alfombrillas-para-todo-clima-jowua": [
+    "Juego de alfombrillas de Jowua para el Model Y de 2021 a 2024 con volante a la izquierda.",
+    "Son para el Model Y Legacy; el Juniper tiene otras."
+  ],
+  "model-y-l-2026-all-weather-floor-liner-jowua": [
+    "Alfombrillas de Jowua para todo tiempo del Model Y L desde 2026, con volante a la izquierda.",
+    "Solo para el Model Y L de seis plazas."
+  ],
+  "model-y-l-2026-interior-trunk-full-coverage-liner-combo-jowua": [
+    "Pack de Jowua con alfombrillas para el habitáculo y el maletero del Model Y L desde 2026.",
+    "Cubre el coche entero con un solo pedido."
+  ],
+  "model-y-l-2026-waterproof-trunk-liner-rear-seats-back-cover-bundle-jow": [
+    "Pack de Jowua con protector impermeable de maletero y funda para los respaldos traseros del Model Y L de seis plazas.",
+    "La tienda avisa de que solo vale para el Model Y L de seis plazas."
+  ],
+  "modelo-y-2025-interior-maletero-combo-de-alfombrillas-de-cobertura-tot": [
+    "Pack de Jowua con alfombrillas de habitáculo y maletero para el Model Y Juniper con volante a la izquierda.",
+    "Cubre suelo y maletero en un solo pedido."
+  ],
+  "almohada-para-cuello-de-coche-jowua": [
+    "Almohada de Jowua para apoyar el cuello en el asiento del coche.",
+    "La tienda no admite devoluciones por higiene: asegúrate antes de comprar."
+  ],
+  "cubiertas-para-las-rejillas-de-aire-bajo-el-asiento-trasero-jowua": [
+    "Dos tapas a medida de Jowua para las rejillas de aire bajo el asiento trasero de Model 3 y Model Y.",
+    "Evitan que caigan objetos pequeños dentro del conducto."
+  ],
+  "funda-de-almohada-para-almohada-cervical-de-coche-jowua": [
+    "Funda de recambio de Jowua para su almohada cervical de coche.",
+    "Útil para lavar una mientras usas la otra."
+  ],
+  "model-y-2021-2024-juego-easyshield-protector-impermeable-de-maletero-c": [
+    "Juego EasyShield de Jowua con protector impermeable de maletero y funda para los respaldos traseros del Model Y de 2021 a 2024.",
+    "Útil si llevas perro o material deportivo sucio."
+  ],
+  "organizador-de-reposabrazos-para-model-3-highland-jowua": [
+    "Organizador de Jowua para el reposabrazos del Model 3 Highland.",
+    "Separa monedas, llaves y cables dentro del reposabrazos."
+  ],
+  "organizador-de-reposabrazos-tesla-model-3-y-jowua": [
+    "Organizador de Jowua para el compartimento trasero del reposabrazos de Model 3 e Y de 2018 a 2023.",
+    "Pensado para las versiones Legacy."
+  ],
+  "organizador-plegable-para-debajo-del-asiento-combo-de-pano-de-microfib": [
+    "Pack de Jowua con dos cajas plegables para debajo de los asientos de Model X e Y y un paño de microfibra.",
+    "Las cajas se pliegan cuando no las necesitas."
+  ],
+  "organizador-plegable-para-debajo-del-asiento-set-de-2-para-tesla-model": [
+    "Dos cajas plegables y ampliables de Jowua para el hueco bajo los asientos de Model X e Y.",
+    "Aprovechan un espacio que suele quedar vacío."
+  ],
+  "protector-de-maletero-impermeable-con-funda-para-los-respaldos-trasero": [
+    "Protector impermeable de Jowua para el maletero del Model Y Juniper, con funda para los respaldos traseros.",
+    "Protege también los respaldos al abatirlos para cargar."
+  ],
+  "set-de-organizador-de-almacenamiento-para-reposabrazos-tesla-model-3-y": [
+    "Juego de Jowua para el reposabrazos del Model Y Standard de 2026, con organizador, alfombrilla de silicona y posavasos.",
+    "Pensado para la consola del Standard."
+  ],
+  "protector-de-pantalla-de-vidrio-templado-16-para-tesla-model-y-2026-jo": [
+    "Protector de cristal templado 9H de Jowua para la pantalla de 16 pulgadas del Model Y de 2026, con marco de alineación.",
+    "El marco ayuda a colocarlo recto a la primera."
+  ],
+  "protector-de-pantalla-de-vidrio-templado-para-tesla-model-3-y-jowua": [
+    "Protector de cristal templado de Jowua para la pantalla de Model 3 e Y de 2018 a 2023, con dos acabados a elegir.",
+    "Para las versiones Legacy; el Highland y el Juniper tienen otra pantalla."
+  ],
+  "all-in-one-interior-upgrade-set-model-y-l-2026-jowua": [
+    "Set de Jowua para organizar y proteger el interior del Model Y L de seis plazas desde 2026.",
+    "Revisa la lista de piezas para ver si te compensa frente a comprarlas sueltas."
+  ],
+  "clips-para-parasol-jowua": [
+    "Clips de Jowua para sujetar sus parasoles.",
+    "Útiles si has perdido o roto los originales."
+  ],
+  "combo-de-protectores-de-interior-y-maletero-para-model-y-juniper-jowua": [
+    "Pack de Jowua con protectores para el interior y el maletero del Model Y Juniper.",
+    "Protege varias zonas en un solo pedido."
+  ],
+  "compresor-de-aire-portatil-de-100w-para-tesla-jowua": [
+    "Compresor de aire portátil de 100 W de Jowua para el Tesla.",
+    "Llévalo en el frunk: los Tesla no traen rueda de repuesto."
+  ],
+  "juego-de-consola-central-tesla-model-y-juniper-2025-jowua": [
+    "Juego de Jowua para la consola central del Model Y Juniper, Performance y Model Y L, con organizador incluido.",
+    "Ordena la consola con piezas pensadas para ella."
+  ],
+  "model-y-l-2026-glass-roof-sunshade-jowua": [
+    "Parasol de malla de doble cara de Jowua para el techo de cristal del Model Y L desde 2026.",
+    "Frena buena parte del calor del sol sin oscurecer del todo."
+  ],
+  "pack-completo-de-parasoles-para-model-y-juniper-jowua": [
+    "Pack de parasoles de Jowua para el Model Y Juniper desde 2025.",
+    "Mantiene el coche más fresco aparcado al sol."
+  ],
+  "panos-de-microfibra-pack-de-3-jowua": [
+    "Tres paños de microfibra de Jowua para limpiar el coche.",
+    "Úsalos sin suavizante al lavarlos para que no pierdan eficacia."
+  ],
+  "paquete-definitivo-de-parasoles-2021-2024-jowua": [
+    "Pack completo de parasoles de Jowua para el Model Y de 2021 a 2024.",
+    "La tienda avisa: no vale para el Model Y Juniper."
+  ],
+  "paquete-definitivo-de-parasoles-model-y-juniper-2025-jowua": [
+    "Pack completo de parasoles de Jowua para el Model Y Juniper desde 2025.",
+    "Revisa qué cristales cubre el pack antes de comprarlo."
+  ],
+  "parasol-de-parabrisas-para-model-3-jowua": [
+    "Parasol de Jowua para el parabrisas del Model 3, incluido el Highland.",
+    "Protege el salpicadero y la pantalla del sol directo."
+  ],
+  "parasol-para-el-techo-de-cristal-del-model-3-highland-jowua": [
+    "Parasol de malla de doble cara de Jowua para el techo de cristal del Model 3 Highland.",
+    "Es ligero y se queda puesto sin molestar."
+  ],
+  "parasol-para-el-techo-de-cristal-del-model-y-juniper-jowua": [
+    "Parasol de malla de doble cara de Jowua para el techo de cristal del Model Y Juniper.",
+    "Ayuda a reducir el calor en verano."
+  ],
+  "parasol-para-parabrisas-para-model-y-2021-2024-jowua": [
+    "Parasol de Jowua para el parabrisas del Model Y de 2021 a 2024, con cremallera para el retrovisor.",
+    "No tapa la cámara interior del coche."
+  ],
+  "parasol-para-parabrisas-para-model-y-juniper-2025-jowua": [
+    "Parasol de Jowua para el parabrisas del Model Y Juniper y el Model Y L, con cremallera para el espejo.",
+    "La cremallera deja libre la cámara interior."
+  ],
+  "parasol-para-ventanas-laterales-y-traseras-del-porton-para-model-y-202": [
+    "Parasoles de Jowua para las ventanillas laterales y la luna del portón del Model Y de 2021 a 2024.",
+    "Para el Model Y Legacy; el Juniper tiene su propio juego."
+  ],
+  "parasoles-para-techo-de-cristal-model-3-2018-2020-version-ee-uu-jowua": [
+    "Parasoles de Jowua para el techo de cristal del Model 3 de 2018 a 2020, versión de Estados Unidos.",
+    "Pregunta si encaja en un Model 3 europeo de esos años antes de pedirlo."
+  ],
+  "parasoles-para-techo-de-cristal-model-3-2021-2023-version-ee-uu-jowua": [
+    "Parasoles de Jowua para el techo de cristal del Model 3 de 2021 a 2023, versión de Estados Unidos.",
+    "Confirma con la tienda que valen para tu Model 3 europeo."
+  ],
+  "parasoles-para-techo-de-cristal-model-y-2021-2024-jowua": [
+    "Parasoles de malla de doble cara de Jowua para el techo de cristal del Model Y de 2021 a 2024.",
+    "Bloquean buena parte del calor del sol."
+  ],
+  "parasoles-para-ventanillas-laterales-y-luneta-trasera-model-y-juniper": [
+    "Parasoles de Jowua para las ventanillas laterales y la luneta trasera del Model Y Juniper.",
+    "Dan sombra y privacidad a los asientos de atrás."
+  ],
+  "premium-interior-essentials-set-model-y-juniper-2025-2026-jowua": [
+    "Set de Jowua con lo básico para organizar el interior del Model Y Juniper de 2025 y 2026.",
+    "Mira la lista de piezas para no repetir lo que ya tienes."
+  ],
+  "rear-lift-gate-triangular-window-sunshade-for-model-y-l-2026-jowua": [
+    "Parasoles de Jowua a medida para la luna del portón y las ventanillas triangulares del Model Y L desde 2026.",
+    "Dan sombra a la tercera fila de asientos."
+  ],
+  "set-de-consola-central-para-model-3-highland-jowua": [
+    "Juego de Jowua para ordenar la consola central del Model 3 Highland.",
+    "Piezas a medida para que no se muevan."
+  ],
+  "set-de-mejora-interior-todo-en-uno-model-3-highland-2024-jowua": [
+    "Set de Jowua para mejorar el interior del Model 3 Highland, también en versiones Premium y Performance.",
+    "Revisa qué incluye para ver si te compensa."
+  ],
+  "set-de-mejora-interior-todo-en-uno-model-3-standard-2025-jowua": [
+    "Set de Jowua para organizar y proteger el interior del Model 3 Standard.",
+    "La ficha habla del modelo 2026; confirma el año de tu coche."
+  ],
+  "set-de-mejora-interior-todo-en-uno-para-model-y-juniper-jowua": [
+    "Set de Jowua para mejorar el interior del Model Y Juniper desde 2025.",
+    "Un solo pedido para varias mejoras del habitáculo."
+  ],
+  "set-esenciales-premium-para-interior-rhd-model-y-standard-2026-jowua": [
+    "Set de interior de Jowua para el Model Y Standard de 2026 con volante a la derecha.",
+    "Es para coches con volante a la derecha, como los del Reino Unido; en España no encaja."
   ]
 }
