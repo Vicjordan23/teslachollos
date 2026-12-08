@@ -39,3 +39,5 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Model 3 Highland»; fíate del título. Adaptadores NACS/CCS1/J1772 son de Norteamérica (en España, Tipo 2/CCS2).
 
 - Tanda 12: Hansshow 90 (volantes, pantalla, interior, organización). Total propios: 1109 (quedan 269 de Hansshow).
+
+- Tanda 13: Hansshow 90 (exterior: frunk, alerones, cámaras, faldillas). Total propios: 1199 (quedan 179 de Hansshow).
