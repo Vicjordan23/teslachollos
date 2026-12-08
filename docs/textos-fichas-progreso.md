@@ -24,8 +24,10 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 
 - Tanda 9: Tesery 90 (electrónica, soportes, iluminación). Total propios: 824.
 
+- Tanda 10: Tesery 105 (resto). Tesery terminado. Total propios: 929.
+
 ## Siguiente
-- Tesery (739), Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
+- Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
 
 ## Cómo seguir
 1. `node scripts/textos-fichas-pendientes.cjs <tienda> 0 90` lista las fichas pendientes (slug|categoría|título|modelos|descripción si no es plantilla).
