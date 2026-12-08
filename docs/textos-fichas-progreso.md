@@ -22,6 +22,8 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 
 - Tanda 8 (08/12/2026): 90 fichas de Tesery (resto de exterior y parte de electrónica: PPF, tapacubos, llaves, hubs USB).
 
+- Tanda 9: Tesery 90 (electrónica, soportes, iluminación). Total propios: 824.
+
 ## Siguiente
 - Tesery (739), Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
 
