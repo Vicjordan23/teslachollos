@@ -40,9 +40,8 @@ const PREGUNTAS = [
 export default function Inicio() {
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
-      <SelectorTiendas />
-      <CuentaAtrasPrecios />
       <MiTesla />
+      <CuentaAtrasPrecios />
       <Filtros filtro={{}} />
       <UltimosChollos />
       <section className="flex flex-col gap-1">
@@ -54,6 +53,7 @@ export default function Inicio() {
       <Rejilla chollos={pagina(CHOLLOS, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(CHOLLOS)} base="/" prefijo="" />
       <AvisoTelegram />
+      <SelectorTiendas />
       <section className="flex max-w-3xl flex-col gap-3 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Accesorios para tu Tesla, con el precio final</h2>
         <p>
