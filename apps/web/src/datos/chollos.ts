@@ -1,5 +1,6 @@
 import { modelosDe, versionesDe, precioFinal, porcentajeAhorro, type IdCategoria, type IdModelo, type IdTienda, type IdVersion } from "@chollesla/core";
 import aliexpress from "./aliexpress.json";
+import bajadas from "./bajadas.json";
 import datos from "./oficiales.json";
 
 /** Chollo oficial importado del catálogo de Vic (scripts/importar-catalogo.mjs). */
@@ -127,6 +128,19 @@ export const ORDENES = [
   { id: "recientes", nombre: "Precio más reciente" },
 ] as const;
 export type IdOrden = (typeof ORDENES)[number]["id"];
+
+const BAJADAS = bajadas as Record<string, { antes: number; fecha: string }>;
+
+/** Bajada de precio reciente (precio de tienda anterior y fecha del cambio), o undefined. */
+export function bajadaDe(c: CholloOficial): { antes: number; fecha: string } | undefined {
+  const b = BAJADAS[c.id];
+  return b && b.antes > c.precioTienda ? b : undefined;
+}
+
+/** Productos que han bajado de precio: primero Amazon y, dentro, los que más bajan en proporción. */
+export const CHOLLOS_BAJADOS: CholloOficial[] = CHOLLOS.filter((c) => bajadaDe(c)).sort(
+  (a, b) => Number(b.tienda === "amazon") - Number(a.tienda === "amazon") || (bajadaDe(b)!.antes - b.precioTienda) / bajadaDe(b)!.antes - (bajadaDe(a)!.antes - a.precioTienda) / bajadaDe(a)!.antes,
+);
 
 export const finalDe = (c: CholloOficial) => precioFinal(c.precioTienda, c.tienda);
 export const ahorroDe = (c: CholloOficial) => porcentajeAhorro(finalDe(c), c.precioTienda);

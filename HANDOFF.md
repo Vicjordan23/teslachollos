@@ -323,3 +323,10 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 ## 07/12/2026 — 6 analisis y comparativas
 - `lib/guias-comparativas.ts` + `components/Comparativa.tsx`: 3 analisis (tira LED frunk, Spigen EZ Fit, inflador AstroAI), 2 comparativas (carga en casa, organizadores) y presupuesto Juniper. Precio desde el catalogo; datos de ficha, sin pruebas. typecheck, test y build OK.
 - Pendiente: medir en Search Console y GA4 a las 3-4 semanas.
+
+## 08/12/2026 — Mejoras para Amazon
+- Buscador instantaneo (`components/BuscadorInstantaneo.tsx`, indice estatico `/indice-busqueda.json`, Amazon primero).
+- «Vale para tu Tesla» en tarjetas y fichas (`MiTeslaCompatible.tsx`, lee la eleccion de la portada; nada en universales).
+- Bajadas de precio: `datos/bajadas.json` desde historial_precios.json (importador + workflow), insignia en tarjetas y ficha, pagina `/bajadas-de-precio` (menu «Bajadas», sitemap).
+- Cesta de Amazon (`lib/amazon.ts`): boton en fichas de Amazon y «Anadir los N a la cesta» en comparativas.
+- Pendiente: el indice pesa ~210 KB comprimido (fotos de otras tiendas); medir clics de la cesta en GA4.

@@ -5,7 +5,7 @@ import { Montserrat } from "next/font/google";
 import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
 import { FotoCoche } from "@/components/FotoCoche";
 import { AVISO_AMAZON, CATEGORIAS, MODELOS_WEB, versionesDeModelo } from "@chollesla/core";
-import { CajaBusqueda } from "@/components/CajaBusqueda";
+import { BuscadorInstantaneo } from "@/components/BuscadorInstantaneo";
 import { Analitica } from "@/components/Analitica";
 import { Suspense } from "react";
 import { CierraMenus } from "@/components/CierraMenus";
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
 
 const MENU = [
   { href: "/buscar?orden=descuento", texto: "Ofertas" },
+  { href: "/bajadas-de-precio", texto: "Bajadas" },
   { href: "/chollos-tesla-esta-semana", texto: "Esta semana" },
   { href: "/codigos-descuento", texto: "Códigos" },
   { href: "/guias", texto: "Guías" },
@@ -114,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link href="/publicar" className={ENLACE_MENU}>Publicar chollo</Link>
               </div>
             </details>
-            <CajaBusqueda className="hidden min-w-0 flex-1 sm:block" />
+            <BuscadorInstantaneo className="hidden min-w-0 flex-1 sm:block" />
             <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-3">
               <Link href="/alertas" className="hidden shrink-0 items-center gap-2 px-3 text-sm font-bold hover:text-verde-boton lg:flex">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -133,7 +134,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
           <div className="mx-auto max-w-[1250px] px-4 pb-3 sm:hidden">
-            <CajaBusqueda />
+            <BuscadorInstantaneo />
           </div>
           <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-1.5 px-4 pb-3 text-xs font-bold sm:gap-2 sm:text-sm">
             <details className="group relative shrink-0">

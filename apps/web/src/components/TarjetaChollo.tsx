@@ -6,6 +6,7 @@ import { Guardar, Temperatura } from "@/components/Interacciones";
 import { EtiquetasModelo } from "@/components/EtiquetasModelo";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
+import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
 
 export interface DatosChollo {
   slug: string;
@@ -29,6 +30,8 @@ export interface DatosChollo {
   autor?: string | null;
   /** Ruta de la ficha (por defecto /chollo/<slug>; los de la comunidad, /c/<slug>). */
   ruta?: string;
+  /** Bajada de precio reciente: precio de tienda anterior (céntimos) y fecha. */
+  bajada?: { antes: number; fecha: string };
 }
 
 const ICONO = "size-4 shrink-0";
@@ -77,6 +80,11 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
             {final < chollo.precioTienda && <span className="text-sm line-through sm:text-base">{formatoEuros(chollo.precioTienda)}</span>}
           </span>
           {ahorro > 0 && <span className="rounded-md bg-ficha-descuento px-1.5 py-0.5 text-sm font-bold text-ficha-descuento-texto sm:text-base">-{ahorro}%</span>}
+          {chollo.bajada && (
+            <span title={`Antes ${formatoEuros(chollo.bajada.antes)}`} className="rounded-md bg-[#16a34a] px-1.5 py-0.5 text-sm font-bold text-white">
+              ↓ Bajó {formatoEuros(chollo.bajada.antes - chollo.precioTienda)} el {chollo.bajada.fecha.slice(8, 10)}/{chollo.bajada.fecha.slice(5, 7)}
+            </span>
+          )}
           {tienda && (
             <>
               <span className="hidden h-6 w-px bg-ficha-borde sm:block" aria-hidden />
@@ -102,6 +110,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
         </div>
 
         {chollo.modelos && <EtiquetasModelo modelos={chollo.modelos} />}
+        {chollo.modelos && <MiTeslaCompatible modelos={chollo.modelos} />}
 
         {chollo.descripcion && (
           <p className="line-clamp-2 hidden text-[15px] leading-relaxed text-ficha-suave sm:block">{chollo.descripcion}</p>

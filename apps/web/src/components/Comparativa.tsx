@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatoEuros } from "@chollesla/core";
 import { cholloPorSlug, finalDe } from "@/datos/chollos";
 import type { Guia } from "@/lib/guias";
+import { urlCestaAmazon } from "@/lib/amazon";
 
 /** Tabla de productos concretos: precio del catálogo, características y paso a la ficha (donde está el botón de la tienda). */
 export function Comparativa({ datos }: { datos: NonNullable<Guia["comparativa"]> }) {
@@ -30,6 +31,19 @@ export function Comparativa({ datos }: { datos: NonNullable<Guia["comparativa"]>
         <p className="text-lg">
           Total: <strong>{formatoEuros(columnas.reduce((t, x) => t + finalDe(x.c), 0))}</strong>
         </p>
+      )}
+      {columnas.length > 1 && columnas.every((x) => x.c.tienda === "amazon") && (
+        <a
+          href={urlCestaAmazon(columnas.map((x) => x.c.id))}
+          rel="sponsored nofollow noopener"
+          target="_blank"
+          data-ir-slug={columnas[0]!.c.slug}
+          data-ir-titulo="Cesta de Amazon (varios)"
+          data-ir-tienda="amazon"
+          className="w-fit rounded-full bg-[#ff9900] px-5 py-2.5 font-bold text-black hover:opacity-90"
+        >
+          Añadir los {columnas.length} a la cesta de Amazon
+        </a>
       )}
       {datos.filas.length > 0 && (
         <div className="overflow-x-auto">

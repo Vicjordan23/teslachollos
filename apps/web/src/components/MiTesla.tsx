@@ -40,6 +40,7 @@ export function MiTesla() {
     try {
       if (e) localStorage.setItem(CLAVE, JSON.stringify(e));
       else localStorage.removeItem(CLAVE);
+      window.dispatchEvent(new Event("chollesla-mi-tesla"));
     } catch {
       /* ignorado */
     }

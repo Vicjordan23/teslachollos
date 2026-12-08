@@ -79,6 +79,23 @@ mkdirSync(dirname(destino), { recursive: true });
 writeFileSync(destino, JSON.stringify(chollos, null, 1) + "\n");
 registrar(chollos);
 
+// Bajadas de precio recientes (08/12/2026): del historial del agente (último precio y el anterior) a datos/bajadas.json.
+// Solo si el precio actual del catálogo coincide con el del historial y la bajada es de los últimos 30 días.
+try {
+  const historial = leer("historial_precios.json");
+  const limite = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  const bajadas = {};
+  for (const c of chollos) {
+    const h = historial[c.id];
+    if (h && h.ant > h.p && h.p === c.precioTienda && (h.fc ?? "") >= limite && h.ant - h.p >= 50) bajadas[c.id] = { antes: h.ant, fecha: h.fc };
+  }
+  writeFileSync(join(dirname(destino), "bajadas.json"), JSON.stringify(bajadas, null, 1) + "
+");
+  console.log("Bajadas de precio:", Object.keys(bajadas).length);
+} catch (e) {
+  console.warn("Sin historial de precios:", e.message);
+}
+
 const porTienda = chollos.reduce((a, c) => ((a[c.tienda] = (a[c.tienda] ?? 0) + 1), a), {});
 console.log(`Importados ${chollos.length} chollos →`, destino);
 console.log("Por tienda:", porTienda);

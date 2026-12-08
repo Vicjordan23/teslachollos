@@ -6,7 +6,7 @@ import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
+import { bajadaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable, textoDe, textoPropio } from "@/datos/textos";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,6 +14,8 @@ import { HUBS_VERSION } from "@/lib/contenido";
 import { Guardar, Temperatura } from "@/components/Interacciones";
 import { Reportar } from "@/components/Reportar";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
+import { urlCestaAmazon } from "@/lib/amazon";
+import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
 import { EtiquetasModelo } from "@/components/EtiquetasModelo";
 import { SITIO } from "@/lib/sitio";
 import { acortar, metaPagina } from "@/lib/seo";
@@ -86,6 +88,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
   const enlace = aplicarAfiliado(c.enlace);
   const salida = enlaceSalida(c.slug, enlace, c.enlaceAfiliado);
   const ahorro = porcentajeAhorro(final, c.precioTienda);
+  const bajada = bajadaDe(c);
 
   const texto = textoDe(c);
   const propio = textoPropio(c.slug);
@@ -166,6 +169,12 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
             {final < c.precioTienda && <p className="line-through text-texto-suave">{formatoEuros(c.precioTienda)}</p>}
             {ahorro > 0 && <span className="rounded-md bg-verde-claro px-2 text-sm font-medium text-verde">-{ahorro} %</span>}
           </div>
+          {bajada && (
+            <p className="w-fit rounded-md bg-[#16a34a] px-3 py-1.5 text-sm font-bold text-white">
+              ↓ Ha bajado {formatoEuros(bajada.antes - c.precioTienda)}: antes costaba {formatoEuros(bajada.antes)} (cambio del {formatoFecha(bajada.fecha)})
+            </p>
+          )}
+          <MiTeslaCompatible modelos={c.modelos} grande />
           {t.codigo && (
             <div className="flex flex-col gap-1.5">
               <p>
@@ -191,6 +200,17 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               className="mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover"
             >
               Ir al chollo en {t.nombre}
+            </a>
+          )}
+          {c.tienda === "amazon" && (
+            <a
+              href={urlCestaAmazon([c.id])}
+              rel="sponsored nofollow noopener"
+              target="_blank"
+              {...atributosSalida(c.slug, c.titulo, c.tienda)}
+              className="w-fit rounded-full border border-verde-boton px-5 py-2 text-sm font-semibold text-verde-boton hover:bg-verde-boton hover:text-white"
+            >
+              Añadir a la cesta de Amazon y decidir después
             </a>
           )}
           <CompartirFicha ruta={`/chollo/${c.slug}`} titulo={c.titulo} />
