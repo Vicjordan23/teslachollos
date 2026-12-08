@@ -10,5 +10,7 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 - Tanda 1 (08/12/2026): 87 fichas de Amazon (carga, alfombrillas, asientos, volante y parte de pantalla).
 - Tanda 2 (08/12/2026): 87 fichas de Amazon (resto de pantalla, interior, organización, exterior, electrónica, soportes, iluminación y otros). **Amazon completo: 178/178.**
 
+- Tanda 3 (08/12/2026): 90 fichas de Tesery (carga, alfombrillas y parte de asientos). Las de Tesery solo traen título: los textos se basan en él.
+
 ## Siguiente
 - Tesery (739), Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
