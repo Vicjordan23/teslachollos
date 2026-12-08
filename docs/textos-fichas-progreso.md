@@ -37,3 +37,5 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 3. `node scripts/textos-fichas-juntar.cjs <ruta-del-json>` lo valida (slug existe, sin frases repetidas, sin «antiguo» ni comillas) y lo junta en `textos-propios.json`.
 4. `npm run typecheck`, `npm test -w packages/core`, commit y `git pull --rebase && git push`.
 Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Model 3 Highland»; fíate del título. Adaptadores NACS/CCS1/J1772 son de Norteamérica (en España, Tipo 2/CCS2).
+
+- Tanda 12: Hansshow 90 (volantes, pantalla, interior, organización). Total propios: 1109 (quedan 269 de Hansshow).
