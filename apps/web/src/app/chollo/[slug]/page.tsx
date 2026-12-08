@@ -15,6 +15,8 @@ import { Guardar, Temperatura } from "@/components/Interacciones";
 import { Reportar } from "@/components/Reportar";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 import { urlCestaAmazon } from "@/lib/amazon";
+import { IconoCesta } from "@/components/TarjetaChollo";
+import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
 import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
 import { AvisoUrgencia } from "@/components/AvisoUrgencia";
 import { EtiquetasModelo } from "@/components/EtiquetasModelo";
@@ -190,6 +192,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           )}
           <p className="text-sm text-texto-suave">Precio revisado el {formatoFecha(c.fecha)}; puede variar.</p>
           <AvisoPrecio fecha={c.fecha} className="w-fit" />
+          <CuentaAtrasPrecios compacta />
           {c.tienda === "temu" && (
             <p className="text-sm text-texto-suave">Ojo: en Temu elige la variante correcta para tu Tesla y revisa el envío en la ficha antes de pagar.</p>
           )}
@@ -211,9 +214,10 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               rel="sponsored nofollow noopener"
               target="_blank"
               {...atributosSalida(c.slug, c.titulo, c.tienda)}
-              className="w-fit rounded-full border border-verde-boton px-5 py-2 text-sm font-semibold text-verde-boton hover:bg-verde-boton hover:text-white"
+              className="flex w-fit items-center gap-2 rounded-full bg-[#FFA41C] px-6 py-3 text-lg font-bold text-black hover:bg-[#FA8900]"
             >
-              Añadir a la cesta de Amazon y decidir después
+              <IconoCesta className="size-6" />
+              Añadir a la cesta de Amazon (y decidir después)
             </a>
           )}
           <CompartirFicha ruta={`/chollo/${c.slug}`} titulo={c.titulo} />

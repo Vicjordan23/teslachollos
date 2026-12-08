@@ -8,6 +8,7 @@ import { atributosSalida, enlaceSalida } from "@/lib/salida";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
 import { AvisoUrgencia } from "@/components/AvisoUrgencia";
+import { urlCestaAmazon } from "@/lib/amazon";
 
 export interface DatosChollo {
   slug: string;
@@ -39,6 +40,19 @@ export interface DatosChollo {
 
 const ICONO = "size-4 shrink-0";
 
+/** Descripciones de plantilla del catálogo («Accesorio de Tesery para tu Tesla.»): no aportan nada y se repiten cientos de veces. */
+const GENERICA = /^.{0,90}para tu Tesla\.?$|^Accesorio para tu Tesla, bien valorado/;
+
+export function IconoCesta({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2" />
+      <circle cx="9" cy="20" r="1.3" />
+      <circle cx="17" cy="20" r="1.3" />
+    </svg>
+  );
+}
+
 /** Ficha oscura horizontal: foto en panel blanco a la izquierda; temperatura, título, precio, tienda y botón a la derecha. */
 export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChollo; prioridad?: boolean }) {
   const enlace = aplicarAfiliado(chollo.enlace);
@@ -48,6 +62,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
   const ahorro = porcentajeAhorro(final, chollo.precioTienda);
   const foto = urlFoto(chollo.foto);
   const ficha = chollo.ruta ?? `/chollo/${chollo.slug}`;
+  const asin = tienda?.id === "amazon" ? /\/dp\/([A-Z0-9]{10})/.exec(chollo.enlace)?.[1] : undefined;
 
   return (
     <article className="group flex flex-col gap-3 rounded border border-ficha-borde bg-ficha p-3 text-ficha-texto transition duration-300 hover:-translate-y-0.5 hover:border-ficha-boton hover:shadow-[0_10px_30px_rgba(0,0,0,0.45)] sm:flex-row sm:gap-5 sm:p-4">
@@ -116,7 +131,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
         {chollo.urgencia && <AvisoUrgencia u={chollo.urgencia} />}
         {chollo.modelos && <MiTeslaCompatible modelos={chollo.modelos} />}
 
-        {chollo.descripcion && (
+        {chollo.descripcion && !GENERICA.test(chollo.descripcion.trim()) && (
           <p className="line-clamp-2 hidden text-[15px] leading-relaxed text-ficha-suave sm:block">{chollo.descripcion}</p>
         )}
 
@@ -127,6 +142,19 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
           </div>
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {tienda?.codigo && <CopiarCodigo codigo={tienda.codigo} />}
+            {asin && (
+              <a
+                href={urlCestaAmazon([asin])}
+                rel="sponsored nofollow noopener"
+                target="_blank"
+                {...atributosSalida(chollo.slug, chollo.titulo, "amazon")}
+                title="Lo añade a tu cesta de Amazon y decides después"
+                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-3 py-2.5 text-sm font-extrabold text-black hover:bg-[#FA8900] sm:py-3 sm:text-base"
+              >
+                <IconoCesta />
+                A la cesta
+              </a>
+            )}
             {salida && (
               <a
                 href={salida}

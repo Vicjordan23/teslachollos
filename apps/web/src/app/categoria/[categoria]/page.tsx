@@ -46,6 +46,11 @@ const PREGUNTAS_CATEGORIA: Partial<Record<IdCategoria, { pregunta: string; respu
     { pregunta: "¿Funda o volante nuevo para el Tesla?", respuesta: "La funda es barata y reversible. Cambiar el volante es una modificación mayor que afecta al airbag y puede afectar a la garantía y a la ITV: consúltalo antes." },
     { pregunta: "¿Es el mismo volante en Highland y Juniper que en los anteriores?", respuesta: "No. Los modelos renovados cambian forma y mandos, así que los accesorios son específicos." },
   ],
+  carga: [
+    { pregunta: "¿Merece la pena el Tesla Wall Connector?", respuesta: "Si cargas en casa a diario, sí: con una instalación trifásica admite hasta 22 kW, aunque el Model 3 y el Model Y aceptan como máximo unos 11 kW en corriente alterna. Con un enchufe doméstico normal la carga es mucho más lenta. La instalación debe hacerla un electricista autorizado." },
+    { pregunta: "¿Qué cargador portátil necesito para mi Tesla?", respuesta: "Uno con conector Tipo 2 para el coche y la clavija que tengas en casa: Schuko (enchufe normal, carga lenta) o CEE (industrial, más potencia). Comprueba la potencia máxima y el largo del cable." },
+    { pregunta: "¿Un cable de más kW carga más rápido?", respuesta: "No por sí solo: manda lo que admite tu coche y lo que da tu instalación. Un cable de más potencia no se aprovecha, aunque sirve si cambias de coche." },
+  ],
   pantalla: [
     { pregunta: "¿Protector mate o brillante para la pantalla Tesla?", respuesta: "El mate reduce reflejos y huellas a cambio de algo de nitidez; el brillante conserva la imagen de serie." },
     { pregunta: "¿Qué tamaño de protector necesito?", respuesta: "Depende del modelo y el año, y los renovados tienen además pantalla trasera. Comprueba la medida y el año en la ficha." },
@@ -58,7 +63,7 @@ const PREGUNTAS_CATEGORIA: Partial<Record<IdCategoria, { pregunta: string; respu
 
 /** Títulos propios de las categorías con búsquedas en Google. */
 const TITULOS: Partial<Record<IdCategoria, string>> = {
-  carga: "Cargadores y cables para Tesla Model 3 y Model Y",
+  carga: "Cargadores Tesla: Wall Connector, portátiles y cables Tipo 2",
   volante: "Volante Tesla: fundas, yoke y accesorios Model 3 y Y",
   asientos: "Fundas de asiento Tesla Model 3 y Model Y en oferta",
   pantalla: "Protector de pantalla Tesla Model 3 y Model Y en oferta",

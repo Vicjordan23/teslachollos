@@ -41,9 +41,10 @@ const REGLAS: [IdCategoria, RegExp][] = [
   ["soportes", /soporte|holder|\bmount|telefono|phone|magsafe|giratori|swivel/],
   ["volante", /volante|steering|\byoke/],
   ["asientos", /asiento|\bseat|reposabrazos|armrest|cojin|cushion|respaldo|almohada|pillow|headrest|reposacabezas/],
-  ["organizacion", /organiz|almacenamiento|storage|\bcaja|bandeja|\btray|gancho|\bhook|bolsa|\bbags?\b|papelera|trash|portavasos|cup holder|\bred\b|cargo net/],
+  ["organizacion", /tarjetero|card holder|estuche|organiz|almacenamiento|storage|\bcaja|bandeja|\btray|gancho|\bhook|bolsa|\bbags?\b|papelera|trash|portavasos|cup holder|\bred\b|cargo net/],
   ["electronica", /\bhub\b|\busb\b|\bssd\b|memoria|microsd|refriger|nevera|gamepad|\bmandos?\b|controles de juego|dongle|\baudio\b|altavoz|speaker|subwoofer|entertainment|dashcam|\bhud\b|heads-up|instrument cluster|llavero|\bllave|key ?(card|ring|fob)|stalk|palanca|shifter|\bboton|\bbutton/],
-  ["interior", /consola|console|interior|salpicadero|dashboard|tablero|ventilacion|\baire\b|parasol|sunshade|cortina|panel|\bclima\b|reposapies|pedal/],
+  ["exterior", /carroceria|body kit|portaequipajes|roof rack|limpiaparabrisas|wiper|cadenas de nieve|snow chain|funda exterior|car cover/],
+  ["interior", /colchon|mattress|consola|console|interior|salpicadero|dashboard|tablero|ventilacion|\baire\b|parasol|sunshade|cortina|panel|\bclima\b|reposapies|pedal/],
   ["exterior", /llanta|wheel|tapacubos|spoiler|aleron|faldon|guardabarros|mud ?flap|parachoques|bumper|retrovisor|mirror|espejo|techo|\broof|cubierta|\bcover|embellecedor|\btrim\b|logo|emblem|carbono|carbon|exterior|\btail|\bdoor|puerta|manilla|handle|\bwrap|maletero|trunk|frunk|neumatico|\btire|rejilla|parrilla|grille|umbral|\bsill|valvula|\bvalve|\bjack\b|\bgato\b|pintura|retoque|decal|vinilo|deflector|visor|rain guard|skid plate|matricula|license plate/],
 ];
 

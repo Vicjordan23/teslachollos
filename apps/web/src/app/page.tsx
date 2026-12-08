@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Filtros } from "@/components/Filtros";
 import { MiTesla } from "@/components/MiTesla";
+import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
 import { UltimosChollos } from "@/components/UltimosChollos";
 import { SelectorTiendas } from "@/components/SelectorTiendas";
 import { Paginacion } from "@/components/Paginacion";
@@ -39,6 +40,7 @@ export default function Inicio() {
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
       <SelectorTiendas />
+      <CuentaAtrasPrecios />
       <MiTesla />
       <Filtros filtro={{}} />
       <UltimosChollos />
