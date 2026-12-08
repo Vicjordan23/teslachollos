@@ -1,6 +1,6 @@
 import { comprobarAdmin } from "@/lib/admin";
 import { TIENDA_VISITA } from "@/lib/clics";
-import { esResumen, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
+import { esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
 interface ClicChollo extends Clic {
@@ -34,10 +34,12 @@ export async function GET(req: Request) {
   const clics = (await rc.json()) as ClicChollo[];
   const todos = (await ri.json()) as Ingreso[];
 
-  const porChollo = new Map<string, { slug: string; titulo: string | null; tienda: string | null; clics: number }>();
+  const porChollo = new Map<string, { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }>();
   for (const c of clics) {
-    const f = porChollo.get(c.slug) ?? { slug: c.slug, titulo: c.titulo, tienda: c.tienda, clics: 0 };
+    const titulo = esCesta(c) ? c.titulo!.slice(MARCA_CESTA.length) || null : c.titulo;
+    const f = porChollo.get(c.slug) ?? { slug: c.slug, titulo, tienda: c.tienda, clics: 0, cestas: 0 };
     f.clics++;
+    if (esCesta(c)) f.cestas++;
     porChollo.set(c.slug, f);
   }
   const ultimos: Record<string, string> = {};

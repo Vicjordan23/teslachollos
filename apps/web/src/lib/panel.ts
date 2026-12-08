@@ -3,7 +3,12 @@
 export interface Clic {
   creado: string;
   tienda: string | null;
+  titulo?: string | null;
 }
+
+/** Inicio del título guardado cuando el clic es en «Añadir a la cesta de Amazon» (no hace falta otra columna). */
+export const MARCA_CESTA = "[cesta] ";
+export const esCesta = (c: { titulo?: string | null }) => !!c.titulo?.startsWith(MARCA_CESTA);
 
 export interface Ingreso {
   id: number;
@@ -21,6 +26,8 @@ export interface Ingreso {
 export interface Cifras {
   /** Clics en «Ir al chollo» contados por la web. */
   clics: number;
+  /** De esos clics, los del botón «Añadir a la cesta de Amazon». */
+  cestas: number;
   /** Datos del programa de la tienda; null = todavía no hay dato cargado (no es un cero). */
   programa: { clics: number; pedidos: number; ventas: number; comision: number; incompleto: boolean } | null;
 }
@@ -81,7 +88,7 @@ function sumar(c: Cifras, i: Ingreso): void {
   };
 }
 
-const vacia = (): Cifras => ({ clics: 0, programa: null });
+const vacia = (): Cifras => ({ clics: 0, cestas: 0, programa: null });
 
 /** Tablas por día (del más reciente al más antiguo; hasta 90 días salen todos, haya datos o no), por tienda y total. */
 export function tablas(clics: Clic[], ingresos: Ingreso[], fechaDesde: string, fechaHasta: string) {
@@ -95,9 +102,11 @@ export function tablas(clics: Clic[], ingresos: Ingreso[], fechaDesde: string, f
   };
   for (let d = fechaHasta, n = 0; d >= fechaDesde && n < 90; d = sumarDias(d, -1), n++) en(dias, d);
   for (const c of clics) {
-    en(dias, diaMadrid(Date.parse(c.creado))).clics++;
-    en(tiendas, c.tienda ?? "sin tienda").clics++;
-    total.clics++;
+    const cesta = esCesta(c) ? 1 : 0;
+    for (const f of [en(dias, diaMadrid(Date.parse(c.creado))), en(tiendas, c.tienda ?? "sin tienda"), total]) {
+      f.clics++;
+      f.cestas += cesta;
+    }
   }
   for (const i of ingresos) {
     if (esResumen(i) || i.fecha < fechaDesde || i.fecha > fechaHasta) continue;

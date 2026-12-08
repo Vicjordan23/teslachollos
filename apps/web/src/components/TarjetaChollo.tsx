@@ -147,7 +147,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
                 href={urlCestaAmazon([asin])}
                 rel="sponsored nofollow noopener"
                 target="_blank"
-                {...atributosSalida(chollo.slug, chollo.titulo, "amazon")}
+                {...atributosSalida(chollo.slug, chollo.titulo, "amazon", true)}
                 title="Lo añade a tu cesta de Amazon y decides después"
                 className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-3 py-2.5 text-sm font-extrabold text-black hover:bg-[#FA8900] sm:py-3 sm:text-base"
               >

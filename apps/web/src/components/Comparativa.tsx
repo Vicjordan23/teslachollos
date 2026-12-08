@@ -40,6 +40,7 @@ export function Comparativa({ datos }: { datos: NonNullable<Guia["comparativa"]>
           data-ir-slug={columnas[0]!.c.slug}
           data-ir-titulo="Cesta de Amazon (varios)"
           data-ir-tienda="amazon"
+          data-ir-tipo="cesta"
           className="w-fit rounded-full bg-[#ff9900] px-5 py-2.5 font-bold text-black hover:opacity-90"
         >
           Añadir los {columnas.length} a la cesta de Amazon

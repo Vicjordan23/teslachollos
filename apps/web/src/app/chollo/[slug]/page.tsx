@@ -213,7 +213,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               href={urlCestaAmazon([c.id])}
               rel="sponsored nofollow noopener"
               target="_blank"
-              {...atributosSalida(c.slug, c.titulo, c.tienda)}
+              {...atributosSalida(c.slug, c.titulo, c.tienda, true)}
               className="flex w-fit items-center gap-2 rounded-full bg-[#FFA41C] px-6 py-3 text-lg font-bold text-black hover:bg-[#FA8900]"
             >
               <IconoCesta className="size-6" />

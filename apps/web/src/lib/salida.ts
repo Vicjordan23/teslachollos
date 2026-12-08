@@ -13,10 +13,12 @@ export function enlaceSalida(slug: string, enlace: ResultadoEnlace, enlaceAfilia
 }
 
 /** Atributos del enlace «Ir al chollo»: con ellos la web anota el clic y manda el evento de Analytics. */
-export function atributosSalida(slug: string, titulo: string, tienda: string | null) {
+export function atributosSalida(slug: string, titulo: string, tienda: string | null, cesta = false) {
   return {
     "data-ir-slug": slug,
     "data-ir-titulo": titulo.slice(0, 120),
     "data-ir-tienda": tienda ?? "",
+    // Botón «Añadir a la cesta de Amazon»: se mide aparte (evento cesta_amazon) para distinguirlo de «Ir al chollo».
+    ...(cesta ? { "data-ir-tipo": "cesta" } : {}),
   };
 }

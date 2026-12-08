@@ -1,4 +1,5 @@
 import { cookieNoMedir } from "@/lib/no-medir";
+import { MARCA_CESTA } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
 /** Robots y vistas previas: no son personas pulsando «Ir al chollo». */
@@ -23,13 +24,13 @@ export function desdeLaWeb(request: Request): boolean {
  * Anota un clic en «Ir al chollo»: qué chollo y qué tienda. Ni IP ni identificadores de la persona.
  * Nunca falla hacia fuera: si Supabase no responde, el clic sigue su camino.
  */
-export async function registrarClic(clic: { slug: string; tienda: string | null; titulo: string | null }, cabeceras: Headers) {
+export async function registrarClic(clic: { slug: string; tienda: string | null; titulo: string | null; cesta?: boolean }, cabeceras: Headers) {
   if (esRobot(cabeceras.get("user-agent")) || cookieNoMedir(cabeceras.get("cookie"))) return;
   try {
     await servicio("clics_ir", {
       method: "POST",
       headers: { Prefer: "return=minimal" },
-      body: JSON.stringify({ slug: clic.slug, tienda: clic.tienda, titulo: clic.titulo?.slice(0, 200) ?? null }),
+      body: JSON.stringify({ slug: clic.slug, tienda: clic.tienda, titulo: clic.cesta ? `${MARCA_CESTA}${clic.titulo ?? ""}`.slice(0, 200) : (clic.titulo?.slice(0, 200) ?? null) }),
       signal: AbortSignal.timeout(1500),
     });
   } catch {

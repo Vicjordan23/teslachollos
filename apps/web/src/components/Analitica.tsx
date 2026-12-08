@@ -97,12 +97,13 @@ export function Analitica() {
       const enlace = (e.target as Element | null)?.closest?.("a[data-ir-slug]") as HTMLAnchorElement | null;
       // Pulsado de verdad (no por un programa) con el botón principal o, en auxclick, con el central.
       if (!enlace || !e.isTrusted || e.button !== (e.type === "auxclick" ? 1 : 0)) return;
-      avisar(`/api/clic/${enlace.dataset.irSlug}`);
+      const cesta = enlace.dataset.irTipo === "cesta";
+      avisar(`/api/clic/${enlace.dataset.irSlug}${cesta ? "?tipo=cesta" : ""}`);
       if (leer() !== "si" || localStorage.getItem(NO_MEDIR) === "1") return;
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer ?? [];
       w.dataLayer.push({
-        event: "ir_al_chollo",
+        event: cesta ? "cesta_amazon" : "ir_al_chollo",
         chollo_slug: enlace.dataset.irSlug,
         chollo_titulo: enlace.dataset.irTitulo,
         tienda: enlace.dataset.irTienda,

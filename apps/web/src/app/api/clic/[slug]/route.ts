@@ -12,7 +12,7 @@ export async function POST(request: Request, { params }: RouteContext<"/api/clic
     const c =
       cholloPorSlug(slug) ??
       (await leer<{ tienda: string | null; titulo: string | null }>(`chollos_publicos?select=tienda,titulo&slug=eq.${slug}&limit=1`))[0];
-    if (c) await registrarClic({ slug, tienda: c.tienda, titulo: c.titulo }, request.headers);
+    if (c) await registrarClic({ slug, tienda: c.tienda, titulo: c.titulo, cesta: new URL(request.url).searchParams.get("tipo") === "cesta" }, request.headers);
   }
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

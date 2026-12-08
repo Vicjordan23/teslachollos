@@ -12,7 +12,7 @@ interface Resumen {
   dias: ({ dia: string } & Cifras)[];
   tiendas: ({ tienda: string } & Cifras)[];
   total: Cifras;
-  chollos: { slug: string; titulo: string | null; tienda: string | null; clics: number }[];
+  chollos: { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }[];
   ingresos: Ingreso[];
   resumenes: Ingreso[];
   ultimos: Record<string, string>;
@@ -36,6 +36,7 @@ function Tabla({ primera, filas, total }: { primera: string; filas: ({ clave: st
   const celdas = (c: Cifras) => (
     <>
       <td className={`${td} font-semibold`}>{c.clics}</td>
+      <td className={td}>{c.cestas}</td>
       <td className={`${td} border-l border-borde`}>{c.programa ? c.programa.clics : "—"}</td>
       <td className={td}>{dato(c, "pedidos")}</td>
       <td className={td}>{dato(c, "ventas")}</td>
@@ -48,7 +49,9 @@ function Tabla({ primera, filas, total }: { primera: string; filas: ({ clave: st
         <thead>
           <tr className="text-texto-suave">
             <th className={th} />
-            <th className={th}>Nuestra web</th>
+            <th className={th} colSpan={2}>
+              Nuestra web
+            </th>
             <th className="border-l border-borde px-2 py-1 text-center font-medium" colSpan={4}>
               Según la tienda
             </th>
@@ -56,6 +59,7 @@ function Tabla({ primera, filas, total }: { primera: string; filas: ({ clave: st
           <tr>
             <th className={th}>{primera}</th>
             <th className={th}>Clics</th>
+            <th className={th} title="De esos clics, los del botón «Añadir a la cesta de Amazon»">A la cesta</th>
             <th className={`${th} border-l border-borde`}>Clics</th>
             <th className={th}>Artículos pedidos</th>
             <th className={th}>Ventas</th>
@@ -176,7 +180,7 @@ export function PanelAfiliados() {
           </p>
         </div>
         <ul className="list-disc pl-5 text-sm text-texto-suave">
-          <li>«Nuestra web» cuenta los botones «Ir al chollo» de chollesla.es. Los clics desde Telegram, Facebook o Instagram van directos a la tienda y no salen ahí.</li>
+          <li>«Nuestra web» cuenta los botones «Ir al chollo» y «Añadir a la cesta de Amazon» de chollesla.es; «A la cesta» es la parte de esos clics que fue a la cesta. Los clics desde Telegram, Facebook o Instagram van directos a la tienda y no salen ahí.</li>
           <li>«Según la tienda» es lo que informa cada programa e incluye todos los canales. «—» significa que no hay dato cargado, no que sea cero. «≥» significa que la tienda ocultó parte: Amazon no enseña los pedidos ni la comisión de muchos días con poco tráfico (el total real está abajo, en «Totales de varios días»).</li>
           <li>
             Último día cargado por tienda:{" "}
@@ -210,7 +214,10 @@ export function PanelAfiliados() {
               <a href={`/chollo/${c.slug}`} className="hover:underline">
                 {c.titulo ?? c.slug} <span className="text-texto-suave">({c.tienda ?? "—"})</span>
               </a>
-              <b>{c.clics}</b>
+              <b>
+                {c.clics}
+                {c.cestas > 0 && <span className="font-normal text-texto-suave"> ({c.cestas} a la cesta)</span>}
+              </b>
             </li>
           ))}
         </ol>
