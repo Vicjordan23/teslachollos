@@ -18,5 +18,7 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 
 - Tanda 6 (08/12/2026): 90 fichas de Tesery (resto de interior, organización y primeros alerones de exterior).
 
+- Tanda 7 (08/12/2026): 90 fichas de Tesery (exterior: alerones, espejos, tapacubos, emblemas, kits de carrocería).
+
 ## Siguiente
 - Tesery (739), Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
