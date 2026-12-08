@@ -45,3 +45,5 @@ Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Mo
 - Tanda 14: Hansshow 90 (exterior, electrónica, soportes, iluminación). Total propios: 1289 (quedan 89 de Hansshow).
 
 - Tanda 15: Hansshow 89 (iluminación y otros). Hansshow terminado. Total propios: 1378.
+
+- Tanda 16: Yeslak 95 (carga, alfombrillas, asientos, volante). Total propios: 1473 (quedan 407 de Yeslak).
