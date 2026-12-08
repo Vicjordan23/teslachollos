@@ -59,3 +59,5 @@ Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Mo
 - Tanda 21: Jowua 80 (carga y adaptadores, alfombrillas, asientos, interior). Total propios: 1960 (quedan 72 de Jowua).
 
 - Tanda 22: Jowua 72 (organización, electrónica, soportes, iluminación). Jowua terminado. Total propios: 2032.
+
+- Tanda 23: Temu 35. Todas las fichas con texto propio (2064 de 2064).
