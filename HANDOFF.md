@@ -330,3 +330,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - Bajadas de precio: `datos/bajadas.json` desde historial_precios.json (importador + workflow), insignia en tarjetas y ficha, pagina `/bajadas-de-precio` (menu «Bajadas», sitemap).
 - Cesta de Amazon (`lib/amazon.ts`): boton en fichas de Amazon y «Anadir los N a la cesta» en comparativas.
 - Pendiente: el indice pesa ~210 KB comprimido (fotos de otras tiendas); medir clics de la cesta en GA4.
+- 08/12 (2): precios cada 3 h (tesla-telegram) e importacion cada 3 h (cron de GitHub ademas de cron-job.org); `datos/stock.json` con pocas unidades y ofertas flash de la API de Amazon (`AvisoUrgencia`); franja de Telegram fija arriba; /admin sin Redes ni Moderacion; 2 packs con cesta de Amazon. Arreglado el salto de linea roto del importador de bajadas.

@@ -6,7 +6,7 @@ import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { bajadaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
+import { bajadaDe, urgenciaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable, textoDe, textoPropio } from "@/datos/textos";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,6 +16,7 @@ import { Reportar } from "@/components/Reportar";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 import { urlCestaAmazon } from "@/lib/amazon";
 import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
+import { AvisoUrgencia } from "@/components/AvisoUrgencia";
 import { EtiquetasModelo } from "@/components/EtiquetasModelo";
 import { SITIO } from "@/lib/sitio";
 import { acortar, metaPagina } from "@/lib/seo";
@@ -89,6 +90,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
   const salida = enlaceSalida(c.slug, enlace, c.enlaceAfiliado);
   const ahorro = porcentajeAhorro(final, c.precioTienda);
   const bajada = bajadaDe(c);
+  const urgencia = urgenciaDe(c);
 
   const texto = textoDe(c);
   const propio = textoPropio(c.slug);
@@ -174,6 +176,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               ↓ Ha bajado {formatoEuros(bajada.antes - c.precioTienda)}: antes costaba {formatoEuros(bajada.antes)} (cambio del {formatoFecha(bajada.fecha)})
             </p>
           )}
+          {urgencia && <AvisoUrgencia u={urgencia} grande />}
           <MiTeslaCompatible modelos={c.modelos} grande />
           {t.codigo && (
             <div className="flex flex-col gap-1.5">

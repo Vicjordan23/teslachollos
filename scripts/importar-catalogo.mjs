@@ -89,11 +89,21 @@ try {
     const h = historial[c.id];
     if (h && h.ant > h.p && h.p === c.precioTienda && (h.fc ?? "") >= limite && h.ant - h.p >= 50) bajadas[c.id] = { antes: h.ant, fecha: h.fc };
   }
-  writeFileSync(join(dirname(destino), "bajadas.json"), JSON.stringify(bajadas, null, 1) + "
-");
+  writeFileSync(join(dirname(destino), "bajadas.json"), JSON.stringify(bajadas, null, 1) + "\n");
   console.log("Bajadas de precio:", Object.keys(bajadas).length);
 } catch (e) {
   console.warn("Sin historial de precios:", e.message);
+}
+
+// Disponibilidad y ofertas flash de Amazon (08/12/2026), tal como las da la API de Amazon. Solo los productos del catálogo.
+try {
+  const { f, items } = leer("stock_amazon.json");
+  const ids = new Set(chollos.filter((c) => c.tienda === "amazon").map((c) => c.id));
+  const stock = Object.fromEntries(Object.entries(items).filter(([id]) => ids.has(id)));
+  writeFileSync(join(dirname(destino), "stock.json"), JSON.stringify({ f, items: stock }, null, 1) + "\n");
+  console.log("Stock de Amazon:", Object.keys(stock).length);
+} catch (e) {
+  console.warn("Sin stock de Amazon:", e.message);
 }
 
 const porTienda = chollos.reduce((a, c) => ((a[c.tienda] = (a[c.tienda] ?? 0) + 1), a), {});

@@ -5,14 +5,12 @@ import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { CANALES_TIENDA } from "@/lib/telegram";
-import { SeccionAfiliados, SeccionModeracion, SeccionRedes } from "./Secciones";
+import { SeccionAfiliados } from "./Secciones";
 
 /** Secciones de la app (orden de la barra inferior y de la lateral). */
 const SECCIONES = [
   { id: "inicio", texto: "Inicio", icono: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /> },
   { id: "afiliados", texto: "Afiliados", icono: <><path d="M9 9l11 4-5 2-2 5z" /><path d="M4 4l2 2M9 2v3M2 9h3" /></> },
-  { id: "redes", texto: "Redes", icono: <><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8" /></> },
-  { id: "moderacion", texto: "Moderar", icono: <><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></> },
 ] as const;
 type Seccion = (typeof SECCIONES)[number]["id"];
 
@@ -302,12 +300,8 @@ function Panel({ sesion }: { sesion: Session }) {
               <div className="ctl-upd">{hoyWeb ? "Datos de hoy, en directo" : "Cargando…"}</div>
             </section>
           </div>
-        ) : seccion === "afiliados" ? (
-          <SeccionAfiliados token={sesion.access_token} primera={primera} />
-        ) : seccion === "redes" ? (
-          <SeccionRedes token={sesion.access_token} primera={primera} />
         ) : (
-          <SeccionModeracion token={sesion.access_token} usuario={sesion.user.id} primera={primera} />
+          <SeccionAfiliados token={sesion.access_token} primera={primera} />
         )}
       </main>
 

@@ -7,6 +7,7 @@ import { EtiquetasModelo } from "@/components/EtiquetasModelo";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
+import { AvisoUrgencia } from "@/components/AvisoUrgencia";
 
 export interface DatosChollo {
   slug: string;
@@ -32,6 +33,8 @@ export interface DatosChollo {
   ruta?: string;
   /** Bajada de precio reciente: precio de tienda anterior (céntimos) y fecha. */
   bajada?: { antes: number; fecha: string };
+  /** Aviso real de Amazon: pocas unidades u oferta flash. */
+  urgencia?: { pocas: boolean; mensaje?: string; flash: boolean; fin?: string };
 }
 
 const ICONO = "size-4 shrink-0";
@@ -110,6 +113,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
         </div>
 
         {chollo.modelos && <EtiquetasModelo modelos={chollo.modelos} />}
+        {chollo.urgencia && <AvisoUrgencia u={chollo.urgencia} />}
         {chollo.modelos && <MiTeslaCompatible modelos={chollo.modelos} />}
 
         {chollo.descripcion && (

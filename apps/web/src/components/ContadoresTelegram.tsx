@@ -30,8 +30,8 @@ const numero = (n: number) => n.toLocaleString("es-ES");
 export function ContadorPrincipal() {
   const n = useSuscriptores().principal;
   return (
-    <a href={TELEGRAM} target="_blank" rel="noopener" className="flex min-h-14 flex-wrap items-baseline justify-center gap-x-3 bg-[#0b1620] px-4 py-2 text-center text-white">
-      <span className="font-display text-2xl font-bold uppercase tracking-wide sm:text-4xl">
+    <a href={TELEGRAM} target="_blank" rel="noopener" className="sticky top-0 z-50 flex min-h-12 flex-wrap items-baseline justify-center gap-x-3 bg-[#0b1620] px-4 py-1.5 text-center text-white shadow-md sm:min-h-14 sm:py-2">
+      <span className="font-display text-xl font-bold uppercase tracking-wide sm:text-4xl">
         Ya somos <strong className="font-bold tabular-nums text-[#2aabee]">{typeof n === "number" ? numero(n) : "…"}</strong>
       </span>
       <span className="text-sm font-medium opacity-90 sm:text-lg">en el canal de Telegram de Chollesla</span>

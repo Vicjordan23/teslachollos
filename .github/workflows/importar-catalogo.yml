@@ -9,6 +9,10 @@ name: Importar catálogo oficial
 # Vicjordan23/tesla-telegram, que es privado. Sin él, esta acción avisa y no hace nada.
 on:
   workflow_dispatch:
+  # 08/12/2026: además, cada 3 horas (07:00 a 22:00 Madrid), 40 min después de cada actualización de precios.
+  # Si GitHub lo retrasa no pasa nada: cron-job.org sigue lanzándolo a las 9:50.
+  schedule:
+    - cron: "0 6-21/3 * * *"
 
 permissions:
   contents: write
@@ -63,10 +67,10 @@ jobs:
         id: subir
         if: steps.secreto.outputs.hay == 'si'
         run: |
-          if git diff --quiet -- apps/web/src/datos/oficiales.json apps/web/src/datos/bajadas.json; then echo "Sin cambios."; echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --quiet -- apps/web/src/datos/oficiales.json apps/web/src/datos/bajadas.json apps/web/src/datos/stock.json; then echo "Sin cambios."; echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/datos/oficiales.json apps/web/src/datos/bajadas.json apps/web/src/datos/registro.json scripts/traducciones.json
+          git add apps/web/src/datos/oficiales.json apps/web/src/datos/bajadas.json apps/web/src/datos/stock.json apps/web/src/datos/registro.json scripts/traducciones.json
           git commit -m "datos: catálogo oficial y precios actualizados"
           git push origin HEAD:main
           echo "hay=si" >> "$GITHUB_OUTPUT"

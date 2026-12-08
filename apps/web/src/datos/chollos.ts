@@ -1,6 +1,7 @@
 import { modelosDe, versionesDe, precioFinal, porcentajeAhorro, type IdCategoria, type IdModelo, type IdTienda, type IdVersion } from "@chollesla/core";
 import aliexpress from "./aliexpress.json";
 import bajadas from "./bajadas.json";
+import stockAmazon from "./stock.json";
 import datos from "./oficiales.json";
 
 /** Chollo oficial importado del catálogo de Vic (scripts/importar-catalogo.mjs). */
@@ -141,6 +142,32 @@ export function bajadaDe(c: CholloOficial): { antes: number; fecha: string } | u
 export const CHOLLOS_BAJADOS: CholloOficial[] = CHOLLOS.filter((c) => bajadaDe(c)).sort(
   (a, b) => Number(b.tienda === "amazon") - Number(a.tienda === "amazon") || (bajadaDe(b)!.antes - b.precioTienda) / bajadaDe(b)!.antes - (bajadaDe(a)!.antes - a.precioTienda) / bajadaDe(a)!.antes,
 );
+
+export interface Urgencia {
+  /** Amazon avisa de pocas unidades (con su propio mensaje, si lo da). */
+  pocas: boolean;
+  mensaje?: string;
+  /** Oferta flash de Amazon y, si la API la da, la hora en que termina (ISO). */
+  flash: boolean;
+  fin?: string;
+}
+
+const STOCK = stockAmazon as { f: string; items: Record<string, { t?: string; m?: string; deal?: Record<string, unknown> }> };
+
+/**
+ * Avisos de urgencia REALES (08/12/2026): solo lo que dice la API de Amazon en la última revisión de precios
+ * (pocas unidades u oferta flash). Si el dato es de otro día que el catálogo, no se enseña nada.
+ */
+export function urgenciaDe(c: CholloOficial): Urgencia | undefined {
+  if (c.tienda !== "amazon" || !STOCK.f || STOCK.f < c.fecha) return undefined;
+  const i = STOCK.items[c.id];
+  if (!i) return undefined;
+  const pocas = i.t === "IN_STOCK_SCARCE" || /quedan|left in stock|pocas unidades/i.test(i.m ?? "");
+  const fin = typeof i.deal?.endTime === "string" ? i.deal.endTime : undefined;
+  const flash = Boolean(i.deal) && (!fin || Date.parse(fin) > Date.parse(STOCK.f));
+  if (!pocas && !flash) return undefined;
+  return { pocas, mensaje: pocas && i.m ? i.m : undefined, flash, fin };
+}
 
 export const finalDe = (c: CholloOficial) => precioFinal(c.precioTienda, c.tienda);
 export const ahorroDe = (c: CholloOficial) => porcentajeAhorro(finalDe(c), c.precioTienda);
