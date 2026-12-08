@@ -98,7 +98,7 @@ export function Analitica() {
       // Pulsado de verdad (no por un programa) con el botón principal o, en auxclick, con el central.
       if (!enlace || !e.isTrusted || e.button !== (e.type === "auxclick" ? 1 : 0)) return;
       const cesta = enlace.dataset.irTipo === "cesta";
-      avisar(`/api/clic/${enlace.dataset.irSlug}${cesta ? "?tipo=cesta" : ""}`);
+      avisar(`/api/clic/${enlace.dataset.irSlug}?tipo=${cesta ? "cesta" : "ir"}${leer() === "si" ? "" : "&ga=servidor"}`);
       if (leer() !== "si" || localStorage.getItem(NO_MEDIR) === "1") return;
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer ?? [];

@@ -1,5 +1,7 @@
 import { cholloPorSlug } from "@/datos/chollos";
-import { desdeLaWeb, registrarClic } from "@/lib/clics";
+import { desdeLaWeb, esRobot, registrarClic } from "@/lib/clics";
+import { clicEnAnalytics } from "@/lib/ga-servidor";
+import { cookieNoMedir } from "@/lib/no-medir";
 import { leer } from "@/lib/supabase-servidor";
 
 /**
@@ -12,7 +14,15 @@ export async function POST(request: Request, { params }: RouteContext<"/api/clic
     const c =
       cholloPorSlug(slug) ??
       (await leer<{ tienda: string | null; titulo: string | null }>(`chollos_publicos?select=tienda,titulo&slug=eq.${slug}&limit=1`))[0];
-    if (c) await registrarClic({ slug, tienda: c.tienda, titulo: c.titulo, cesta: new URL(request.url).searchParams.get("tipo") === "cesta" }, request.headers);
+    if (c) {
+      const consulta = new URL(request.url).searchParams;
+      const cesta = consulta.get("tipo") === "cesta";
+      await registrarClic({ slug, tienda: c.tienda, titulo: c.titulo, cesta }, request.headers);
+      // Quien aceptó las cookies ya llega a Analytics desde su navegador: aquí solo los demás, para no contar doble.
+      if (consulta.get("ga") === "servidor" && !esRobot(request.headers.get("user-agent")) && !cookieNoMedir(request.headers.get("cookie"))) {
+        await clicEnAnalytics(cesta ? "cesta_amazon" : "ir_al_chollo", slug, c.tienda);
+      }
+    }
   }
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

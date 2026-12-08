@@ -8,8 +8,8 @@ export default function Cookies() {
   return (
     <Legal titulo="Política de cookies">
       <p>
-        Chollesla solo usa cookies de analítica si tú lo aceptas en el aviso que aparece al entrar. Sin tu permiso no se
-        carga nada de Google y puedes rechazarlas con el mismo botón.
+        Chollesla solo usa cookies de analítica si tú lo aceptas en el aviso que aparece al entrar. Sin tu permiso tu
+        navegador no carga nada de Google y puedes rechazarlas con el mismo botón.
       </p>
       <p>
         <strong>Analítica (opcional):</strong> si aceptas, cargamos Google Tag Manager y Google Analytics (Google Ireland
@@ -31,7 +31,9 @@ export default function Cookies() {
       </p>
       <p>
         Además, la web lleva un recuento propio de páginas vistas y de pulsaciones en «Ir al chollo». No usa cookies ni
-        identificadores y no guarda tu dirección IP: solo la página o el producto y la hora.
+        identificadores y no guarda tu dirección IP: solo la página o el producto y la hora. Si no aceptaste la analítica, de esas pulsaciones
+        enviamos además a Google Analytics, desde nuestro servidor, solo el tipo de botón, el producto y la tienda, con un
+        número al azar distinto cada vez: sin cookies, sin tu IP y sin nada que te identifique.
       </p>
       <p>
         Si algún día añadimos otras cookies que no sean técnicas, actualizaremos esta página y te pediremos permiso antes.
