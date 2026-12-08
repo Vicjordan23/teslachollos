@@ -22,3 +22,10 @@ Orden: Amazon (carga, alfombrillas, asientos, volante, pantalla, interior, organ
 
 ## Siguiente
 - Tesery (739), Hansshow (456), Yeslak (502), Jowua (154), Temu (35). Para sacar la lista pendiente: filtrar `oficiales.json` por tienda y quitar los slugs que ya están en `textos-propios.json`.
+
+## Cómo seguir
+1. `node scripts/textos-fichas-pendientes.cjs <tienda> 0 90` lista las fichas pendientes (slug|categoría|título|modelos|descripción si no es plantilla).
+2. Escribe un JSON `{ "slug": ["frase...", "consejo..."] }` fuera del repo.
+3. `node scripts/textos-fichas-juntar.cjs <ruta-del-json>` lo valida (slug existe, sin frases repetidas, sin «antiguo» ni comillas) y lo junta en `textos-propios.json`.
+4. `npm run typecheck`, `npm test -w packages/core`, commit y `git pull --rebase && git push`.
+Ojo: el campo `modelos` de Tesery viene casi siempre como «Model Y Juniper y Model 3 Highland»; fíate del título. Adaptadores NACS/CCS1/J1772 son de Norteamérica (en España, Tipo 2/CCS2).
