@@ -147,6 +147,8 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
         </Link>
       </nav>
 
+      <CuentaAtrasPrecios />
+
       <article className="grid gap-6 rounded-2xl border border-tarjeta-borde bg-tarjeta p-4 sm:p-6 md:grid-cols-2">
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white">
           <Image src={c.foto} alt={c.titulo} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-6" />
@@ -193,7 +195,6 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           )}
           <p className="text-sm text-texto-suave">Precio revisado el {formatoFecha(c.fecha)}; puede variar.</p>
           <AvisoPrecio fecha={c.fecha} className="w-fit" />
-          <CuentaAtrasPrecios compacta />
           {c.tienda === "temu" && (
             <p className="text-sm text-texto-suave">Ojo: en Temu elige la variante correcta para tu Tesla y revisa el envío en la ficha antes de pagar.</p>
           )}

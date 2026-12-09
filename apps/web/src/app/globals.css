@@ -261,6 +261,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
 }
 
 /* Botones de compra: latido suave, brillo que barre y pequeño meneo cada pocos segundos */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 .btn-reclamo {
   position: relative;
   overflow: hidden;
@@ -315,4 +320,71 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
   .cuenta-fomo, .cuenta-fomo-reloj, .cuenta-fomo-reloj-icono, .btn-reclamo, .btn-reclamo::after, .insignia-late, .entra-suave {
     animation: none !important;
   }
+}
+
+/* Borde que gira muy despacio alrededor de los botones de compra */
+.btn-reclamo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--ang), rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.35) 55%, #fff 80%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: borde-gira 12s linear infinite;
+  pointer-events: none;
+}
+@keyframes borde-gira {
+  to { --ang: 360deg; }
+}
+
+/* Banda de ancho completo con el contador, desplazándose de derecha a izquierda */
+.cuenta-banda {
+  width: 100%;
+  overflow: hidden;
+  background: #ffe500;
+  color: #111;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #000;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.cuenta-banda-pista {
+  display: flex;
+  width: max-content;
+  animation: banda-pasa 40s linear infinite;
+}
+.cuenta-banda:hover .cuenta-banda-pista {
+  animation-play-state: paused;
+}
+.cuenta-banda-tira {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+.cuenta-banda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.4rem;
+  white-space: nowrap;
+}
+.cuenta-banda-sep {
+  margin-left: 1.2rem;
+  font-size: 0.7rem;
+}
+@keyframes banda-pasa {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-reclamo::before { animation: none; }
+  .cuenta-banda { overflow-x: auto; }
+  .cuenta-banda-pista { animation: none; }
+  .cuenta-banda-tira[aria-hidden] { display: none; }
 }
