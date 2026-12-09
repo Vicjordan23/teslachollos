@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
@@ -208,11 +209,11 @@ function Panel({ sesion }: { sesion: Session }) {
   const altasHoy = delPrincipal.filter((e) => e.tipo === "alta" && diaMadrid(e.creado) === hoy).length;
   const bajasHoy = delPrincipal.filter((e) => e.tipo === "baja" && diaMadrid(e.creado) === hoy).length;
   const marca = (
-    <a className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
+    <Link className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" alt="" />
       <div><b>Chollesla</b><small>Admin</small></div>
-    </a>
+    </Link>
   );
 
   return (

@@ -38,7 +38,6 @@ export interface DatosChollo {
   urgencia?: { pocas: boolean; mensaje?: string; flash: boolean; fin?: string };
 }
 
-const ICONO = "size-4 shrink-0";
 
 /** Descripciones de plantilla del catálogo («Accesorio de Tesery para tu Tesla.»): no aportan nada y se repiten cientos de veces. */
 const GENERICA = /^.{0,90}para tu Tesla\.?$|^Accesorio para tu Tesla, bien valorado/;

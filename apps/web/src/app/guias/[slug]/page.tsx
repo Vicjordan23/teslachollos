@@ -8,7 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { TiraChollos } from "@/components/TiraChollos";
-import { CHOLLOS, chollosDeVersion, chollosDeVersionCategoria, finalDe, formatoFecha, ordenar, primeros, resumen, ULTIMA_REVISION, type CholloOficial } from "@/datos/chollos";
+import { CHOLLOS, chollosDeVersion, finalDe, formatoFecha, ordenar, primeros, resumen, ULTIMA_REVISION, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable } from "@/datos/textos";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
 import { GUIA_POR_SLUG, GUIAS, guiasRelacionadas, type BloqueGuia, type Guia } from "@/lib/guias";
