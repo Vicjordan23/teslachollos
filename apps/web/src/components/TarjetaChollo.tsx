@@ -10,6 +10,12 @@ import { MiTeslaCompatible } from "@/components/MiTeslaCompatible";
 import { AvisoUrgencia } from "@/components/AvisoUrgencia";
 import { urlCestaAmazon } from "@/lib/amazon";
 
+/** «2026-12-09» → «9 dic» (sin importar el catálogo entero en componentes de cliente). */
+const fechaRevision = (iso: string) => {
+  const [a, m, d] = iso.split("-").map(Number);
+  return a && m && d ? new Date(Date.UTC(a, m - 1, d, 12)).toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" }) : iso;
+};
+
 export interface DatosChollo {
   slug: string;
   titulo: string;
@@ -139,7 +145,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
             <Compartir ruta={ficha} titulo={chollo.titulo} />
 <Guardar slug={chollo.slug} />
           </div>
-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          <div className="flex w-full min-w-0 max-w-full flex-wrap items-center gap-2 sm:w-auto">
             {tienda?.codigo && <CopiarCodigo codigo={tienda.codigo} />}
             {asin && (
               <a
@@ -148,12 +154,13 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
                 target="_blank"
                 {...atributosSalida(chollo.slug, chollo.titulo, "amazon", true)}
                 title="Lo añade a tu cesta de Amazon y decides después"
-                className="btn-reclamo flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-3 py-2.5 text-sm font-extrabold text-black hover:bg-[#FA8900] sm:py-3 sm:text-base"
+                className="btn-reclamo order-first flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-4 py-3.5 text-base font-extrabold text-black hover:bg-[#FA8900] sm:order-none sm:w-auto sm:py-3"
               >
                 <IconoCesta />
                 A la cesta
               </a>
             )}
+            {asin && <span className="order-first w-full text-center text-xs text-ficha-suave sm:order-none sm:w-auto sm:text-left">Precio de Amazon revisado el {fechaRevision(chollo.fecha)}</span>}
             {salida && (
               <a
                 href={salida}

@@ -66,6 +66,8 @@ interface DatosAfiliados {
 }
 
 const cuenta = (n: number | null | undefined) => (n == null ? "—" : num(n));
+/** a de b en %: «—» si falta un dato o b es 0. */
+const porcentaje = (a: number | null | undefined, b: number | null | undefined) => (a == null || !b ? "—" : `${((a / b) * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 })} %`);
 
 /** Cifra de la tienda: «—» si no hay dato; «≥» si la tienda ocultó parte del periodo. */
 function dato(c: Fila, campo: "pedidos" | "ventas" | "comision"): string {
@@ -101,10 +103,13 @@ function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila 
 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"], ["365", "1 año"]];
 
-export function SeccionAfiliados({ token, primera }: { token: string; primera: boolean }) {
+export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { token: string; primera: boolean; extra?: React.ReactNode; refresco?: number }) {
   const [periodo, setPeriodo] = useState("hoy");
   const { datos, error, cuando, cargar } = useDatos<DatosAfiliados>(`/api/admin/afiliados?periodo=${periodo}`, token);
   const [aviso, setAviso] = useState("");
+  useEffect(() => {
+    if (refresco > 0) queueMicrotask(() => void cargar());
+  }, [refresco, cargar]);
   const listos = datos && datos.periodo === periodo ? datos : null;
   const dias = [...(listos?.dias ?? [])].sort((a, b) => a.dia.localeCompare(b.dia));
   const maxDia = Math.max(1, ...dias.map((d) => d.clics));
@@ -146,6 +151,12 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
           <div><div className="ctl-big">{listos ? num(listos.total.cestas) : "…"}</div><small>de ellos, a la cesta</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "pedidos") : "…"}</div><small>pedidos</small></div>
           <div><div className="ctl-big">{listos ? dato(listos.total, "comision") : "…"}</div><small>comisión</small></div>
+          <div><div className="ctl-big">{listos ? (listos.total.programa ? num(listos.total.programa.clics) : "—") : "…"}</div><small>clics en las tiendas</small></div>
+          <div><div className="ctl-big">{listos ? dato(listos.total, "ventas") : "…"}</div><small>ventas</small></div>
+          <div><div className="ctl-big">{listos ? porcentaje(listos.total.clics, listos.visitas?.entradas) : "…"}</div><small>clics por visita</small></div>
+          <div><div className="ctl-big">{listos ? porcentaje(listos.total.cestas, listos.total.clics) : "…"}</div><small>clics que van a cesta</small></div>
+          <div><div className="ctl-big">{listos ? porcentaje(listos.total.programa?.pedidos, listos.total.programa?.clics) : "…"}</div><small>pedidos por clic en tienda</small></div>
+          <div><div className="ctl-big">{listos ? (listos.visitas?.paginas && listos.visitas.entradas ? (listos.visitas.paginas / listos.visitas.entradas).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—") : "…"}</div><small>páginas por visita</small></div>
         </div>
         {!unDia && dias.length > 0 && (
           <>
@@ -163,6 +174,8 @@ export function SeccionAfiliados({ token, primera }: { token: string; primera: b
           {listos && Object.keys(listos.ultimos).length > 0 && ` Último día anotado: ${Object.entries(listos.ultimos).map(([t, d]) => `${t} ${diaCorto(d)}`).join(" · ")}.`}
         </div>
       </section>
+
+      {extra}
 
       <section className="ctl-card ctl-ancha" style={n(1)}>
         <h2>Por tienda</h2>

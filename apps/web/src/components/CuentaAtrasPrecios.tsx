@@ -36,29 +36,16 @@ export function CuentaAtrasPrecios() {
   const reciente = resta === null || resta <= 3 * 3600 * 1000;
   const urgente = resta !== null && resta <= 3600 * 1000;
 
-  // Una "tira" se repite varias veces para cubrir el ancho; la segunda copia (aria-hidden) hace el bucle sin saltos.
-  const tira = (oculta: boolean) => (
-    <div className="cuenta-banda-tira" aria-hidden={oculta || undefined}>
-      {[0, 1, 2, 3].map((k) => (
-        <span key={k} className="cuenta-banda-item">
-          <span className="cuenta-fomo-reloj-icono">⏱</span>
-          <span>{reciente ? "¡Los precios pueden cambiar en!" : "¡Buscamos bajadas de precio!"}</span>
-          <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
-            {reciente ? reloj : "6 veces al día"}
-          </span>
-          <span className="cuenta-banda-sep" aria-hidden>
-            ◆
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-
   return (
     <div className={`cuenta-banda ${urgente ? "cuenta-fomo-urgente" : ""}`} role="timer" aria-label={reciente ? `Próxima revisión de precios en ${reloj}` : "Revisamos los precios 6 veces al día"}>
-      <div className="cuenta-banda-pista">
-        {tira(false)}
-        {tira(true)}
+      <div className="cuenta-banda-fila">
+        <span className="cuenta-banda-texto">
+          <span className="cuenta-fomo-reloj-icono">⏱</span>
+          {reciente ? "¡Los precios pueden cambiar en!" : "¡Buscamos bajadas de precio!"}
+        </span>
+        <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
+          {reciente ? reloj : "6 veces al día"}
+        </span>
       </div>
     </div>
   );

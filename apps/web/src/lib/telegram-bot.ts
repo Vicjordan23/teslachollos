@@ -48,6 +48,8 @@ export async function chatDeVic(): Promise<number | null> {
 export const CANALES_CON_AVISO: Record<string, { propios: number; sinContar: string }> = {
   [CANAL_PRINCIPAL]: { propios: 2, sinContar: "sin contarte a ti ni al bot" },
   recetasdeairfryer_es: { propios: 3, sinContar: "sin contarte a ti ni a los bots" },
+  // Canales por tienda (nombres en minúsculas, como los de CANALES_TIENDA): tú, el bot publicador y este bot.
+  ...Object.fromEntries(["cholleslaamzn", "cholleslaaliexpress", "cholleslahansshow", "cholleslajowua", "cholleslatesery", "cholleslatemu", "cholleslayeslak"].map((c) => [c, { propios: 3, sinContar: "sin contarte a ti ni a los bots" }])),
 };
 
 /** Suscriptores de un canal sin contar los miembros propios. */

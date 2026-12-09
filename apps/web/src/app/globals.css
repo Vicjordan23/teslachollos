@@ -340,7 +340,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
   to { --ang: 360deg; }
 }
 
-/* Banda de ancho completo con el contador, desplazándose de derecha a izquierda */
+/* Banda de ancho completo con el contador (fija, sin movimiento lateral) */
 .cuenta-banda {
   width: 100%;
   overflow: hidden;
@@ -354,38 +354,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
   font-size: 1rem;
   letter-spacing: 0.02em;
 }
-.cuenta-banda-pista {
+.cuenta-banda-fila {
   display: flex;
-  width: max-content;
-  animation: banda-pasa 40s linear infinite;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.6rem 1rem;
 }
-.cuenta-banda:hover .cuenta-banda-pista {
-  animation-play-state: paused;
-}
-.cuenta-banda-tira {
-  display: flex;
-  flex-shrink: 0;
-  min-width: 100vw;
-  justify-content: space-around;
-}
-.cuenta-banda-item {
+.cuenta-banda-texto {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 1.4rem;
-  white-space: nowrap;
-}
-.cuenta-banda-sep {
-  margin-left: 1.2rem;
-  font-size: 0.7rem;
-}
-@keyframes banda-pasa {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  gap: 0.5rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-reclamo::before { animation: none; }
-  .cuenta-banda { overflow-x: auto; }
-  .cuenta-banda-pista { animation: none; }
-  .cuenta-banda-tira[aria-hidden] { display: none; }
 }

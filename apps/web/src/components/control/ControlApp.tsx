@@ -8,13 +8,6 @@ import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { CANALES_TIENDA } from "@/lib/telegram";
 import { SeccionAfiliados } from "./Secciones";
 
-/** Secciones de la app (orden de la barra inferior y de la lateral). */
-const SECCIONES = [
-  { id: "inicio", texto: "Inicio", icono: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /> },
-  { id: "afiliados", texto: "Afiliados", icono: <><path d="M9 9l11 4-5 2-2 5z" /><path d="M4 4l2 2M9 2v3M2 9h3" /></> },
-] as const;
-type Seccion = (typeof SECCIONES)[number]["id"];
-
 const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
 
 interface Canal { id: string; suscriptores: number | null }
@@ -27,6 +20,7 @@ interface Avisos {
 }
 
 const META = 200;
+const DIA = 864e5;
 const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
 const Icono = ({ children }: { children: React.ReactNode }) => (
@@ -127,18 +121,13 @@ function Entrar() {
 }
 
 function Panel({ sesion }: { sesion: Session }) {
-  const [seccion, setSeccion] = useState<Seccion>("inicio");
-  useEffect(() => {
-    // /admin/afiliados y /admin/redes redirigen aquí con #seccion.
-    const h = location.hash.slice(1);
-    if (SECCIONES.some((s) => s.id === h)) queueMicrotask(() => setSeccion(h as Seccion));
-  }, []);
-  const [primera, setPrimera] = useState(true);
   const [estado, setEstado] = useState<"cargando" | "ok" | "no-admin" | "error">("cargando");
   const [canales, setCanales] = useState<Canal[]>([]);
   const [cuando, setCuando] = useState<Date | null>(null);
   const [avisos, setAvisos] = useState<Avisos | null>(null);
   const [accion, setAccion] = useState<{ ocupado: boolean; texto: string }>({ ocupado: false, texto: "" });
+  const [version, setVersion] = useState(0);
+  const [ahora] = useState(() => Date.now());
   const auth = { Authorization: `Bearer ${sesion.access_token}` };
 
   const cargarAvisos = useCallback(async () => {
@@ -146,23 +135,18 @@ function Panel({ sesion }: { sesion: Session }) {
     if (r?.ok) setAvisos((await r.json()) as Avisos);
   }, [sesion.access_token]);
 
-  const pedirAvisos = async (tipo: "activar") => {
+  /** Solo si los avisos de altas están caídos aparece el botón para reactivarlos. */
+  const activarAvisos = async () => {
     setAccion({ ocupado: true, texto: "" });
-    const r = await fetch("/api/control/telegram", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ accion: tipo }) }).catch(() => null);
+    const r = await fetch("/api/control/telegram", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ accion: "activar" }) }).catch(() => null);
     const j = (await r?.json().catch(() => ({}))) as { error?: string };
     setAccion({ ocupado: false, texto: r?.ok ? "Hecho: mira el chat de @teslaaccesorios_bot." : (j.error ?? "No se pudo.") });
     void cargarAvisos();
   };
 
-  const [hoyWeb, setHoyWeb] = useState<{ entradas: number | null; paginas: number | null; clics: number; cestas: number } | null>(null);
   const cargar = useCallback(async () => {
     void cargarAvisos();
-    void fetch("/api/admin/afiliados?periodo=hoy", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" })
-      .then((x) => (x.ok ? x.json() : null))
-      .then((j: { visitas?: { entradas: number | null; paginas: number | null }; total?: { clics: number; cestas: number } } | null) => {
-        if (j) setHoyWeb({ entradas: j.visitas?.entradas ?? null, paginas: j.visitas?.paginas ?? null, clics: j.total?.clics ?? 0, cestas: j.total?.cestas ?? 0 });
-      })
-      .catch(() => {});
+    setVersion((x) => x + 1);
     try {
       const r = await fetch("/api/admin/redes", { headers: { Authorization: `Bearer ${sesion.access_token}` }, cache: "no-store" });
       if (r.status === 403) return setEstado("no-admin");
@@ -182,10 +166,6 @@ function Panel({ sesion }: { sesion: Session }) {
     queueMicrotask(() => void cargar());
   }, [cargar]);
 
-  const ir = (s: Seccion) => {
-    setPrimera(false);
-    setSeccion(s);
-  };
   const salir = () => void supabase()?.auth.signOut();
 
   if (estado === "no-admin") {
@@ -200,14 +180,23 @@ function Panel({ sesion }: { sesion: Session }) {
     );
   }
 
-  const indice = SECCIONES.findIndex((s) => s.id === seccion);
   const principal = canales.find((c) => c.id === "principal")?.suscriptores ?? null;
   const tiendas = canales.filter((c) => c.id !== "principal");
   const maxTienda = Math.max(1, ...tiendas.map((c) => c.suscriptores ?? 0));
+  const totalTiendas = tiendas.reduce((t, c) => t + (c.suscriptores ?? 0), 0);
   const hoy = diaMadrid(new Date());
-  const delPrincipal = (avisos?.eventos ?? []).filter((e) => e.canal.toLowerCase() === "teslaaccesorios");
-  const altasHoy = delPrincipal.filter((e) => e.tipo === "alta" && diaMadrid(e.creado) === hoy).length;
-  const bajasHoy = delPrincipal.filter((e) => e.tipo === "baja" && diaMadrid(e.creado) === hoy).length;
+  const eventos = avisos?.eventos ?? [];
+  /** Altas y bajas de un canal (hoy, últimos 7 días y 30 días). */
+  const movimientos = (canal: string) => {
+    const mios = eventos.filter((e) => e.canal.toLowerCase() === canal.toLowerCase());
+    const cuenta = (tipo: "alta" | "baja", f: (t: number, d: string) => boolean) => mios.filter((e) => e.tipo === tipo && f(new Date(e.creado).getTime(), diaMadrid(e.creado))).length;
+    return {
+      altasHoy: cuenta("alta", (_t, d) => d === hoy), bajasHoy: cuenta("baja", (_t, d) => d === hoy),
+      altas7: cuenta("alta", (t) => ahora - t < 7 * DIA), bajas7: cuenta("baja", (t) => ahora - t < 7 * DIA),
+      altas30: cuenta("alta", () => true), bajas30: cuenta("baja", () => true),
+    };
+  };
+  const mp = movimientos("teslaaccesorios");
   const marca = (
     <Link className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,16 +205,66 @@ function Panel({ sesion }: { sesion: Session }) {
     </Link>
   );
 
+  const telegram = (
+    <>
+      <section className="ctl-card" style={{ "--n": 1 } as React.CSSProperties}>
+        <h2>Suscriptores · t.me/teslaaccesorios</h2>
+        <div className="ctl-big">{estado === "cargando" ? "…" : principal ?? "—"}</div>
+        <p className="ctl-nota" style={{ marginTop: 6 }}>
+          {avisos?.eventos ? (
+            <>
+              <span style={{ color: "var(--c-ok)" }}>▲ {mp.altasHoy} hoy</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajasHoy}</span>
+              {" · "}7 días: <span style={{ color: "var(--c-ok)" }}>▲ {mp.altas7}</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajas7}</span>
+              {" · "}30 días: <span style={{ color: "var(--c-ok)" }}>▲ {mp.altas30}</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajas30}</span>
+              {" · "}sin contarte a ti ni al bot
+            </>
+          ) : (
+            "Sin contarte a ti ni al bot."
+          )}
+        </p>
+        {principal !== null && (
+          <>
+            <div className="ctl-fila" style={{ marginTop: 12 }}><span>Meta: {META} suscriptores</span><span>{Math.min(100, Math.round((principal / META) * 100))} % · faltan {Math.max(0, META - principal)}</span></div>
+            <div className="ctl-bar rojo"><span style={{ "--v": Math.min(1, principal / META) } as React.CSSProperties} /></div>
+          </>
+        )}
+        {avisos && !avisos.activo && (
+          <p className="ctl-error" style={{ marginTop: 10 }}>
+            Los avisos de altas por Telegram están caídos.{" "}
+            <button className="ctl-enlace" style={{ margin: 0 }} disabled={accion.ocupado || !avisos.bot} onClick={() => void activarAvisos()}>Reactivar</button>
+          </p>
+        )}
+        {avisos?.ultimoError && <p className="ctl-error">Último error de Telegram: {avisos.ultimoError.mensaje}</p>}
+        {accion.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{accion.texto}</p>}
+        <div className="ctl-upd">{estado === "error" ? "No se pudo leer Telegram. Pulsa actualizar." : cuando ? `Actualizado a las ${hora(cuando)} · t.me (público)` : "Cargando…"}</div>
+      </section>
+      <section className="ctl-card" style={{ "--n": 2 } as React.CSSProperties}>
+        <h2>Canales por tienda <span className="ctl-fase">{totalTiendas} en total</span></h2>
+        <div className="ctl-lista">
+          {tiendas.map((c) => {
+            const m = movimientos(NOMBRE_CANAL[c.id] ?? c.id);
+            return (
+              <div className="ctl-li" key={c.id}>
+                <span>
+                  {NOMBRE_CANAL[c.id] ?? c.id}
+                  {avisos?.eventos && <small className="ctl-sub"> · hoy ▲{m.altasHoy} ▼{m.bajasHoy} · 7 d ▲{m.altas7} ▼{m.bajas7}</small>}
+                </span>
+                <b>{c.suscriptores ?? "—"}</b>
+                <div className="ctl-bar"><span style={{ "--v": (c.suscriptores ?? 0) / maxTienda } as React.CSSProperties} /></div>
+              </div>
+            );
+          })}
+          {!tiendas.length && <div className="ctl-vacio">{estado === "cargando" ? "Cargando…" : "Sin datos de Telegram."}</div>}
+        </div>
+        <div className="ctl-upd">Te aviso por el bot con cada alta en cualquiera de estos canales (el bot debe ser administrador del canal).</div>
+      </section>
+    </>
+  );
+
   return (
     <div className="ctl-app">
-      <nav className="ctl-side" aria-label="Secciones">
+      <nav className="ctl-side" aria-label="Cuenta">
         {marca}
-        {SECCIONES.map((s) => (
-          <button key={s.id} aria-current={s.id === seccion ? "page" : undefined} onClick={() => ir(s.id)}>
-            <Icono>{s.icono}</Icono>
-            {s.texto}
-          </button>
-        ))}
         <div className="ctl-pie">
           {sesion.user.email}
           <br />
@@ -240,82 +279,8 @@ function Panel({ sesion }: { sesion: Session }) {
             <Icono><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></Icono>
           </button>
         </header>
-
-        {seccion === "inicio" ? (
-          <div className={`ctl-grid dos${primera ? " ctl-entra" : ""}`}>
-            <section className="ctl-card ctl-ancha" style={{ "--n": 0 } as React.CSSProperties}>
-              <h2>Suscriptores · t.me/teslaaccesorios</h2>
-              <div className="ctl-big">{estado === "cargando" ? "…" : principal ?? "—"}</div>
-              <p className="ctl-nota" style={{ marginTop: 6 }}>
-                {avisos?.eventos ? (
-                  <>
-                    <span style={{ color: "var(--c-ok)" }}>▲ {altasHoy} {altasHoy === 1 ? "alta" : "altas"} hoy</span>{" "}
-                    <span style={{ color: "var(--c-bad)" }}>▼ {bajasHoy} {bajasHoy === 1 ? "baja" : "bajas"}</span> · sin contarte a ti ni al bot
-                  </>
-                ) : (
-                  "Sin contarte a ti ni al bot. Las altas y bajas se cuentan desde que se activan los avisos."
-                )}
-              </p>
-              {principal !== null && (
-                <>
-                  <div className="ctl-fila" style={{ marginTop: 12 }}><span>Meta: {META} suscriptores</span><span>{Math.min(100, Math.round((principal / META) * 100))} %</span></div>
-                  <div className="ctl-bar rojo"><span style={{ "--v": Math.min(1, principal / META) } as React.CSSProperties} /></div>
-                </>
-              )}
-              <div className="ctl-upd">{estado === "error" ? "No se pudo leer Telegram. Pulsa actualizar." : cuando ? `Actualizado a las ${hora(cuando)} · t.me (público)` : "Cargando…"}</div>
-            </section>
-            <section className="ctl-card" style={{ "--n": 1 } as React.CSSProperties}>
-              <h2>Canales por tienda</h2>
-              <div className="ctl-lista">
-                {tiendas.map((c) => (
-                  <div className="ctl-li" key={c.id}>
-                    <span>{NOMBRE_CANAL[c.id] ?? c.id}</span>
-                    <b>{c.suscriptores ?? "—"}</b>
-                    <div className="ctl-bar"><span style={{ "--v": (c.suscriptores ?? 0) / maxTienda } as React.CSSProperties} /></div>
-                  </div>
-                ))}
-                {!tiendas.length && <div className="ctl-vacio">{estado === "cargando" ? "Cargando…" : "Sin datos de Telegram."}</div>}
-              </div>
-              <div className="ctl-upd">{cuando ? `Actualizado a las ${hora(cuando)}` : ""}</div>
-            </section>
-            <section className="ctl-card" style={{ "--n": 2 } as React.CSSProperties}>
-              <h2>
-                Avisos de Telegram
-                <span className="ctl-fase" style={{ color: avisos?.activo ? "var(--c-ok)" : "var(--c-warn)" }}>{avisos?.activo ? "✓ Activos" : "◷ Sin activar"}</span>
-              </h2>
-              <p className="ctl-nota">Mensaje privado de @teslaaccesorios_bot con cada alta en el canal principal. Se guardan altas y bajas de los 8 canales, sin datos de la persona.</p>
-              {avisos?.aviso && <p className="ctl-error">{avisos.aviso}</p>}
-              {avisos?.ultimoError && <p className="ctl-error">Último error de Telegram: {avisos.ultimoError.mensaje}</p>}
-              <div style={{ display: "flex", gap: 8 }}>
-                {!avisos?.activo && <button className="ctl-btn" disabled={accion.ocupado || !avisos?.bot} onClick={() => void pedirAvisos("activar")}>Activar avisos</button>}
-              </div>
-              {accion.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{accion.texto}</p>}
-            </section>
-            <section className="ctl-card" style={{ "--n": 3 } as React.CSSProperties}>
-              <h2>Hoy en la web</h2>
-              <div className="ctl-lista">
-                <div className="ctl-li"><span>Visitas (entradas)</span><b>{hoyWeb?.entradas ?? "—"}</b></div>
-                <div className="ctl-li"><span>Páginas vistas</span><b>{hoyWeb?.paginas ?? "—"}</b></div>
-                <div className="ctl-li"><span>Clics en «Ir al chollo»</span><b>{hoyWeb ? hoyWeb.clics - hoyWeb.cestas : "—"}</b></div>
-                <div className="ctl-li"><span>Añadidos a la cesta de Amazon</span><b>{hoyWeb ? hoyWeb.cestas : "—"}</b></div>
-              </div>
-              <div className="ctl-upd">{hoyWeb ? "Datos de hoy, en directo" : "Cargando…"}</div>
-            </section>
-          </div>
-        ) : (
-          <SeccionAfiliados token={sesion.access_token} primera={primera} />
-        )}
+        <SeccionAfiliados token={sesion.access_token} primera={false} refresco={version} extra={telegram} />
       </main>
-
-      <nav className="ctl-tabbar" aria-label="Secciones">
-        <span className="ctl-pill" style={{ "--i": indice } as React.CSSProperties} aria-hidden />
-        {SECCIONES.map((s) => (
-          <button key={s.id} aria-current={s.id === seccion ? "page" : undefined} onClick={() => ir(s.id)}>
-            <Icono>{s.icono}</Icono>
-            {s.texto}
-          </button>
-        ))}
-      </nav>
     </div>
   );
 }
