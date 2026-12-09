@@ -51,10 +51,6 @@
   "antes": 3651,
   "fecha": "2026-12-09"
  },
- "B0F8QNXLM7": {
-  "antes": 9979,
-  "fecha": "2026-12-04"
- },
  "B0CMTWNFD7": {
   "antes": 11699,
   "fecha": "2026-12-09"
@@ -139,8 +135,44 @@
   "antes": 8999,
   "fecha": "2026-12-07"
  },
+ "JOWUA-PARASOLES-PACK-JUNIPER": {
+  "antes": 27395,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-INTERIOR-TODO-EN-UNO-JUNIPER": {
+  "antes": 84095,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-ALL-IN-ONE-INTERIOR-UPGRADE-SET-MODEL-Y-L-2026": {
+  "antes": 84095,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-PREMIUM-INTERIOR-ESSENTIALS-SET-MODEL-Y-STANDARD": {
+  "antes": 73595,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-ALL-IN-ONE-INTERIOR-UPGRADE-SET-MODEL-3-STANDARD": {
+  "antes": 84095,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-ALL-IN-ONE-INTERIOR-UPGRADE-SET-MODEL-3-HIGHLAND": {
+  "antes": 84095,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-PREMIUM-INTERIOR-ESSENTIALS-SET-MODEL-Y-JUNIPER": {
+  "antes": 48395,
+  "fecha": "2026-12-09"
+ },
  "JOWUA-SIDE-REAR-LIFTGATE-WINDOW-SUNSHADE-FOR-MODEL-Y-L": {
   "antes": 11195,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-ULTIMATE-SUNSHADE-BUNDLE-MODEL-Y-L-2026": {
+  "antes": 27395,
+  "fecha": "2026-12-09"
+ },
+ "JOWUA-TYPE-C-TRUNK-LIGHTING-3-IN-1-CAR-CHARGER-MODEL-Y": {
+  "antes": 8495,
   "fecha": "2026-12-09"
  },
  "JOWUA-PORTABLE-LED-LIGHT-COMPATIBLE-WITH-MAGSAFE-WIREL": {
@@ -163,6 +195,10 @@
   "antes": 4695,
   "fecha": "2026-12-04"
  },
+ "HANSSHOW-model-3-y-yoke-style-carbon-fiber-steering-wheel": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-tesla-model-3-y-led-illuminated-welcome-pedal-door-sill-protector": {
   "antes": 13195,
   "fecha": "2026-12-07"
@@ -171,6 +207,10 @@
   "antes": 12195,
   "fecha": "2026-12-04"
  },
+ "HANSSHOW-model-3-y-rear-bumper-tail-light": {
+  "antes": 11295,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-hansshow-model-3-y-led-illuminated-door-sill": {
   "antes": 13195,
   "fecha": "2026-12-07"
@@ -178,6 +218,14 @@
  "HANSSHOW-hansshow-model-3-y-dashboard-touch-screen-swiveling-mount-kit": {
   "antes": 11695,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-3-y-center-console-dashboard-touch-screen-9-0-inch": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-rear-climate-music-control-screen": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-hansshow-model-3-y-yoke-steering-wheel-nappa-black-leather-ellipse-style-with-heated-feature": {
   "antes": 37495,
@@ -197,6 +245,14 @@
  },
  "HANSSHOW-model-3-y-real-carbon-fiber-dashboard-front-door-trim-panel-replacement-kit": {
   "antes": 32695,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-full-carbon-fiber-steering-wheel": {
+  "antes": 55995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-full-carbon-fiber-yoke-steering-wheel": {
+  "antes": 44795,
   "fecha": "2026-12-09"
  },
  "HANSSHOW-model-3-sr-rear-seat-heater": {
@@ -229,6 +285,14 @@
  },
  "HANSSHOW-hansshow-model-3-y-yoke-steering-wheel-inspired-by-model-x-s-yoke-style": {
   "antes": 29895,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-7-5-inch-rear-intelligent-entertainment-system-screen-v3": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-knight-rider-full-width-strip-tail-light-hansshow": {
+  "antes": 19695,
   "fecha": "2026-12-09"
  },
  "HANSSHOW-hansshow-cyber-steering-wheel-for-model-y-3": {
@@ -267,6 +331,14 @@
   "antes": 21495,
   "fecha": "2026-12-09"
  },
+ "HANSSHOW-model-3-y-center-console-dashboard-touch-screen": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-hansshow-model-3-highland-one-touch-control-silent-anti-pinch-electric-front-hood": {
+  "antes": 44795,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-hansshow-tesla-model-3-modeltrunk-ambient-lighting": {
   "antes": 4695,
   "fecha": "2026-12-04"
@@ -275,13 +347,41 @@
   "antes": 14995,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-hansshow-model-3-y-f9-8-9-inches-carplay-android-auto": {
+  "antes": 30895,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-tesla-model-3-y-yoke-steering-wheel-upgrade-nappa-black-leather": {
   "antes": 40295,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-ultra-mini-screen-display-for-model-3-y": {
+  "antes": 30895,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-3-knight-rider-full-width-strip-tail-light-hansshow": {
+  "antes": 19695,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-3-rear-bumper-tail-light": {
+  "antes": 11295,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-hansshow-cyberpack-style-steering-wheel-for-tesla-model-3-y": {
   "antes": 31795,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-tesla-model-3-highland-yoke-steering-wheel": {
+  "antes": 34995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-new-tesla-model-3-y-rear-screen-8-86-inch-android-entertainment-backseat-screen-display": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-hansshow-h86-android-rear-entertainment-screen-advanced-upgrade-for-tesla-model-3-y": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-tesla-model-3-highland-yoke-steering-wheel-with-full-real-carbon-fiber-hansshow": {
   "antes": 40295,
@@ -310,6 +410,10 @@
  "HANSSHOW-hansshow-yoke-steering-wheel-nappa-leather-white-for-tesla-model-3-highland": {
   "antes": 34595,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-tesla-model-y-3-real-carbon-fiber-wrap-steering-wheel-yoke-f1-style-default-heating-hansshow": {
+  "antes": 55995,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-hansshow-tesla-model-y-2019-20-inch-wheel-hub-protector-covers-set-of-40": {
   "antes": 13095,
@@ -375,6 +479,10 @@
   "antes": 23395,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-real-carbon-fiber-dashboard-cover-matte-trim-panel-caps-for-model-3-y": {
+  "antes": 22395,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-tesla-model-3-highland-upgrade-3-0-steering-wheel": {
   "antes": 46695,
   "fecha": "2026-12-09"
@@ -387,9 +495,17 @@
   "antes": 18695,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-tesla-model-3-real-carbon-fiber-steering-wheel-airbag-cover-frame-hansshow": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-tesla-model-3-highland-rear-screen-real-carbon-fiber-frame-full-wrap-trim-nterior-decoration-hansshow": {
   "antes": 12195,
   "fecha": "2026-12-04"
+ },
+ "HANSSHOW-tesla-model-3-highland-real-carbon-fiber-wireless-charging-frame-center-console-interior-accessories-hansshow": {
+  "antes": 11295,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-tesla-model-3-highland-real-carbon-fiber-armrest-box-cover-center-console-cover-trim-hansshow": {
   "antes": 13195,
@@ -423,9 +539,21 @@
   "antes": 11695,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-3-y-real-carbon-fiber-rear-trunk-lip-spoiler-50-off": {
+  "antes": 22495,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-3-y-real-carbon-fiber-rear-trunk-lip-spoiler": {
   "antes": 20695,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-y-juniper-heads-up-display-dashboard-display-f9-9-inches-touch-screen-instrument-cluster": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-floor-mats-tpe-trunk-liners-stain-resistant-seat-back-cover-tesla-all-weather-mats": {
+  "antes": 16895,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-tesla-model-y-juniper-side-mirror-real-carbon-fiber-overlay-covers-with-performance-oem-style": {
   "antes": 15095,
@@ -467,6 +595,14 @@
   "antes": 63695,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-nacs-to-ccs1-extension-cable-for-non-tesla-evs-charging-at-tesla-magic-dock-superchargers": {
+  "antes": 58795,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-tesla-model-y-juniper-trunk-retractable-cargo-privacy-cover-shielding-shade": {
+  "antes": 14095,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-tesla-model-y-juniper-steering-wheel-3-0-nappa-leather-cybertruck-style": {
   "antes": 46695,
   "fecha": "2026-12-09"
@@ -474,6 +610,10 @@
  "HANSSHOW-model-y-juniper-wheel-brake-caliper-cover-set": {
   "antes": 13195,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-tesla-model-y-juniper-led-welcome-pedal-door-sill-protector-with-launch-letter": {
+  "antes": 14095,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-hansshow-model-3-y-yoke-steering-wheel-model-x-s-yoke-style-1": {
   "antes": 37495,
@@ -495,9 +635,21 @@
   "antes": 29895,
   "fecha": "2026-12-09"
  },
+ "HANSSHOW-tesla-model-3-highland-y-juniper-yoke-steering-wheel-nappa-leather-driving-wheel": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-y-juniper-model-3-3-highland-10-88-inch-heads-up-display-smart-dashboard-instrument": {
   "antes": 42095,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-3-y-smart-ambient-light-bsd-blind-spot-monitoring-streamer-ambient-light": {
+  "antes": 11295,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-3-y-3-highland-y-juniper-f9-heads-up-display-smart-dashboard-instrument-cluster-2-0": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-moldel-y-y-juniper-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lid-with-model-3-performance-version-style": {
   "antes": 20595,
@@ -507,12 +659,32 @@
   "antes": 7595,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-rear-trunk-retractable-cargo-cover-privacy-cargo-shield": {
+  "antes": 14095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-tesla-model-3-magnetic-induction-illuminated-pedal-welcome-light-illuminated-door-sills": {
+  "antes": 11295,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-angel-wing-side-mirror-welcome-lights-projector-light-for-model-y-y-juniper-model-3-3-highland-puddle-lights-for-tesla": {
   "antes": 15995,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-3-highland-open-bottom-yoke-cyber-steering-wheel-nappa-leather-driving-wheel": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-seat-belt-buckle-ambient-light-for-model-y-y-juniper-model-3-3-highland-64-rgb-seat-belt-receptacle-light": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-y-juniper-side-mirror-led-turn-signal-lights-amber-turn-signal-replacement-for-tesla": {
   "antes": 35595,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-3-highland-yoke-steering-wheel-nappa-leather-side-carbon-fiber-red-driving-wheel": {
+  "antes": 28095,
   "fecha": "2026-12-09"
  },
  "HANSSHOW-electric-front-windshield-sunshade-for-model-y-y-juniper-model-3-3-highland-auto-lift-power-sun-shade": {
@@ -579,8 +751,20 @@
   "antes": 26195,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-alcantara-seat-cushion-for-model-y-y-juniper-model-3-3-highland-half-coverage-seat-cover-with-tesla-logo": {
+  "antes": 16895,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-abs-body-kit-performance-style-front-lip-side-skirts-rear-diffuser-rear-spoiler-for-teslapickup-at-hansshow-store": {
+  "antes": 25195,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-juniper-3-highland-steering-wheel-full-carbon-fiber-cyberwheel-2-0-cybertruck-look": {
   "antes": 46695,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-3-highland-steering-wheel-real-carbon-fiber-d-shaped-driving-wheel-with-sport-racing-style": {
+  "antes": 55995,
   "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-juniper-rear-diffuser-real-carbon-fiber-rear-bumper-lip-mini-spoiler-trim-with-red-center-accent": {
@@ -595,21 +779,49 @@
   "antes": 18695,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-floor-mats-tpe-trunk-liners-stain-resistant-seat-back-cover": {
+  "antes": 25295,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-juniper-3-highland-rear-window-ambient-lighting-custom-fit-led-light-strip-with-brake-turn-signal-sync": {
   "antes": 7495,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-64-color-puddle-lights-tesla-t-logo-door-projector-lights-with-app-remote-for-model-3-y-s-x": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-juniper-3-highland-gan-usb-charging-hub-cyber-style-center-console-hub-with-retractable-cables": {
   "antes": 7595,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-hansshow-power-frunk-model-3-highland-one-touch-control-silent-anti-pinch-electric-front-hood": {
+  "antes": 44795,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-juniper-3-highland-smart-soft-close-doors-super-silent-electric-suction-door-kit-1": {
   "antes": 26195,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-electric-foldable-seatback-table-with-wireless-charging-ambient-lighting-multi-function-replacement-desk-tray-for-tesla-1": {
+  "antes": 55995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-electric-foldable-seatback-table-with-wireless-charging-ambient-lighting-multi-function-replacement-desk-tray-for-tesla": {
+  "antes": 55995,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-juniper-rain-guards-oem-style-window-visors-abs-side-window-deflectors-for-tesla": {
   "antes": 15095,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-nacs-to-ccs1-adapter-supercharger-extension-cable-5-8-feet-for-tesla-supercharger-to-ccs1-charging-adapter-2-0": {
+  "antes": 58795,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-3-highland-right-side-gear-shift-control-stalk-with-3-7-integrated-display-upgrade-kit-for-tesla": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-hansshow-tesla-f99-instrument-cluster-screen-heads-up-display-plug-and-play-for-model-y-juniper-model-3-highlandhansshow-tesla-f99-instrument-cluster-screen-heads-up-display-plug-and-play-for-model-y-juniper-model-3-highland": {
   "antes": 17795,
@@ -639,9 +851,21 @@
   "antes": 23495,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-standard-trunk-retractable-cargo-privacy-cover-shielding-shade-for-tesla": {
+  "antes": 14095,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-juniper-led-illuminated-welcome-pedal-door-sill-protector": {
   "antes": 13195,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-y-juniper-standard-seat-covers-full-coverage-nappa-leather-streamlined-sport-design-seat-protectors": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-standard-seat-covers-premium-style-nappa-leather-perforated-full-set": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-y-juniper-model-3-3-highland-skid-plate-aluminum-underbody-motor-protection-plate-overlanding-ultra-protection-for-tesla": {
   "antes": 17295,
@@ -659,13 +883,33 @@
   "antes": 20595,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-3-highland-yoke-steering-wheel-nappa-leather-sport-style-6-0-upgrade-driving-wheel": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-y-juniper-laser-kick-to-open-trunk-sensor-system-hands-free-rear-trunk-opener-for-tesla": {
   "antes": 11795,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-ccs1-ev-charging-extension-cable-for-tesla-superchargers-250kw-fast-charge-nacs-adapterccs1-ev-charging-extension-cable-for-tesla-superchargers-250kw-fast-charge-nacs-adapter": {
+  "antes": 58795,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-electric-vehicle-charging-extension-cable-nacs-to-ccs1-adapter-for-non-tesla-evs": {
+  "antes": 58795,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-y-juniper-model-3-3-highland-side-mirror-led-turn-signal-lights-2-0-sequential-amber-replacement": {
   "antes": 23495,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-3-y-h86-android-rear-entertainment-screen-advanced-upgrade-for-tesla": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-retractable-sunshade-glass-roof-sunshade-with-roll-fabric-style-heat-blocking-uv-protection": {
+  "antes": 33695,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-3-highland-interior-ambient-lighting-kit-with-oem-screen-control-plug-play-multi-zone-lighting-upgrade-system": {
   "antes": 27095,
@@ -675,6 +919,18 @@
   "antes": 7595,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-3-highland-cup-holder-ambient-lighting-with-oem-screen-control-ambient-light-sync": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-seat-covers-full-set-black-white-sport-style-perforated-leather-seat-protector": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-standard-seat-covers-premium-style-nappa-leather-perforated-full-coverage-set-with-tesla-logo": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-3-trunk-ambient-lighting-led-light-upgrade-kit-for-tesla": {
   "antes": 4695,
   "fecha": "2026-12-04"
@@ -682,6 +938,14 @@
  "HANSSHOW-model-3-highland-gear-shift-control-stalks-disassembly-free-installation-upgrade-kit": {
   "antes": 12195,
   "fecha": "2026-12-04"
+ },
+ "HANSSHOW-model-y-l-retractable-sun-shade-glass-roof-black-sunshades-with-roll-fabric-style-heat-blocking-uv-protection": {
+  "antes": 33595,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-3-highland-rgb-footwell-lights-with-oem-screen-control-ambient-light-sync": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-juniper-3-highland-center-console-ambient-lighting-led-light-strips-with-oem-screen-control": {
   "antes": 13195,
@@ -691,6 +955,18 @@
   "antes": 23495,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-premium-seat-covers-perforated-nappa-leather-plaid-style-seat-protector-interior-upgrade-kit": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-seat-covers-full-set-plaid-style-nappa-leather-with-perforated-design": {
+  "antes": 28095,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-l-right-side-gear-shifter-stalk-upgrade-2-0-with-integrated-3-7-driver-display": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-model-y-l-gear-shift-control-stalk-upgrade-kit-right-side-for-tesla": {
   "antes": 12195,
   "fecha": "2026-12-04"
@@ -698,6 +974,10 @@
  "HANSSHOW-model-y-juniper-3-highland-door-pocket-ambient-lighting-led-light-kit-with-oem-screen-control-interior-light-sync": {
   "antes": 13195,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-y-l-ambient-lighting-center-console-cup-holder-led-light-kit-with-oem-screen-control-ambient-light-sync": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-yl-backseat-ambient-lighting-seat-back-neon-lights-kit-with-oem-screen-control": {
   "antes": 21495,
@@ -715,13 +995,25 @@
   "antes": 10295,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-model-y-juniper-3-highland-rgb-hood-rear-bumper-ambient-lighting-2-0-with-oem-screen-control": {
+  "antes": 14095,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-electric-car-jack-hydraulic-jack-kit-with-impact-wrench-tire-inflator-for-tesla-model-3-y-s-x": {
   "antes": 17795,
   "fecha": "2026-12-07"
  },
+ "HANSSHOW-hansshow-tesla-to-j1772-charging-adapter-max-80a-250v-for-j1772-evs-only": {
+  "antes": 58795,
+  "fecha": "2026-12-09"
+ },
  "HANSSHOW-roof-ambient-lighting-for-model-y-y-juniper-model-3-3-highland-sunroof-streamer-lights-with-smart-app-control-for-tesla": {
   "antes": 7495,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-y-l-rgb-footwell-lights-multi-color-ambient-lighting-with-oem-screen-control-ambient-light-sync": {
+  "antes": 8495,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-juniper-3-highland-interior-rgb-ambient-lighting-kit-with-oem-screen-control": {
   "antes": 40295,
@@ -738,6 +1030,14 @@
  "HANSSHOW-model-y-juniper-standard-wraparound-ambient-lighting-rgb-interior-led-light-strips-app-control-music-sync": {
   "antes": 14995,
   "fecha": "2026-12-07"
+ },
+ "HANSSHOW-model-y-juniper-standard-camo-seat-covers-black-nappa-leather-seat-protector-full-set": {
+  "antes": 27995,
+  "fecha": "2026-12-09"
+ },
+ "HANSSHOW-model-y-juniper-front-lip-spoiler-abs-performance-style-for-tesla": {
+  "antes": 25195,
+  "fecha": "2026-12-09"
  },
  "HANSSHOW-model-y-juniper-3-highland-center-console-ambient-lighting-kit-led-light-strips-with-oem-screen-control": {
   "antes": 13195,
@@ -2059,6 +2359,10 @@
   "antes": 37195,
   "fecha": "2026-12-09"
  },
+ "YESLAK-tesla-model-3-y-10-6-inch-digital-instrument-cluster": {
+  "antes": 46195,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-y-juniper-wheel-arch-trim": {
   "antes": 80295,
   "fecha": "2026-12-09"
@@ -2075,6 +2379,10 @@
   "antes": 29195,
   "fecha": "2026-12-09"
  },
+ "YESLAK-tesla-model-3-highland-performance-carbon-fiber-front-lip-splitter": {
+  "antes": 96295,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-3-standard-18-inch-prismata-aero-wheel-covers": {
   "antes": 25195,
   "fecha": "2026-12-07"
@@ -2082,6 +2390,10 @@
  "YESLAK-model-y-juniper-yl-carbon-fiber-mirror-covers": {
   "antes": 19195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-bundle-yeslak-5-piece-performance-style-upgrade-kit-for-tesla-model-y-juniper-2025": {
+  "antes": 90295,
+  "fecha": "2026-12-09"
  },
  "YESLAK-racing-carbon-fiber-mirror-caps-tesla-model-3-highland": {
   "antes": 20195,
@@ -2095,6 +2407,14 @@
   "antes": 14195,
   "fecha": "2026-12-04"
  },
+ "YESLAK-model-y-juniper-full-aero-body-kit-dragon-flame-pro": {
+  "antes": 170395,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-model-y-juniper-rev-body-kit": {
+  "antes": 90295,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-3-standard-18-inch-prismata-wheel-covers": {
   "antes": 24195,
   "fecha": "2026-12-07"
@@ -2102,6 +2422,10 @@
  "YESLAK-tesla-model-y-juniper-2026-silicone-electrostatic-roof-sunshade": {
   "antes": 17195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-soft-close-door-kit-for-tesla-model-3-y": {
+  "antes": 50195,
+  "fecha": "2026-12-09"
  },
  "YESLAK-auto-present-door-handles-tesla-model-3-y": {
   "antes": 40195,
@@ -2151,6 +2475,10 @@
   "antes": 38195,
   "fecha": "2026-12-09"
  },
+ "YESLAK-9-6-carplay-instrument-cluster-for-tesla-model-3-y-ly": {
+  "antes": 44195,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-integrated-8-9-dashboard-display-instrument-cluster-with-carplay-for-tesla-model-3-highland-model-y-juniper": {
   "antes": 80295,
   "fecha": "2026-12-09"
@@ -2195,6 +2523,10 @@
   "antes": 17195,
   "fecha": "2026-12-07"
  },
+ "YESLAK-bundle-yeslak-3-piece-carbon-fiber-body-kit-tesla-model-y-juniper": {
+  "antes": 461095,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-3-performance-carbon-fiber-front-lip": {
   "antes": 23195,
   "fecha": "2026-12-07"
@@ -2214,6 +2546,10 @@
  "YESLAK-uberturbine-wheel-covers-for-tesla-model-y-juniper-20-helix-wheels": {
   "antes": 25195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-ascend-carbon-fiber-rear-diffuser-for-tesla-model-y-juniper": {
+  "antes": 240595,
+  "fecha": "2026-12-09"
  },
  "YESLAK-2-in-1-gear-shift-stalk-dashboard-lcd-display-for-tesla-model-3-y": {
   "antes": 39195,
@@ -2246,6 +2582,10 @@
  "YESLAK-tesla-model-y-carbon-fiber-rear-diffuser-performance-upgrade-for-2026-model-y-juniper": {
   "antes": 22195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-tesla-model-y-juniper-carbon-fiber-side-skirts": {
+  "antes": 120295,
+  "fecha": "2026-12-09"
  },
  "YESLAK-tesla-model-y-2020-2026-rain-guards-window-visors": {
   "antes": 18195,
@@ -2295,6 +2635,10 @@
   "antes": 19195,
   "fecha": "2026-12-07"
  },
+ "YESLAK-tesla-model-3-y-smart-instrument-cluster-carplay-screen-hud": {
+  "antes": 45195,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-y-2020-2026-carbon-fiber-mirror-covers": {
   "antes": 26195,
   "fecha": "2026-12-07"
@@ -2311,8 +2655,24 @@
   "antes": 39195,
   "fecha": "2026-12-09"
  },
+ "YESLAK-gt-carbon-fiber-spoiler-2024-model-3-highland": {
+  "antes": 72795,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-tesla-model-y-2026-juniper-19-inch-crossflow-rim-protector": {
   "antes": 19095,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-tesla-model-3-2024-highland-10l-built-in-trunk-refrigerator": {
+  "antes": 55195,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-model-y-fridge-v2": {
+  "antes": 54195,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-tesla-model-y-juniper-carbon-interior-kit": {
+  "antes": 270695,
   "fecha": "2026-12-09"
  },
  "YESLAK-carbon-fiber-door-sill-protectors-tesla-juniper-highland": {
@@ -2342,6 +2702,14 @@
  "YESLAK-tesla-model-y-juniper-2025-carbon-fiber-front-bumper-splitter": {
   "antes": 23195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-yeslak-abs-aero-body-kit-for-2024-model-3-highland": {
+  "antes": 90295,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-tesla-model-3-2024-carbon-fiber-body-kit-bundle": {
+  "antes": 310795,
+  "fecha": "2026-12-09"
  },
  "YESLAK-cybertruck-style-steering-wheel-tesla-model-3-highland-model-y-juniper": {
   "antes": 40195,
@@ -2374,6 +2742,10 @@
  "YESLAK-tesla-model-y-juniper-center-console-button-panel": {
   "antes": 19195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-carbon-fiber-rear-quarter-window-louvers-tesla-model-y": {
+  "antes": 47195,
+  "fecha": "2026-12-09"
  },
  "YESLAK-products-bundle-tesla-model3-modely-essential-accessories-kit": {
   "antes": 24195,
@@ -2410,6 +2782,14 @@
  "YESLAK-tesla-model-y-juniper-retractable-trunk-cover-2025": {
   "antes": 16195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-tesla-model-3-highland-2024-aerodynamic-abs-body-kit": {
+  "antes": 90295,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-model-y-juniper-floor-mats-liners-full-coverage-9pcs": {
+  "antes": 42795,
+  "fecha": "2026-12-09"
  },
  "YESLAK-model-y-juniper-2025-19in-crossflow-covers": {
   "antes": 15195,
@@ -2451,9 +2831,17 @@
   "antes": 18195,
   "fecha": "2026-12-07"
  },
+ "YESLAK-2024-tesla-model3-front-lip-carbon-fiber-aero-spoiler-standard-long-range": {
+  "antes": 99295,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-carbon-fiber-spoiler-for-tesla-model-y-juniper-2025": {
   "antes": 26195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-yeslak-performance-front-lip-for-tesla-model-3-2024-premium-carbon-fiber-upgrade-for-style-speed": {
+  "antes": 99295,
+  "fecha": "2026-12-09"
  },
  "YESLAK-tesla-model-y-juniper-2025-yoke-steering-wheel": {
   "antes": 33195,
@@ -2462,6 +2850,10 @@
  "YESLAK-premium-all-weather-floor-mats-tesla-model-y-juniper-2025": {
   "antes": 21195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-carbon-fiber-center-console-side-trim-for-2025-tesla-model-y-juniper": {
+  "antes": 48195,
+  "fecha": "2026-12-09"
  },
  "YESLAK-carbon-fiber-charging-pad-frame-for-2025-tesla-model-y-juniper": {
   "antes": 14195,
@@ -2495,6 +2887,10 @@
   "antes": 30195,
   "fecha": "2026-12-09"
  },
+ "YESLAK-heated-carbon-fiber-yoke-steering-wheel-model-3-highland-2024": {
+  "antes": 50195,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-aero-sporty-front-lip-spoiler-for-tesla-model-3-highland-2024": {
   "antes": 16195,
   "fecha": "2026-12-07"
@@ -2502,6 +2898,14 @@
  "YESLAK-tesla-model-3-highland-y-juniper-ambient-lights": {
   "antes": 14195,
   "fecha": "2026-12-04"
+ },
+ "YESLAK-tesla-model-3-highland-yoke-swivel-mount-bundle": {
+  "antes": 45195,
+  "fecha": "2026-12-09"
+ },
+ "YESLAK-tesla-model-3-highland-2024-carbon-fiber-console-side-trim": {
+  "antes": 43195,
+  "fecha": "2026-12-09"
  },
  "YESLAK-carbon-fiber-console-cup-holder-overlays-for-model-3-2024-model-y-2025": {
   "antes": 20195,
@@ -2543,6 +2947,10 @@
   "antes": 24195,
   "fecha": "2026-12-07"
  },
+ "YESLAK-tesla-model-3-model-y-carbon-fiber-heated-steering-wheel": {
+  "antes": 50195,
+  "fecha": "2026-12-09"
+ },
  "YESLAK-sporty-and-stylish-wheel-covers-for-2024-model-3-18-wheels": {
   "antes": 23195,
   "fecha": "2026-12-07"
@@ -2554,6 +2962,10 @@
  "YESLAK-carbon-fiber-steering-wheel-trim-2024-model-3-2025-model-y": {
   "antes": 15195,
   "fecha": "2026-12-07"
+ },
+ "YESLAK-carbon-fiber-seat-back-covers-tesla-model-3-model-y-performance": {
+  "antes": 50195,
+  "fecha": "2026-12-09"
  },
  "YESLAK-tesla-model-3-highland-2024-carbon-fiber-spoiler": {
   "antes": 26195,
