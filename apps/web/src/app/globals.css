@@ -221,3 +221,98 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
     display: none;
   }
 }
+
+/* ===== Aviso de revisión de precios (amarillo, Comic Sans, borde negro grueso) y animaciones de clic ===== */
+.cuenta-fomo {
+  background: #ffe500;
+  color: #111;
+  border: 4px solid #000;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #000;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  font-weight: 700;
+  animation: fomo-latido 2.4s ease-in-out infinite;
+}
+.cuenta-fomo-reloj {
+  background: #000;
+  color: #ffe500;
+  border-radius: 8px;
+  letter-spacing: 0.06em;
+  padding: 2px 10px;
+}
+.cuenta-fomo-urgente .cuenta-fomo-reloj {
+  animation: fomo-parpadeo 1s steps(2, start) infinite;
+}
+.cuenta-fomo-reloj-icono {
+  display: inline-block;
+  animation: fomo-tictac 1s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+@keyframes fomo-latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes fomo-parpadeo {
+  to { background: #dc2626; color: #fff; }
+}
+@keyframes fomo-tictac {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+
+/* Botones de compra: latido suave, brillo que barre y pequeño meneo cada pocos segundos */
+.btn-reclamo {
+  position: relative;
+  overflow: hidden;
+  animation: reclamo-latido 2.2s ease-in-out infinite, reclamo-meneo 6s ease-in-out infinite 3s;
+}
+.btn-reclamo::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: reclamo-brillo 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-reclamo:hover {
+  animation-play-state: paused;
+}
+@keyframes reclamo-latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 164, 28, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 164, 28, 0); }
+}
+@keyframes reclamo-brillo {
+  0% { left: -60%; }
+  55%, 100% { left: 140%; }
+}
+@keyframes reclamo-meneo {
+  0%, 88%, 100% { transform: translateX(0) rotate(0); }
+  90% { transform: translateX(-3px) rotate(-1deg); }
+  92% { transform: translateX(3px) rotate(1deg); }
+  94% { transform: translateX(-3px) rotate(-1deg); }
+  96% { transform: translateX(3px) rotate(1deg); }
+  98% { transform: translateX(0) rotate(0); }
+}
+/* Insignia de bajada de precio: parpadea para llamar la atención */
+.insignia-late {
+  animation: insignia-late 1.6s ease-in-out infinite;
+}
+@keyframes insignia-late {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+/* Las tarjetas entran con un pequeño deslizamiento */
+.entra-suave {
+  animation: entra-suave 0.5s ease-out both;
+}
+@keyframes entra-suave {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuenta-fomo, .cuenta-fomo-reloj, .cuenta-fomo-reloj-icono, .btn-reclamo, .btn-reclamo::after, .insignia-late, .entra-suave {
+    animation: none !important;
+  }
+}

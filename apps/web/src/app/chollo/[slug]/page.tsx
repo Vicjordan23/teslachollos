@@ -175,7 +175,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
             {ahorro > 0 && <span className="rounded-md bg-verde-claro px-2 text-sm font-medium text-verde">-{ahorro} %</span>}
           </div>
           {bajada && (
-            <p className="w-fit rounded-md bg-[#16a34a] px-3 py-1.5 text-sm font-bold text-white">
+            <p className="insignia-late w-fit rounded-md bg-[#16a34a] px-3 py-1.5 text-sm font-bold text-white">
               ↓ Ha bajado {formatoEuros(bajada.antes - c.precioTienda)}: antes costaba {formatoEuros(bajada.antes)} (cambio del {formatoFecha(bajada.fecha)})
             </p>
           )}
@@ -204,7 +204,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               rel="sponsored nofollow noopener"
               target="_blank"
               {...atributosSalida(c.slug, c.titulo, c.tienda)}
-              className="mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover"
+              className="btn-reclamo mt-2 w-fit rounded-full bg-verde-boton px-6 py-3 text-lg font-medium text-white hover:bg-verde-boton-hover"
             >
               Ir al chollo en {t.nombre}
             </a>
@@ -215,7 +215,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               rel="sponsored nofollow noopener"
               target="_blank"
               {...atributosSalida(c.slug, c.titulo, c.tienda, true)}
-              className="flex w-fit items-center gap-2 rounded-full bg-[#FFA41C] px-6 py-3 text-lg font-bold text-black hover:bg-[#FA8900]"
+              className="btn-reclamo flex w-fit items-center gap-2 rounded-full bg-[#FFA41C] px-6 py-3 text-lg font-bold text-black hover:bg-[#FA8900]"
             >
               <IconoCesta className="size-6" />
               Añadir a la cesta de Amazon (y decidir después)

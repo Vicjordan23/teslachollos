@@ -99,7 +99,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
           </span>
           {ahorro > 0 && <span className="rounded-md bg-ficha-descuento px-1.5 py-0.5 text-sm font-bold text-ficha-descuento-texto sm:text-base">-{ahorro}%</span>}
           {chollo.bajada && (
-            <span title={`Antes ${formatoEuros(chollo.bajada.antes)}`} className="rounded-md bg-[#16a34a] px-1.5 py-0.5 text-sm font-bold text-white">
+            <span title={`Antes ${formatoEuros(chollo.bajada.antes)}`} className="insignia-late rounded-md bg-[#16a34a] px-1.5 py-0.5 text-sm font-bold text-white">
               ↓ Bajó {formatoEuros(chollo.bajada.antes - chollo.precioTienda)} el {chollo.bajada.fecha.slice(8, 10)}/{chollo.bajada.fecha.slice(5, 7)}
             </span>
           )}
@@ -149,7 +149,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
                 target="_blank"
                 {...atributosSalida(chollo.slug, chollo.titulo, "amazon", true)}
                 title="Lo añade a tu cesta de Amazon y decides después"
-                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-3 py-2.5 text-sm font-extrabold text-black hover:bg-[#FA8900] sm:py-3 sm:text-base"
+                className="btn-reclamo flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#FFA41C] px-3 py-2.5 text-sm font-extrabold text-black hover:bg-[#FA8900] sm:py-3 sm:text-base"
               >
                 <IconoCesta />
                 A la cesta
@@ -161,7 +161,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
                 rel="sponsored nofollow noopener"
                 target="_blank"
                 {...atributosSalida(chollo.slug, chollo.titulo, tienda?.id ?? null)}
-                className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded bg-ficha-boton px-5 py-2.5 text-sm font-extrabold text-white hover:bg-ficha-boton-hover sm:px-6 sm:py-3 sm:text-base"
+                className="btn-reclamo flex shrink-0 items-center gap-2 whitespace-nowrap rounded bg-ficha-boton px-5 py-2.5 text-sm font-extrabold text-white hover:bg-ficha-boton-hover sm:px-6 sm:py-3 sm:text-base"
               >
                 Ir al chollo
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

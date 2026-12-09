@@ -36,17 +36,20 @@ export function CuentaAtrasPrecios({ compacta = false }: { compacta?: boolean })
   const reciente = resta === null || resta <= 3 * 3600 * 1000;
 
   const valor = (
-    <span className="rounded-md bg-fondo px-2 py-0.5 font-bold tabular-nums text-texto" suppressHydrationWarning>
+    <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
       {reciente ? reloj : "6 veces al día"}
     </span>
   );
-  const texto = reciente ? "Próxima revisión de precios en" : "Revisamos los precios";
+  const urgente = resta !== null && resta <= 3600 * 1000;
+  const texto = reciente ? "¡Los precios pueden cambiar en!" : "¡Buscamos bajadas de precio!";
 
   return (
     <p
-      className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg border border-borde bg-superficie px-3 py-2 text-sm text-texto-suave ${compacta ? "w-fit" : ""}`}
+      className={`cuenta-fomo flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2.5 text-base ${urgente ? "cuenta-fomo-urgente" : ""} ${compacta ? "w-fit" : ""}`}
     >
-      <span>⏱ {texto}</span>
+      <span>
+        <span className="cuenta-fomo-reloj-icono">⏱</span> {texto}
+      </span>
       {valor}
     </p>
   );
