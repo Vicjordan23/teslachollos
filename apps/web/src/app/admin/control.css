@@ -82,6 +82,8 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-kpis .ctl-big { font-size: clamp(26px, 7vw, 40px); }
 .ctl-kpis small { color: var(--c-muted); font-size: 12px; }
 .ctl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ctl-tres .ctl-tr { grid-template-columns: 1.4fr 1fr 1fr; }
+.ctl-tres .ctl-tr > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .ctl-siete { min-width: 640px; }
 .ctl-siete .ctl-tr { grid-template-columns: 1.3fr repeat(6, 1fr); }
 .ctl-siete .ctl-tr > :not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

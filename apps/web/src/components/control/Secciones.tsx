@@ -69,29 +69,17 @@ const cuenta = (n: number | null | undefined) => (n == null ? "—" : num(n));
 /** a de b en %: «—» si falta un dato o b es 0. */
 const porcentaje = (a: number | null | undefined, b: number | null | undefined) => (a == null || !b ? "—" : `${((a / b) * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 })} %`);
 
-/** Cifra de la tienda: «—» si no hay dato; «≥» si la tienda ocultó parte del periodo. */
-function dato(c: Fila, campo: "pedidos" | "ventas" | "comision"): string {
-  const p = c.programa;
-  if (!p || (p.incompleto && !p[campo])) return "—";
-  const valor = campo === "pedidos" ? num(p.pedidos) : euros(p[campo]);
-  return p.incompleto ? `≥ ${valor}` : valor;
-}
-
 function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila & { clave: string; nombre: string })[]; total: Fila }) {
   const celdas = (c: Fila) => (
     <>
       <b role="cell">{num(c.clics)}</b>
       <b role="cell">{num(c.cestas)}</b>
-      <span role="cell">{c.programa ? num(c.programa.clics) : "—"}</span>
-      <span role="cell">{dato(c, "pedidos")}</span>
-      <span role="cell">{dato(c, "ventas")}</span>
-      <b role="cell">{dato(c, "comision")}</b>
     </>
   );
   return (
     <div className="ctl-scroll">
-      <div className="ctl-tabla ctl-siete" role="table">
-        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics web</span><span role="columnheader">A la cesta</span><span role="columnheader">Clics tienda</span><span role="columnheader">Pedidos</span><span role="columnheader">Ventas</span><span role="columnheader">Comisión</span></div>
+      <div className="ctl-tabla ctl-tres" role="table">
+        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics web</span><span role="columnheader">A la cesta</span></div>
         {filas.map((f) => (
           <div className="ctl-tr" role="row" key={f.clave}><span role="cell">{f.nombre}</span>{celdas(f)}</div>
         ))}
@@ -106,7 +94,6 @@ const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"]
 export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { token: string; primera: boolean; extra?: React.ReactNode; refresco?: number }) {
   const [periodo, setPeriodo] = useState("hoy");
   const { datos, error, cuando, cargar } = useDatos<DatosAfiliados>(`/api/admin/afiliados?periodo=${periodo}`, token);
-  const [aviso, setAviso] = useState("");
   useEffect(() => {
     if (refresco > 0) queueMicrotask(() => void cargar());
   }, [refresco, cargar]);
@@ -114,25 +101,6 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
   const dias = [...(listos?.dias ?? [])].sort((a, b) => a.dia.localeCompare(b.dia));
   const maxDia = Math.max(1, ...dias.map((d) => d.clics));
   const unDia = listos ? listos.fechaDesde === listos.fechaHasta : true;
-  const auth = { Authorization: `Bearer ${token}` };
-
-  const guardar = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const f = e.currentTarget;
-    const r = await fetch("/api/admin/afiliados", { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(f))) }).catch(() => null);
-    const j = (await r?.json().catch(() => ({}))) as { error?: string };
-    setAviso(r?.ok ? "Guardado." : (j.error ?? "No se pudo guardar."));
-    if (r?.ok) {
-      f.reset();
-      void cargar();
-    }
-  };
-  const borrar = async (id: number) => {
-    if (!confirm("¿Borrar este registro?")) return;
-    await fetch(`/api/admin/afiliados?id=${id}`, { method: "DELETE", headers: auth }).catch(() => null);
-    void cargar();
-  };
-
   return (
     <div className={`ctl-grid dos${primera ? " ctl-entra" : ""}`}>
       <div className="ctl-seg ctl-ancha" role="group" aria-label="Periodo">
@@ -149,13 +117,8 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
           <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.paginas) : "…"}</div><small>páginas vistas</small></div>
           <div><div className="ctl-big">{listos ? num(listos.total.clics) : "…"}</div><small>clics en la web</small></div>
           <div><div className="ctl-big">{listos ? num(listos.total.cestas) : "…"}</div><small>de ellos, a la cesta</small></div>
-          <div><div className="ctl-big">{listos ? dato(listos.total, "pedidos") : "…"}</div><small>pedidos</small></div>
-          <div><div className="ctl-big">{listos ? dato(listos.total, "comision") : "…"}</div><small>comisión</small></div>
-          <div><div className="ctl-big">{listos ? (listos.total.programa ? num(listos.total.programa.clics) : "—") : "…"}</div><small>clics en las tiendas</small></div>
-          <div><div className="ctl-big">{listos ? dato(listos.total, "ventas") : "…"}</div><small>ventas</small></div>
           <div><div className="ctl-big">{listos ? porcentaje(listos.total.clics, listos.visitas?.entradas) : "…"}</div><small>clics por visita</small></div>
           <div><div className="ctl-big">{listos ? porcentaje(listos.total.cestas, listos.total.clics) : "…"}</div><small>clics que van a cesta</small></div>
-          <div><div className="ctl-big">{listos ? porcentaje(listos.total.programa?.pedidos, listos.total.programa?.clics) : "…"}</div><small>pedidos por clic en tienda</small></div>
           <div><div className="ctl-big">{listos ? (listos.visitas?.paginas && listos.visitas.entradas ? (listos.visitas.paginas / listos.visitas.entradas).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—") : "…"}</div><small>páginas por visita</small></div>
         </div>
         {!unDia && dias.length > 0 && (
@@ -170,8 +133,7 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
         )}
         <div className="ctl-upd">
           {cuando ? `Actualizado a las ${hora(cuando)}. ` : "Cargando… "}
-          Visitas, páginas vistas y clics los cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots que no ejecutan la página. Hasta el 1/12 los clics incluían robots y no se contaban visitas. Google Analytics solo cuenta a quien acepta las cookies, así que dará menos. Pedidos y comisión: lo que anotas de cada programa; «—» es sin dato y «≥» que la tienda ocultó parte.
-          {listos && Object.keys(listos.ultimos).length > 0 && ` Último día anotado: ${Object.entries(listos.ultimos).map(([t, d]) => `${t} ${diaCorto(d)}`).join(" · ")}.`}
+          Visitas, páginas vistas y clics los cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots que no ejecutan la página. Hasta el 1/12 los clics incluían robots y no se contaban visitas. Google Analytics solo cuenta a quien acepta las cookies, así que dará menos.
         </div>
       </section>
 
@@ -206,43 +168,6 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
         <div className="ctl-upd">Los clics desde Telegram, Facebook e Instagram aún van directos a la tienda: solo salen en «Clics tienda».</div>
       </section>
 
-      <section className="ctl-card" style={n(3)}>
-        <h2>Anotar resultados de un programa</h2>
-        <form onSubmit={guardar} className="ctl-form">
-          <label className="ctl-campo">Fecha<input className="ctl-input" name="fecha" type="date" required defaultValue={hoy()} /></label>
-          <label className="ctl-campo">Tienda<input className="ctl-input" name="tienda" required placeholder="amazon, aliexpress…" /></label>
-          <label className="ctl-campo">Clics<input className="ctl-input" name="clics_tienda" type="number" min="0" inputMode="numeric" /></label>
-          <label className="ctl-campo">Pedidos<input className="ctl-input" name="pedidos" type="number" min="0" inputMode="numeric" /></label>
-          <label className="ctl-campo">Ventas €<input className="ctl-input" name="ventas" type="number" step="0.01" min="0" inputMode="decimal" /></label>
-          <label className="ctl-campo">Comisión €<input className="ctl-input" name="comision" type="number" step="0.01" min="0" inputMode="decimal" /></label>
-          <label className="ctl-campo">Estado
-            <select className="ctl-input" name="estado">{["pendiente", "aprobada", "pagada", "rechazada"].map((s) => <option key={s}>{s}</option>)}</select>
-          </label>
-          <label className="ctl-campo">Notas<input className="ctl-input" name="notas" /></label>
-          <button className="ctl-btn">Guardar</button>
-        </form>
-        {aviso && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{aviso}</p>}
-      </section>
-
-      {listos && (listos.ingresos.length > 0 || listos.resumenes.length > 0) && (
-        <section className="ctl-card ctl-ancha" style={n(4)}>
-          <h2>Registros anotados</h2>
-          <div className="ctl-lista">
-            {listos.ingresos.map((i) => (
-              <div className="ctl-fila ctl-registro" key={i.id}>
-                <span>{diaCorto(i.fecha)} · <b>{i.tienda}</b> · {i.pedidos} pedidos · ventas {euros(i.ventas_cents)} · comisión <b>{euros(i.comision_cents)}</b> · {i.estado}{i.notas ? ` · ${i.notas}` : ""}</span>
-                <button className="ctl-enlace" style={{ margin: 0 }} onClick={() => void borrar(i.id)}>borrar</button>
-              </div>
-            ))}
-            {listos.resumenes.map((i) => (
-              <div className="ctl-fila ctl-registro" key={i.id}>
-                <span><small className="ctl-sub">Total de varios días (no se suma arriba):</small> <b>{i.tienda}</b> · {i.clics_tienda} clics · {i.pedidos} pedidos · comisión <b>{euros(i.comision_cents)}</b> — {i.notas}</span>
-                <button className="ctl-enlace" style={{ margin: 0 }} onClick={() => void borrar(i.id)}>borrar</button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
