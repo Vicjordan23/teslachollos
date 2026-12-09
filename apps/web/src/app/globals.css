@@ -349,9 +349,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
   border: 3px solid #000;
   border-radius: 10px;
   box-shadow: 0 4px 0 #000;
-  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1rem;
+  letter-spacing: 0.02em;
 }
 .cuenta-banda-pista {
   display: flex;
