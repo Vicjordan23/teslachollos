@@ -41,7 +41,7 @@ export function CuentaAtrasPrecios() {
       <div className="cuenta-banda-fila">
         <span className="cuenta-banda-texto">
           <span className="cuenta-fomo-reloj-icono">⏱</span>
-          {reciente ? "¡Los precios pueden cambiar en!" : "¡Buscamos bajadas de precio!"}
+          {reciente ? "Los precios se actualizan otra vez en" : "Actualizamos los precios"}
         </span>
         <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
           {reciente ? reloj : "6 veces al día"}

@@ -344,15 +344,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
 .cuenta-banda {
   width: 100%;
   overflow: hidden;
-  background: #ffe500;
-  color: #111;
-  border: 3px solid #000;
+  background: var(--ficha-chip);
+  color: var(--texto-suave);
+  border: 1px solid var(--borde);
   border-radius: 10px;
-  box-shadow: 0 4px 0 #000;
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+/* Reloj discreto (Vic, 10/12/2026: la banda amarilla era demasiado llamativa). */
+.cuenta-banda .cuenta-fomo-reloj {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
 }
 .cuenta-banda-fila {
   display: flex;
