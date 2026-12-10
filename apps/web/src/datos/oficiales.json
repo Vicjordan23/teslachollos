@@ -1383,7 +1383,7 @@
   "foto": "https://m.media-amazon.com/images/I/71UmhNDRAbL._AC_SL1200_.jpg",
   "precioTienda": 13999,
   "desde": false,
-  "fecha": "2026-12-09"
+  "fecha": "2026-12-10"
  },
  {
   "id": "B0FG2725QX",
@@ -1536,6 +1536,20 @@
   "enlace": "https://www.amazon.es/dp/B0GT2S77NF",
   "foto": "https://m.media-amazon.com/images/I/71s9BhCL9eL._AC_SL1200_.jpg",
   "precioTienda": 23998,
+  "desde": false,
+  "fecha": "2026-12-10"
+ },
+ {
+  "id": "B0FJM6K3JP",
+  "slug": "3w-alfombrillas-nuevas-6pcs-para-tesla-model-3-highland-2024-2026-incl",
+  "tienda": "amazon",
+  "categoria": "alfombrillas",
+  "titulo": "3W Alfombrillas Nuevas 6PCS para Tesla Model 3 Highland 2024-2026, Incluyendo Alfombrilla de…",
+  "descripcion": "Accesorio para tu Tesla, bien valorado en Amazon.es (4 estrellas o más).",
+  "modelos": "Model 3 Highland",
+  "enlace": "https://www.amazon.es/dp/B0FJM6K3JP",
+  "foto": "https://m.media-amazon.com/images/I/71wh0BdnAvL._AC_SL1200_.jpg",
+  "precioTienda": 20999,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -2571,7 +2585,7 @@
   "modelos": "Model Y Juniper 2025+",
   "enlace": "https://www.jowua-life.com/products/model-y-ultimate-sunshade-bundle-model-y-2025?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-ultimate-sunshade-bundle-model-y-juniper.png",
-  "precioTienda": 27395,
+  "precioTienda": 27495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -2669,7 +2683,7 @@
   "modelos": "Model Y Juniper 2025+",
   "enlace": "https://www.jowua-life.com/products/all-in-one-interior-upgrade-set-model-y-juniper-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Bundle_6.jpg?v=1776159276",
-  "precioTienda": 84395,
+  "precioTienda": 84595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3075,7 +3089,7 @@
   "modelos": "Model Y L",
   "enlace": "https://www.jowua-life.com/products/all-in-one-interior-upgrade-set-model-y-l-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Bundle_260630_1.jpg?v=1782896940",
-  "precioTienda": 84395,
+  "precioTienda": 84595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3089,7 +3103,7 @@
   "modelos": "Model Y Standard",
   "enlace": "https://www.jowua-life.com/products/premium-interior-essentials-set-model-y-standard-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Group_33.jpg?v=1782203226",
-  "precioTienda": 73795,
+  "precioTienda": 74095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3103,7 +3117,7 @@
   "modelos": "Model 3 Standard",
   "enlace": "https://www.jowua-life.com/products/all-in-one-interior-upgrade-set-model-3-standard-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Bundle_10.jpg?v=1776756466",
-  "precioTienda": 84395,
+  "precioTienda": 84595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3117,7 +3131,7 @@
   "modelos": "Model 3 Highland Performance, New Model 3 Highland",
   "enlace": "https://www.jowua-life.com/products/all-in-one-interior-upgrade-set-model-3-highland?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Bundle_9.jpg?v=1776157701",
-  "precioTienda": 84395,
+  "precioTienda": 84595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3145,7 +3159,7 @@
   "modelos": "Model Y Juniper, Model Y Juniper 2026+",
   "enlace": "https://www.jowua-life.com/products/premium-interior-essentials-set-model-y-juniper-2025-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Bundle_2.jpg?v=1747196443",
-  "precioTienda": 48495,
+  "precioTienda": 48695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -3187,7 +3201,7 @@
   "modelos": "Bundle, Model Y L, Sunshade",
   "enlace": "https://www.jowua-life.com/products/ultimate-sunshade-bundle-model-y-l-2026?ghref=5866:1343863&discount=accesoriostesla",
   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-ultimate-sunshade-bundle-model-y-l-2026.png",
-  "precioTienda": 27395,
+  "precioTienda": 27495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4699,7 +4713,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-carbon-fiber-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_b3502b07-93f7-48c3-a027-f2fbc34579e8.jpg?v=1731481582",
-  "precioTienda": 51595,
+  "precioTienda": 51695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4741,7 +4755,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/real-carbon-fiber-side-camera-turn-signal-cover-for-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-side-camera-turn-signal-cover-made-of-real-carbon-fiber.jpg?v=1667194494",
-  "precioTienda": 4595,
+  "precioTienda": 4695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4769,7 +4783,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-yoke-style-carbon-fiber-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/lQDPJweChRLzcUTNA-jNA-iwMI70sNpiwHYD0IWY6kD9AA_1000_1000.jpg?v=1718246203",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -4797,7 +4811,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/smart-ring-for-tesla-model-3?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/Tesla-Key-Ring.jpg?v=1667985491",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4825,7 +4839,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-power-frunk-v5?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8.27_1e84bb6d-9ce3-46a3-8ce9-0e78058a0050.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -4881,7 +4895,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-center-console-dashboard-touch-screen-9-0-inch?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/Hansshow-New-9.0-inch-Linux-Tesla-Model-3Y-Instrument-Cluster-Heads-Up-Display-6_0c38135f-e309-414e-b383-5ab96c5d4b53.jpg?v=1710215348",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4895,7 +4909,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-rear-climate-music-control-screen?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_df29987b-b8cc-43f7-89fe-ffc21401cb2a.jpg?v=1711522532",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -4909,7 +4923,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-yoke-steering-wheel-nappa-black-leather-ellipse-style-with-heated-feature?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-Model-3Y-Yoke-Steering-Wheel-1_69512d49-0a22-480d-a5ef-94927a727f7b.jpg?v=1669371712",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -4923,7 +4937,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-yoke-steering-wheel-for-model-3-y-ellipse-normal-black-leather?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/lQDPJxGilIi2cfTNAyDNAyCwHxY2CBOLfvwDsZWycgBWAA_800_800.jpg?v=1672888134",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -4937,7 +4951,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-alcantara-yoke-steering-wheel-ellipse-style-with-heating-function?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/HANSSHOW-Model-3Y-Alcantara-Black-Yoke-Steering-Wheel-Ellipse-Style-with-Heating-Function-1.jpg?v=1669369120",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -4951,7 +4965,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-yoke-steering-wheel-ellipse-style-nappa-white-leather-with-heated-feature?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/nappa_1_555ab583-3bb6-4de7-96ca-38ae9dcef10e.jpg?v=1705652475",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5007,7 +5021,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-real-carbon-fiber-dashboard-front-door-trim-panel-replacement-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/1_d760b909-ebb8-4477-97c3-8e3d615a3dee.jpg?v=1661504049",
-  "precioTienda": 32695,
+  "precioTienda": 32795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5021,7 +5035,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-full-carbon-fiber-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9_287e7d48-870b-4ecf-a6e4-7b0201e0cf7f.jpg?v=1730368592",
-  "precioTienda": 56095,
+  "precioTienda": 56295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5035,7 +5049,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-full-carbon-fiber-yoke-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-Model-3Y-Full-Carbon-Fiber-Yoke-Steering-Wheel-2.jpg?v=1669371869",
-  "precioTienda": 44895,
+  "precioTienda": 45095,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5091,7 +5105,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-alcantara-black-yoke-steering-wheel-design-inspired-by-model-x-s-yoke-steering?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/HansshowModel3YAlcantaraBlackYokeSteeringWheel_DesignInspiredbyModelXSYokeSteering_-1_2e13ee30-a1ed-43a9-a624-864122a69ca6.png",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5105,7 +5119,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-nappa-black-leather-yoke-steering-wheel-inspired-by-model-x-s-yoke-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/HansshowModel3YNappaBlackLeatherYokeSteeringWheel_InspiredbyModelXSYokeStyle_-4.png",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5119,7 +5133,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-yoke-steering-wheel-inspired-by-model-x-s-yoke-style-nappa-white-leather?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/HansshowTeslaModel3YYokeSteeringWheel_InspiredbyModelXSYoke_-3.png",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5133,7 +5147,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-colorful-auto-door-handle-v5-pro?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/68a65f3e70493d209fb1e8f77f3b1572.jpg?v=1747730931",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5147,7 +5161,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-yoke-steering-wheel-model-x-s-yoke-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Model3YYokeSteeringWheel_InspiredbyModelXSYokeStyle_-NappaWhiteLeather-3_b4fcacbd-be26-4a85-be41-ec4706688943.png",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5161,7 +5175,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-yoke-steering-wheel-inspired-by-model-x-s-yoke-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_d93841f1-e857-457c-a666-7372c8aee525.png",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5175,7 +5189,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-y-integrated-electric-retractable-glass-roof-sunshade?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/01_1-min.gif",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5203,7 +5217,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-7-5-inch-rear-intelligent-entertainment-system-screen-v3?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_df29987b-b8cc-43f7-89fe-ffc21401cb2a.jpg?v=1711522532",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5217,7 +5231,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-y-knight-rider-full-width-strip-tail-light-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Model-3Y-Knight-Rider-Full-Width-Strip-Tail-Light-Hansshow-GIF5.gif",
-  "precioTienda": 19695,
+  "precioTienda": 19795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5231,7 +5245,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-cyber-steering-wheel-for-model-y-3?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_44cda047-34ea-40c1-bd9d-3798ec98c9d6.jpg?v=1724064366",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5259,7 +5273,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-intelligent-soft-closing-door?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-Model-3Y-Intelligent-Wireless-Soft-Close-Door-2.jpg?v=1704178397",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5273,7 +5287,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-y-glass-roof-sunshades?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/lQDPJxRo5RkdWezNBdzNBdywR7SjkOnQ_tcDkFILe8CEAA_1500_1500.jpg?v=1670656035",
-  "precioTienda": 7695,
+  "precioTienda": 7795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5287,7 +5301,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-full-width-strip-tail-light?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-Model-3_Y-Full-Width-Strip-Tail-Light-1.gif",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5301,7 +5315,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-model-3-y-highland-3-yoke-nappa-leather-steering-wheel-advanced-luxurious?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3yoke_6.jpg?v=1708999950",
-  "precioTienda": 27095,
+  "precioTienda": 27195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5315,7 +5329,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-smart-rotating-gear-shift-dock-for-tesla-model-3-highland-with-display-quick-charge-ports?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_b211b150-365e-4a07-b394-1f3da3152d4c.jpg?v=1708682706",
-  "precioTienda": 14895,
+  "precioTienda": 14995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5329,7 +5343,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/hansshowtesla-compatible-portable-charger-with-screen-32a-40a-6-3m?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/40A1.jpg?v=1708678065",
-  "precioTienda": 32495,
+  "precioTienda": 32595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5343,7 +5357,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-universal-yoke-ergonomic-steering-wheel-upgrade-for-tesla-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_a4464131-fbeb-44b6-89cb-da378def021c.jpg?v=1707111684",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5371,7 +5385,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-real-carbon-fiber-side-camera-cover-full-coverage?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow--Model-3Y-Real-Carbon-Fiber-Side-Camera-Cover-Full-Coverage-3.jpg?v=1668139159",
-  "precioTienda": 4595,
+  "precioTienda": 4695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5385,7 +5399,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-highland-rear-performance-spoiler-wing?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_b2701193-5960-4949-afa0-f1abe3168a18.jpg?v=1755668859",
-  "precioTienda": 21495,
+  "precioTienda": 21595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5399,7 +5413,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-center-console-dashboard-touch-screen?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/HansshowModel3_YCenterConsoleDashboardTouchScreen_Linux9.0_-3.png",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5427,7 +5441,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-highland-one-touch-control-silent-anti-pinch-electric-front-hood?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/03bec09b1f956c97b8d25cba0cddfcde.jpg?v=1737877558",
-  "precioTienda": 44895,
+  "precioTienda": 45095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5441,7 +5455,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-model-3-modeltrunk-ambient-lighting?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7_052b4821-b35c-423b-9d08-88e93d13dc69.jpg?v=1706598829",
-  "precioTienda": 4595,
+  "precioTienda": 4695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5455,7 +5469,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-silent-front-trunk-electric-suction-lock?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_248c7d2d-c128-4461-ade5-733872527a7b.jpg?v=1704187748",
-  "precioTienda": 14895,
+  "precioTienda": 14995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5469,7 +5483,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-f9-8-9-inches-carplay-android-auto?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/F9.gif",
-  "precioTienda": 30995,
+  "precioTienda": 31095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5497,7 +5511,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/ccs1-x-j1772-2in1-charging-adapter-for-model-3-yafter-feb-2020-and-19-22-original-supports-ccs1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/Hansshow-CCS-Combo-1-Adapter-7_7b233e61-ac32-4628-8b44-a72c4ce7bfe0.jpg?v=1710295210",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5511,7 +5525,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-y-yoke-steering-wheel-upgrade-nappa-black-leather?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_9c4796f1-ae2d-495f-b9f7-bcd336cfddfd.png",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5539,7 +5553,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-sr-premium-audio-upgrade?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/028671c56952c36250185e34de601b3d.jpg?v=1724471577",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5553,7 +5567,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-power-trunk-and-frunk?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/2_93e7bbb8-efb8-49f5-b2eb-1d6a58424ac6.jpg?v=1665454294",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5567,7 +5581,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/ultra-mini-screen-display-for-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10.10.gif",
-  "precioTienda": 30995,
+  "precioTienda": 31095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5581,7 +5595,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-model-3-highland-gear-shifter-switch-stalk-turn-signal-lever-kit-oem-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_ba094b11-5da0-493c-9876-3637a678db7a.jpg?v=1775113702",
-  "precioTienda": 13995,
+  "precioTienda": 14095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5609,7 +5623,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-3-knight-rider-full-width-strip-tail-light-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Model-3Y-Knight-Rider-Full-Width-Strip-Tail-Light-Hansshow-GIF1_1e4aab49-97b4-4119-94b7-6b63f7c323fb.gif",
-  "precioTienda": 19695,
+  "precioTienda": 19795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5637,7 +5651,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-y-power-frunk-v5-and-trunk-kick-sensor?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/hansshowmodelypowerfrunkkits-2_aa87b566-03cf-4668-8ab8-98478c2c1368.jpg?v=1718704536",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5651,7 +5665,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-cyberpack-style-steering-wheel-for-tesla-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_4ee27f94-fac3-4d38-bf2b-ff7734e54c8b.jpg?v=1717040446",
-  "precioTienda": 31795,
+  "precioTienda": 31895,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5693,7 +5707,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-3-highland-stream-media-rearview-mirror-dual-channel-recorder-dashcam-rear-view-mirror-8-2?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_1345fd69-03d9-4660-ac88-74c0ed20a94d.jpg?v=1744800690",
-  "precioTienda": 33395,
+  "precioTienda": 33495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5707,7 +5721,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-yoke-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3yoke_4_91ec9a39-6653-4985-b59a-50aa652b90d4.jpg?v=1710139779",
-  "precioTienda": 35095,
+  "precioTienda": 35195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5721,7 +5735,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/new-tesla-model-3-y-rear-screen-8-86-inch-android-entertainment-backseat-screen-display?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_41154f7f-5da6-4188-ae07-0048775f9917.jpg?v=1710918618",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5735,7 +5749,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-h86-android-rear-entertainment-screen-advanced-upgrade-for-tesla-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_df29987b-b8cc-43f7-89fe-ffc21401cb2a.jpg?v=1711522532",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5749,7 +5763,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-yoke-steering-wheel-with-full-real-carbon-fiber-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/77_4f5f70b4-63da-4d4e-a0e9-06abc01ffeaf.jpg?v=1727087394",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5763,7 +5777,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-yoke-steering-wheel-with-real-carbon-fiber-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_c3cb223b-c9fd-4c8e-82d6-95089a98921e.jpg?v=1723603358",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5777,7 +5791,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lip-lid-inspired-by-model-3-performance-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_6964bf4b-6d0b-4831-9621-ff7b48b3cbab.jpg?v=1723284398",
-  "precioTienda": 21495,
+  "precioTienda": 21595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5791,7 +5805,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-model-3-white-interior-set-decoration-tesla-armrest-box-cover-central-control-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/22-1.png",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5805,7 +5819,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-y-custom-carbon-fiber-steering-wheels-f1-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_62f0c34e-b34f-4fdc-92d0-a793057e11ca.jpg?v=1722505556",
-  "precioTienda": 42995,
+  "precioTienda": 43195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5819,7 +5833,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-3-yoke-style-steering-wheel-perforated-leather-column-gear-shift-cover?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/lQDPJw36tal6OYPNA-jNA-iwp9u9sArFT78GkKyBinHlAA_1000_1000_6f780071-d59d-4216-b538-f380ee3693fa.jpg?v=1722241943",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5833,7 +5847,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-yoke-style-steering-wheel-black-white-style-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8_b2755853-2c2c-43e3-8b16-21022a4571fd.jpg?v=1721274506",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5861,7 +5875,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-steering-wheel-replacement-sport-carbon-fiber-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_00a8ae83-5fb1-42bd-8bdd-2160982e7dbe.jpg?v=1719813137",
-  "precioTienda": 42995,
+  "precioTienda": 43195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5875,7 +5889,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-yoke-steering-wheel-nappa-leather-white-for-tesla-model-3-highland?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_c5e2c92f-8d36-4be4-b539-7b25fd90a1f1.jpg?v=1719296778",
-  "precioTienda": 34595,
+  "precioTienda": 34695,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5889,7 +5903,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-3-real-carbon-fiber-wrap-steering-wheel-yoke-f1-style-default-heating-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_1f45a087-f5e8-4bdb-aa08-575b01425b33.jpg?v=1725336326",
-  "precioTienda": 56095,
+  "precioTienda": 56295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5917,7 +5931,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-steering-wheel-cover-in-real-carbon-fiber-non-slip-breathable-interior-accessories-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8_709661ec-23e3-4eea-8541-3977b6b7710c.png",
-  "precioTienda": 18695,
+  "precioTienda": 18795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5931,7 +5945,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-full-width-tail-light-2024-new-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/hansshow-Model-3_Y-Full-Width-Strip-Tail-Light-1.gif",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5945,7 +5959,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lid-inspired-by-model-3-performance-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_380f303c-f52c-4693-8f1c-89f16ea9cb95.png",
-  "precioTienda": 18695,
+  "precioTienda": 18795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -5973,7 +5987,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-red-yoke-steering-wheel-in-real-carbon-fiber-with-high-quality-nappa-leather-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/iwEdAqNqcGcDAQTRA-gF0QPoBrBRNNb7DFHf8Qayb3YnMeIAB9JJgUaeCAAJomltCgAL0gAJnMc.jpg_720x720q90_a21db34e-344d-476a-a02b-91127c935a8e.jpg?v=1724484570",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -5987,7 +6001,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-white-yoke-steering-wheel-in-wood-grain-with-nappa-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/iwEcAqNqcGcDAQTRA-gF0QPoBrBJOxAN2KH5qQayQOfTcdcAB9JJgUaeCAAJomltCgAL0gAIFrA.jpg_720x720q90.jpg?v=1724472719",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6029,7 +6043,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-center-console-gear-control-panel-overlays-side-strip-cover-trim-interior-accessories-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_e6b4bc0c-5c21-49ca-8189-3c7c78f01d8e.jpg?v=1723801458",
-  "precioTienda": 21595,
+  "precioTienda": 21695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6043,7 +6057,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-yoke-steering-wheel-with-full-red-nappa-leather-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/iwEdAqNqcGcDAQTRA-gF0QPoBrD26rsJkI1JxAbiFCUw9QsAB9JJgUaeCAAJomltCgAL0gAD_LI.jpg_720x720q90.jpg?v=1727684858",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6057,7 +6071,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-3-real-carbon-fiber-steering-wheel-with-nappa-leather-grip-heating-function-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/31_2_5d832cb5-6f8f-4faf-8785-b0c937f3a564.jpg?v=1731479148",
-  "precioTienda": 46895,
+  "precioTienda": 46995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6071,7 +6085,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-moldel-3-highland-knight-rider-full-width-strip-tail-light-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7X4A4647.gif",
-  "precioTienda": 21495,
+  "precioTienda": 21595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6099,7 +6113,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-3-real-carbon-fiber-round-steering-wheel-heated-sport-style-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9_2e6447d2-779d-4445-98d1-d3689d4fd20a.jpg?v=1727688050",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6113,7 +6127,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-real-carbon-fiber-front-rear-door-armrest-overlays-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/d6865a1121b4fd7231354cb968013846.gif",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6127,7 +6141,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-3-real-carbon-fiber-perforated-leather-round-steering-wheel-in-green-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/18_21347f96-e83b-43a2-924c-a33aee46bf33.jpg?v=1731496261",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6225,7 +6239,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-molde-3-highland-backseat-ambient-light-seat-back-ambient-lighting-interior-led-neon-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_a2e546ad-2086-4c14-9b28-9c83681d1500.jpg?v=1769509067",
-  "precioTienda": 16795,
+  "precioTienda": 16895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6239,7 +6253,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/real-carbon-fiber-dashboard-cover-matte-trim-panel-caps-for-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_6f378fcc-e4fd-4414-a889-b3ee74478429.png",
-  "precioTienda": 22395,
+  "precioTienda": 22495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6267,7 +6281,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-upgrade-3-0-steering-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_af51253d-edf4-4907-b2e5-b7150f9efcc9.png",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6295,7 +6309,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/tesla-cybetruck-real-carbon-fiber-danshboard-cover-interior-decoration-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_1ff950dc-abad-4a3d-9140-981efcdfe8e1.png",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6309,7 +6323,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-molde-y-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lid-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/957f267e0bb2f2747cdcb8708d7b05acec06b6f0c952d3f049e6f90162406bf1QzpcVXNlcnNccGNcQXBwRGF0YVxSb2FtaW5nXERpbmdUYWxrXDYxZDgwZjUwY2UzZmM4M2Y0NDIwX3YzXEltYWdlRmlsZXNcRjNFRTBFQTgtMEM2Ni00ZTQ.png",
-  "precioTienda": 18695,
+  "precioTienda": 18795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6337,7 +6351,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-rear-screen-real-carbon-fiber-frame-full-wrap-trim-nterior-decoration-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8_fe90b371-abb2-42d4-9bf8-b645a030bbcc.png",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6379,7 +6393,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-real-carbon-fiber-center-console-side-cover-trim-panel-hansshow?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_51b8bb67-1b7e-4114-ae34-f1798f74ae87.png",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6407,7 +6421,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-dashboard-panel-trim-cover-real-dry-molded-carbon-fiber-air-vent-overlays?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_978de8e7-658b-43f0-b176-d478a947e77e.jpg?v=1758858444",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6435,7 +6449,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-juniper-electric-power-frunk-remote-control-front-hood-auto-suction-cover?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8nm94-l3q95.gif",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6505,7 +6519,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-2021-model-3-y-s-x-3-highland-silent-front-trunk-electric-suction-lock-50-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/IMG_3626_538ff7cc-c475-41f2-bf11-1f1d617b40ac.gif",
-  "precioTienda": 14895,
+  "precioTienda": 14995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6547,7 +6561,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-y-real-carbon-fiber-rear-trunk-lip-spoiler-50-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/1_45433560-5aa9-4093-a048-b6dd8164adc4.jpg?v=1661502837",
-  "precioTienda": 22495,
+  "precioTienda": 22595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6617,7 +6631,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/tesla-swiveling-mount-kit-center-console-touch-screen-rotating-holder-for-model-3-highland-model-y-juniper?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Tesla-Swiveling-Mount-Kit-2_5.jpg?v=1743071009",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6631,7 +6645,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/tesla-welcome-light-launch-series-door-projector-lamps-for-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/12_ecbb54cd-bc28-4717-9044-68375fa1e4a4.jpg?v=1772793934",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6645,7 +6659,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-floor-mats-tpe-trunk-liners-stain-resistant-seat-back-cover-tesla-all-weather-mats?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_58da71d7-2f0e-486c-bcbd-6f2270121962.png",
-  "precioTienda": 16895,
+  "precioTienda": 16995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6659,7 +6673,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-juniper-side-mirror-real-carbon-fiber-overlay-covers-with-performance-oem-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/29_5adda3b4-22a6-4ba7-b0ba-4b09e2229bd2.png",
-  "precioTienda": 14995,
+  "precioTienda": 15095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6687,7 +6701,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/power-sunshade-for-2025-tesla-model-y-juniper-electric-sunroof-heat-insulation-sun-visor?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/zqj78-1sce1.gif",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6701,7 +6715,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-roof-rack-crossbars-for-tesla-camping-rooftop-luggage-cargo-carrier-2pcs?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4ee0482982cfa89bb4d1cff3333a55e6_9af36ea8-2044-412a-819b-bc802581ca67.png",
-  "precioTienda": 26295,
+  "precioTienda": 26395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6715,7 +6729,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-usb-hub-adapter-with-interior-led-light-retractable-cable?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_c89a9ff6-23d2-41f2-a502-025dfca52b6f.png",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6743,7 +6757,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-molde-y-juniper-backseat-ambient-light-seat-back-ambient-lighting-interior-led-light?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_a2e546ad-2086-4c14-9b28-9c83681d1500.jpg?v=1769509067",
-  "precioTienda": 16795,
+  "precioTienda": 16895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6785,7 +6799,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-colorful-auto-4-doors-handles-v5-pro-v6?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_f72827be-cad2-4402-a29f-bd00006539a1.jpg?v=1761312396",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6799,7 +6813,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-gear-shift-control-stalks-smart-button-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_05f13f83-e406-4c75-8962-44562fe92ba2.jpg?v=1773654229",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6813,7 +6827,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/real-carbon-fiber-side-mirror-covers-for-tesla-model-y-juniper-model-3-highland?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_41ca8e87-b881-4cc8-bb87-484747f5c381.webp",
-  "precioTienda": 14895,
+  "precioTienda": 14995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6841,7 +6855,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-right-side-gear-shift-turn-signal-lever-upgrade-kit-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/01_33f817a2-9501-44de-8953-8ee3b0c7cd2a.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6855,7 +6869,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-rear-trunk-storage-box-side-organizer-storage-bin?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/lQLPJw74jKWxo4PNA-jNA-iwEDqG2bWH4jgIIDbVXnLSAA_1000_1000.png",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6869,7 +6883,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-highland-cyber-yoke-steering-wheel-inspired-by-starlink-4-0?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_add90178-b978-4ae5-bf59-4330ac80adcd.jpg?v=1748600306",
-  "precioTienda": 49595,
+  "precioTienda": 49795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6897,7 +6911,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/nacs-to-ccs1-extension-cable-for-non-tesla-evs-charging-at-tesla-magic-dock-superchargers?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_2ae99ec7-b504-4780-8dd5-d75fcda47380.jpg?v=1772782831",
-  "precioTienda": 58995,
+  "precioTienda": 59195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -6911,7 +6925,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-skylight-roof-heat-shield-film-tpu-sunroof-protection-film-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/ef33f47de33ed80061acef26ed8bc3d9.png",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6953,7 +6967,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-model-y-juniper-steering-wheel-3-0-nappa-leather-cybertruck-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_d3354ba4-83e4-45fb-b677-a55d7c0cbbed.png",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -6967,7 +6981,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-steering-wheel-upper-lower-carbon-fiber-left-right-leather?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_96e79e81-f790-4298-a983-824ad793bfde.png",
-  "precioTienda": 42995,
+  "precioTienda": 43195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7037,7 +7051,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-y-headrest-lumbar-support-pillow-ultra-soft-memory-foam-seat-pillow-with-oem-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_988c9118-d0cf-40c3-9fb1-45a9c76e52cf.jpg?v=1755917784",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7051,7 +7065,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-3-y-yoke-steering-wheel-model-x-s-yoke-style-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Model3YYokeSteeringWheel_InspiredbyModelXSYokeStyle_-NappaWhiteLeather-3_b4fcacbd-be26-4a85-be41-ec4706688943.png",
-  "precioTienda": 37395,
+  "precioTienda": 37495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7065,7 +7079,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-steering-wheel-carbon-fiber-style-d-shaped-round-with-perforated-grip?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_dc082049-b1ee-4abc-aba2-c93bc66e364e.jpg?v=1755771924",
-  "precioTienda": 52395,
+  "precioTienda": 52595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7079,7 +7093,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-y-auto-present-door-handle-4-doors-v3?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/1_5674f8f4-23d8-4f36-9c56-171ee5446920.jpg?v=1661504318",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7121,7 +7135,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/streamer-ambient-light-for-model-y-y-juniper-model-3-3-highland-led-strip-light-with-blind-spot-detection-system-2-0?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/bsd_2.0.gif",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7135,7 +7149,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-3-highland-y-juniper-ambient-lighting-door-handle-bowl-lights-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_9532f56d-4768-4a6a-8a3a-546dd306c0e6.jpg?v=1762393768",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7149,7 +7163,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-y-juniper-seat-covers-embossed-nappa-leather-white-seat-protector-interior-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_f3c39b8a-b45a-4324-8ae1-82dd1fdb5942.jpg?v=1754050022",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7163,7 +7177,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-model-3-highland-gear-shift-with-integrated-display?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_05f13f83-e406-4c75-8962-44562fe92ba2.jpg?v=1773654229",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -7191,7 +7205,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/tesla-model-3-highland-y-juniper-yoke-steering-wheel-nappa-leather-driving-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/f896ab0ee61294d6c2a7516c999d5eca.png",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7275,7 +7289,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/multifunctional-headrest-adjustable-pillow-for-model-3-y?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/napa_7fa21351-6882-4534-931f-dc1c119133dd.jpg?v=1758607662",
-  "precioTienda": 7495,
+  "precioTienda": 7595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7429,7 +7443,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-y-juniper-side-mirror-led-turn-signal-lights-amber-turn-signal-replacement-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/66.gif",
-  "precioTienda": 35595,
+  "precioTienda": 35795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7457,7 +7471,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-usb-hub-adapter-with-apple-watch-wireless-charger-dual-retractable-cables?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_e2ba3b1b-d405-4a70-920e-347de92a6f0f.jpg?v=1761292599",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7485,7 +7499,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-yoke-steering-wheel-nappa-leather-side-carbon-fiber-red-driving-wheel?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/12_88b934c4-e969-4c96-aac4-9c028dd2cbb3.jpg?v=1761191969",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7513,7 +7527,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-full-upper-oversized-extended-front-rear-door-panel-overlays-real-dry-molded-carbon-fiber-door-panel-trim-covers?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_b9ac9e2d-c794-403f-ae76-dff789bf87ed.jpg?v=1761038697",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7541,7 +7555,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-center-console-physical-control-button-multiple-functions?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_95490a64-9dad-4349-b6bd-3563a9bff7c5.jpg?v=1761009312",
-  "precioTienda": 16795,
+  "precioTienda": 16895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7555,7 +7569,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-cybertruck-style-steering-wheel-5-0-inspired-by-cybertruck?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_13490d0b-2f50-4551-8ce8-6b9829b7d62a.jpg?v=1771984418",
-  "precioTienda": 31795,
+  "precioTienda": 31895,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -7583,7 +7597,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-silent-front-trunk-electric-suction-lock?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_8a203b61-2702-4593-ac3d-645f910166b5.jpg?v=1760435195",
-  "precioTienda": 14995,
+  "precioTienda": 15095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7597,7 +7611,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-nappa-leather-yoke-steering-wheel-inspired-by-model-x-s-yoke?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2.0.jpg?v=1760172256",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7639,7 +7653,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-dashboard-panel-trim-cover-real-dry-molded-carbon-fiber-air-vent-overlays-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_978de8e7-658b-43f0-b176-d478a947e77e.jpg?v=1758858444",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7723,7 +7737,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-armrest-cover-with-tesla-logo-center-console-protector-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_7ff59e48-bfd2-4acf-9781-f045f281cca0.jpg?v=1768965772",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7793,7 +7807,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-power-frunk-kit-remote-control-tesla-electric-frunk-kit-bf-30-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8nm94-l3q95.gif",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7905,7 +7919,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-plain-weave-real-carbon-fiber-backseat-screen-frame-with-performance-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_922b4d80-4205-4f8e-b9f6-dfa7867e6b3e.jpg?v=1762162255",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7919,7 +7933,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-yoke-steering-wheel-dual-side-black-nappa-leather-with-lower-real-carbon-fiber-trim?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_8f9131b5-2b75-4594-b364-59ba6a5f23a1.jpg?v=1761902099",
-  "precioTienda": 31795,
+  "precioTienda": 31895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7933,7 +7947,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-smart-soft-close-doors-super-silent-electric-suction-door-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2pcs.jpg?v=1766044714",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -7947,7 +7961,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/alcantara-seat-cushion-for-model-y-y-juniper-model-3-3-highland-half-coverage-seat-cover-with-tesla-logo?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/33ffae0206d3c7cd1aadac09875e5e96_4b622872-c2ec-4883-8045-8fccdf6ed99f.jpg?v=1762306741",
-  "precioTienda": 16895,
+  "precioTienda": 16995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7961,7 +7975,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-abs-body-kit-performance-style-front-lip-side-skirts-rear-diffuser-rear-spoiler-for-teslapickup-at-hansshow-store?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/11.10_49e15632-86f1-416c-80e9-02715dcfe3d0.jpg?v=1794275552",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -7975,7 +7989,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-steering-wheel-full-carbon-fiber-cyberwheel-2-0-cybertruck-look?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_14d9d0a0-342d-4017-b869-701073c80622.jpg?v=1767781511",
-  "precioTienda": 46795,
+  "precioTienda": 46895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -7989,7 +8003,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-steering-wheel-real-carbon-fiber-d-shaped-driving-wheel-with-sport-racing-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/111_b19f21e3-2dfc-432e-b388-a5e03ff01215.jpg?v=1764929068",
-  "precioTienda": 56095,
+  "precioTienda": 56295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8003,7 +8017,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-center-console-armrest-heightening-cushion-for-enhanced-driving-comfort?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_e6a56e78-a66e-4578-be60-e71d470a2042.jpg?v=1764842687",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8073,7 +8087,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/moldel-y-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lid-with-model-3-performance-version-style?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/957f267e0bb2f2747cdcb8708d7b05acec06b6f0c952d3f049e6f90162406bf1QzpcVXNlcnNccGNcQXBwRGF0YVxSb2FtaW5nXERpbmdUYWxrXDYxZDgwZjUwY2UzZmM4M2Y0NDIwX3YzXEltYWdlRmlsZXNcRjNFRTBFQTgtMEM2Ni00ZTQ.png",
-  "precioTienda": 18695,
+  "precioTienda": 18795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8101,7 +8115,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-floor-mats-tpe-trunk-liners-stain-resistant-seat-back-cover?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_645ff7ab-7565-4daa-9b3e-a9fa38d2c6ee.png",
-  "precioTienda": 25295,
+  "precioTienda": 25395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8157,7 +8171,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/wireless-game-controller-with-led-ambient-lighting-for-tesla-model-y-juniper-3-y-s-x-cybertruck?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_be3d0137-5fa0-495c-b258-88445dc66f0f.jpg?v=1763452916",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8199,7 +8213,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-electric-retractable-glass-roof-sunshade-block-uv-keep-cooling?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_4514b1b0-a30f-4d78-86bb-b4efedafb07f.jpg?v=1750156472",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8213,7 +8227,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-model-y-trunk-kick-sensor?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_efdb5b16-b870-430d-b7de-65bee1e318d5.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8255,7 +8269,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-gan-usb-charging-hub-cyber-style-center-console-hub-with-retractable-cables?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_cf0281ce-f669-4b85-a784-a024d2e28fc2.jpg?v=1765363390",
-  "precioTienda": 7495,
+  "precioTienda": 7595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8269,7 +8283,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-power-frunk-v5-and-trunk-kick-sensor?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8.27_7827cfcf-0111-425a-aff8-cbf0f94d6957.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -8283,7 +8297,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/hansshow-power-frunk-model-3-highland-one-touch-control-silent-anti-pinch-electric-front-hood?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/03bec09b1f956c97b8d25cba0cddfcde.jpg?v=1737877558",
-  "precioTienda": 44895,
+  "precioTienda": 45095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8297,7 +8311,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-power-frunk-kit-remote-control-tesla-electric-frunk-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8nm94-l3q95.gif",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8311,7 +8325,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-smart-soft-close-doors-super-silent-electric-suction-door-kit-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2pcs.jpg?v=1766044714",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -8325,7 +8339,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-power-trunk-and-frunk-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/products/2_93e7bbb8-efb8-49f5-b2eb-1d6a58424ac6.jpg?v=1665454294",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -8339,7 +8353,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-backseat-ambient-lighting-seat-back-ambient-light-kit-interior-led-neon-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_a2e546ad-2086-4c14-9b28-9c83681d1500.jpg?v=1769509067",
-  "precioTienda": 16795,
+  "precioTienda": 16895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8353,7 +8367,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-electric-foldable-seatback-table-with-wireless-charging-ambient-lighting-multi-function-replacement-desk-tray-for-tesla-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_7008f9ee-9379-4c1d-b908-2b85bc2bc9d0.gif",
-  "precioTienda": 56095,
+  "precioTienda": 56295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8367,7 +8381,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-electric-foldable-seatback-table-with-wireless-charging-ambient-lighting-multi-function-replacement-desk-tray-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_7008f9ee-9379-4c1d-b908-2b85bc2bc9d0.gif",
-  "precioTienda": 56095,
+  "precioTienda": 56295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8423,7 +8437,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-rain-guards-oem-style-window-visors-abs-side-window-deflectors-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_18d1d504-d1a4-461b-87a2-4f26ccb58735.jpg?v=1768551290",
-  "precioTienda": 14995,
+  "precioTienda": 15095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8437,7 +8451,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-power-swivel-mount-auto-swiveling-center-console-touch-screen-rotating-bracket?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/rjpcy-dvlex.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8465,7 +8479,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-streamer-ambient-light-led-strip-light-with-blind-spot-detection-system-2-0?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_fa306777-6592-4170-a87f-2746ae8f3a91.gif",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8479,7 +8493,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/nacs-to-ccs1-adapter-supercharger-extension-cable-5-8-feet-for-tesla-supercharger-to-ccs1-charging-adapter-2-0?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/614e63d76dcfc0520a87a18d51a58b30.jpg?v=1766281685",
-  "precioTienda": 58995,
+  "precioTienda": 59195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -8493,7 +8507,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-real-carbon-fiber-cover-interior-upgrade-set-protective-overlay-plain-weave-performance-look?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_f8433c9c-948d-4fc1-815c-03e97b54a990.jpg?v=1766221831",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -8563,7 +8577,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-highland-rgb-daytime-running-lights-drl-upgrade-2-0-factory-screen-control-ambient-light-sync-led-headlights-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_2421680c-0c0c-435b-92ea-e256c139062d.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8605,7 +8619,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-ambient-lighting-interior-lighting-kit-with-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_4209a9ee-93bb-4ed5-b43f-b77e6b9d7df3.jpg?v=1771925641",
-  "precioTienda": 27195,
+  "precioTienda": 27295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8619,7 +8633,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-ambient-lighting-interior-lighting-kit-with-oem-screen-control-1?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_4209a9ee-93bb-4ed5-b43f-b77e6b9d7df3.jpg?v=1771925641",
-  "precioTienda": 27195,
+  "precioTienda": 27295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8633,7 +8647,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-speaker-ambient-lighting-front-door-speaker-lighting-upgrade-kit-with-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_f148410e-516e-47fb-8127-9e9e5009c7b3.gif",
-  "precioTienda": 13395,
+  "precioTienda": 13495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8647,7 +8661,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-right-side-gear-shift-control-stalks-upgrade-kit-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6.27_c53d27e4-cc50-40a8-baea-2286757bdc58.jpg?v=1782524051",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8661,7 +8675,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-nappa-leather-yoke-steering-wheel-2-0-inspired-by-model-x-s-yoke?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2.0.jpg?v=1760172256",
-  "precioTienda": 29895,
+  "precioTienda": 29995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8731,7 +8745,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-front-rear-camera-lens-guard-protective-covers-scratch-resistant-waterproof-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_2942cbda-e5b0-4b2c-8d10-f7140396e007.jpg?v=1764578616",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8759,7 +8773,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-power-frunk-kit-remote-control-tesla-electric-frunk-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_214f1809-dc0a-4cd4-a06a-a8c12e8e29f4.jpg?v=1778660536",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8787,7 +8801,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-phone-holder-magsafe-adjustable-magnetic-door-phone-mount-no-screen-block-floating-design-for-model-y-model-3-3-highland?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_74498867-2b33-4f17-a9b8-6c2df2a75201.jpg?v=1774343241",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8857,7 +8871,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-front-rear-camera-lens-guard-protective-covers-scratch-resistant-waterproof-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_2942cbda-e5b0-4b2c-8d10-f7140396e007.jpg?v=1764578616",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8913,7 +8927,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-seat-covers-premium-style-nappa-leather-perforated-full-set?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_54513e07-fe9a-437f-89c3-49ff2499fea9.png",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -8927,7 +8941,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-swiveling-mount-kit-2-0-center-console-touch-screen-rotating-holder-for-tesla-keep-original-height?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/Tesla-Swiveling-Mount-Kit-2_5.jpg?v=1743071009",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9053,7 +9067,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-cup-holder-silicone-center-console-organizer-non-slip-anti-shake?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_83a33f6a-e39a-4b9a-ac29-2459053d9159.jpg?v=1778747080",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9095,7 +9109,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-highland-front-rear-camera-lens-guard-protective-covers-scratch-resistant-waterproof-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_c7e33ce3-5e73-4e92-86e0-a7fd37c34479.jpg?v=1778577639",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9123,7 +9137,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-rear-camera-lens-guard-protective-cover-scratch-resistant-waterproof-dustproof-oem-fit-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_90602d8b-e968-4090-b4c1-f00d925f20e2.jpg?v=1778233082",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9151,7 +9165,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-model-3-highland-under-seat-vent-cover-anti-debris-air-vent-protector-plaid-style-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_04494b38-ae3c-4001-95b2-2c314ef5b69d.jpg?v=1776937545",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9179,7 +9193,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-hidden-usb-hub-adapter-retractable-center-console-hub-with-apple-watch-wireless-charger?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_d781c858-c50a-445f-a180-3d8960f9438c.jpg?v=1776765806",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9193,7 +9207,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-full-width-tail-light-bar-knight-style-led-dynamic-brake-light-sequential-turn-signal?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_efc884f2-e231-4df9-86ff-394196e780fb.jpg?v=1776763215",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9235,7 +9249,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/ccs1-ev-charging-extension-cable-for-tesla-superchargers-250kw-fast-charge-nacs-adapterccs1-ev-charging-extension-cable-for-tesla-superchargers-250kw-fast-charge-nacs-adapter?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6.10jpg.jpg?v=1781086909",
-  "precioTienda": 58995,
+  "precioTienda": 59195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -9249,7 +9263,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/electric-vehicle-charging-extension-cable-nacs-to-ccs1-adapter-for-non-tesla-evs?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/15_335ffb4f-8406-4368-a1fe-21c552f895ca.jpg?v=1772782894",
-  "precioTienda": 58995,
+  "precioTienda": 59195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -9319,7 +9333,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/model-3-y-h86-android-rear-entertainment-screen-advanced-upgrade-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_8_e25a4c5b-c70c-475d-9322-ef0eaa3b6bbe.jpg?v=1779678818",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9333,7 +9347,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-retractable-sunshade-glass-roof-sunshade-with-roll-fabric-style-heat-blocking-uv-protection?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5.21_1.gif",
-  "precioTienda": 33795,
+  "precioTienda": 33895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9361,7 +9375,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/3-in-1-leather-glovebox-storage-organizer-for-model-y-y-juniper-model-3-3-highland-multifunction-organizer-with-tissue-holder-hidden-hook-trash-storage?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5.18.jpg?v=1779092311",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9375,7 +9389,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-highland-interior-ambient-lighting-kit-with-oem-screen-control-plug-play-multi-zone-lighting-upgrade-system?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_2ecc9c35-5544-40e9-847d-ec1109f334eb.jpg?v=1778915918",
-  "precioTienda": 27095,
+  "precioTienda": 27195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9417,7 +9431,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-front-license-plate-bracket-frame-aluminum-alloy-tag-holder?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_f199f08c-fe71-4b7d-8361-1108270f13dc.jpg?v=1788516695",
-  "precioTienda": 7495,
+  "precioTienda": 7595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9459,7 +9473,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-seat-covers-full-set-black-white-sport-style-perforated-leather-seat-protector?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_b978d4da-05ba-428f-bcea-3216a6085e72.jpg?v=1786780552",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9501,7 +9515,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-seat-covers-premium-style-nappa-leather-perforated-full-coverage-set-with-tesla-logo?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_252cf427-7f3d-48ce-81b7-060e6b2bffde.jpg?v=1780568075",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9529,7 +9543,7 @@
   "modelos": "Model 3",
   "enlace": "https://www.hansshow.com/products/model-3-trunk-ambient-lighting-led-light-upgrade-kit-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7_052b4821-b35c-423b-9d08-88e93d13dc69.jpg?v=1706598829",
-  "precioTienda": 4595,
+  "precioTienda": 4695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9557,7 +9571,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-3-highland-gear-shift-control-stalks-disassembly-free-installation-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_44234b35-ce97-4f85-835c-f64c34e69542.jpg?v=1780305107",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9613,7 +9627,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-retractable-sun-shade-glass-roof-black-sunshades-with-roll-fabric-style-heat-blocking-uv-protection?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/20260708-152024.gif",
-  "precioTienda": 33695,
+  "precioTienda": 33795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9697,7 +9711,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/nacs-supercharger-extension-cable-with-dc-fast-charging-compatible-with-tesla-supercharger-v1-v2-v3-v4-all-nacs-evs?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_c1beb4af-768d-43c8-8b0f-5bcd5679ae18.jpg?v=1782727134",
-  "precioTienda": 65595,
+  "precioTienda": 65795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -9725,7 +9739,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-premium-seat-covers-perforated-nappa-leather-plaid-style-seat-protector-interior-upgrade-kit?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_8e090245-8684-4327-84f6-bbf9d55cf7d2.jpg?v=1782372500",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9739,7 +9753,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-power-frunk-electric-front-trunk-kit-automatic-opening-system-hands-free-opener?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_5457b91a-aa2e-4a47-9307-cb1622861f80.gif",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9753,7 +9767,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-seat-covers-full-set-plaid-style-nappa-leather-with-perforated-design?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_d3c28849-d5de-453f-ac6f-146f62ac3ab9.jpg?v=1782207322",
-  "precioTienda": 28095,
+  "precioTienda": 28195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9795,7 +9809,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-gear-shift-control-stalk-upgrade-kit-right-side-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7.18_222.gif",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9809,7 +9823,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-power-swivel-mount-2-0-center-console-touch-screen-rotating-holder-keep-original-height?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4c910fc64052575b17f6c31712e285c9.gif",
-  "precioTienda": 9295,
+  "precioTienda": 9395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9865,7 +9879,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-rear-entertainment-screen-h86-android-smart-display-upgrade-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_ad0f4100-6b9e-4db6-8014-7848a5640721.jpg?v=1783677352",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9921,7 +9935,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-hidden-usb-charging-hub-retractable-center-console-hub-with-apple-watch-wireless-charger?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/11_a7c0846f-cee4-4d75-b022-32cf7381d063.jpg?v=1779698632",
-  "precioTienda": 4695,
+  "precioTienda": 4795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -9963,7 +9977,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-yl-backseat-ambient-lighting-seat-back-neon-lights-kit-with-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_e723aed4-60aa-4f19-a9d1-a904b26f7538.jpg?v=1787216416",
-  "precioTienda": 21495,
+  "precioTienda": 21595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10103,7 +10117,7 @@
   "modelos": "Tesla (consulta la compatibilidad en la ficha)",
   "enlace": "https://www.hansshow.com/products/hansshow-tesla-to-j1772-charging-adapter-max-80a-250v-for-j1772-evs-only?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/IMG_0744_HEIC.jpg?v=1766396280",
-  "precioTienda": 58995,
+  "precioTienda": 59195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -10201,7 +10215,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-y-juniper-yl-abs-front-rear-camera-lens-guard-protective-covers-2-0-with-anti-fog-coating?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_1383ff90-06ce-4822-be40-6fae1d4eea0f.jpg?v=1788164915",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10215,7 +10229,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-yl-power-sunshade-integrated-electric-retractable-glass-roof-sun-shade-with-voice-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8.28_58c70c21-4303-43f0-9d46-9613b5aa710b.jpg?v=1787908451",
-  "precioTienda": 65495,
+  "precioTienda": 65695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10229,7 +10243,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-interior-rgb-ambient-lighting-kit-with-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_9a0a75ee-c76a-4b41-a9d4-556a005e8f9b.jpg?v=1787901619",
-  "precioTienda": 40195,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10243,7 +10257,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-3-highland-steering-wheel-ambient-lighting-kit-2-0-with-bsd-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8.28.gif",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10257,7 +10271,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/rear-window-sunshade-for-model-y-juniper-y-l-3-highland-rear-windshield-sun-shade-heat-blocking-uv-protection?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_6c13f3a8-1af7-4053-a87c-0401eb50994b.jpg?v=1787729262",
-  "precioTienda": 7495,
+  "precioTienda": 7595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10271,7 +10285,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/hansshow-model-y-juniper-f99-instrument-cluster-screen-heads-up-display-plug-and-play-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/8.25_F99.png",
-  "precioTienda": 17795,
+  "precioTienda": 17895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10285,7 +10299,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-steering-wheel-lighting-upgrade-2-0-with-bsd-ambient-light-kit-oem-screen-control?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9.14_yl.jpg?v=1789380827",
-  "precioTienda": 12195,
+  "precioTienda": 12295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10299,7 +10313,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-standard-wraparound-ambient-lighting-rgb-interior-led-light-strips-app-control-music-sync?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_10f44060-a7d8-489f-97b3-09ad26584452.jpg?v=1789030333",
-  "precioTienda": 14895,
+  "precioTienda": 14995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -10327,7 +10341,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-front-rear-camera-lens-guard-protective-covers-scratch-resistant-waterproof?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9.4.jpg?v=1788485515",
-  "precioTienda": 1595,
+  "precioTienda": 1695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10383,7 +10397,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-y-l-electric-power-frunk-2-0-automatic-opening-system-with-no-drill-installation?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9.16.gif",
-  "precioTienda": 37495,
+  "precioTienda": 37595,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -10397,7 +10411,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-front-lip-spoiler-abs-performance-style-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10.22_3.gif",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -10439,7 +10453,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-front-bumper-lip-spoiler-front-lip-splitter-sport-body-kit-fx01-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_81ac4655-0ca8-4bdd-b093-09ceff42c811.jpg?v=1793174923",
-  "precioTienda": 17795,
+  "precioTienda": 17895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10593,7 +10607,7 @@
   "modelos": "Model Y",
   "enlace": "https://www.hansshow.com/products/model-y-l-roof-rack-cross-bars-anti-theft-aluminum-cargo-carrier-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_a9e7b37c-a9d7-4019-9248-ffedc8e049c0.jpg?v=1792140603",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10649,7 +10663,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-rear-diffuser-3-piece-abs-rear-bumper-lip-with-led-brake-light-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_12_1c3be172-5d61-468e-b671-dd47a287e63d.jpg?v=1793007327",
-  "precioTienda": 27095,
+  "precioTienda": 27195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10789,7 +10803,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-right-side-gear-shift-control-stalks-upgrade-kit-for-tesla-30-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/01_33f817a2-9501-44de-8953-8ee3b0c7cd2a.gif",
-  "precioTienda": 10595,
+  "precioTienda": 10695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10803,7 +10817,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-spoiler-real-carbon-fiber-wing-rear-trunk-matte-lip-lid-with-performance-style-bf-30-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/d2e5ec356a9eb0fcda09b6dc079a4278.png",
-  "precioTienda": 23495,
+  "precioTienda": 23595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10817,7 +10831,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-front-bumper-trim-performance-style-fog-light-accent-covers?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_4098a768-27ed-4d7d-acaa-78f16664d43b.jpg?v=1793872255",
-  "precioTienda": 7495,
+  "precioTienda": 7595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10887,7 +10901,7 @@
   "modelos": "Model 3 y Model Y",
   "enlace": "https://www.hansshow.com/products/hansshow-h86-android-rear-entertainment-screen-advanced-upgrade-for-tesla-model-3-y-30-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_df29987b-b8cc-43f7-89fe-ffc21401cb2a.jpg?v=1711522532",
-  "precioTienda": 38495,
+  "precioTienda": 38595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -10901,7 +10915,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.hansshow.com/products/electric-front-windshield-sunshade-for-model-y-y-juniper-model-3-3-highland-auto-lift-power-sun-shade-30-off?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/d0edee9b4235d83cab71530760a8a9ac_2eeb20e9-5134-4a06-b00a-603d9273004f.gif",
-  "precioTienda": 26795,
+  "precioTienda": 26895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -11041,7 +11055,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.hansshow.com/products/model-y-juniper-rear-center-console-storage-box-with-flip-lid-for-tesla?bg_ref=nBeGMuizu9",
   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/ModelY_244b9505-354a-49cc-914c-9d5f71242a42.png",
-  "precioTienda": 4595,
+  "precioTienda": 4695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -20757,7 +20771,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.tesery.com/es-es/products/tesla-model-y-mattress?ref=AccesoriosTesla&utm_medium=affiliate&utm_source=goaffpro",
   "foto": "https://cdn.shopify.com/s/files/1/0588/3825/3719/files/novapads-air-foam-mattress-pro-for-model-y-y-juniper-5536882.jpg",
-  "precioTienda": 28495,
+  "precioTienda": 32295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22003,7 +22017,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/center-lock-aerodynamic-wheel-covers-for-2024-tesla-model-3-highland-18-inch-2025-model-y-juniper-19-inch?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-aerodisc-wheel-covers-white-side-view.jpg?v=1794298061",
-  "precioTienda": 15695,
+  "precioTienda": 15795,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -22045,7 +22059,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-yl-front-bumper-lip-performance-style?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-performance-front-lip-trim-installed.jpg?v=1793425932",
-  "precioTienda": 37295,
+  "precioTienda": 37395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22101,7 +22115,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-10-6-inch-digital-instrument-cluster?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-y-digital-dashboard-display-installed.jpg?v=1793088482",
-  "precioTienda": 46295,
+  "precioTienda": 46495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -22129,7 +22143,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-wheel-arch-trim?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/model-y-juniper-rear-wheel-arch-trim-fitment-highlight.jpg?v=1792721370",
-  "precioTienda": 80495,
+  "precioTienda": 80795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22143,7 +22157,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-foldable-trunk-organizer?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/6_20d4e12b-6b34-4ae5-9e52-81f6ec50108c.jpg?v=1792722505",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22157,7 +22171,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-carbon-fiber-heated-steering-wheel?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-carbon-fiber-racing-steering-wheel-installed.jpg?v=1792718691",
-  "precioTienda": 70395,
+  "precioTienda": 70695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22171,7 +22185,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/make-your-tesla-smarter-bundle?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/BundleMakeYourTeslaSmarterAuto-PresentDoorHandles_Soft-CloseDoorKitforTeslaModel3Y.jpg?v=1792657835",
-  "precioTienda": 85495,
+  "precioTienda": 85795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22185,7 +22199,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-starlight-led-floor-mats?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-starlight-led-floor-mat-driver-footwell.jpg?v=1792567912",
-  "precioTienda": 29195,
+  "precioTienda": 29295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22199,7 +22213,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-performance-carbon-fiber-front-lip-splitter?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-highland-performance-carbon-fiber-front-lip-installed.jpg?v=1792571566",
-  "precioTienda": 96595,
+  "precioTienda": 96895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22213,7 +22227,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-standard-18-inch-prismata-aero-wheel-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-standard-prismata-gloss-black-wheel-covers-set-of-four.jpg?v=1792575376",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -22227,7 +22241,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-side-mirror-rain-guards?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/model-y-juniper-side-mirror-rain-guards-installed.jpg?v=1792209630",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22283,7 +22297,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/bundle-yeslak-5-piece-performance-style-upgrade-kit-for-tesla-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-performance-style-upgrade-bundle-kit.jpg?v=1791881936",
-  "precioTienda": 90595,
+  "precioTienda": 90895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22339,7 +22353,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/rgb-seat-back-ambient-lighting-for-tesla-model-3-highland-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2_6348163a-ff43-40fb-8786-e26b21783d87.jpg?v=1790575967",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22353,7 +22367,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-standard-18-aperture-turbine-wheel-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-standard-18-inch-turbine-wheel-cover-installed.jpg?v=1790153818",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22381,7 +22395,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-yl-rear-rocker-panel-protectors-side-skirt-splash-guards?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-yl-low-profile-rocker-panel-guards-oem-look.jpg?v=1789106512",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22409,7 +22423,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-full-aero-body-kit-dragon-flame-pro?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-aero-body-kit-front-three-quarter-view.jpg?v=1788937165",
-  "precioTienda": 170995,
+  "precioTienda": 171595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22423,7 +22437,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-rev-body-kit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-rev-body-kit-front-view.jpg?v=1788846940",
-  "precioTienda": 90595,
+  "precioTienda": 90895,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -22437,7 +22451,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-standard-18-inch-prismata-wheel-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-prismata-silver-black-wheel-cover-installed.jpg?v=1788579537",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22451,7 +22465,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2026-silicone-electrostatic-roof-sunshade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-black-roof-sunshade-no-sag.jpg?v=1788508454",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22465,7 +22479,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/soft-close-door-kit-for-tesla-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-electric-soft-close-doors-gentle-push-perfect-close.jpg?v=1788919793",
-  "precioTienda": 50295,
+  "precioTienda": 50495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22479,7 +22493,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/auto-present-door-handles-tesla-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/V6IlluminatedAuto-PresentDoorHandlesforTeslaModel3Y.jpg?v=1788344451",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22521,7 +22535,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-red-real-carbon-fiber-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-juniper-red-carbon-fiber-spoiler-weave-detail.jpg?v=1787887703",
-  "precioTienda": 30195,
+  "precioTienda": 30295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22549,7 +22563,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-performance-real-carbon-fiber-front-bumper-air-intake-blades-trim?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Front_Bumper_Carbon_Fiber_Trim_for_model_3_highland.jpg?v=1787641577",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22563,7 +22577,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-standard-license-plate-frame?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Model_YS_Aluminum_License_Plate_Frame.jpg?v=1787557539",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22591,7 +22605,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/wheel-cover-for-tesla-model-y-s?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-18-aperture-wheel-cover.jpg?v=1787215280",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22605,7 +22619,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-camera-cover-for-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-hw4-camera-cover-red-light-effect-08.jpg?v=1789550926",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22619,7 +22633,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/triangular-corner-storage-bag-for-model-y-yl-s-x-3?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/custom_model_Y_window_storage_bag.jpg?v=1786955998",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -22647,7 +22661,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/refreshed-model-y-yl-electric-frunk?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/1_5b83b687-7374-43e7-a89c-d2fed3b68305.jpg?v=1786331747",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22675,7 +22689,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/foldable-car-tray-for-tesla?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/1_06063538-4b57-49fb-8552-24e266227dc4.jpg?v=1786174312",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22703,7 +22717,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-rear-diffuser-fins-for-model-y-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-highland-rear-diffuser-fins.jpg?v=1789349992",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22745,7 +22759,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-car-body-stickers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_3_Highland_Car_Body_Stickers_Decal_Kit_2024-2026_Exterior_Decals5_dafefa78-ffd6-4125-83e0-6eb1ca76dd79.jpg?v=1785468155",
-  "precioTienda": 37295,
+  "precioTienda": 37395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22759,7 +22773,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tita-hud-magnetic-dashboard-display-for-tesla-model-y-juniper-model-yl?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TITA_HUD_Circular_Magnetic_Dashboard_Display_for_Tesla_Model_Y_Juniper_Model_YL_6-Seater5_92016f72-50f8-4d61-a414-9fb06aa99017.jpg?v=1785310166",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22773,7 +22787,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/raised-under-center-console-storage-organizer-tray-for-tesla-model-y-standard?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Raised_Under_Center_Console_Storage_Organizer_Tray_for_Tesla_Model_Y_Standard_2026_1_34f9bc36-7715-4347-8853-dd7d0cd54135.jpg?v=1785142425",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22843,7 +22857,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-flyfish-split-front-lip-splitter-for-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/FlyFish_Split_Front_Lip_Splitter_Tesla_Model_3_Highland_2024-2026-e723599a6cc8.jpg?v=1783060156",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22871,7 +22885,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/hud-display-gear-shift-control-stalks-for-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-highland-control-stalk-clean-lifestyle.webp?v=1782973810",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22899,7 +22913,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/9-6-carplay-instrument-cluster-for-tesla-model-3-y-ly?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-3-y-t9-carplay-instrument-cluster-interior.jpg?v=1788414254",
-  "precioTienda": 44295,
+  "precioTienda": 44395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22927,7 +22941,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/integrated-8-9-dashboard-display-instrument-cluster-with-carplay-for-tesla-model-3-highland-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Integrated_8.9_Dashboard_Display_Instrument_Cluster_with_CarPlay_for_Tesla_Model_3_Highland_Model_Y_Juniper.jpg?v=1781160670",
-  "precioTienda": 80495,
+  "precioTienda": 80795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22941,7 +22955,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/18-arachnid-style-wheel-covers-for-2026-tesla-model-3-photon-wheels?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/18_Arachnid_Style_Wheel_Covers_for_2026_Tesla_Model_3_Photon_Wheels.png?v=1781082169",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22955,7 +22969,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tpu-invisible-full-body-ppf-for-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TPU_Invisible_Full-Body_PPF_for_Tesla_Model_Y_Juniper_Premium.jpg?v=1781080557",
-  "precioTienda": 66395,
+  "precioTienda": 66595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -22997,7 +23011,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/uberturbine-wheel-covers-for-tesla-model-3-standard-18-inch-prismata-wheels?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Wheel_Covers_for_2026_Tesla_Model_3_Standard_18_Inch_Prismata_Wheels_6.jpg?v=1780553972",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -23039,7 +23053,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/fog-light-surround-trims-for-tesla-model-y-yl?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Fog_Light_Surround_Trims_for_Tesla_Model_Y_YL_2025-2026.jpg?v=1779156061",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23165,7 +23179,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/electric-retractable-sunshade-with-voice-control-for-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YSLK-I0430-MY-25-26_2Electric_Retractable_Sunshade_Glass_Roof_with_Voice_Control_for_Tesla_Model_Y_Juniper.jpg?v=1779523414",
-  "precioTienda": 69395,
+  "precioTienda": 69695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23193,7 +23207,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/retractable-black-sunshade-for-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_Black_Retractable_Sunshade_for_Tesla_Model_Y_Juniper_Glass_Roof.jpg?v=1775889385",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23235,7 +23249,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-cup-holder-cover-for-model-y-juniper-standard?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Cup_Holder_Cover_for_Model_Y_Juniper_Standard_14d90827-ce19-406f-9c9e-3befb1fb2dd2.jpg?v=1776061257",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23333,7 +23347,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-upper-dashboard-split-overlay-for-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Dry_Carbon_Fiber_Upper_Dashboard_Split_Overlay_for_Model_Y_Juniper_3.jpg?v=1774434048",
-  "precioTienda": 29195,
+  "precioTienda": 29295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23347,7 +23361,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/led-illuminated-welcome-pedal-door-sill-protector-for-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/9_f11e9053-fd90-4e65-98d2-1404291cb9f3.jpg?v=1774345609",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23361,7 +23375,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-21-arachnid-wheel-protectors?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_21_Arachnid_2.0_Wheel_Protectors_Premium_ABS_Curb_Rash_Guards_Easy_Snap-On_Installation.jpg?v=1773975860",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23445,7 +23459,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/blade-style-rear-spoiler-for-tesla-model-y-juniper-2025-03?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Blade-Style_Rear_Spoiler_for_Tesla_Model_Y_Juniper_2025.03.jpg?v=1773642987",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23501,7 +23515,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/bundle-yeslak-3-piece-carbon-fiber-body-kit-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/bundlemodelyjunipercarbonfiberbodykit.jpg?v=1773209540",
-  "precioTienda": 462595,
+  "precioTienda": 464195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23571,7 +23585,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-performance-carbon-fiber-front-lip?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_3_Highland_Performance_Carbon_Fiber_Front_Lip_Front_Bumper_Side_Splitters.jpg?v=1771927545",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23599,7 +23613,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-quarter-window-louvers-gen-2for-tesla-model-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-carbon-fiber-rear-window-louvers-front.jpg?v=1794472200",
-  "precioTienda": 36295,
+  "precioTienda": 36395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23613,7 +23627,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/sub-trunk-35l-refrigerator-for-tesla-model-y-portable-freezer?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Sub-trunk_35L_fridge_for_Tesla_Model_Y_-_Portable_freezer.png?v=1778047378",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23627,7 +23641,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-rear-bumper-trim-for-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Rear_Bumper_Trim_for_Tesla_Model_Y_Juniper_2.jpg?v=1772507902",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23669,7 +23683,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-front-lip-for-tesla-model-y-juniper-oem-style-replacement?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Front_Lip_for_Tesla_Model_Y_Juniper_OEM-Style_Replacement.jpg?v=1769246713",
-  "precioTienda": 80495,
+  "precioTienda": 80795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23697,7 +23711,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/uberturbine-wheel-covers-for-tesla-model-y-juniper-20-helix-wheels?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Performance_Uberturbine_Style_Wheel_Covers_for_Tesla_Model_Y_Juniper_20_Helix_2.0_Wheels.jpg?v=1769239700",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23753,7 +23767,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-model-x-camping-bed-extension-board?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYModelXCampingBedExtensionBoard_5.jpg?v=1768384053",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23795,7 +23809,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/ascend-carbon-fiber-rear-diffuser-for-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/AscendCarbonFiberRearDiffuserforTeslaModelYJuniper2025.03_Premium_5.jpg?v=1768296659",
-  "precioTienda": 241395,
+  "precioTienda": 242195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23823,7 +23837,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/2-in-1-gear-shift-stalk-dashboard-lcd-display-for-tesla-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2-in-1_Gear_Shift_Stalk_Dashboard_LCD_Display_for_Tesla_Model_3_Y.jpg?v=1767863517",
-  "precioTienda": 39295,
+  "precioTienda": 39395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -23851,7 +23865,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-19-inch-razor-crossflow-wheel-covers-matte-black?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/19Razor-StyleCrossflowWheelCoversfor2025_TeslaModelYJuniper_4.jpg?v=1767859367",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23865,7 +23879,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/performance-carbon-fiber-spoiler-for-tesla-model-y-juniper-2026-standard?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Performance_Carbon_Fiber_Spoiler_for_Tesla_Model_Y_Juniper_2026_Standard20260710143425_462_1005.jpg?v=1783665575",
-  "precioTienda": 28195,
+  "precioTienda": 28295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23879,7 +23893,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/v-style-carbon-fiber-rear-spoiler-for-2026-model-y-juniper-standard?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/20260609095956_15_998.jpg?v=1780970531",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23921,7 +23935,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-model-y-juniper-starlight-ambient-lighting?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Starlight_Ambient_LED_Lighting_Kit_for_Tesla_Model_3_Highland_Model_Y_Juniper_Wireless_Charging_Frame_7.jpg?v=1767078077",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -23977,7 +23991,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/overstock-model-y-juniper-19-crossflow-wheel-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YSLK-HYS-19_023b0aa5-3c6c-4233-8d39-d321120776ad.jpg?v=1764153730",
-  "precioTienda": 21095,
+  "precioTienda": 21195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24005,7 +24019,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-carbon-fiber-rear-diffuser-performance-upgrade-for-2026-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYCarbonFiberRearDiffuser_PerformanceUpgradefor2026_ModelYJuniper_8.png?v=1762877338",
-  "precioTienda": 22195,
+  "precioTienda": 22295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24019,7 +24033,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-side-skirts?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Carbon_Fiber_Ascend_Side_Skirts_for_2026_Juniper_2_530c0e58-78ec-4c44-8d0e-03f5faf77c7d.jpg?v=1768289695",
-  "precioTienda": 120695,
+  "precioTienda": 121095,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24103,7 +24117,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-door-trim-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Juniper_Carbon_Fiber_Door_Panel_Trim_Covers_2025_8.jpg?v=1771499010",
-  "precioTienda": 32195,
+  "precioTienda": 32295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24117,7 +24131,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-model-3-door-armrest-cover?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2026_TeslaModelYJuniperAlcantaraDoorArmrestCover_11.jpg?v=1761127228",
-  "precioTienda": 37295,
+  "precioTienda": 37395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24145,7 +24159,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/2026-tesla-model-y-juniper-carbon-fiber-front-lip-bodykit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2026_Tesla_Model_Y_Juniper_Carbon_Fiber_Ascend_Front_Lip_Splitter_Modifications_2.jpg?v=1763805762",
-  "precioTienda": 130795,
+  "precioTienda": 131195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24159,7 +24173,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-mirror-caps-upper-lower-for-tesla-model-y-2020-2026?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Carbon_Fiber_Mirror_Caps_Upper_Lower_for_Tesla_Model_Y_2020_2026_Including_Juniper_Sporty_Exterior_Upgrade-03.jpg?v=1760599883",
-  "precioTienda": 27795,
+  "precioTienda": 27895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24173,7 +24187,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/led-drl-headlight-upgrade-kit-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/yeslak-tesla-model-3-highland-drl-upgrade-kit-02.jpg?v=1770886974",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24187,7 +24201,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-seat-cushion-cover-memory-foam-full-coverage?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModel3YSeatCushionCoverwithMemoryFoamLegSupport_FullCoverageDesign_Breathable_Water-ResistantProtection_8.jpg?v=1759375656",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -24201,7 +24215,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-rear-diffuser-upgrade-3pcs-body-kit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-rear-bumper-diffuser-tow-hitch-cover-kit.png?v=1789008315",
-  "precioTienda": 27195,
+  "precioTienda": 27295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24229,7 +24243,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-carbon-fiber-rear-diffuser-bodykit-upgrade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModel3CarbonFiberRearDiffuser_PremiumBodykitUpgrade2024_7.jpg?v=1758988137",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24243,7 +24257,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-carbon-fiber-front-lip-spoiler-bodykit-upgrade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYCarbonFiberFrontLipSpoiler_PremiumTeslaModifications_BodykitUpgradefor2025_Juniper_6.jpg?v=1758969893",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24271,7 +24285,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-carbon-fiber-mirror-caps-2020-2026-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Carbon_Fiber_Mirror_Caps_for_Tesla_Model_Y_2020_2026_Including_Juniper_Sporty_Exterior_Upgrade_7.jpg?v=1759049610",
-  "precioTienda": 28195,
+  "precioTienda": 28295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24285,7 +24299,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-rear-spoiler-yl-style?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Juniper_2025_Carbon_Fiber_Rear_Spoiler_Wing_Inspired_by_Tesla_YL_OEM_Style_Pre-order_8.jpg?v=1762621690",
-  "precioTienda": 29195,
+  "precioTienda": 29295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24299,7 +24313,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-carbon-fiber-spoiler-wing?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/CarbonFiberSpoilerWingforTeslaModelYJuniper2025.03_AerodynamicUpgrade.jpg?v=1756968518",
-  "precioTienda": 42295,
+  "precioTienda": 42395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -24313,7 +24327,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-gear-shift-upgrade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYJuniperGearShiftUpgrade_2025.03_Ergonomic_InstantResponse_OEM-GradeIntegration_6.jpg?v=1756957502",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24327,7 +24341,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-air-vent-trim-for-2024-tesla-model-3?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Dashboard_Lower_Air_Vent_Trim_For_Tesla_2024-2026_Model_3_Highland_Model_Y_Juniper_2.jpg?v=1782204248",
-  "precioTienda": 28195,
+  "precioTienda": 28295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24481,7 +24495,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-smart-instrument-cluster-carplay-screen-hud?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_10.88-Inch_Smart_Instrument_Cluster_CarPlay_Dashboard_Screen_for_Tesla_Model_3_Model_Y_Highland_Juniper_Compatible.jpg?v=1761796662",
-  "precioTienda": 45295,
+  "precioTienda": 45495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -24495,7 +24509,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-2020-2026-carbon-fiber-mirror-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Carbon_Fiber_Mirror_Covers_Upper_Lower_-06.jpg?v=1760597387",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24649,7 +24663,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-model-3-highland-smart-gear-shift-lcd-upgrade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_Smart_Gear_Shift_LCD_Display_Kit_for_2026_Model_Y_Juniper_2024_Model_3_Highland_All-in-One_Upgrade_for_Seamless_Control_Real-Time_Driving_Info_22.jpg?v=1777261852",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24691,7 +24705,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/rt-carbon-fiber-spoiler-2025-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RT-Style_Carbon_Fiber_Spoiler_Wing_for_2026_Tesla_Model_Y_Juniper_Sporty_Aerodynamic.jpg?v=1762843643",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24705,7 +24719,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/rt-carbon-fiber-spoiler-2024-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RT-StyleRealCarbonFiberSpoilerWingfor2024_TeslaModel3Highland_SportyAerodynamicBodyKitUpgrade.jpg?v=1754123890",
-  "precioTienda": 39295,
+  "precioTienda": 39395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24719,7 +24733,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/gt-carbon-fiber-spoiler-2024-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/GT_Style_Real_Carbon_Fiber_Spoiler_Wing_for_2024_Tesla_Model_3_Highland_Sporty_Aerodynamic_Rear_Trunk_Upgrade_3.jpg?v=1754474746",
-  "precioTienda": 72995,
+  "precioTienda": 73295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24775,7 +24789,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-2024-highland-10l-built-in-trunk-refrigerator?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_3_Highland_Built-in_Refrigerator_10L_Smart_Trunk_Cooler_for_Summer_Travel_Yeslak_4_8f597e34-df07-4813-ae10-42c894f7e3d0.jpg?v=1765355082",
-  "precioTienda": 55395,
+  "precioTienda": 55495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24817,7 +24831,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-2026-juniper-carbon-fiber-door-panel-trim-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Premium_Carbon_Fiber_Door_Panel_Trim_Covers_for_2026_Tesla_Model_Y_Juniper_Front_Rear_Upper_with_Ambient_Light_Integration_2.jpg?v=1768963762",
-  "precioTienda": 70395,
+  "precioTienda": 70695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24831,7 +24845,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-fridge-v2?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYPortableCarRefrigerator_SmartApp-Controlled16LCampingCoolerwithAICoolingFits2020_2025_IncludingJuniper_2.jpg?v=1771473964",
-  "precioTienda": 54395,
+  "precioTienda": 54495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24845,7 +24859,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-led-ambient-light-kit-2017-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/I0365.png?v=1794385650",
-  "precioTienda": 12495,
+  "precioTienda": 12595,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -24859,7 +24873,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-interior-kit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/yeslak-tesla-model-y-juniper-2025-carbon-fiber-full-interior-kit-bundle-11.24.jpg?v=1763968024",
-  "precioTienda": 271495,
+  "precioTienda": 272495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24901,7 +24915,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2026-carbon-fiber-door-trim-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/PremiumCarbonFiberDoorPanelCoversfor2026_TeslaModelYJuniper_Front_RearUpper.jpg?v=1752854653",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24915,7 +24929,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-modely-hepa-filter-wiper-bundle?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_Cabin_Intake_HEPA_Filters_Wiper_Blades_for_Tesla_Model_Y_2020-2026.jpg?v=1785484355",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24957,7 +24971,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/sport-side-skirts-tesla-model-y-juniper-2026?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Sport_Performance_ABS_Side_Skirts_for_2026_Tesla_Model_Y_Juniper_Split_Design_3.jpg?v=1782814527",
-  "precioTienda": 24495,
+  "precioTienda": 24595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -24971,7 +24985,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/performance-spoiler-for-tesla-new-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/PerformanceSpoilerForNewModel3Highland.jpg?v=1751875023",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -24999,7 +25013,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2020-2026-carbon-fiber-rear-roof-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RealCarbonFiberRearRoofSpoilerforTeslaModelYJuniper_2025_6d9d9ced-bffa-4b8a-934e-7c0a5494e1d1.jpg?v=1751646236",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25013,7 +25027,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-touchscreen-cover?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Plain_Weave_Carbon_Fiber_Touchscreen_Center_Cover_for_2024_Tesla_Model_3_Highland_Premium_Interior_Upgrade.jpg?v=1751554766",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25027,7 +25041,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-carbon-fiber-front-bumper-splitter?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-model-y-juniper-2025-carbon-fiber-front-splitter.jpg?v=1757560370",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25041,7 +25055,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/yeslak-abs-aero-body-kit-for-2024-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_YESLAK_4-Piece_Sporty_ABS_Aero_Body_Kit_for_Tesla_Model_3_2024.jpg?v=1750668610",
-  "precioTienda": 90595,
+  "precioTienda": 90895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25055,7 +25069,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-2024-carbon-fiber-body-kit-bundle?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_YESLAK_4-Piece_Carbon_Fiber_Aero_Upgrade_Kit_Model_3_2024.jpg?v=1750666817",
-  "precioTienda": 311795,
+  "precioTienda": 312795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25069,7 +25083,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/cybertruck-style-steering-wheel-tesla-model-3-highland-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Cyber-Inspired_Steering_Wheel_Upgrade_for_2024_Tesla_Model_3_Highland_2025_Model_Y_Juniper.jpg?v=1761796403",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25097,7 +25111,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-carbon-fiber-fog-light-trim?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/PremiumCarbonFiberFogLightTrimCoversfor2025TeslaModelYJuniper_High-GlossFinish_PrecisionFit_PerformanceUpgrade.jpg?v=1762939675",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25111,7 +25125,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-lower-taillight-overlay?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_Carbon_Fiber_Lower_Taillight_Applique.jpg?v=1784612470",
-  "precioTienda": 33195,
+  "precioTienda": 33295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25125,7 +25139,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-upper-dashboard-overlay?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Dry_Carbon_Fiber_Upper_Dashboard_Overlay_for_Model_Y_Junipe_1.jpg?v=1768964211",
-  "precioTienda": 35195,
+  "precioTienda": 35395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25167,7 +25181,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-carbon-fiber-rz-style-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_RZ_Style_Trunk_Spoiler_for_Tesla_Model_3_Highland_Performance_Aero_Upgrade_3.jpg?v=1758182160",
-  "precioTienda": 28195,
+  "precioTienda": 28295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25181,7 +25195,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-2025-v-style-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_Tesla_Model_Y_Juniper_Carbon_Fiber_V-Style_Rear_Wing_Spoiler_Aerodynamic_Performance_Body_Kit_Upgrade.jpg?v=1752822266",
-  "precioTienda": 36295,
+  "precioTienda": 36395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25195,7 +25209,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-sub-trunk-camping-table?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaSub-TrunkPortableCampingTableforModelY_2024Model3Highland.jpg?v=1724645277",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25223,7 +25237,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-rear-quarter-window-louvers-tesla-model-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YeslakCarbonFiberRearSideWindowLouversforTeslaModelY_2020_2025_AerodynamicRacing-InspiredDesign.jpg?v=1747236992",
-  "precioTienda": 47295,
+  "precioTienda": 47495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25237,7 +25251,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-seat-slide-rail-protectors-tpe?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaModelYJuniper2025_CustomSeatSlideRailProtectors.jpg?v=1774866148",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25251,7 +25265,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/products-bundle-tesla-model3-modely-essential-accessories-kit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_Essential_Accessories_Kit_for_Tesla_Model_3_Highland_2024_Model_Y_Juniper_2025.jpg?v=1768791645",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25265,7 +25279,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-full-cabin-sunshade-3pc-bundle?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle-Front_Sunroof_Sunshades_for_Tesla_Model_Y3_2017_2025-summersale.jpg?v=1751593226",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25307,7 +25321,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-19in-crossflow-helix-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Juniper_19_Crossflow_Wheel_Covers_Helix_Style_ABS_Polymer_Curb_Rash_Protectors_2025_3.jpg?v=1784616311",
-  "precioTienda": 13895,
+  "precioTienda": 13995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25335,7 +25349,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-rear-screen-trim-2024-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_2024_Model_3_Highland_Rear_Screen_Real_Carbon_Fiber_Frame_Overlay_331f1c31-81dc-4aba-8780-f5147cb0053c.jpg?v=1763968024",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25447,7 +25461,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-interior-upgrade-tesla-model3-modely?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/CarbonFiberInteriorUpgradeKitfor2024_TeslaModel3_2025.03_ModelYJuniper_Gen2Full-Coverage.jpg?v=1745239767",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25461,7 +25475,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-alcantara-door-trim-upgrade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak2025_TeslaModelYJuniperAlcantaraDoorPanelOverlays.jpg?v=1745239589",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25489,7 +25503,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-door-trim-covers-for-tesla-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_Carbon_Fiber_Door_Trim_Covers_Premium_Interior_Upgrade_with_Ambient_Lighting_Integration_2_15335ed9-b306-4dd2-835d-58df030f3a9c.jpg?v=1770888384",
-  "precioTienda": 30195,
+  "precioTienda": 30295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25503,7 +25517,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-armrest-covers-for-tesla-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_Dry_Molded_Carbon_Fiber_Door_Armrest_Covers_4_pcs_2.jpg?v=1768963834",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25517,7 +25531,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-carbon-fiber-glove-box-cover-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Glove_Box_Cover_for_Tesla_Model_3_Y_2024_Model_3_Highland_13549ec1-4979-4e19-a9fe-b5655443aff8.jpg?v=1763968024",
-  "precioTienda": 22195,
+  "precioTienda": 22295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25531,7 +25545,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-retractable-trunk-cover-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Juniper_Retractable_Trunk_Cover_2.jpg?v=1773305443",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25545,7 +25559,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-helix-20in-covers-matte-black?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_20-Inch_Helix_Wheel_Covers_Matte_Black_Finish_OEM_Style.jpg?v=1774923620",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25573,7 +25587,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-aerodynamic-abs-body-kit?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle-2024_Tesla_Model_3_Custom_Fit_Aerodynamic_ABS_Body_Kit.jpg?v=1744612543",
-  "precioTienda": 90595,
+  "precioTienda": 90895,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25629,7 +25643,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-floor-mats-liners-full-coverage-9pcs?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/BFMC0004.png?v=1794385654",
-  "precioTienda": 42895,
+  "precioTienda": 42995,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25643,7 +25657,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-2025-19in-crossflow-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_19_Crossflow_Wheel_Cover_Replacement_325fbaaf-e000-4b9d-ad36-58444cd048b5.jpg?v=1755679805",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25699,7 +25713,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/2025-tesla-model-y-juniper-all-weather-floor-mats-custom-fit-full-coverage-protection?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/MY-MAT-25-C-F.png?v=1794385685",
-  "precioTienda": 22795,
+  "precioTienda": 22895,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25727,7 +25741,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/2025-tesla-model-y-juniper-front-bumper-grille-insert?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_TeslaModelYJuniperFrontBumperGrilleInsertYeslak.jpg?v=1743489193",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25755,7 +25769,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-glove-box-cover-for-2024-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Glove_Box_Cover_for_Tesla_Model_3_Y_2024_Model_3_Highland_13549ec1-4979-4e19-a9fe-b5655443aff8.jpg?v=1763968024",
-  "precioTienda": 22195,
+  "precioTienda": 22295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25825,7 +25839,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-2025-juniper-premium-abs-custom-trunk-organizer-sub-trunk-well?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2025_Tesla_Model_Y_Juniper_Custom_Trunk_Organizer_-_Premium_ABS_Storage_Box_for_Rear_Sub-Trunk_Well.jpg?v=1774234832",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25853,7 +25867,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/model-y-juniper-floor-mats-liners-12pcs?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YSLK-BFMC0003.jpg?v=1763968366",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -25867,7 +25881,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model3-highland-performance-front-lip-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2024_Tesla_Model_3_Highland_Performance_Carbon_Fiber_Front_Lip_OEM-Style_ReplacementYSLK-OF3-G_2.jpg?v=1779520429",
-  "precioTienda": 80495,
+  "precioTienda": 80795,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25923,7 +25937,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/real-carbon-fiber-rear-diffuser-tesla-model3-2024-standard-long-range?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RealCarbonFiberRearDiffuserforTeslaModel32024.jpg?v=1750666817",
-  "precioTienda": 110595,
+  "precioTienda": 110995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25937,7 +25951,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-side-skirts-for-2024-tesla-model-3?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YeslakCarbonFiberSideSkirtsfor2024_TeslaModel3Highland.jpg?v=1768210422",
-  "precioTienda": 99595,
+  "precioTienda": 99895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25951,7 +25965,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/2024-tesla-model3-front-lip-carbon-fiber-aero-spoiler-standard-long-range?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Aero_Front_Lip_Spoiler_for_2024_Tesla_Model_3_Premium.jpg?v=1770794585",
-  "precioTienda": 99595,
+  "precioTienda": 99895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25965,7 +25979,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-spoiler-for-tesla-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/E0061.png?v=1794385668",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -25979,7 +25993,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/yeslak-performance-front-lip-for-tesla-model-3-2024-premium-carbon-fiber-upgrade-for-style-speed?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_Performance_Front_Lip_for_Tesla_Model_3_2024_Premium_Carbon_Fiber_Upgrade_for_Style_Speed_2.jpg?v=1747390715",
-  "precioTienda": 99595,
+  "precioTienda": 99895,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26007,7 +26021,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-y-juniper-2025-yoke-steering-wheel?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_Y_Juniper_Yoke_Steering_Wheel_Upgrade_2025_Premium_Heated_Ergonomic_Design_Easy_Installation_56180078-d102-4891-bb72-c7dfe014b618.jpg?v=1761796305",
-  "precioTienda": 33195,
+  "precioTienda": 33295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26147,7 +26161,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-cup-holder-cover-for-tesla-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/PlainWeaveCarbonFiberCenterConsole_CupHolderOverlaysfor2024_Model3.png?v=1770351106",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26161,7 +26175,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-center-console-side-trim-for-2025-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Center_Console_Side_Trim_Cover_for_2024_Tesla_Model_3_Highland_Yeslak.jpg?v=1734765522",
-  "precioTienda": 48295,
+  "precioTienda": 48495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26175,7 +26189,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-charging-pad-frame-for-2025-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Charging_Pad_Frame_for_Tesla_Model_Y_Juniper_2025.jpg?v=1768963476",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26189,7 +26203,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-armrest-overlay-for-2025-tesla-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Carbon_Fiber_Armrest_Box_Cover_for_2024_New_Tesla_Model_3_Highland.jpg?v=1763968024",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26203,7 +26217,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-dashboard-replacement-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YESLAK_Upgrading_Real_Carbon_Fiber_Dashboard_Replacement_For_2024_Tesla_Model_3_Highland_5e52318d-8a8f-4e7f-8a78-91304bf3393e.jpg?v=1763968024",
-  "precioTienda": 34195,
+  "precioTienda": 34395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26217,7 +26231,7 @@
   "modelos": "Model Y Juniper",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-center-console-covers-model-y-juniper-2025?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Center_Console_Overlays_for_Tesla_Model_Y_Juniper_2025_Sporty_Interior_Upgrade_Scratch_Protection_2.jpg?v=1768962700",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26245,7 +26259,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/yeslak-tesla-model-3-highland-turn-signal-lever-kit-restore-oem-stalk?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak_Tesla_Model_3_Highland_Turn_Signal_Lever_Kit_Restore_OEM_Stalk_Functionality_for_Seamless_Driving_7.png?v=1755704925",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26273,7 +26287,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-knight-rider-taillight?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Dynamic_Full-Width_LED_Knight_Rider_Taillight_for_Tesla_2024_Model_3_Highland_45f78be4-7cfa-484b-9401-504ba81e95de.jpg?v=1740061516",
-  "precioTienda": 30195,
+  "precioTienda": 30295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26287,7 +26301,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/heated-carbon-fiber-yoke-steering-wheel-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla2024_Model3HighlandCarbonFiberHeatedYokeSteeringWheelYeslak.jpg?v=1735891803",
-  "precioTienda": 50295,
+  "precioTienda": 50495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26315,7 +26329,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/aero-sporty-front-lip-spoiler-for-tesla-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Aero_Sporty_Front_Lip_Spoiler_for_Tesla_Model_3_Highland_2024.jpg?v=1770451962",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26329,7 +26343,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-y-juniper-ambient-lights?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/AmbientNeonLightfor2024_Model3Highland.png?v=1735113627",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26343,7 +26357,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-yoke-swivel-mount-bundle?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_Tesla_Model_3_Highland_Yoke_Style_Steering_Wheel_Screen_Swivel_Mount_Set.jpg?v=1770088330",
-  "precioTienda": 45295,
+  "precioTienda": 45495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26357,7 +26371,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-upper-door-panel-covers-2024-model-3?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Front_Rear_Carbon_Fiber_Upper_Door_Panel_Covers_for_2024_Model_3_4_Pcs.jpg?v=1734795447",
-  "precioTienda": 60395,
+  "precioTienda": 60595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26371,7 +26385,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-door-armrest-covers-2024-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Front_Rear_Door_Armrest_Covers_for_2024_Model_3_Highland.jpg?v=1742629669",
-  "precioTienda": 58395,
+  "precioTienda": 58595,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26385,7 +26399,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-console-side-trim?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Center_Console_Side_Trim_Cover_for_2024_Tesla_Model_3_Highland_Yeslak.jpg?v=1734765522",
-  "precioTienda": 43295,
+  "precioTienda": 43395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26441,7 +26455,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-seat-back-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/CarbonFiberSeatBackCoversfor2024_TeslaModel3HighlandYeslak.jpg?v=1733306925",
-  "precioTienda": 70395,
+  "precioTienda": 70695,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26511,7 +26525,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-8-9-instrument-cluster-for-model-3-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_9-inch_Instrument_Cluster_for_Model_3_Y_2024_Model_3_2025_Model_Y.jpg?v=1753957275",
-  "precioTienda": 40295,
+  "precioTienda": 40395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26525,7 +26539,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/high-performance-snow-chains-for-tesla-mode-3-model-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/High-Performance_Snow_Chains_for_Tesla_Mode_3.jpg?v=1732717065",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26567,7 +26581,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-dashboard-tesla-model-3-highland-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/CarbonFiberPlainWeaveDashboardReplacementforTeslaModel3HighlandYeslak.jpg?v=1769148641",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26595,7 +26609,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/bundle-2024-model-3-highland-floor-mats-liners-full-set?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YSLK-BFMC0002.jpg?v=1763968213",
-  "precioTienda": 39295,
+  "precioTienda": 39395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26651,7 +26665,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-spoiler-glossy?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RealCarbonFiberSpoilerWingforTeslaModel3Highland2024.jpg?v=1731166530",
-  "precioTienda": 38295,
+  "precioTienda": 38395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26679,7 +26693,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-v-style-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_V-Style_Spoiler_for_Tesla_Model_3_Highland_2024_From_Yeslak.jpg?v=1754539957",
-  "precioTienda": 34195,
+  "precioTienda": 34395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26721,7 +26735,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model-3-highland-18in-photon-oem-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/OEM_Style_Wheel_Cover_for_Tesla_New_Model_3_Highland_2024.jpg?v=1732340505",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26735,7 +26749,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-model-y-carbon-fiber-heated-steering-wheel?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Custom_Carbon_Fiber_Steering_Wheel_for_2024_Model_3_Highland_2.jpg?v=1729156259",
-  "precioTienda": 50295,
+  "precioTienda": 50495,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26763,7 +26777,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/sporty-and-stylish-wheel-covers-for-2024-model-3-18-wheels?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/SportyandStylishWheelCoversfor2024Model318_Wheels.jpg?v=1729002836",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26777,7 +26791,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-2024-model-3-highland-rear-bumper-diffuser-with-led-brake-light?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla2024_Model3HighlandRearBumperLip.jpg?v=1750668610",
-  "precioTienda": 33195,
+  "precioTienda": 33295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -26805,7 +26819,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-steering-wheel-trim-2024-model-3-2025-model-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Steering_Wheel_Trim_Cover_for_2024_Tesla_Model_3_Highland_2025_Model_Y_Juniper_1x1_Plain_Weave_2x2_Twill_Weave_2.jpg?v=1773135159",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26847,7 +26861,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-seat-back-covers-tesla-model-3-model-y-performance?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Seat_Back_Covers_for_2024_Tesla_Model_3_Highland_Performance_2025.03_Model_Y_Juniper_Performance.jpg?v=1770624821",
-  "precioTienda": 50295,
+  "precioTienda": 50495,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26861,7 +26875,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-2024-carbon-fiber-spoiler?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/2024_Tesla_Model_3_Real_Carbon_Fiber_Spoiler_-_Enhance_Performance_f352324b-6224-4315-b2bd-9bacca864f82.jpg?v=1765353786",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -26945,7 +26959,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/alcantara-dashboard-cover-tesla-model-3-highland-model-y-juniper-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Alcantara_Dashboard_Overlay_Cover_for_2024_Tesla_Model_3_Highland.jpg?v=1724296575",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27127,7 +27141,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model-3-highland-18in-photon-uberturbine-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/UberTurbine_18_Wheel_Covers_Symmetry_Hubcaps_for_2024_Model_3.jpg?v=1762410858",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27211,7 +27225,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-model-y-frunk-cooler-organizer?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_Model_3_Model_Y_Frunk_Cooler_Organizer_Bags-summersale.jpg?v=1765419865",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27253,7 +27267,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model-3-highland-19in-navo-nova-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Wheel_Cover_for_Tesla_New_2024_Model_3_Highland_19_inch_Nova_Wheels.jpg?v=1733990963",
-  "precioTienda": 24195,
+  "precioTienda": 24295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27267,7 +27281,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/bundle-model-3-highland-floor-mats-liners-full-set?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Bundle_Model_3_Highland_Floor_Mats___Liners_Full_Set_8_PCS_main-11.24.jpg?v=1763968167",
-  "precioTienda": 41295,
+  "precioTienda": 41395,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27281,7 +27295,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/bundle-model-3-highland-door-sill-protectors-set?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YSLK-BC0001.jpg?v=1763976296",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27505,7 +27519,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/yeslak-sporty-rear-diffuser-for-tesla-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YESLAK_Sporty_Rear_Diffuser_For_Tesla_Model_3_Highland_2024.png?v=1751537150",
-  "precioTienda": 33195,
+  "precioTienda": 33295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27533,7 +27547,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-dashboard-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/YESLAK_Upgrading_Real_Carbon_Fiber_Dashboard_Replacement_For_2024_Tesla_Model_3_Highland_5e52318d-8a8f-4e7f-8a78-91304bf3393e.jpg?v=1763968024",
-  "precioTienda": 35195,
+  "precioTienda": 35395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -27589,7 +27603,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-yoke-steering-wheel?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Screen_Swivel_Bracket_for_Tesla_Model_Y_Model_3_Model_3_Highland_1d761615-d9a3-4519-8110-1b0e0450462d.jpg?v=1770188109",
-  "precioTienda": 33195,
+  "precioTienda": 33295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -27617,7 +27631,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/privacy-shield-side-window-sunshades-for-tesla-model-y-3-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/PrivacyShieldSideWindowSunshadesforTeslaModel3_Model3Highland-summersale.jpg?v=1765420653",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27659,7 +27673,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-console-side-covers-model-3-highland-model-y-juniper?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Center_Console_Side_Panel_Covers_for_2024_Model_3_Highland_2_pieces_a166cbfe-31d3-40d1-9a15-566188eeaaa2.jpg?v=1763968024",
-  "precioTienda": 31195,
+  "precioTienda": 31295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27743,7 +27757,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/rear-trunk-soundproof-mat-for-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RearTrunkSoundproofMatforTeslaModel3Highland.jpg?v=1789537580",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27771,7 +27785,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-armrest-box-cover-for-2024-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Armrest_Box_Cover_for_2024_New_Tesla_Model_3_Highland_7850c2b9-4863-42b3-b2a3-75db388842f0.jpg?v=1740110259",
-  "precioTienda": 15095,
+  "precioTienda": 15195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27785,7 +27799,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-charging-frame-tesla-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Carbon_Fiber_Wireless_Charging_Pad_Frame_Overlay_for_Tesla_New_Model_3_Highland_2024_c7ab9d3d-f25c-4e81-9423-f1939731b701.jpg?v=1740110167",
-  "precioTienda": 13095,
+  "precioTienda": 13195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27799,7 +27813,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-rear-screen-frame-model-3-model-y?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Tesla_2024_Model_3_Highland_Rear_Screen_Real_Carbon_Fiber_Frame_Overlay_331f1c31-81dc-4aba-8780-f5147cb0053c.jpg?v=1763968024",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27813,7 +27827,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-dashboard-tesla-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Dashboard_Overlays_for_New_Tesla_2024_Model_3_Highland_Stick-on_type.jpg?v=1740189731",
-  "precioTienda": 31195,
+  "precioTienda": 31295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -27827,7 +27841,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-center-console-overlays-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Center_Console_Overlays_for_Tesla_Highland_2024_Model_3_3_pieces_a838f210-ceef-4408-8876-70c394f0753b.jpg?v=1740192808",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27841,7 +27855,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-mirror-cover-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Mirror_Caps_For_Tesla_Highland_Model_3_2024_23ce70ed-9a88-4642-93a1-0a6724c85f6b.jpg?v=1740189186",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27883,7 +27897,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/carbon-fiber-spoiler-tesla-model-3-highland-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Real_Carbon_Fiber_Spoiler_for_Tesla_2024_Model_3_Highland_Older_Performance_Style_84a09e5f-d253-4d7c-8657-667c27b79bd5.jpg?v=1736320873",
-  "precioTienda": 26195,
+  "precioTienda": 26295,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -27911,7 +27925,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/aero-front-lip-spoiler-for-tesla-model-3-highland-3-pieces?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Aero_Front_Lip_Spoiler_For_Tesla_2024_M3_Highland_3_pieces_271a8d7d-50b5-4957-8f20-1c5584446e06.jpg?v=1727593922",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28023,7 +28037,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/front-trunk-storage-organizer-box-for-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/FrontTrunkStorageOrganizerBoxfornewModel3Highland.jpg?v=1739459757",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28051,7 +28065,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/rear-trunk-well-storage-organizer-boxes-for-tesla-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/RearTrunkWellStorageOrganizerBoxesTeslaModel3Highland.jpg?v=1739459812",
-  "precioTienda": 16095,
+  "precioTienda": 16195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28079,7 +28093,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/door-sill-protectors-for-tesla-new-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/DoorSillCoversForTeslaNewModel3.jpg?v=1739435247",
-  "precioTienda": 12095,
+  "precioTienda": 12195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28093,7 +28107,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/front-bumper-grille-insert-2024-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/tesla-front-bumper-grille-mesh-insert.png?v=1789528679",
-  "precioTienda": 14095,
+  "precioTienda": 14195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28121,7 +28135,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-highland-full-coverage-floor-mats-2024?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/M3-MAT-C-F.png?v=1794385684",
-  "precioTienda": 25195,
+  "precioTienda": 25295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28205,7 +28219,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/sporty-style-spoiler-for-tesla-new-model-3-highland?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Sporty_Style_Spoiler_For_Tesla_Model_3_2024_New_Model_3_Highland.jpg?v=1753781509",
-  "precioTienda": 22195,
+  "precioTienda": 22295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28275,7 +28289,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/model-3-highland-2024-18in-tempest-wheel-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/ModelSTempestWheelCoverForTeslaNewModel3Highland18_Wheels_9ddab165-d924-4354-a9e5-5e090d264589.jpg?v=1751535235",
-  "precioTienda": 23195,
+  "precioTienda": 23295,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28387,7 +28401,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-s3xy-wheel-rim-protectors-4pc-nylon?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/TeslaWheelRimProtectorsFromCurbRashForModelS.jpg?v=1695635025",
-  "precioTienda": 11095,
+  "precioTienda": 11195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28443,7 +28457,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/yeslak-tesla-m3-my-retractable-sunshade?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Yeslak-Tesla-Model-Y-Retractable-Sunshade-Glass-Roof-Sun-summersale.jpg?v=1751592522",
-  "precioTienda": 39295,
+  "precioTienda": 39395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28569,7 +28583,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-m3-y-s-x-carbon-charge-cover?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Carbon_Fiber_Charging_Port_Panel_Trim_Cover_For_Tesla_Model_S3XY_2024_Model_3_c4369711-d06f-4274-b736-dd5f5524d690.jpg?v=1740189238",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28751,7 +28765,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-model-y-screen-swivel-bracket?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Screen_Swivel_Bracket_for_Tesla_Model_3_Y_2017-2025_2.jpg?v=1770088330",
-  "precioTienda": 13895,
+  "precioTienda": 13995,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28779,7 +28793,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-model-y-seat-cover-interior-protection?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/products/Teslaseatcoverwhitecolor.jpg?v=1748069234",
-  "precioTienda": 36295,
+  "precioTienda": 36395,
   "desde": true,
   "fecha": "2026-12-10"
  },
@@ -28877,7 +28891,7 @@
   "modelos": "Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-model-3-y-carbon-fiber-mirror-covers?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Genuine_Dry_Carbon_Fiber_Mirror_Cover_Caps_for_Tesla_Model_3.jpg?v=1743147108",
-  "precioTienda": 17095,
+  "precioTienda": 17195,
   "desde": false,
   "fecha": "2026-12-10"
  },
@@ -28919,7 +28933,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "enlace": "https://www.yeslak.com/es/products/tesla-roof-rack?ref=Chollesla",
   "foto": "https://cdn.shopify.com/s/files/1/0639/1047/8051/files/Roof_Rack_Crossbars_for_Tesla_Model_YModel_3_Model_3.jpg?v=1753263874",
-  "precioTienda": 31195,
+  "precioTienda": 31295,
   "desde": true,
   "fecha": "2026-12-10"
  },
