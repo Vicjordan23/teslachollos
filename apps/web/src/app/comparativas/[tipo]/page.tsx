@@ -11,6 +11,7 @@ import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
 import { COMPARATIVAS, comparados, comparativaPorId, type Comparado } from "@/lib/comparativas";
 import { GUIA_POR_SLUG } from "@/lib/guias";
+import { rutaEn } from "@/lib/guias-en";
 import { GUIAS_CATEGORIA, type GuiaCategoria } from "@/lib/guias-categoria";
 import { atributosSalida } from "@/lib/salida";
 import { metaPagina } from "@/lib/seo";
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/comparativas/[tip
     titulo: g?.titulo ?? `${c.nombre} para Tesla: comparativa y precios`,
     descripcion: g?.descripcion ?? `Comparativa de ${c.nombre.toLowerCase()} para Tesla Model 3 y Model Y: precio actualizado en cada tienda.`,
     ruta: `/comparativas/${c.id}`,
+    ingles: rutaEn(c.id) ?? undefined,
   });
 }
 
@@ -187,6 +189,7 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">{c.icono} {c.nombre} para Tesla: guía y comparativa</h1>
         <p className="max-w-3xl text-texto-suave">{c.intro}</p>
+        {rutaEn(c.id) && <Link href={rutaEn(c.id)!} hrefLang="en" lang="en" className="w-fit text-sm underline">Read this guide in English</Link>}
       </header>
 
       {g && (

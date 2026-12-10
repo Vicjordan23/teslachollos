@@ -18,16 +18,19 @@ export function acortar(texto: string, max: number): string {
  * Metadatos completos de una página indexable: título, descripción, canonical propio, hreflang es-ES,
  * Open Graph y Twitter con imagen. Un `openGraph` de página reemplaza al del layout, por eso se rellena entero aquí.
  */
-export function metaPagina(raw: { titulo: string; descripcion: string; ruta: string; imagen?: string; absoluto?: boolean; noindex?: boolean; producto?: boolean }): Metadata {
+export function metaPagina(raw: { titulo: string; descripcion: string; ruta: string; imagen?: string; absoluto?: boolean; noindex?: boolean; producto?: boolean; ingles?: string; espanol?: string }): Metadata {
   const p = { ...raw, descripcion: acortar(raw.descripcion, 158) };
   const imagen = p.imagen ?? OG_POR_DEFECTO;
+  const es = p.espanol ?? p.ruta;
+  const idiomas = p.ingles ? { "es-ES": es, en: p.ingles, "x-default": es } : { "es-ES": p.ruta, "x-default": p.ruta };
+  const locale = p.ingles === p.ruta ? "en_US" : "es_ES";
   return {
     // «· Chollesla» suma 12 caracteres: si el título ya es largo, va sin la marca para que Google no lo corte.
     title: p.absoluto || p.titulo.length > 53 ? { absolute: p.titulo } : p.titulo,
     description: p.descripcion,
-    alternates: { canonical: p.ruta, languages: { "es-ES": p.ruta, "x-default": p.ruta } },
+    alternates: { canonical: p.ruta, languages: idiomas },
     // Next no tipa og:type «product»: en fichas se omite `type` y se añade la etiqueta a mano.
-    openGraph: { title: p.titulo, description: p.descripcion, url: p.ruta, siteName: "Chollesla", locale: "es_ES", ...(p.producto ? {} : { type: "website" as const }), images: [imagen] },
+    openGraph: { title: p.titulo, description: p.descripcion, url: p.ruta, siteName: "Chollesla", locale, ...(p.producto ? {} : { type: "website" as const }), images: [imagen] },
     ...(p.producto ? { other: { "og:type": "product" } } : {}),
     twitter: { card: "summary_large_image", title: p.titulo, description: p.descripcion, images: [imagen] },
     robots: p.noindex ? { index: false, follow: true } : undefined,

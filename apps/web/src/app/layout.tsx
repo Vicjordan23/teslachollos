@@ -153,6 +153,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/chollos-tesla-esta-semana" className="hover:text-texto hover:underline">Chollos de esta semana</Link>
               <Link href="/codigos-descuento" className="hover:text-texto hover:underline">Códigos de descuento</Link>
               <Link href="/guias" className="hover:text-texto hover:underline">Guías de compra</Link>
+              <Link href="/en" hrefLang="en" lang="en" className="hover:text-texto hover:underline">Tesla accessories in English</Link>
               <Link href="/categoria/alfombrillas" className="hover:text-texto hover:underline">Alfombrillas</Link>
               <Link href="/guias/alfombrillas-de-maletero-tesla" className="hover:text-texto hover:underline">Alfombrillas para maletero Tesla</Link>
               <Link href="/guias/regalos-para-quien-tiene-un-tesla" className="hover:text-texto hover:underline">Regalos de Navidad para un Tesla</Link>

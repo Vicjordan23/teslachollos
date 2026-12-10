@@ -9,5 +9,7 @@ export function esControl(ruta: string | null): boolean {
 
 /** Pinta su contenido (cabecera, pie, analítica…) en toda la web salvo en /control. */
 export function SoloSitio({ children }: { children: React.ReactNode }) {
-  return esControl(usePathname()) ? null : <>{children}</>;
+  const ruta = usePathname();
+  // /en (guías en inglés) lleva su propia cabecera y pie en `app/en/layout.tsx`.
+  return esControl(ruta) || ruta === "/en" || ruta?.startsWith("/en/") ? null : <>{children}</>;
 }

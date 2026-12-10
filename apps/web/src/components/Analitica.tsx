@@ -150,6 +150,8 @@ export function Analitica() {
 
   if (decidido) return null;
 
+  const en = ruta === "/en" || ruta.startsWith("/en/");
+
   return (
     <div
       role="dialog"
@@ -158,10 +160,9 @@ export function Analitica() {
     >
       <div className="mx-auto flex max-w-[1250px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-texto">
-          Usamos Google Analytics para saber cuántas personas visitan la web y qué chollos interesan. Solo se activa si lo
-          aceptas.{" "}
+          {en ? "We use Google Analytics to count visits and see which deals are useful. It only runs if you accept." : "Usamos Google Analytics para saber cuántas personas visitan la web y qué chollos interesan. Solo se activa si lo aceptas."}{" "}
           <Link href="/cookies" className="underline">
-            Más información
+            {en ? "More information" : "Más información"}
           </Link>
         </p>
         <div className="flex shrink-0 gap-2">
@@ -170,14 +171,14 @@ export function Analitica() {
             onClick={() => decidir("no")}
             className="rounded border border-borde px-4 py-2 text-sm font-bold hover:bg-fondo"
           >
-            Rechazar
+            {en ? "Decline" : "Rechazar"}
           </button>
           <button
             type="button"
             onClick={() => decidir("si")}
             className="rounded bg-[#d62a0c] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
           >
-            Aceptar
+            {en ? "Accept" : "Aceptar"}
           </button>
         </div>
       </div>

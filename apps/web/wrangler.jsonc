@@ -2,7 +2,7 @@
   // Despliegue de la web en Cloudflare Workers con OpenNext (@opennextjs/cloudflare).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chollesla",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
