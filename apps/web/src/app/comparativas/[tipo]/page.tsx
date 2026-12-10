@@ -3,10 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fotoConAncho, formatoEuros, TIENDAS } from "@chollesla/core";
 import { Estrellas } from "@/components/Estrellas";
+import { Faq } from "@/components/Faq";
+import { Migas } from "@/components/Migas";
+import { Volver } from "@/components/Volver";
 import { JsonLd } from "@/components/JsonLd";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { formatoFecha } from "@/datos/chollos";
+import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
 import { COMPARATIVAS, comparados, comparativaPorId, type Comparado } from "@/lib/comparativas";
+import { GUIA_POR_SLUG } from "@/lib/guias";
+import { GUIAS_CATEGORIA, type GuiaCategoria } from "@/lib/guias-categoria";
 import { atributosSalida } from "@/lib/salida";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
@@ -17,9 +22,10 @@ export const generateStaticParams = () => COMPARATIVAS.map((c) => ({ tipo: c.id 
 export async function generateMetadata({ params }: PageProps<"/comparativas/[tipo]">): Promise<Metadata> {
   const c = comparativaPorId((await params).tipo);
   if (!c) return {};
+  const g = GUIAS_CATEGORIA[c.id];
   return metaPagina({
-    titulo: `${c.nombre} para Tesla: comparativa y precios`,
-    descripcion: `Comparativa de ${c.nombre.toLowerCase()} para Tesla Model 3 y Model Y: precio actualizado en cada tienda, pros, contras y código de descuento.`,
+    titulo: g?.titulo ?? `${c.nombre} para Tesla: comparativa y precios`,
+    descripcion: g?.descripcion ?? `Comparativa de ${c.nombre.toLowerCase()} para Tesla Model 3 y Model Y: precio actualizado en cada tienda.`,
     ruta: `/comparativas/${c.id}`,
   });
 }
@@ -100,10 +106,57 @@ function Producto({ x, n }: { x: Comparado; n: number }) {
   );
 }
 
+const H2 = "scroll-mt-4 text-2xl font-semibold";
+
+function Parrafos({ id, titulo, children }: { id: string; titulo: string; children: React.ReactNode }) {
+  return (
+    <section className="flex max-w-3xl flex-col gap-3">
+      <h2 id={id} className={H2}>{titulo}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** Enlaces a categorías y guías relacionadas: reparten visitas y autoridad entre páginas. */
+function Relacionado({ g }: { g: GuiaCategoria }) {
+  const categorias = g.relacionadas.flatMap((id) => comparativaPorId(id) ?? []);
+  const guias = g.guias.flatMap((s) => GUIA_POR_SLUG.get(s) ?? []);
+  return (
+    <nav aria-label="También te puede interesar" className="flex flex-col gap-3">
+      <h2 className={H2}>También te puede interesar</h2>
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {categorias.map((r) => (
+          <li key={r.id}>
+            <Link href={`/comparativas/${r.id}`} className="flex h-full flex-col gap-1 rounded-2xl border border-tarjeta-borde bg-tarjeta p-4 hover:border-verde-boton">
+              <span className="font-semibold">{r.icono} {r.nombre} para Tesla</span>
+              <span className="line-clamp-2 text-sm text-texto-suave">{r.intro}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ul className="flex flex-col gap-1">
+        {guias.map((x) => (
+          <li key={x.slug}>
+            <Link href={`/guias/${x.slug}`} className="font-medium text-verde-boton hover:underline">{x.h1} →</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default async function PaginaComparativa({ params }: PageProps<"/comparativas/[tipo]">) {
   const c = comparativaPorId((await params).tipo);
   if (!c) notFound();
   const lista = comparados(c);
+  const g = GUIAS_CATEGORIA[c.id];
+  const secciones = [
+    ["que-es", "Qué es y para qué sirve"],
+    ["comparativa", "Comparativa y precios"],
+    ["instalacion", "Cómo se instala"],
+    ["comprar", "Qué mirar al comprar"],
+    ["preguntas", "Preguntas"],
+  ];
   return (
     <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-5 px-4 py-6">
       <JsonLd
@@ -114,10 +167,49 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
           itemListElement: lista.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.chollo.titulo, url: `${SITIO}/chollo/${x.chollo.slug}` })),
         }}
       />
+      {g && (
+        <JsonLd
+          datos={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: g.titulo,
+            description: g.descripcion,
+            inLanguage: "es-ES",
+            dateModified: ULTIMA_REVISION,
+            mainEntityOfPage: `${SITIO}/comparativas/${c.id}`,
+            author: { "@type": "Organization", name: "Chollesla", url: SITIO },
+            publisher: { "@type": "Organization", name: "Chollesla", url: SITIO },
+          }}
+        />
+      )}
+      <Migas migas={[{ nombre: "Comparativas", ruta: "/comparativas" }, { nombre: c.nombre, ruta: `/comparativas/${c.id}` }]} />
+      <Volver />
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">{c.icono} {c.nombre} para Tesla: comparativa</h1>
+        <h1 className="text-3xl font-semibold">{c.icono} {c.nombre} para Tesla: guía y comparativa</h1>
         <p className="max-w-3xl text-texto-suave">{c.intro}</p>
       </header>
+
+      {g && (
+        <>
+          <nav aria-label="En esta página" className="flex flex-wrap gap-2 text-sm">
+            {secciones.map(([id, t]) => (
+              <a key={id} href={`#${id}`} className="rounded-full border border-borde px-3 py-1 hover:border-verde-boton">{t}</a>
+            ))}
+          </nav>
+          <Parrafos id="que-es" titulo={`Qué es y para qué sirve`}>
+            {g.queEs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <ul className="list-disc pl-5">
+              {g.paraQue.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </Parrafos>
+        </>
+      )}
+
+      <h2 id="comparativa" className={H2}>Comparativa de {c.nombre.toLowerCase()} y precios</h2>
 
       {lista.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-tarjeta-borde">
@@ -148,6 +240,42 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
         <Producto key={x.chollo.slug} x={x} n={i + 1} />
       ))}
 
+      {g && (
+        <>
+          <Parrafos id="instalacion" titulo="Cómo se instala">
+            <p><strong>Dificultad:</strong> {g.dificultad}.</p>
+            <ol className="flex list-decimal flex-col gap-1 pl-5">
+              {g.pasos.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ol>
+            {g.aviso && <p className="rounded-xl border-l-4 border-verde-boton bg-ambar-claro p-3 text-sm">⚠️ {g.aviso}</p>}
+          </Parrafos>
+          <Parrafos id="comprar" titulo="Compatibilidad y qué mirar al comprar">
+            <p>{g.compatibilidad}</p>
+            <ul className="list-disc pl-5">
+              {g.queMirar.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </Parrafos>
+          <div id="preguntas" className="max-w-3xl scroll-mt-4">
+            <Faq preguntas={g.preguntas} titulo={`Preguntas sobre ${c.nombre.toLowerCase()}`} />
+          </div>
+          {g.fuentes && (
+            <p className="max-w-3xl text-sm text-texto-suave">
+              Fuentes consultadas:{" "}
+              {g.fuentes.map((f, i) => (
+                <span key={f.url}>
+                  {i > 0 && " · "}
+                  <a href={f.url} target="_blank" rel="noopener" className="underline">{f.texto}</a>
+                </span>
+              ))}
+            </p>
+          )}
+        </>
+      )}
+
       <section className="flex max-w-3xl flex-col gap-2 text-sm text-texto-suave">
         <h2 className="text-lg font-semibold text-texto">Cómo comparamos</h2>
         <p>
@@ -156,6 +284,8 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
         </p>
         <p>Los enlaces son de afiliado: Chollesla puede ganar una comisión si compras, sin coste extra para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.</p>
       </section>
+      {g && <Relacionado g={g} />}
+      <Volver />
       <AvisoTelegram />
     </main>
   );

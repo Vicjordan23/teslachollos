@@ -9,6 +9,7 @@ import { Comparativas } from "@/components/RejillaComparativas";
 import { COMPARATIVAS, comparados } from "@/lib/comparativas";
 import { popular } from "@/lib/populares";
 import { Faq } from "@/components/Faq";
+import { LoMasBuscado } from "@/components/LoMasBuscado";
 import { metaPagina } from "@/lib/seo";
 
 export const metadata: Metadata = metaPagina({
@@ -48,6 +49,7 @@ export default function Inicio() {
           Elige el tipo de accesorio: un producto por tienda, con su precio final, pros, contras y opiniones.
         </p>
       </section>
+      <LoMasBuscado grande />
       <MasClicados inicial={destacados()} />
       <CuentaAtrasPrecios />
       <Comparativas />

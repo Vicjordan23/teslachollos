@@ -29,9 +29,13 @@ function avisar(ruta: string, cuerpo?: string) {
 
 /** De dónde llega la visita: el `utm_source` del enlace o el dominio de la página anterior. Nunca la dirección entera. */
 function origen(): string {
-  let de = new URLSearchParams(window.location.search).get("utm_source") ?? "";
+  const p = new URLSearchParams(window.location.search);
+  let de = p.get("utm_source") ?? "";
   if (!de && document.referrer) de = new URL(document.referrer).hostname.replace(/^www\./, "");
-  return de.toLowerCase().replace(/[^a-z0-9.\-]/g, "").slice(0, 40) || "directo";
+  const limpio = (t: string) => t.toLowerCase().replace(/[^a-z0-9.\-]/g, "");
+  // Con campaña (el canal de Telegram, la guía anunciada…) se guarda como «origen_campaña».
+  const campana = limpio(p.get("utm_campaign") ?? "");
+  return `${limpio(de) || "directo"}${campana ? `_${campana}` : ""}`.slice(0, 60);
 }
 
 /** Aplica `?medir=no|si` y dice si este navegador está excluido. Renueva la cookie en cada visita. */

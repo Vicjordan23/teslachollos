@@ -7,6 +7,9 @@ import { Comparativa } from "@/components/Comparativa";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { Volver } from "@/components/Volver";
+import { COMPARATIVAS } from "@/lib/comparativas";
+import { GUIAS_CATEGORIA } from "@/lib/guias-categoria";
 import { TiraChollos } from "@/components/TiraChollos";
 import { CHOLLOS, chollosDeVersion, finalDe, formatoFecha, ordenar, primeros, resumen, ULTIMA_REVISION, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable } from "@/datos/textos";
@@ -89,10 +92,12 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   const r = resumen(base);
   const hub = g.version ? HUBS_VERSION[g.version] : undefined;
   const otras = guiasRelacionadas(g);
+  const categorias = COMPARATIVAS.filter((c) => GUIAS_CATEGORIA[c.id]?.guias.includes(g.slug));
 
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías de compra", ruta: "/guias" }, { nombre: g.h1, ruta: `/guias/${g.slug}` }]} />
+      <Volver />
       <JsonLdArticulo g={g} />
       {bloques.length > 0 && (
         <JsonLd
@@ -172,6 +177,13 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
       <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Sigue leyendo</h2>
         <ul className="list-disc space-y-1 pl-5">
+          {categorias.map((c) => (
+            <li key={c.id}>
+              <Link href={`/comparativas/${c.id}`} className="font-medium text-verde-boton hover:underline">
+                {c.nombre} para Tesla: guía, instalación y comparativa
+              </Link>
+            </li>
+          ))}
           {hub && (
             <li>
               <Link href={`/modelo/${hub.version}`} className="font-medium text-verde-boton hover:underline">
@@ -202,6 +214,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
       <AvisoTelegram texto="Te avisamos de los mejores accesorios para tu Tesla, con precio final y enlace directo a la tienda." />
 
       <Faq preguntas={g.preguntas} />
+      <Volver />
     </main>
   );
 }

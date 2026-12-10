@@ -1,0 +1,162 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { DIAS_SEMANA, type resumirTrafico, type totales } from "@/lib/trafico";
+
+export type DatosTrafico = ReturnType<typeof resumirTrafico> & { recortado: boolean; anterior: ReturnType<typeof totales> };
+
+const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"]];
+const num = (v: number) => v.toLocaleString("es-ES");
+const dia = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`;
+const REGIONES = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["es"], { type: "region" }) : null;
+const pais = (c: string) => {
+  try {
+    return REGIONES?.of(c.toUpperCase()) ?? c;
+  } catch {
+    return c;
+  }
+};
+
+/** Lectura del panel de tráfico para el periodo elegido; la comparten las pestañas. */
+export function useTrafico(token: string, refresco: number) {
+  const [periodo, setPeriodo] = useState("30");
+  const [datos, setDatos] = useState<(DatosTrafico & { periodo: string }) | null>(null);
+  const [error, setError] = useState("");
+  const cargar = useCallback(async () => {
+    const r = await fetch(`/api/admin/trafico?periodo=${periodo}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
+    const j = ((await r?.json().catch(() => ({}))) ?? {}) as DatosTrafico & { error?: string };
+    if (r?.ok) setDatos({ ...j, periodo });
+    setError(r?.ok ? "" : (j.error ?? "No se pudo cargar el tráfico."));
+  }, [periodo, token]);
+  useEffect(() => {
+    queueMicrotask(() => void cargar());
+  }, [cargar, refresco]);
+  return { periodo, setPeriodo, datos: datos?.periodo === periodo ? datos : null, error };
+}
+
+export function Periodos({ periodo, cambiar }: { periodo: string; cambiar: (p: string) => void }) {
+  return (
+    <div className="ctl-seg ctl-ancha" role="group" aria-label="Periodo">
+      {PERIODOS.map(([id, t]) => (
+        <button key={id} aria-pressed={periodo === id} onClick={() => cambiar(id!)}>{t}</button>
+      ))}
+    </div>
+  );
+}
+
+function Cifra({ titulo, valor, antes }: { titulo: string; valor: number; antes: number }) {
+  const cambio = antes ? Math.round(((valor - antes) / antes) * 100) : null;
+  return (
+    <div>
+      <div className="ctl-big">{num(valor)}</div>
+      <small>{titulo}</small>
+      <div className="ctl-sub" style={cambio ? { color: cambio > 0 ? "var(--c-ok)" : "var(--c-bad)" } : undefined}>
+        {cambio === null ? "sin dato anterior" : `${cambio > 0 ? "▲ +" : cambio < 0 ? "▼ " : "= "}${num(cambio)} % (antes ${num(antes)})`}
+      </div>
+    </div>
+  );
+}
+
+export function Cifras({ d }: { d: DatosTrafico }) {
+  const entre = (a: number, b: number) => (b ? (a / b).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—");
+  return (
+    <section className="ctl-card ctl-ancha">
+      <h2>Frente al periodo anterior</h2>
+      <div className="ctl-kpis">
+        <Cifra titulo="visitas" valor={d.total.entradas} antes={d.anterior.entradas} />
+        <Cifra titulo="páginas vistas" valor={d.total.paginas} antes={d.anterior.paginas} />
+        <Cifra titulo="clics a tiendas" valor={d.total.clics} antes={d.anterior.clics} />
+        <Cifra titulo="a la cesta" valor={d.total.cestas} antes={d.anterior.cestas} />
+        <div><div className="ctl-big">{entre(d.total.paginas, d.total.entradas)}</div><small>páginas por visita</small></div>
+        <div><div className="ctl-big">{d.total.entradas ? `${num(Math.round((d.total.clics / d.total.entradas) * 100))} %` : "—"}</div><small>clics por visita</small></div>
+      </div>
+      {d.recortado && <div className="ctl-upd">Periodo muy grande: solo se cuentan las filas más recientes.</div>}
+    </section>
+  );
+}
+
+export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", nota, ancha }: { titulo: string; filas: { nombre: string; n: number; extra?: string }[]; vacio?: string; nota?: string; ancha?: boolean }) {
+  const max = Math.max(1, ...filas.map((f) => f.n));
+  const total = filas.reduce((a, f) => a + f.n, 0);
+  return (
+    <section className={`ctl-card${ancha ? " ctl-ancha" : ""}`}>
+      <h2>{titulo}</h2>
+      <div className="ctl-lista">
+        {filas.map((f) => (
+          <div className="ctl-li" key={f.nombre}>
+            <span style={{ overflowWrap: "anywhere" }}>{f.nombre}{f.extra && <small className="ctl-sub"> · {f.extra}</small>}</span>
+            <b>{num(f.n)} <small className="ctl-sub">{Math.round((f.n / total) * 100)} %</small></b>
+            <div className="ctl-bar rojo"><span style={{ "--v": f.n / max } as React.CSSProperties} /></div>
+          </div>
+        ))}
+        {!filas.length && <div className="ctl-vacio">{vacio}</div>}
+      </div>
+      {nota && <div className="ctl-upd">{nota}</div>}
+    </section>
+  );
+}
+
+function Columnas({ titulo, datos }: { titulo: string; datos: { etiqueta: string; v: number }[] }) {
+  const max = Math.max(1, ...datos.map((x) => x.v));
+  return (
+    <section className="ctl-card">
+      <h2>{titulo}</h2>
+      <div className="ctl-cols" role="img" aria-label={titulo}>
+        {datos.map((x) => (
+          <span key={x.etiqueta} title={`${x.etiqueta}: ${num(x.v)}`}><i style={{ "--v": x.v / max } as React.CSSProperties} /></span>
+        ))}
+      </div>
+      <div className="ctl-fila ctl-eje"><span>{datos[0]?.etiqueta}</span><span>máx. {num(max)}</span><span>{datos[datos.length - 1]?.etiqueta}</span></div>
+    </section>
+  );
+}
+
+export function PestanaTrafico({ d }: { d: DatosTrafico }) {
+  return (
+    <>
+      <Columnas titulo="Visitas por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.entradas }))} />
+      <Columnas titulo="Clics a tiendas por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.clics }))} />
+      <Columnas titulo="Páginas vistas según la hora" datos={d.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
+      <Columnas titulo="Según el día de la semana" datos={d.semana.map((v, i) => ({ etiqueta: DIAS_SEMANA[i]!, v }))} />
+      <Lista titulo="Móvil u ordenador" filas={d.aparatos} vacio="Se anota desde el 10/12 por la noche." />
+      <Lista titulo="Países" filas={d.paises.map((p) => ({ nombre: pais(p.nombre), n: p.n }))} vacio="Se anota desde el 10/12 por la noche." nota="Sirve para decidir si merece la pena la versión en inglés o para Latinoamérica." />
+    </>
+  );
+}
+
+export function PestanaOrigen({ d }: { d: DatosTrafico }) {
+  return (
+    <>
+      <Lista
+        ancha
+        titulo="De dónde llegan las visitas"
+        filas={d.detalleOrigenes.map((o) => ({ nombre: o.nombre, n: o.n, extra: `entran sobre todo por ${o.pagina}` }))}
+        nota="«Directo o sin dato» incluye quien escribe la dirección, los enlaces de bio sin marca y las apps que no dicen de dónde vienen."
+      />
+      <Lista titulo="Canales de Telegram que traen visitas" filas={d.telegram} vacio="Los enlaces a la web ya van marcados con su canal: aparecerán con las próximas publicaciones." nota="«sin canal» = enlaces antiguos o t.me sin marca. Los botones de compra van directos a la tienda y no pasan por la web." />
+      <Lista titulo="Campañas y canales" filas={d.campanas} />
+    </>
+  );
+}
+
+export function PestanaContenido({ d }: { d: DatosTrafico }) {
+  return (
+    <>
+      <Lista titulo="Zonas de la web" filas={d.secciones} />
+      <Lista titulo="Categorías más vistas" filas={d.categorias} nota="Las 19 páginas principales: las flojas son las primeras a mejorar." />
+      <Lista titulo="Guías más vistas" filas={d.guias} />
+      <Lista titulo="Páginas más vistas" filas={d.paginas} />
+      <Lista titulo="Por dónde entran" filas={d.entradas} />
+      <Lista titulo="Lo que buscan en la web" filas={d.busquedas} vacio="Nadie ha usado el buscador en este periodo." nota="Cada búsqueda repetida es una idea de guía o de producto." />
+    </>
+  );
+}
+
+export function PestanaProductos({ d }: { d: DatosTrafico }) {
+  return (
+    <>
+      <Lista titulo="Productos en los que pinchan" filas={d.productos} vacio="Sin clics en el periodo." />
+      <Lista titulo="A qué tienda van" filas={d.tiendas} vacio="Sin clics en el periodo." />
+    </>
+  );
+}

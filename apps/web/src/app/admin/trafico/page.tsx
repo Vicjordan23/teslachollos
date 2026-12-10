@@ -1,5 +1,6 @@
-import { PanelTrafico } from "@/components/PanelTrafico";
+import { redirect } from "next/navigation";
 
-export default function Trafico() {
-  return <PanelTrafico />;
+/** El tráfico es ahora una pestaña de /admin. */
+export default function Antigua() {
+  redirect("/admin#trafico");
 }

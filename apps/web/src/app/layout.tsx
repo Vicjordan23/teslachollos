@@ -14,10 +14,11 @@ import { INDEXAR, SITIO } from "@/lib/sitio";
 import { OG_POR_DEFECTO } from "@/lib/seo";
 import "./globals.css";
 import { TELEGRAM } from "@/lib/telegram";
-import { CintaCanales, ContadorPrincipal } from "@/components/ContadoresTelegram";
+import { CintaCanales } from "@/components/CintaCanales";
 import { SoloSitio } from "@/components/SoloSitio";
 import { MenuLateral } from "@/components/MenuLateral";
 import { COMPARATIVAS } from "@/lib/comparativas";
+import { LoMasBuscado } from "@/components/LoMasBuscado";
 
 // Estilo minimalista oscuro (24/11/2026): Montserrat, alternativa libre a la tipografía de Tesla.
 const cuerpo = Montserrat({ variable: "--font-cuerpo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -76,7 +77,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <SoloSitio>
-        <ContadorPrincipal />
         <header className="relative z-30 border-b-2 border-b-verde-boton bg-superficie">
           <div className="mx-auto flex max-w-[1250px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
@@ -84,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="font-display text-xl font-bold uppercase tracking-normal sm:text-3xl sm:tracking-[0.12em]">chollesla</span>
             </Link>
             <details className="group shrink-0 sm:relative">
-              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-white/35 bg-superficie px-2 text-sm font-bold marker:hidden sm:px-4">
+              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-borde bg-superficie px-2 text-sm font-bold marker:hidden sm:px-4">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
@@ -109,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <BuscadorInstantaneo />
           </div>
           <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] gap-5 overflow-x-auto px-4 pb-2 text-sm font-medium text-texto-suave max-sm:hidden">
+            <LoMasBuscado />
             {MENU.slice(0, 6).map((m) => (
               <Link key={m.href} href={m.href} className="shrink-0 hover:text-texto">
                 {m.texto}

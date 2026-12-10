@@ -92,7 +92,7 @@ body {
 
 /* Tema claro (opcional, lo elige la persona con el botón sol/luna de la cabecera). El oscuro sigue siendo el de la marca. */
 :root[data-tema="claro"] {
-  --fondo: #f3f4f6;
+  --fondo: #ffffff;
   --superficie: #ffffff;
   --tarjeta: #ffffff;
   --tarjeta-borde: #d9dde3;

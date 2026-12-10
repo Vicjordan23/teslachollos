@@ -6,7 +6,8 @@ import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { CANALES_TIENDA } from "@/lib/telegram";
-import { SeccionAfiliados } from "./Secciones";
+import { SeccionAfiliados, SeccionModeracion, SeccionRedes } from "./Secciones";
+import { Cifras, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
 
 const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
 
@@ -20,6 +21,10 @@ interface Avisos {
 }
 
 const META = 200;
+const PESTANAS = [["resumen", "Resumen"], ["trafico", "Tráfico"], ["origen", "De dónde vienen"], ["contenido", "Contenido"], ["productos", "Productos"], ["telegram", "Telegram y redes"], ["moderacion", "Moderación"]] as const;
+type Pestana = (typeof PESTANAS)[number][0];
+const DE_TRAFICO: Pestana[] = ["trafico", "origen", "contenido", "productos"];
+const pestanaDe = (hash: string): Pestana => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? "resumen";
 const DIA = 864e5;
 const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
@@ -128,6 +133,16 @@ function Panel({ sesion }: { sesion: Session }) {
   const [accion, setAccion] = useState<{ ocupado: boolean; texto: string }>({ ocupado: false, texto: "" });
   const [version, setVersion] = useState(0);
   const [ahora] = useState(() => Date.now());
+  const [pestana, setPestana] = useState<Pestana>("resumen");
+  const trafico = useTrafico(sesion.access_token, version);
+  useEffect(() => {
+    queueMicrotask(() => setPestana(pestanaDe(window.location.hash)));
+  }, []);
+  const ir = (p: Pestana) => {
+    setPestana(p);
+    history.replaceState(null, "", `#${p}`);
+    window.scrollTo(0, 0);
+  };
   const auth = { Authorization: `Bearer ${sesion.access_token}` };
 
   const cargarAvisos = useCallback(async () => {
@@ -210,7 +225,7 @@ function Panel({ sesion }: { sesion: Session }) {
       <section className="ctl-card" style={{ "--n": 0 } as React.CSSProperties}>
         <h2>Tráfico de la web</h2>
         <p className="ctl-nota">De dónde llegan, qué miran, qué buscan y dónde pinchan.</p>
-        <Link href="/admin/trafico" className="ctl-enlace">Abrir el panel de tráfico →</Link>
+        <button type="button" className="ctl-enlace" onClick={() => ir("trafico")}>Ver el tráfico completo →</button>
       </section>
       <section className="ctl-card" style={{ "--n": 1 } as React.CSSProperties}>
         <h2>Suscriptores · t.me/teslaaccesorios</h2>
@@ -284,7 +299,36 @@ function Panel({ sesion }: { sesion: Session }) {
             <Icono><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></Icono>
           </button>
         </header>
-        <SeccionAfiliados token={sesion.access_token} primera={false} refresco={version} extra={telegram} />
+        <nav className="ctl-seg ctl-pestanas" aria-label="Secciones del panel">
+          {PESTANAS.map(([id, t]) => (
+            <button key={id} aria-pressed={pestana === id} onClick={() => ir(id)}>{t}</button>
+          ))}
+        </nav>
+        {pestana === "resumen" && <SeccionAfiliados token={sesion.access_token} primera={false} refresco={version} extra={telegram} />}
+        {DE_TRAFICO.includes(pestana) && (
+          <div className="ctl-grid dos">
+            <Periodos periodo={trafico.periodo} cambiar={trafico.setPeriodo} />
+            {trafico.error && <p className="ctl-error ctl-ancha">{trafico.error}</p>}
+            {!trafico.datos ? (
+              !trafico.error && <div className="ctl-vacio ctl-ancha">Cargando…</div>
+            ) : (
+              <>
+                <Cifras d={trafico.datos} />
+                {pestana === "trafico" && <PestanaTrafico d={trafico.datos} />}
+                {pestana === "origen" && <PestanaOrigen d={trafico.datos} />}
+                {pestana === "contenido" && <PestanaContenido d={trafico.datos} />}
+                {pestana === "productos" && <PestanaProductos d={trafico.datos} />}
+              </>
+            )}
+          </div>
+        )}
+        {pestana === "telegram" && (
+          <>
+            <div className="ctl-grid dos" style={{ marginBottom: 12 }}>{telegram}</div>
+            <SeccionRedes token={sesion.access_token} primera={false} />
+          </>
+        )}
+        {pestana === "moderacion" && <SeccionModeracion token={sesion.access_token} usuario={sesion.user.id} primera={false} />}
       </main>
     </div>
   );

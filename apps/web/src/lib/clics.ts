@@ -43,5 +43,8 @@ export const TIENDA_VISITA = "_visita";
 
 /** Anota una página vista: solo la ruta y si es la entrada a la web. Sin IP, cookies ni identificadores. */
 export async function registrarVisita(ruta: string, origen: string | null, cabeceras: Headers) {
-  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: origen ? `entrada:${origen}` : null }, cabeceras);
+  // En la entrada se añade si es móvil u ordenador y el país (lo pone Cloudflare): sirve para el recuento, no identifica a nadie.
+  const aparato = /mobi|android|iphone|ipad/i.test(cabeceras.get("user-agent") ?? "") ? "m" : "o";
+  const pais = cabeceras.get("cf-ipcountry")?.match(/^[A-Z]{2}$/)?.[0] ?? "";
+  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: origen ? `entrada:${origen}|${aparato}|${pais}` : null }, cabeceras);
 }
