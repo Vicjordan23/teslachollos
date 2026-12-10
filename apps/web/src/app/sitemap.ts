@@ -4,6 +4,7 @@ import { CHOLLOS, chollosDeCategoria, chollosDeVersionCategoria, ULTIMA_REVISION
 import { RETIRADOS } from "@/datos/retirados";
 import { fichaIndexable } from "@/datos/textos";
 import { HUBS_VERSION, IDS_CODIGOS } from "@/lib/contenido";
+import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS } from "@/lib/guias";
 import { SITIO } from "@/lib/sitio";
 
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITIO}/chollos-tesla-esta-semana`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITIO}/bajadas-de-precio`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITIO}/codigos-descuento`, lastModified: revision, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITIO}/comparativas`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
+    ...COMPARATIVAS.map((c) => ({ url: `${SITIO}/comparativas/${c.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
     ...GUIAS.map((g) => ({ url: `${SITIO}/guias/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...IDS_CODIGOS.map((t) => ({ url: `${SITIO}/codigos-descuento/${t}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),

@@ -1,0 +1,21 @@
+import { cholloPorSlug } from "@/datos/chollos";
+import { TIENDA_VISITA } from "@/lib/clics";
+import { popular } from "@/lib/populares";
+import { servicio } from "@/lib/supabase-servidor";
+
+/** Los productos con más clics de los últimos 30 días. Solo devuelve datos del catálogo, ninguna cifra. */
+export async function GET() {
+  const desde = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const r = await servicio(`clics_ir?select=slug&creado=gte.${desde}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})&order=creado.desc&limit=1000`);
+  const clics = r?.ok ? ((await r.json()) as { slug: string }[]) : [];
+  const cuenta = new Map<string, number>();
+  for (const c of clics) cuenta.set(c.slug, (cuenta.get(c.slug) ?? 0) + 1);
+  const productos = [...cuenta]
+    .sort((a, b) => b[1] - a[1])
+    .flatMap(([slug]) => {
+      const c = cholloPorSlug(slug);
+      return c ? [popular(c)] : [];
+    })
+    .slice(0, 8);
+  return Response.json({ productos }, { headers: { "Cache-Control": "public, max-age=600" } });
+}

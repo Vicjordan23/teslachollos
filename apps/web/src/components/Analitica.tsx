@@ -27,6 +27,13 @@ function avisar(ruta: string, cuerpo?: string) {
   navigator.sendBeacon?.(ruta, cuerpo);
 }
 
+/** De dónde llega la visita: el `utm_source` del enlace o el dominio de la página anterior. Nunca la dirección entera. */
+function origen(): string {
+  let de = new URLSearchParams(window.location.search).get("utm_source") ?? "";
+  if (!de && document.referrer) de = new URL(document.referrer).hostname.replace(/^www\./, "");
+  return de.toLowerCase().replace(/[^a-z0-9.\-]/g, "").slice(0, 40) || "directo";
+}
+
 /** Aplica `?medir=no|si` y dice si este navegador está excluido. Renueva la cookie en cada visita. */
 function excluido(): boolean {
   const pedido = new URLSearchParams(window.location.search).get("medir");
@@ -86,7 +93,9 @@ export function Analitica() {
     const t = setTimeout(() => {
       const entrada = primera.current && !document.referrer.startsWith(window.location.origin);
       primera.current = false;
-      avisar("/api/visita", `${ruta}\n${entrada ? "entrada" : ""}`);
+      avisar("/api/visita", `${ruta}\n${entrada ? `entrada:${origen()}` : ""}`);
+      const busqueda = ruta === "/buscar" ? new URLSearchParams(window.location.search).get("q")?.trim().toLowerCase().slice(0, 60) : "";
+      if (busqueda) avisar("/api/visita", `/buscar/${encodeURIComponent(busqueda).replace(/[!'()*~]/g, "")}\n`);
     }, 300);
     return () => clearTimeout(t);
   }, [ruta]);

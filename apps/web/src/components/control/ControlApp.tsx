@@ -207,6 +207,11 @@ function Panel({ sesion }: { sesion: Session }) {
 
   const telegram = (
     <>
+      <section className="ctl-card" style={{ "--n": 0 } as React.CSSProperties}>
+        <h2>Tráfico de la web</h2>
+        <p className="ctl-nota">De dónde llegan, qué miran, qué buscan y dónde pinchan.</p>
+        <Link href="/admin/trafico" className="ctl-enlace">Abrir el panel de tráfico →</Link>
+      </section>
       <section className="ctl-card" style={{ "--n": 1 } as React.CSSProperties}>
         <h2>Suscriptores · t.me/teslaaccesorios</h2>
         <div className="ctl-big">{estado === "cargando" ? "…" : principal ?? "—"}</div>

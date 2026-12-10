@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Filtros } from "@/components/Filtros";
-import { MiTesla } from "@/components/MiTesla";
 import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
-import { UltimosChollos } from "@/components/UltimosChollos";
 import { SelectorTiendas } from "@/components/SelectorTiendas";
-import { Paginacion } from "@/components/Paginacion";
-import { Rejilla } from "@/components/Rejilla";
 import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { CHOLLOS, pagina, totalPaginas } from "@/datos/chollos";
+import { CHOLLOS } from "@/datos/chollos";
+import { MasClicados } from "@/components/MasClicados";
+import { Comparativas } from "@/components/RejillaComparativas";
+import { COMPARATIVAS, comparados } from "@/lib/comparativas";
+import { popular } from "@/lib/populares";
 import { Faq } from "@/components/Faq";
 import { metaPagina } from "@/lib/seo";
 
@@ -37,21 +36,26 @@ const PREGUNTAS = [
   },
 ];
 
+/** Mientras no haya clics suficientes: el primer producto de las primeras comparativas. */
+const destacados = () => COMPARATIVAS.slice(0, 8).flatMap((c) => comparados(c).slice(0, 1).map((x) => popular(x.chollo)));
+
 export default function Inicio() {
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
-      <MiTesla />
-      <CuentaAtrasPrecios />
-      <Filtros filtro={{}} />
-      <UltimosChollos />
       <section className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold">Accesorios Tesla al mejor precio</h1>
+        <h1 className="text-3xl font-semibold">Accesorios para tu Tesla, comparados</h1>
         <p className="text-texto-suave">
-          {CHOLLOS.length.toLocaleString("es-ES")} accesorios · precio final ya con el código aplicado
+          Elige el tipo de accesorio: un producto por tienda, con su precio final, pros, contras y opiniones.
         </p>
       </section>
-      <Rejilla chollos={pagina(CHOLLOS, 1)} prioridad={3} />
-      <Paginacion actual={1} total={totalPaginas(CHOLLOS)} base="/" prefijo="" />
+      <CuentaAtrasPrecios />
+      <MasClicados inicial={destacados()} />
+      <Comparativas />
+      <p>
+        <Link href="/buscar" className="font-medium text-verde-boton hover:underline">
+          Buscar en todo el catálogo ({CHOLLOS.length.toLocaleString("es-ES")} accesorios) →
+        </Link>
+      </p>
       <AvisoTelegram />
       <SelectorTiendas />
       <section className="flex max-w-3xl flex-col gap-3 text-texto-suave">

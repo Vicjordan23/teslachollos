@@ -135,6 +135,7 @@ for (const p of [...productos.values()].sort((a, b) => (b.lastest_volume ?? 0) -
     foto,
     precioTienda: precio,
     desde: false,
+    ...(parseFloat(p.evaluate_rate) > 0 ? { positivas: parseFloat(p.evaluate_rate) } : {}),
     fecha: hoy,
   });
 }

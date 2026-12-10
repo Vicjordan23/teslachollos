@@ -42,6 +42,6 @@ export async function registrarClic(clic: { slug: string; tienda: string | null;
 export const TIENDA_VISITA = "_visita";
 
 /** Anota una página vista: solo la ruta y si es la entrada a la web. Sin IP, cookies ni identificadores. */
-export async function registrarVisita(ruta: string, entrada: boolean, cabeceras: Headers) {
-  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: entrada ? "entrada" : null }, cabeceras);
+export async function registrarVisita(ruta: string, origen: string | null, cabeceras: Headers) {
+  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: origen ? `entrada:${origen}` : null }, cabeceras);
 }

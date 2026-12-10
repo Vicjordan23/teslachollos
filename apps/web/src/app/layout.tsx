@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Montserrat } from "next/font/google";
 import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
 import { FotoCoche } from "@/components/FotoCoche";
-import { AVISO_AMAZON, CATEGORIAS, MODELOS_WEB, versionesDeModelo } from "@chollesla/core";
+import { AVISO_AMAZON, MODELOS_WEB, versionesDeModelo } from "@chollesla/core";
 import { BuscadorInstantaneo } from "@/components/BuscadorInstantaneo";
 import { Analitica } from "@/components/Analitica";
 import { Suspense } from "react";
@@ -18,6 +18,8 @@ import "./globals.css";
 import { TELEGRAM } from "@/lib/telegram";
 import { CintaCanales, ContadorPrincipal } from "@/components/ContadoresTelegram";
 import { SoloSitio } from "@/components/SoloSitio";
+import { MenuLateral } from "@/components/MenuLateral";
+import { COMPARATIVAS } from "@/lib/comparativas";
 
 // Estilo minimalista oscuro (24/11/2026): Montserrat, alternativa libre a la tipografía de Tesla.
 const cuerpo = Montserrat({ variable: "--font-cuerpo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -39,6 +41,7 @@ export const metadata: Metadata = {
 
 
 const MENU = [
+  { href: "/comparativas", texto: "Comparativas" },
   { href: "/buscar?orden=descuento", texto: "Ofertas" },
   { href: "/bajadas-de-precio", texto: "Bajadas" },
   { href: "/chollos-tesla-esta-semana", texto: "Esta semana" },
@@ -140,18 +143,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-1.5 px-4 pb-3 text-xs font-bold sm:gap-2 sm:text-sm">
             <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#d62a0c] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
-                Categorías <span aria-hidden className="text-xs">▾</span>
-              </summary>
-              <div className={DESPLEGABLE}>
-                {CATEGORIAS.map((c) => (
-                  <Link key={c.id} href={`/categoria/${c.id}`} className={ENLACE_MENU}>
-                    {c.nombre}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <details className="group relative shrink-0">
               <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#1d5fd6] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
                 Modelos <span aria-hidden className="text-xs">▾</span>
               </summary>
@@ -194,7 +185,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         </SoloSitio>
 
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div className="flex flex-1 flex-col lg:flex-row">
+          <SoloSitio>
+            <MenuLateral entradas={COMPARATIVAS.map(({ id, nombre, icono, grupo }) => ({ id, nombre, icono, grupo }))} />
+          </SoloSitio>
+          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+        </div>
 
         <SoloSitio>
         <footer className="border-t border-borde bg-superficie px-4 py-6 text-sm text-texto-suave">

@@ -86,7 +86,7 @@ mkdirSync(dirname(destino), { recursive: true });
 writeFileSync(destino, JSON.stringify(chollos, null, 1) + "\n");
 registrar(chollos);
 
-// Bajadas de precio recientes (08/12/2026): del historial del agente (último precio y el anterior) a datos/bajadas.json.
+// Cambios de precio recientes, a la baja o al alza (10/12/2026): del historial del agente a datos/bajadas.json.
 // Solo si el precio actual del catálogo coincide con el del historial y la bajada es de los últimos 30 días.
 try {
   const historial = leer("historial_precios.json");
@@ -94,7 +94,7 @@ try {
   const bajadas = {};
   for (const c of chollos) {
     const h = historial[c.id];
-    if (h && h.ant > h.p && h.p === c.precioTienda && (h.fc ?? "") >= limite && h.ant - h.p >= 50) bajadas[c.id] = { antes: h.ant, fecha: h.fc };
+    if (h && h.p === c.precioTienda && (h.fc ?? "") >= limite && Math.abs(h.ant - h.p) >= 50) bajadas[c.id] = { antes: h.ant, fecha: h.fc };
   }
   writeFileSync(join(dirname(destino), "bajadas.json"), JSON.stringify(bajadas, null, 1) + "\n");
   console.log("Bajadas de precio:", Object.keys(bajadas).length);

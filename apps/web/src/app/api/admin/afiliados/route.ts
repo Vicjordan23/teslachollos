@@ -28,7 +28,7 @@ export async function GET(req: Request) {
     // Todos los ingresos: además de los del periodo hacen falta los resúmenes y la última fecha cargada de cada tienda.
     servicio("ingresos_afiliados?select=*&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
-    contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=eq.entrada`),
+    contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
   ]);
   if (!rc?.ok || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
   const clics = (await rc.json()) as ClicChollo[];
