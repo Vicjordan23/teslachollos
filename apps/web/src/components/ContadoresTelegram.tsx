@@ -26,15 +26,16 @@ function useSuscriptores(): Cifras {
 
 const numero = (n: number) => n.toLocaleString("es-ES");
 
-/** Contador grande del canal principal, encima de la franja azul. */
+/** Franja fina con los suscriptores del canal principal y el enlace para unirse. */
 export function ContadorPrincipal() {
   const n = useSuscriptores().principal;
   return (
-    <a href={TELEGRAM} target="_blank" rel="noopener" className="sticky top-0 z-50 flex min-h-12 flex-wrap items-baseline justify-center gap-x-3 bg-[#0b1620] px-4 py-1.5 text-center text-white shadow-md sm:min-h-14 sm:py-2">
-      <span className="font-display text-xl font-bold uppercase tracking-wide sm:text-4xl">
-        Ya somos <strong className="font-bold tabular-nums text-[#2aabee]">{typeof n === "number" ? numero(n) : "…"}</strong>
+    <a href={TELEGRAM} target="_blank" rel="noopener" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#0b1620] px-4 py-1.5 text-center text-sm text-white hover:brightness-125">
+      <span>
+        Ya somos <strong className="tabular-nums text-[#2aabee]">{typeof n === "number" ? numero(n) : "…"}</strong> en Telegram
+        <span className="max-sm:hidden"> · un chollo cada 30 minutos</span>
       </span>
-      <span className="text-sm font-medium opacity-90 sm:text-lg">en el canal de Telegram de Chollesla</span>
+      <span className="rounded-full bg-[#2aabee] px-3 py-0.5 text-xs font-bold uppercase">Unirme gratis</span>
     </a>
   );
 }

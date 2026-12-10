@@ -48,8 +48,8 @@ export default function Inicio() {
           Elige el tipo de accesorio: un producto por tienda, con su precio final, pros, contras y opiniones.
         </p>
       </section>
-      <CuentaAtrasPrecios />
       <MasClicados inicial={destacados()} />
+      <CuentaAtrasPrecios />
       <Comparativas />
       <p>
         <Link href="/buscar" className="font-medium text-verde-boton hover:underline">

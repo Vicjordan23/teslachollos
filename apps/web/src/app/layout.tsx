@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Montserrat } from "next/font/google";
 import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
-import { FotoCoche } from "@/components/FotoCoche";
-import { AVISO_AMAZON, MODELOS_WEB, versionesDeModelo } from "@chollesla/core";
+import { AVISO_AMAZON, MODELOS_WEB } from "@chollesla/core";
 import { BuscadorInstantaneo } from "@/components/BuscadorInstantaneo";
 import { Analitica } from "@/components/Analitica";
 import { Suspense } from "react";
@@ -13,7 +12,6 @@ import { SCRIPT_TEMA, SelectorTema } from "@/components/SelectorTema";
 import { BotonCuenta } from "@/components/Cuenta";
 import { INDEXAR, SITIO } from "@/lib/sitio";
 import { OG_POR_DEFECTO } from "@/lib/seo";
-import { HUBS_VERSION } from "@/lib/contenido";
 import "./globals.css";
 import { TELEGRAM } from "@/lib/telegram";
 import { CintaCanales, ContadorPrincipal } from "@/components/ContadoresTelegram";
@@ -78,33 +76,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <SoloSitio>
-        <div className="contents max-sm:hidden">
-          <ContadorPrincipal />
-        </div>
-        <a
-          href={TELEGRAM}
-          target="_blank"
-          rel="noopener"
-          className="flex items-center justify-center gap-4 bg-gradient-to-r from-[#1c93d1] via-[#2aabee] to-[#1c93d1] px-4 py-2 text-white hover:brightness-110 sm:py-3"
-        >
-          <Image src="/telegram.webp" alt="" width={64} height={64} unoptimized className="size-9 shrink-0 sm:size-16" />
-          <span className="flex flex-col text-left leading-tight sm:flex-row sm:items-center sm:gap-5">
-            <span className="font-display text-base font-bold uppercase tracking-wide sm:text-3xl">Únete a la comunidad Chollesla</span>
-            <span className="text-xs font-medium opacity-95 sm:text-lg">En Telegram: un chollo cada 30 minutos y un canal por tienda</span>
-          </span>
-          <span className="hidden shrink-0 rounded-full bg-white px-6 py-2.5 font-display text-lg font-bold uppercase text-[#1c93d1] shadow-lg sm:block">
-            Unirme gratis →
-          </span>
-        </a>
-        <div className="max-sm:hidden"><CintaCanales /></div>
-        <div className="led-roadster" aria-hidden="true" />
-        <header className="relative z-30 border-b border-borde border-t-2 border-t-verde-boton bg-superficie">
-          <div className="mx-auto flex max-w-[1250px] items-center gap-3 px-4 py-3">
+        <ContadorPrincipal />
+        <header className="relative z-30 border-b-2 border-b-verde-boton bg-superficie">
+          <div className="mx-auto flex max-w-[1250px] items-center gap-3 px-4 py-2">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
               <Image src="/icon.svg" alt="" width={36} height={36} priority />
               <span className="font-display text-2xl font-bold uppercase tracking-[0.06em] sm:text-3xl sm:tracking-[0.12em]">chollesla</span>
             </Link>
-            <details className="group relative hidden shrink-0 md:block">
+            <details className="group relative shrink-0">
               <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-white/35 bg-superficie px-4 text-sm font-bold marker:hidden">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M4 7h16M4 12h16M4 17h16" />
@@ -122,65 +101,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </details>
             <BuscadorInstantaneo className="hidden min-w-0 flex-1 sm:block" />
             <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-3">
-              <Link href="/alertas" className="hidden shrink-0 items-center gap-2 px-3 text-sm font-bold hover:text-verde-boton lg:flex">
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4" />
-                </svg>
-                Crear alerta
-              </Link>
               <SelectorTema />
               <BotonCuenta />
-              <Link
-                href="/publicar"
-                className="hidden shrink-0 items-center gap-2 rounded border border-verde-boton px-5 py-2 text-sm font-bold text-verde-boton hover:bg-verde-boton hover:text-white sm:flex"
-              >
-                <span className="text-xl leading-none">+</span> Comparte
-              </Link>
             </div>
           </div>
           <div className="mx-auto max-w-[1250px] px-4 pb-3 sm:hidden">
             <BuscadorInstantaneo />
           </div>
-          <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-1.5 px-4 pb-3 text-xs font-bold sm:gap-2 sm:text-sm">
-            <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#1d5fd6] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
-                Modelos <span aria-hidden className="text-xs">▾</span>
-              </summary>
-              <div className={DESPLEGABLE.replace("w-60", "w-80 max-w-[calc(100vw-2rem)]")}>
-                {MODELOS_WEB.map((m) => (
-                  <div key={m.id} className="flex flex-col">
-                    <Link href={`/modelo/${m.id}`} className={ENLACE_MENU}>
-                      <FotoCoche id={m.id} />
-                      {m.nombre}
-                    </Link>
-                    {versionesDeModelo(m.id).map((v) => (
-                      <Link
-                        key={v.id}
-                        href={HUBS_VERSION[v.id] ? `/modelo/${v.id}` : `/buscar?modelo=${m.id}&version=${v.id}`}
-                        className="flex items-center gap-2 rounded py-1.5 pl-8 pr-3 text-sm font-medium text-texto-suave hover:bg-fondo hover:text-verde-boton"
-                      >
-                        <FotoCoche id={v.id} className="h-7 w-14" />
-                        <span>
-                          {v.nombre} <span className="text-xs opacity-70">{v.detalle}</span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </details>
-            {MENU.map((m, i) => (
-              <Link
-                key={m.href}
-                href={m.href}
-                className={`${m.href === "/comunidad" || m.href === "/alertas" ? "max-sm:hidden " : ""}shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#8b2fd6] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
-              >
+          <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] gap-5 overflow-x-auto px-4 pb-2 text-sm font-medium text-texto-suave max-sm:hidden">
+            {MENU.slice(0, 6).map((m) => (
+              <Link key={m.href} href={m.href} className="shrink-0 hover:text-texto">
                 {m.texto}
               </Link>
             ))}
-            <a href={TELEGRAM} target="_blank" rel="noopener" className="max-sm:hidden shrink-0 rounded bg-[#2aabee] px-3 py-1.5 sm:px-4 sm:py-2 text-white hover:brightness-110">
-              Telegram
-            </a>
+            {MODELOS_WEB.map((m) => (
+              <Link key={m.id} href={`/modelo/${m.id}`} className="shrink-0 hover:text-texto">
+                {m.nombre}
+              </Link>
+            ))}
           </nav>
         </header>
         </SoloSitio>
@@ -193,6 +131,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
 
         <SoloSitio>
+        <CintaCanales />
         <footer className="border-t border-borde bg-superficie px-4 py-6 text-sm text-texto-suave">
           <div className="mx-auto flex max-w-[1250px] flex-col gap-2">
             <p>Chollesla no es una web oficial de Tesla ni está relacionada con Tesla, Inc.</p>
