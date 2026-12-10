@@ -45,16 +45,18 @@ export async function chatDeVic(): Promise<number | null> {
  * Canales cuyas altas avisan a Vic. «propios» = miembros que no son suscriptores y se restan del total.
  * El de recetas tiene a Vic, su bot publicador y @teslaaccesorios_bot (debe ser administrador para recibir las altas).
  */
-export const CANALES_CON_AVISO: Record<string, { propios: number; sinContar: string }> = {
+export const CANALES_CON_AVISO: Record<string, { propios: number; sinContar: string; nombre?: string }> = {
   [CANAL_PRINCIPAL]: { propios: 2, sinContar: "sin contarte a ti ni al bot" },
   recetasdeairfryer_es: { propios: 3, sinContar: "sin contarte a ti ni a los bots" },
   // Canales por tienda (nombres en minúsculas, como los de CANALES_TIENDA): solo tú y @teslaaccesorios_bot (administradores).
-  ...Object.fromEntries(["cholleslaamzn", "cholleslaaliexpress", "cholleslahansshow", "cholleslajowua", "cholleslatesery", "cholleslatemu", "cholleslayeslak"].map((c) => [c, { propios: 2, sinContar: "sin contarte a ti ni al bot" }])),
+  ...Object.fromEntries(["teslaaccessoriesdeals", "cholleslaamzn", "cholleslaaliexpress", "cholleslahansshow", "cholleslajowua", "cholleslatesery", "cholleslatemu"].map((c) => [c, { propios: 2, sinContar: "sin contarte a ti ni al bot" }])),
+  // Canal Yeslak: privado desde el 10/12/2026, Telegram lo identifica por número.
+  "-1005708952251": { propios: 2, sinContar: "sin contarte a ti ni al bot", nombre: "CholleslaYeslak (privado)" },
 };
 
 /** Suscriptores de un canal sin contar los miembros propios. */
 export async function suscriptores(canal: string, propios: number): Promise<number | null> {
-  const r = await bot<number>("getChatMemberCount", { chat_id: `@${canal}` });
+  const r = await bot<number>("getChatMemberCount", { chat_id: canal.startsWith("-") ? canal : `@${canal}` });
   return typeof r.result === "number" ? Math.max(0, r.result - propios) : null;
 }
 

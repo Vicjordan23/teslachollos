@@ -16,7 +16,10 @@ const USUARIOS: Record<IdTienda, string> = {
 
 export const canalDe = (tienda: IdTienda) => `https://t.me/${USUARIOS[tienda]}`;
 
-export const CANALES_TIENDA = (Object.keys(USUARIOS) as IdTienda[]).map((id) => ({
+/** Sin enlace público desde el 10/12/2026 (límite de 10 de Telegram): sigue publicando, pero no se enlaza. */
+const PRIVADOS: IdTienda[] = ["yeslak"];
+
+export const CANALES_TIENDA = (Object.keys(USUARIOS) as IdTienda[]).filter((id) => !PRIVADOS.includes(id)).map((id) => ({
   id,
   nombre: TIENDAS[id].nombre.replace(".es", ""),
   url: canalDe(id),

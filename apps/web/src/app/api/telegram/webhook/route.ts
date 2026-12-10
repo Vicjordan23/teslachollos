@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const aviso = CANALES_CON_AVISO[nombre];
   if (aviso && tipo === "alta") {
     const total = await suscriptores(nombre, aviso.propios);
-    await avisarAVic(`🔔 Nuevo suscriptor en t.me/${nombre}${total !== null ? `\nAhora sois ${total} (${aviso.sinContar}).` : ""}`);
+    await avisarAVic(`🔔 Nuevo suscriptor en ${aviso.nombre ?? `t.me/${nombre}`}${total !== null ? `\nAhora sois ${total} (${aviso.sinContar}).` : ""}`);
   }
   return new Response("ok");
 }
