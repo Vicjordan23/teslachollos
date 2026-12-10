@@ -104,7 +104,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
           </span>
           {ahorro > 0 && <span className="rounded-md bg-ficha-descuento px-1.5 py-0.5 text-sm font-bold text-ficha-descuento-texto sm:text-base">-{ahorro}%</span>}
           {chollo.bajada && (
-            <span title={`Antes ${formatoEuros(chollo.bajada.antes)}`} className="insignia-late rounded-md bg-[#16a34a] px-1.5 py-0.5 text-sm font-bold text-white">
+            <span title={`Antes ${formatoEuros(chollo.bajada.antes)}`} className="insignia-late rounded-md bg-[#15803d] px-1.5 py-0.5 text-sm font-bold text-white">
               ↓ Bajó {formatoEuros(chollo.bajada.antes - chollo.precioTienda)} el {chollo.bajada.fecha.slice(8, 10)}/{chollo.bajada.fecha.slice(5, 7)}
             </span>
           )}

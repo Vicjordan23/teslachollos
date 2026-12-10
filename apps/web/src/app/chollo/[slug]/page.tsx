@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: PageProps<"/chollo/[slug]">):
   const final = precioFinal(c.precioTienda, c.tienda);
   const precio = formatoEuros(final);
   const ahorro = porcentajeAhorro(final, c.precioTienda);
-  const titulo = `${acortarSinPuntos(c.titulo, 52)} por ${precio}`;
+  const titulo = `${acortarSinPuntos(c.titulo, 48)} por ${precio}`;
   const descripcion = acortar(
     `${acortar(c.titulo, 70)}: ${precio}${ahorro > 0 ? ` (-${ahorro} %)` : ""} con el precio final ya calculado${t.codigo ? ` usando el código ${t.codigo}` : ""} en ${t.nombre}. Compatible con ${acortar(c.modelos, 45)}.`,
     158,
@@ -177,7 +177,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
             {ahorro > 0 && <span className="rounded-md bg-verde-claro px-2 text-sm font-medium text-verde">-{ahorro} %</span>}
           </div>
           {bajada && (
-            <p className="insignia-late w-fit rounded-md bg-[#16a34a] px-3 py-1.5 text-sm font-bold text-white">
+            <p className="insignia-late w-fit rounded-md bg-[#15803d] px-3 py-1.5 text-sm font-bold text-white">
               ↓ Ha bajado {formatoEuros(bajada.antes - c.precioTienda)}: antes costaba {formatoEuros(bajada.antes)} (cambio del {formatoFecha(bajada.fecha)})
             </p>
           )}

@@ -162,7 +162,7 @@ export function Analitica() {
           <button
             type="button"
             onClick={() => decidir("si")}
-            className="rounded bg-[#ff3d1f] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
+            className="rounded bg-[#d62a0c] px-4 py-2 text-sm font-bold text-white hover:brightness-110"
           >
             Aceptar
           </button>

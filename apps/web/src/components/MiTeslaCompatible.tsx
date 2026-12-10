@@ -46,7 +46,7 @@ export function MiTeslaCompatible({ modelos, grande = false }: { modelos: string
   const vale = v ? versiones.includes(v.id) : modelosDe(modelos).includes(m.id);
   const clase = grande ? "px-3 py-1.5 text-sm" : "px-2 py-0.5 text-xs sm:text-sm";
   return vale ? (
-    <span className={`w-fit rounded-md bg-[#16a34a] font-bold text-white ${clase}`}>✓ Vale para tu {nombre}</span>
+    <span className={`w-fit rounded-md bg-[#15803d] font-bold text-white ${clase}`}>✓ Vale para tu {nombre}</span>
   ) : (
     <span className={`w-fit rounded-md bg-[#52525b] font-bold text-white ${clase}`}>✗ No indica tu {nombre}</span>
   );

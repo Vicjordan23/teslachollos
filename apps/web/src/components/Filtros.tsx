@@ -28,7 +28,7 @@ export function Filtros({ filtro }: { filtro: Filtro }) {
   const nFiltros = (modelo ? 1 : 0) + (version ? 1 : 0) + (categoria ? 1 : 0);
   // Accesos rápidos combinables: pulsar uno activo lo quita.
   const rapido = (activo: boolean, cambio: Partial<Filtro>, quitar: Partial<Filtro>, texto: string) => (
-    <Link key={texto} href={href(activo ? quitar : cambio)} className={chip(activo)} aria-pressed={activo}>
+    <Link key={texto} href={href(activo ? quitar : cambio)} className={chip(activo)} aria-current={activo || undefined}>
       {texto}
     </Link>
   );

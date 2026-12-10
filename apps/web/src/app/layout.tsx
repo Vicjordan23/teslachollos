@@ -140,7 +140,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] flex-wrap items-center gap-1.5 px-4 pb-3 text-xs font-bold sm:gap-2 sm:text-sm">
             <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#ff3d1f] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#d62a0c] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
                 Categorías <span aria-hidden className="text-xs">▾</span>
               </summary>
               <div className={DESPLEGABLE}>
@@ -152,7 +152,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </details>
             <details className="group relative shrink-0">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#2f7dff] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded bg-[#1d5fd6] px-3 py-1.5 sm:px-4 sm:py-2 text-white marker:hidden hover:brightness-110">
                 Modelos <span aria-hidden className="text-xs">▾</span>
               </summary>
               <div className={DESPLEGABLE.replace("w-60", "w-80 max-w-[calc(100vw-2rem)]")}>
@@ -182,7 +182,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link
                 key={m.href}
                 href={m.href}
-                className={`${m.href === "/comunidad" || m.href === "/alertas" ? "max-sm:hidden " : ""}shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#a855f7] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
+                className={`${m.href === "/comunidad" || m.href === "/alertas" ? "max-sm:hidden " : ""}shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#8b2fd6] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
               >
                 {m.texto}
               </Link>

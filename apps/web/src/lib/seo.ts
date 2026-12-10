@@ -22,7 +22,8 @@ export function metaPagina(raw: { titulo: string; descripcion: string; ruta: str
   const p = { ...raw, descripcion: acortar(raw.descripcion, 158) };
   const imagen = p.imagen ?? OG_POR_DEFECTO;
   return {
-    title: p.absoluto ? { absolute: p.titulo } : p.titulo,
+    // «· Chollesla» suma 12 caracteres: si el título ya es largo, va sin la marca para que Google no lo corte.
+    title: p.absoluto || p.titulo.length > 53 ? { absolute: p.titulo } : p.titulo,
     description: p.descripcion,
     alternates: { canonical: p.ruta, languages: { "es-ES": p.ruta, "x-default": p.ruta } },
     // Next no tipa og:type «product»: en fichas se omite `type` y se añade la etiqueta a mano.
