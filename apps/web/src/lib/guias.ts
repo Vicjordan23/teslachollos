@@ -65,7 +65,7 @@ const PREGUNTA_AFILIADO: PreguntaFrecuente = {
 const GUIAS_BASE: Guia[] = [
   {
     slug: "regalos-para-quien-tiene-un-tesla",
-    titulo: "Regalos para quien tiene un Tesla: ideas desde menos de 20 €",
+    titulo: "Regalos de Navidad para quien tiene un Tesla",
     h1: "Qué regalar a alguien que tiene un Tesla",
     descripcion:
       "Ideas de regalo de Navidad para dueños de un Tesla Model 3 o Model Y: llaveros, inflador, soporte de móvil, parasoles y cargador, con su precio.",
@@ -328,8 +328,8 @@ const GUIAS_BASE: Guia[] = [
   },
   {
     slug: "alfombrillas-de-maletero-tesla",
-    titulo: "Mejores alfombrillas de maletero para Tesla Model Y y Model 3",
-    h1: "Mejores alfombrillas para el maletero de tu Tesla",
+    titulo: "Alfombrillas para maletero Tesla Model Y y Model 3: precios",
+    h1: "Alfombrillas para el maletero de tu Tesla",
     descripcion:
       "Alfombrillas de maletero y frunk para Tesla Model Y Juniper y Model 3 Highland: qué piezas hay, cómo comprobar que encajan y precio final de cada una.",
     resumen: "Maletero, subsuelo, frunk y laterales: qué pieza protege cada zona y cuál encaja en tu versión.",

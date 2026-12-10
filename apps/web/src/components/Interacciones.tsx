@@ -37,8 +37,8 @@ export function Temperatura({ slug }: { slug: string }) {
           <path d="M12 5v14M6 13l6 6 6-6" />
         </svg>
       </button>
-      <span className={`min-w-10 text-center text-base font-bold ${color}`} aria-live="polite">
-        {t}°
+      <span className={`min-w-4 text-center text-base font-bold ${color}`} aria-live="polite">
+        {t !== 0 && `${t}°`}
       </span>
       <button
         type="button"

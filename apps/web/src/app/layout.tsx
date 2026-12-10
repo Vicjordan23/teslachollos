@@ -75,7 +75,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <SoloSitio>
-        <ContadorPrincipal />
+        <div className="contents max-sm:hidden">
+          <ContadorPrincipal />
+        </div>
         <a
           href={TELEGRAM}
           target="_blank"
@@ -91,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Unirme gratis →
           </span>
         </a>
-        <CintaCanales />
+        <div className="max-sm:hidden"><CintaCanales /></div>
         <div className="led-roadster" aria-hidden="true" />
         <header className="relative z-30 border-b border-borde border-t-2 border-t-verde-boton bg-superficie">
           <div className="mx-auto flex max-w-[1250px] items-center gap-3 px-4 py-3">
@@ -180,12 +182,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link
                 key={m.href}
                 href={m.href}
-                className={`shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#a855f7] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
+                className={`${m.href === "/comunidad" || m.href === "/alertas" ? "max-sm:hidden " : ""}shrink-0 rounded px-3 py-1.5 sm:px-4 sm:py-2 hover:brightness-110 ${["bg-[#b6ff3b] text-black", "bg-[#a855f7] text-white", "bg-[#ffb020] text-black"][i % 3]}`}
               >
                 {m.texto}
               </Link>
             ))}
-            <a href={TELEGRAM} target="_blank" rel="noopener" className="shrink-0 rounded bg-[#2aabee] px-3 py-1.5 sm:px-4 sm:py-2 text-white hover:brightness-110">
+            <a href={TELEGRAM} target="_blank" rel="noopener" className="max-sm:hidden shrink-0 rounded bg-[#2aabee] px-3 py-1.5 sm:px-4 sm:py-2 text-white hover:brightness-110">
               Telegram
             </a>
           </nav>
@@ -216,6 +218,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/codigos-descuento" className="hover:text-texto hover:underline">Códigos de descuento</Link>
               <Link href="/guias" className="hover:text-texto hover:underline">Guías de compra</Link>
               <Link href="/categoria/alfombrillas" className="hover:text-texto hover:underline">Alfombrillas</Link>
+              <Link href="/guias/alfombrillas-de-maletero-tesla" className="hover:text-texto hover:underline">Alfombrillas para maletero Tesla</Link>
+              <Link href="/guias/regalos-para-quien-tiene-un-tesla" className="hover:text-texto hover:underline">Regalos de Navidad para un Tesla</Link>
               <Link href="/categoria/carga" className="hover:text-texto hover:underline">Carga</Link>
               <Link href="/categoria/pantalla" className="hover:text-texto hover:underline">Protectores de pantalla</Link>
             </nav>

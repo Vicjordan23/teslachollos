@@ -41,22 +41,15 @@ export function ContadorPrincipal() {
 
 /** Noticiario: un canal por tienda que pasa de derecha a izquierda. La segunda tira es la copia que cierra el bucle. */
 export function CintaCanales() {
-  const cifras = useSuscriptores();
   const tira = (copia: boolean) => (
     <ul className="cinta-tira" aria-hidden={copia || undefined}>
       {CANALES_TIENDA.map((c) => {
-        const n = cifras[c.id];
         return (
           <li key={c.id}>
             <a href={c.url} target="_blank" rel="noopener" tabIndex={copia ? -1 : undefined} className="flex items-center gap-2 whitespace-nowrap px-5 py-1.5 text-sm hover:underline">
               <Image src={`/canales/${c.id}.webp`} alt="" width={44} height={44} unoptimized className="size-11 rounded-full bg-white" />
               <span>
                 Canal de {c.nombre} en Telegram: <b className="text-[#2aabee]">@{c.url.split("/").pop()}</b>
-                {typeof n === "number" && (
-                  <span className="ml-2 tabular-nums text-texto-suave">
-                    👥 {numero(n)} {n === 1 ? "suscriptor" : "suscriptores"}
-                  </span>
-                )}
               </span>
             </a>
           </li>
