@@ -13,6 +13,7 @@ export default function LayoutEn({ children }: { children: React.ReactNode }) {
           </Link>
           <nav aria-label="Language" className="ml-auto flex gap-4 text-sm font-medium">
             <Link href="/en" className="hover:underline">Guides</Link>
+            <a href="https://t.me/TeslaAccessoriesDeals" target="_blank" rel="noopener" className="hover:underline">Telegram deals</a>
             <Link href="/" hrefLang="es" lang="es" className="text-texto-suave hover:underline">Español</Link>
           </nav>
         </div>
