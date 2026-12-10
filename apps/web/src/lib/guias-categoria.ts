@@ -435,7 +435,7 @@ export const GUIAS_CATEGORIA: Record<string, GuiaCategoria> = {
     ],
     relacionadas: ["alfombrillas", "fundas-volante", "parasoles"],
     guias: ["fundas-de-asiento-para-tesla-model-3-y-model-y", "mejores-fundas-para-perro-tesla", "protectores-de-interior-para-tesla-consola-umbral-y-asientos"],
-    fuentes: [MANUAL_AIRBAGS],
+    fuentes: [{ texto: "Manual del propietario del Model 3: asientos y airbags laterales", url: "https://www.tesla.com/ownersmanual/model3/en_co/GUID-533FEEF4-F3D7-4D29-B3EE-378A72152255.html" }],
   },
   iluminacion: {
     titulo: "Luz ambiental para Tesla Model 3 y Model Y: tipos e instalación",
@@ -608,7 +608,6 @@ export const GUIAS_CATEGORIA: Record<string, GuiaCategoria> = {
     ],
     relacionadas: ["alfombrillas", "umbrales", "fundas-volante"],
     guias: ["mejores-pedales-para-tesla", "accesorios-imprescindibles-model-3-highland"],
-    fuentes: [MANUAL_ALFOMBRILLAS],
   },
   umbrales: {
     titulo: "Protectores de umbral para Tesla Model 3 y Model Y: guía",
