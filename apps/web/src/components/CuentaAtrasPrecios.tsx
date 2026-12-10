@@ -34,13 +34,12 @@ export function CuentaAtrasPrecios() {
 
   // De noche faltan muchas horas: en vez de un contador parado en la mañana, se dice cada cuánto se revisa.
   const reciente = resta === null || resta <= 3 * 3600 * 1000;
-  const urgente = resta !== null && resta <= 3600 * 1000;
 
   return (
-    <div className={`cuenta-banda ${urgente ? "cuenta-fomo-urgente" : ""}`} role="timer" aria-label={reciente ? `Próxima revisión de precios en ${reloj}` : "Revisamos los precios 6 veces al día"}>
+    <div className="cuenta-banda" role="timer" aria-label={reciente ? `Próxima revisión de precios en ${reloj}` : "Revisamos los precios 6 veces al día"}>
       <div className="cuenta-banda-fila">
         <span className="cuenta-banda-texto">
-          <span className="cuenta-fomo-reloj-icono">⏱</span>
+          <span aria-hidden>⏱</span>
           {reciente ? "Los precios se actualizan otra vez en" : "Actualizamos los precios"}
         </span>
         <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
