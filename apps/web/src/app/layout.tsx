@@ -78,17 +78,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SoloSitio>
         <ContadorPrincipal />
         <header className="relative z-30 border-b-2 border-b-verde-boton bg-superficie">
-          <div className="mx-auto flex max-w-[1250px] items-center gap-3 px-4 py-2">
+          <div className="mx-auto flex max-w-[1250px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
               <Image src="/icon.svg" alt="" width={36} height={36} priority />
-              <span className="font-display text-2xl font-bold uppercase tracking-[0.06em] sm:text-3xl sm:tracking-[0.12em]">chollesla</span>
+              <span className="font-display text-xl font-bold uppercase tracking-normal sm:text-3xl sm:tracking-[0.12em]">chollesla</span>
             </Link>
-            <details className="group relative shrink-0">
-              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-white/35 bg-superficie px-4 text-sm font-bold marker:hidden">
+            <details className="group shrink-0 sm:relative">
+              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-white/35 bg-superficie px-2 text-sm font-bold marker:hidden sm:px-4">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
-                Menú
+                <span className="max-sm:sr-only">Menú</span>
               </summary>
               <div className={DESPLEGABLE}>
                 {MENU.map((m) => (
