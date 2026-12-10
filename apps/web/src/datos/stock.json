@@ -58,10 +58,6 @@
    "m": "En stock",
    "max": 30
   },
-  "B0DZX8CFQQ": {
-   "t": "AVAILABLE_DATE",
-   "max": 1
-  },
   "B08M3TXN81": {
    "t": "IN_STOCK",
    "m": "En stock",
@@ -317,12 +313,12 @@
   "B0HDCWVX69": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 20
   },
   "B0CMTWNFD7": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 22
+   "max": 20
   },
   "B0G7X65K5X": {
    "t": "IN_STOCK",
@@ -520,9 +516,9 @@
    }
   },
   "B0F3R8JR5B": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 6
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 4 en stock.",
+   "max": 4
   },
   "B0CR2VVM6P": {
    "t": "AVAILABLE_DATE",
@@ -540,7 +536,7 @@
   },
   "B0HGB3T4WT": {
    "t": "AVAILABLE_DATE",
-   "max": 29
+   "max": 2
   },
   "B0GTMMZZY5": {
    "t": "IN_STOCK",
@@ -599,10 +595,6 @@
    "m": "En stock",
    "max": 30
   },
-  "B0F2HLVGH1": {
-   "t": "AVAILABLE_DATE",
-   "max": 1
-  },
   "B0H7S8WYS7": {
    "t": "IN_STOCK",
    "m": "En stock",
@@ -633,14 +625,9 @@
    "m": "En stock",
    "max": 30
   },
-  "B0FJM6K3JP": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 3 en stock.",
-   "max": 3
-  },
   "B0CRZZZZVL": {
    "t": "AVAILABLE_DATE",
-   "max": 3
+   "max": 2
   },
   "B0DCVLJ2Z1": {
    "t": "IN_STOCK",
@@ -670,7 +657,7 @@
   "B0FN3Z95PN": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 19
+   "max": 15
   },
   "B0FDKM56D9": {
    "t": "IN_STOCK",
@@ -700,7 +687,11 @@
   "B0H713QQZN": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15
+   "max": 16
+  },
+  "B0H3TM16MQ": {
+   "t": "AVAILABLE_DATE",
+   "max": 1
   },
   "B0H7SDZXTY": {
    "t": "IN_STOCK",
@@ -781,7 +772,7 @@
   "B0DNSPBBK2": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 7
+   "max": 6
   },
   "B0H5W4M191": {
    "t": "IN_STOCK",
@@ -791,7 +782,7 @@
   "B0G3PXGKN6": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 23
+   "max": 22
   },
   "B0DXTZRWZY": {
    "t": "IN_STOCK",
@@ -801,7 +792,7 @@
   "B0FJQS496H": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 16
+   "max": 14
   },
   "B0H6S8FSY2": {
    "t": "IN_STOCK",
@@ -933,7 +924,7 @@
   "B0F1YH25L4": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 20
   },
   "B0F1YLMMV2": {
    "t": "IN_STOCK",
@@ -963,7 +954,7 @@
   "B0FNJSQNYY": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 18
+   "max": 17
   },
   "B0HPS9FK2P": {
    "t": "IN_STOCK",
