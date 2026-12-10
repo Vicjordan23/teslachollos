@@ -26,7 +26,7 @@ export function FichaRetirada({ r }: { r: Retirado }) {
           <Image src={r.foto} alt={r.titulo} fill sizes="160px" className="object-contain p-3" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <p className="w-fit rounded-full border border-borde px-3 py-0.5 text-sm font-medium">Ya no está disponible</p>
+          <p className="w-fit rounded-full border border-borde px-3 py-0.5 text-sm font-medium">Ahora mismo no está disponible</p>
           <h1 className="text-2xl font-semibold leading-snug">{r.titulo}</h1>
           <p className="text-texto-suave">{r.modelos}</p>
           <p className="text-texto-suave">

@@ -41,11 +41,18 @@ const darSlug = repartidorDeSlugs();
 const chollos = [];
 const descartes = { pausado: 0, sinPrecio: 0, sinFoto: 0, enlace: 0 };
 
+// Amazon: un precio que la API no ha renovado en 2 días no se enseña. Se cuenta desde la última lectura buena (no desde hoy),
+// así un fallo general de la API no vacía el catálogo. El producto pasa a «no disponible» con alternativas y vuelve solo.
+const fechasAmazon = leer("productos.json").map((p) => precios[p.asin]?.f).filter(Boolean).sort();
+const limiteAmazon = fechasAmazon.length
+  ? new Date(Date.parse(fechasAmazon.at(-1)) - 2 * 86_400_000).toISOString().slice(0, 10)
+  : "";
+
 for (const [archivo, tiendaPorDefecto] of archivos) {
   for (const p of leer(archivo)) {
     if (p.pausado) { descartes.pausado++; continue; }
     const precio = precios[p.asin];
-    if (!precio) { descartes.sinPrecio++; continue; }
+    if (!precio || (tiendaPorDefecto === "amazon" && !p.tienda && precio.f < limiteAmazon)) { descartes.sinPrecio++; continue; }
     const foto = urlFoto(imagenes[p.asin]);
     if (!foto) { descartes.sinFoto++; continue; }
 
