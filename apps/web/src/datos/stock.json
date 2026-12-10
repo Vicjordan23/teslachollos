@@ -516,9 +516,9 @@
    }
   },
   "B0F3R8JR5B": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 4 en stock.",
-   "max": 4
+   "t": "IN_STOCK",
+   "m": "En stock",
+   "max": 7
   },
   "B0CR2VVM6P": {
    "t": "AVAILABLE_DATE",
