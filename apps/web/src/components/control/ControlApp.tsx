@@ -263,7 +263,7 @@ function Panel({ sesion }: { sesion: Session }) {
             <button key={id} aria-pressed={pestana === id} onClick={() => ir(id)}>{t}</button>
           ))}
         </nav>
-        {pestana === "resumen" && <SeccionAfiliados token={sesion.access_token} primera={false} refresco={version} extra={telegram} />}
+        {pestana === "resumen" && <SeccionAfiliados token={sesion.access_token} primera={false} refresco={version} extra={telegram} periodo={trafico.periodo} setPeriodo={trafico.setPeriodo} />}
         {DE_TRAFICO.includes(pestana) && (
           <div className="ctl-grid dos">
             <Periodos periodo={trafico.periodo} cambiar={trafico.setPeriodo} />

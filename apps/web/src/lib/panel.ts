@@ -50,7 +50,7 @@ export function inicioDiaMadrid(dia: string): number {
 }
 
 /**
- * Periodo pedido: «hoy», «ayer» o los últimos N días naturales (hoy incluido; por defecto 30).
+ * Periodo pedido: «hoy», «ayer», los últimos N días naturales (hoy incluido; por defecto 30) o un rango «aaaa-mm-dd_aaaa-mm-dd».
  * `desde` (incluido) y `hasta` (excluido) son instantes ISO; `fechaDesde` y `fechaHasta`, días de Madrid (ambos incluidos).
  */
 export function periodo(valor: string, ahora = Date.now()) {
@@ -58,7 +58,14 @@ export function periodo(valor: string, ahora = Date.now()) {
   let fechaDesde = hoy;
   let fechaHasta = hoy;
   let etiqueta = valor;
-  if (valor === "ayer") fechaDesde = fechaHasta = sumarDias(hoy, -1);
+  const rango = /^(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})$/.exec(valor);
+  if (rango && !rango.slice(1).some((d) => Number.isNaN(Date.parse(d!)))) {
+    // Fechas al revés se ordenan; ni días futuros ni más de un año de golpe.
+    const [a, b] = rango.slice(1).sort() as [string, string];
+    fechaHasta = b > hoy ? hoy : b;
+    const minimo = sumarDias(fechaHasta, -364);
+    fechaDesde = a > fechaHasta ? fechaHasta : a < minimo ? minimo : a;
+  } else if (valor === "ayer") fechaDesde = fechaHasta = sumarDias(hoy, -1);
   else if (valor !== "hoy") {
     const n = Math.min(365, Math.max(1, Math.trunc(Number(valor)) || 30));
     etiqueta = String(n);
@@ -90,7 +97,7 @@ function sumar(c: Cifras, i: Ingreso): void {
 
 const vacia = (): Cifras => ({ clics: 0, cestas: 0, programa: null });
 
-/** Tablas por día (del más reciente al más antiguo; hasta 90 días salen todos, haya datos o no), por tienda y total. */
+/** Tablas por día (del más reciente al más antiguo; hasta un año salen todos, haya datos o no), por tienda y total. */
 export function tablas(clics: Clic[], ingresos: Ingreso[], fechaDesde: string, fechaHasta: string) {
   const dias = new Map<string, Cifras>();
   const tiendas = new Map<string, Cifras>();
@@ -100,7 +107,7 @@ export function tablas(clics: Clic[], ingresos: Ingreso[], fechaDesde: string, f
     if (!c) m.set(k, (c = vacia()));
     return c;
   };
-  for (let d = fechaHasta, n = 0; d >= fechaDesde && n < 90; d = sumarDias(d, -1), n++) en(dias, d);
+  for (let d = fechaHasta, n = 0; d >= fechaDesde && n < 366; d = sumarDias(d, -1), n++) en(dias, d);
   for (const c of clics) {
     const cesta = esCesta(c) ? 1 : 0;
     for (const f of [en(dias, diaMadrid(Date.parse(c.creado))), en(tiendas, c.tienda ?? "sin tienda"), total]) {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { Columnas } from "./Trafico";
+import { Columnas, Periodos } from "./Trafico";
 
 /** Secciones Afiliados, Redes y Moderación del panel /admin. Solo cifras reales: lo que no hay sale vacío, nunca inventado. */
 
@@ -53,6 +53,7 @@ interface Fila { clics: number; cestas: number; programa: Programa | null }
 interface DatosAfiliados {
   periodo: string;
   visitas?: { entradas: number | null; paginas: number | null };
+  primerDia: string | null;
   fechaDesde: string;
   fechaHasta: string;
   dias: (Fila & { dia: string })[];
@@ -144,10 +145,7 @@ function Ingresos({ datos, token, guardado }: { datos: DatosAfiliados | null; to
   );
 }
 
-const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"], ["365", "1 año"]];
-
-export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { token: string; primera: boolean; extra?: React.ReactNode; refresco?: number }) {
-  const [periodo, setPeriodo] = useState("hoy");
+export function SeccionAfiliados({ token, primera, extra, refresco = 0, periodo, setPeriodo }: { token: string; primera: boolean; extra?: React.ReactNode; refresco?: number; periodo: string; setPeriodo: (p: string) => void }) {
   const { datos, error, cuando, cargar } = useDatos<DatosAfiliados>(`/api/admin/afiliados?periodo=${periodo}`, token);
   useEffect(() => {
     if (refresco > 0) queueMicrotask(() => void cargar());
@@ -157,11 +155,7 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
   const k = (f: (d: DatosAfiliados) => string) => (listos ? f(listos) : "…");
   return (
     <div className={`ctl-grid dos${primera ? " ctl-entra" : ""}`}>
-      <div className="ctl-seg ctl-ancha" role="group" aria-label="Periodo">
-        {PERIODOS.map(([id, t]) => (
-          <button key={id} aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{t}</button>
-        ))}
-      </div>
+      <Periodos periodo={periodo} cambiar={setPeriodo} />
       {error && <p className="ctl-error ctl-ancha">{error}</p>}
 
       <section className="ctl-card ctl-ancha" style={n(0)}>
@@ -176,6 +170,7 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
         </div>
         <div className="ctl-upd">
           {cuando ? `Actualizado a las ${hora(cuando)}. ` : "Cargando… "}
+          {periodo.includes("_") && listos?.primerDia ? `La web tiene datos desde el ${diaCorto(listos.primerDia)}; antes no se contaba. ` : ""}
           Lo cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots. Los clics de Telegram y redes van directos a Amazon y no salen aquí.
         </div>
       </section>

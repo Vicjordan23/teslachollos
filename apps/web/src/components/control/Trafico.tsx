@@ -5,7 +5,8 @@ import { DIAS_SEMANA, type resumirTrafico, type totales } from "@/lib/trafico";
 
 export type DatosTrafico = ReturnType<typeof resumirTrafico> & { recortado: boolean; anterior: ReturnType<typeof totales> };
 
-const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"]];
+const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["7", "7 d"], ["30", "30 d"], ["90", "90 d"], ["365", "1 año"]];
+const hoyMadrid = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 const num = (v: number) => v.toLocaleString("es-ES");
 const dia = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`;
 const REGIONES = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["es"], { type: "region" }) : null;
@@ -34,12 +35,33 @@ export function useTrafico(token: string, refresco: number) {
   return { periodo, setPeriodo, datos: datos?.periodo === periodo ? datos : null, error };
 }
 
+/** Botones de periodo más «Fechas», para elegir un rango propio y ver el acumulado. */
 export function Periodos({ periodo, cambiar }: { periodo: string; cambiar: (p: string) => void }) {
+  const [a, b] = periodo.includes("_") ? periodo.split("_") : [];
+  const [abierto, setAbierto] = useState(!!a);
+  const [desde, setDesde] = useState(a ?? `${hoyMadrid().slice(0, 8)}01`);
+  const [hasta, setHasta] = useState(b ?? hoyMadrid());
   return (
-    <div className="ctl-seg ctl-ancha" role="group" aria-label="Periodo">
-      {PERIODOS.map(([id, t]) => (
-        <button key={id} aria-pressed={periodo === id} onClick={() => cambiar(id!)}>{t}</button>
-      ))}
+    <div className="ctl-ancha">
+      <div className="ctl-seg" role="group" aria-label="Periodo">
+        {PERIODOS.map(([id, t]) => (
+          <button key={id} aria-pressed={periodo === id} onClick={() => { setAbierto(false); cambiar(id!); }}>{t}</button>
+        ))}
+        <button aria-pressed={!!a} aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>Fechas</button>
+      </div>
+      {abierto && (
+        <form className="ctl-form" onSubmit={(e) => { e.preventDefault(); cambiar([desde, hasta].sort().join("_")); }}>
+          <label className="ctl-campo">
+            Desde
+            <input className="ctl-input" type="date" required value={desde} max={hoyMadrid()} onChange={(e) => setDesde(e.target.value)} />
+          </label>
+          <label className="ctl-campo">
+            Hasta
+            <input className="ctl-input" type="date" required value={hasta} max={hoyMadrid()} onChange={(e) => setHasta(e.target.value)} />
+          </label>
+          <button className="ctl-btn">Ver acumulado</button>
+        </form>
+      )}
     </div>
   );
 }
@@ -101,7 +123,7 @@ export function Columnas({ titulo, datos, ancha }: { titulo: string; datos: { et
   return (
     <section className={`ctl-card${ancha ? " ctl-ancha" : ""}`}>
       <h2>{titulo}</h2>
-      <div className="ctl-cols" role="img" aria-label={titulo}>
+      <div className={`ctl-cols${datos.length > 60 ? " densa" : ""}`} role="img" aria-label={titulo}>
         {datos.map((x) => (
           <span key={x.etiqueta} title={`${x.etiqueta}: ${num(x.v)}`}><i style={{ "--v": x.v / max } as React.CSSProperties} /></span>
         ))}

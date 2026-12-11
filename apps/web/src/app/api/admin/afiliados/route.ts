@@ -3,7 +3,7 @@ import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { TIENDA_VISITA } from "@/lib/clics";
-import { esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
+import { diaMadrid, esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
 interface ClicChollo extends Clic {
@@ -20,21 +20,35 @@ async function contar(filtro: string): Promise<number | null> {
   return r?.ok && Number.isFinite(n) ? n : null;
 }
 
+/** Todos los clics del filtro, de 1.000 en 1.000 (el máximo por petición de Supabase). */
+async function leerClics(filtro: string): Promise<ClicChollo[] | null> {
+  const filas: ClicChollo[] = [];
+  for (let i = 0; i < 30; i++) {
+    const r = await servicio(`clics_ir?select=creado,slug,tienda,titulo&${filtro}&order=creado.desc&limit=1000&offset=${i * 1000}`);
+    if (!r?.ok) return null;
+    const lote = (await r.json()) as ClicChollo[];
+    filas.push(...lote);
+    if (lote.length < 1000) break;
+  }
+  return filas;
+}
+
 /** Resumen para el panel: clics en «Ir al chollo» e ingresos de afiliados del periodo, por día, tienda y chollo. Solo administradores. */
 export async function GET(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
   const per = periodo(new URL(req.url).searchParams.get("periodo") ?? "");
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
-  const [rc, ri, paginas, entradas] = await Promise.all([
-    servicio(`clics_ir?select=creado,slug,tienda,titulo&${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})&order=creado.desc&limit=50000`),
+  const [clics, ri, paginas, entradas, primero] = await Promise.all([
+    leerClics(`${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})`),
     // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
     servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
+    servicio("clics_ir?select=creado&order=creado.asc&limit=1"),
   ]);
-  if (!rc?.ok || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
-  const clics = (await rc.json()) as ClicChollo[];
+  if (!clics || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
+  const inicio = primero?.ok ? ((await primero.json()) as { creado: string }[])[0]?.creado : undefined;
   const todos = (await ri.json()) as Ingreso[];
 
   const porChollo = new Map<string, { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }>();
@@ -63,6 +77,7 @@ export async function GET(req: Request) {
       flash: estados.filter((e) => e.deal).length,
     },
     periodo: per.etiqueta,
+    primerDia: inicio ? diaMadrid(Date.parse(inicio)) : null,
     visitas: { entradas, paginas },
     fechaDesde: per.fechaDesde,
     fechaHasta: per.fechaHasta,
