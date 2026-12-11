@@ -2,6 +2,7 @@ import type { IdCategoria, IdTienda, IdVersion, PreguntaFrecuente } from "@choll
 import type { IdOrden } from "@/datos/chollos";
 import { GUIAS_COMPARATIVAS } from "./guias-comparativas";
 import { GUIAS_MEJORES } from "./guias-mejores";
+import { GUIAS_NAVIDAD } from "./guias-navidad";
 
 /**
  * Guías de compra (páginas editoriales). El texto son consejos generales verdaderos para cualquier unidad;
@@ -1410,7 +1411,7 @@ const GUIAS_BASE: Guia[] = [
   },
 ];
 
-export const GUIAS: Guia[] = [...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
+export const GUIAS: Guia[] = [...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 
