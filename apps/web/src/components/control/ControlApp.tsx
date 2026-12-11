@@ -242,8 +242,11 @@ function Panel({ sesion }: { sesion: Session }) {
 
   return (
     <div className="ctl-app">
-      <nav className="ctl-side" aria-label="Cuenta">
+      <nav className="ctl-side" aria-label="Secciones y cuenta">
         {marca}
+        {PESTANAS.map(([id, t]) => (
+          <button key={id} aria-current={pestana === id ? "page" : undefined} onClick={() => ir(id)}>{t}</button>
+        ))}
         <div className="ctl-pie">
           {sesion.user.email}
           <br />
