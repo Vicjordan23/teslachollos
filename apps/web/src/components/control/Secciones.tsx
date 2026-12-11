@@ -180,7 +180,7 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
         </div>
       </section>
 
-      {listos && <Columnas titulo="Clics a Amazon hora a hora" datos={listos.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />}
+      {listos && <Columnas ancha titulo="Clics a Amazon hora a hora" datos={listos.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />}
 
       <Ingresos datos={listos} token={token} guardado={() => void cargar()} />
 

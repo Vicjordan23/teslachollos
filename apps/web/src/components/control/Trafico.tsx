@@ -96,10 +96,10 @@ export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", not
   );
 }
 
-export function Columnas({ titulo, datos }: { titulo: string; datos: { etiqueta: string; v: number }[] }) {
+export function Columnas({ titulo, datos, ancha }: { titulo: string; datos: { etiqueta: string; v: number }[]; ancha?: boolean }) {
   const max = Math.max(1, ...datos.map((x) => x.v));
   return (
-    <section className="ctl-card">
+    <section className={`ctl-card${ancha ? " ctl-ancha" : ""}`}>
       <h2>{titulo}</h2>
       <div className="ctl-cols" role="img" aria-label={titulo}>
         {datos.map((x) => (
