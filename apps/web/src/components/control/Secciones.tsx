@@ -139,7 +139,7 @@ function Ingresos({ datos, token, guardado }: { datos: DatosAfiliados | null; to
         </form>
         {estado && <p className="ctl-nota" role="status">{estado}</p>}
       </details>
-      <div className="ctl-upd">«—» = no hay datos anotados en este periodo (no significa cero). Amazon no ofrece estas cifras de forma automática.</div>
+      <div className="ctl-upd">«—» = no hay datos anotados en este periodo (no significa cero). Son de toda la cuenta de Amazon (Tesla y recetas de airfryer) y se copian solas cada mañana.</div>
     </section>
   );
 }
