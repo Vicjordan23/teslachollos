@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,6 +94,7 @@ export default async function FichaComunidad({ params }: PageProps<"/c/[slug]">)
               Ir al chollo{tienda ? ` en ${tienda.nombre}` : ""}
             </a>
           )}
+          {c.estado === "publicado" && <BotonCesta compra={salida} slug={c.slug} titulo={c.titulo} texto="🛒 Añadir a la cesta de Amazon" className="w-fit px-6 py-3 text-lg" />}
           <Reportar slug={c.slug} />
         </div>
       </article>

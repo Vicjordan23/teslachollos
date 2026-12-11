@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import Link from "next/link";
 import { formatoEuros } from "@chollesla/core";
 import { cholloPorSlug, finalDe } from "@/datos/chollos";
@@ -23,6 +24,7 @@ export function Comparativa({ datos }: { datos: NonNullable<Guia["comparativa"]>
               <Link href={`/chollo/${c.slug}`} className={boton}>
                 Ver precio y comprar
               </Link>
+              <BotonCesta compra={c.tienda === "amazon" ? `https://www.amazon.es/dp/${c.id}` : null} slug={c.slug} titulo={c.titulo} />
             </span>
           </li>
         ))}

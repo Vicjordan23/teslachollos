@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import Link from "next/link";
 import { aplicarAfiliado, fotoConAncho, formatoEuros } from "@chollesla/core";
 import { formatoFecha } from "@/datos/chollos";
@@ -38,6 +39,7 @@ export function ChollosDelDia() {
                   Ver en Amazon
                 </a>
               )}
+              <BotonCesta compra={comprar} slug={chollo.slug} titulo={chollo.titulo} texto="🛒 Añadir a la cesta" />
             </li>
           );
         })}

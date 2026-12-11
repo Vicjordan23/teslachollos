@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -81,6 +82,7 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
             <a href={x.url} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.slug, x.titulo, "amazon")} className="mt-auto rounded-full bg-verde-boton px-5 py-2.5 text-center font-bold text-white hover:bg-verde-boton-hover">
               View on Amazon.es
             </a>
+            <BotonCesta compra={x.url} slug={x.slug} titulo={x.titulo} texto="🛒 Add to cart" className="px-5 py-2.5" />
           </article>
         ))}
       </div>

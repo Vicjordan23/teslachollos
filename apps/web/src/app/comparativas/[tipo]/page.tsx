@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -233,6 +234,7 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
                         Ver en Amazon
                       </a>
                     )}
+                    <BotonCesta compra={x.comprar} slug={x.chollo.slug} titulo={x.chollo.titulo} className="ml-2 px-3 py-1.5" />
                   </td>
                 </tr>
               ))}

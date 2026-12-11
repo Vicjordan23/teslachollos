@@ -1,3 +1,4 @@
+import { BotonCesta } from "@/components/BotonCesta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -140,6 +141,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           <a href={salida} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(c.slug, c.titulo, c.tienda)} className="ml-auto flex-1 rounded-full bg-verde-boton px-4 py-3 text-center font-bold text-white">
             Ver en Amazon
           </a>
+          <BotonCesta compra={salida} slug={c.slug} titulo={c.titulo} texto="🛒 Cesta" className="px-4 py-3" />
         </div>
       )}
       <JsonLd datos={jsonLd} />
