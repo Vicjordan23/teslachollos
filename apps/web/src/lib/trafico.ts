@@ -112,8 +112,8 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
           sumar(m.origenes, nombre);
           if (!porOrigen.has(nombre)) porOrigen.set(nombre, mapa());
           sumar(porOrigen.get(nombre)!, f.slug);
-          if (e.campana) sumar(m.campanas, `${nombre} · ${e.campana}`);
-          if (nombre === "Telegram") sumar(m.telegram, e.campana || "sin canal");
+          if (e.campana) sumar(m.campanas, `${nombre} · ${e.campana === "pie" ? "enlace al final del mensaje" : e.campana}`);
+          if (nombre === "Telegram") sumar(m.telegram, e.campana === "pie" ? "enlace al final del mensaje" : e.campana || "sin canal");
         }
         if (APARATOS[e.aparato]) sumar(m.aparatos, APARATOS[e.aparato]!);
         if (e.pais) sumar(m.paises, e.pais);

@@ -44,29 +44,29 @@ export function Periodos({ periodo, cambiar }: { periodo: string; cambiar: (p: s
   );
 }
 
-function Cifra({ titulo, valor, antes }: { titulo: string; valor: number; antes: number }) {
+function Cifra({ titulo, valor, antes, periodo }: { titulo: string; valor: number; antes: number; periodo: string }) {
   const cambio = antes ? Math.round(((valor - antes) / antes) * 100) : null;
   return (
     <div>
       <div className="ctl-big">{num(valor)}</div>
       <small>{titulo}</small>
       <div className="ctl-sub" style={cambio ? { color: cambio > 0 ? "var(--c-ok)" : "var(--c-bad)" } : undefined}>
-        {cambio === null ? "sin dato anterior" : `${cambio > 0 ? "▲ +" : cambio < 0 ? "▼ " : "= "}${num(cambio)} % (antes ${num(antes)})`}
+        {cambio === null ? "sin dato anterior" : `${cambio > 0 ? "▲ +" : cambio < 0 ? "▼ " : "= "}${num(cambio)} % (${periodo === "hoy" ? "ayer a esta hora" : "periodo anterior"}: ${num(antes)})`}
       </div>
     </div>
   );
 }
 
-export function Cifras({ d }: { d: DatosTrafico }) {
+export function Cifras({ d, periodo }: { d: DatosTrafico; periodo: string }) {
   const entre = (a: number, b: number) => (b ? (a / b).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—");
   return (
     <section className="ctl-card ctl-ancha">
       <h2>Frente al periodo anterior</h2>
       <div className="ctl-kpis">
-        <Cifra titulo="visitas" valor={d.total.entradas} antes={d.anterior.entradas} />
-        <Cifra titulo="páginas vistas" valor={d.total.paginas} antes={d.anterior.paginas} />
-        <Cifra titulo="clics a Amazon" valor={d.total.clics} antes={d.anterior.clics} />
-        <Cifra titulo="a la cesta" valor={d.total.cestas} antes={d.anterior.cestas} />
+        <Cifra titulo="visitas" valor={d.total.entradas} antes={d.anterior.entradas} periodo={periodo} />
+        <Cifra titulo="páginas vistas" valor={d.total.paginas} antes={d.anterior.paginas} periodo={periodo} />
+        <Cifra titulo="clics a Amazon" valor={d.total.clics} antes={d.anterior.clics} periodo={periodo} />
+        <Cifra titulo="a la cesta" valor={d.total.cestas} antes={d.anterior.cestas} periodo={periodo} />
         <div><div className="ctl-big">{entre(d.total.paginas, d.total.entradas)}</div><small>páginas por visita</small></div>
         <div><div className="ctl-big">{d.total.entradas ? `${num(Math.round((d.total.clics / d.total.entradas) * 100))} %` : "—"}</div><small>clics por visita</small></div>
       </div>

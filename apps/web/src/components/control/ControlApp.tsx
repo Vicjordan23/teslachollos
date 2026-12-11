@@ -272,7 +272,7 @@ function Panel({ sesion }: { sesion: Session }) {
               !trafico.error && <div className="ctl-vacio ctl-ancha">Cargando…</div>
             ) : (
               <>
-                <Cifras d={trafico.datos} />
+                <Cifras d={trafico.datos} periodo={trafico.periodo} />
                 {pestana === "trafico" && <PestanaTrafico d={trafico.datos} />}
                 {pestana === "origen" && <PestanaOrigen d={trafico.datos} />}
                 {pestana === "contenido" && <PestanaContenido d={trafico.datos} />}
