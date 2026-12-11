@@ -28,8 +28,8 @@ export async function GET(req: Request) {
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
   const [rc, ri, paginas, entradas] = await Promise.all([
     servicio(`clics_ir?select=creado,slug,tienda,titulo&${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})&order=creado.desc&limit=50000`),
-    // Todos los ingresos: además de los del periodo hacen falta los resúmenes y la última fecha cargada de cada tienda.
-    servicio("ingresos_afiliados?select=*&order=fecha.desc&limit=5000"),
+    // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
+    servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
   ]);
