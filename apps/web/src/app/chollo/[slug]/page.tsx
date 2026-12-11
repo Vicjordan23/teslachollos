@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe, nombreCategoria, nombreVersion, porcentajeAhorro, precioFinal, TIENDAS, versionesDe, VERSIONES } from "@chollesla/core";
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
+import { ofertaDe } from "@/lib/ofertas";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { TELEGRAM } from "@/lib/telegram";
 import { bajadaDe, urgenciaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, type CholloOficial } from "@/datos/chollos";
@@ -132,7 +133,15 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
   const relacionados = relacionadosDe(c);
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6 max-sm:pb-24">
+      {salida && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-borde bg-superficie px-4 py-3 sm:hidden">
+          <strong className="text-xl">{formatoEuros(final)}</strong>
+          <a href={salida} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(c.slug, c.titulo, c.tienda)} className="ml-auto flex-1 rounded-full bg-verde-boton px-4 py-3 text-center font-bold text-white">
+            Ver en Amazon
+          </a>
+        </div>
+      )}
       <JsonLd datos={jsonLd} />
       <JsonLd datos={migas} />
       <nav className="text-sm text-texto-suave">
@@ -172,6 +181,11 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               {formatoEuros(final)}
             </p>
             {final < c.precioTienda && <p className="line-through text-texto-suave">{formatoEuros(c.precioTienda)}</p>}
+            {ofertaDe(c.id) && (
+              <p className="w-fit rounded-lg bg-verde-boton px-3 py-1 text-sm font-bold text-white">
+                🔥 Chollo de hoy: −{ofertaDe(c.id)!.pct} % ({ofertaDe(c.id)!.ref === "pvpr" ? "PVPR" : "antes"} {formatoEuros(ofertaDe(c.id)!.antes)})
+              </p>
+            )}
             {ahorro > 0 && <span className="rounded-md bg-verde-claro px-2 text-sm font-medium text-verde">-{ahorro} %</span>}
           </div>
           {bajada && (

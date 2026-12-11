@@ -214,11 +214,12 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
 
       {lista.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-tarjeta-borde">
-          <table className="w-full min-w-[420px] border-collapse text-sm">
+          <table className="w-full min-w-[520px] border-collapse text-sm">
             <thead>
               <tr className="text-left text-texto-suave">
                 <th className="p-3">Producto</th>
-                <th className="p-3 text-right">Precio final</th>
+                <th className="p-3 text-right">Precio</th>
+                <th className="p-3"><span className="sr-only">Comprar</span></th>
               </tr>
             </thead>
             <tbody>
@@ -226,6 +227,13 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
                 <tr key={x.chollo.slug} className="border-t border-tarjeta-borde">
                   <td className="max-w-80 p-3"><a href={`#p${i + 1}`} className="line-clamp-2 hover:underline">{i + 1}. {x.chollo.titulo}</a></td>
                   <td className="whitespace-nowrap p-3 text-right font-bold">{formatoEuros(x.final)}</td>
+                  <td className="p-3 text-right">
+                    {x.comprar && (
+                      <a href={x.comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.chollo.slug, x.chollo.titulo, x.chollo.tienda)} className="inline-block whitespace-nowrap rounded-full bg-verde-boton px-3 py-1.5 font-bold text-white hover:bg-verde-boton-hover">
+                        Ver en Amazon
+                      </a>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

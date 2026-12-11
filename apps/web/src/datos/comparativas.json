@@ -1,359 +1,383 @@
 [
- {
-  "id": "volantes",
-  "grupo": "Conducción",
-  "icono": "🛞",
-  "nombre": "Volantes",
-  "intro": "Cambiar el volante transforma el interior, pero es la mejora más delicada: afecta al airbag y conviene que la monte un taller.",
-  "productos": []
- },
- {
-  "id": "alerones",
-  "grupo": "Exterior",
-  "icono": "🏁",
-  "nombre": "Alerones",
-  "intro": "Un alerón cambia la silueta sin tocar la mecánica. Mira siempre si es de fibra real o de ABS y para qué versión sirve.",
-  "productos": [
-   {
-    "slug": "topabyte-aleron-spoiler-para-tesla-model-y-juniper-2025-2026",
-    "alternativas": [],
-    "pros": [
-     "Se compra en Amazon, con su devolución",
-     "De los más económicos"
-    ],
-    "contras": [
-     "No indica que sea carbono real",
-     "Solo Model Y Juniper"
+  {
+    "id": "volantes",
+    "grupo": "Conducción",
+    "icono": "🛞",
+    "nombre": "Volantes",
+    "intro": "Cambiar el volante transforma el interior, pero es la mejora más delicada: afecta al airbag y conviene que la monte un taller.",
+    "productos": []
+  },
+  {
+    "id": "alerones",
+    "grupo": "Exterior",
+    "icono": "🏁",
+    "nombre": "Alerones",
+    "intro": "Un alerón cambia la silueta sin tocar la mecánica. Mira siempre si es de fibra real o de ABS y para qué versión sirve.",
+    "productos": [
+      {
+        "slug": "topabyte-aleron-spoiler-para-tesla-model-y-juniper-2025-2026",
+        "alternativas": [],
+        "pros": [
+          "Se compra en Amazon, con su devolución",
+          "De los más económicos"
+        ],
+        "contras": [
+          "No indica que sea carbono real",
+          "Solo Model Y Juniper"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "pantallas-tras-volante",
-  "grupo": "Electrónica",
-  "icono": "📟",
-  "nombre": "Pantalla tras el volante",
-  "intro": "Los Model 3 y Model Y no traen cuadro de instrumentos. Estas pantallas ponen velocidad y datos delante de tus ojos.",
-  "productos": []
- },
- {
-  "id": "alfombrillas",
-  "grupo": "Interior",
-  "icono": "🧩",
-  "nombre": "Alfombrillas",
-  "intro": "Lo primero que se compra. A medida y de TPE aguantan agua, barro y arena sin deformarse.",
-  "productos": [
-   {
-    "slug": "alfombrillas-completas-3w-para-model-y-juniper",
-    "alternativas": [
-     "alfombrillas-delanteras-de-goma-tpe-gafat",
-     "juego-completo-de-6-alfombrillas-para-model-3-highland"
-    ],
-    "pros": [
-     "Incluye el maletero",
-     "Los compradores destacan que ajustan como un guante"
-    ],
-    "contras": [
-     "Solo Model Y Juniper",
-     "Algún comprador apunta que no es de las baratas"
+  },
+  {
+    "id": "pantallas-tras-volante",
+    "grupo": "Electrónica",
+    "icono": "📟",
+    "nombre": "Pantalla tras el volante",
+    "intro": "Los Model 3 y Model Y no traen cuadro de instrumentos. Estas pantallas ponen velocidad y datos delante de tus ojos.",
+    "productos": []
+  },
+  {
+    "id": "alfombrillas",
+    "grupo": "Interior",
+    "icono": "🧩",
+    "nombre": "Alfombrillas",
+    "intro": "Lo primero que se compra. A medida y de TPE aguantan agua, barro y arena sin deformarse.",
+    "productos": [
+      {
+        "slug": "alfombrillas-completas-3w-para-model-y-juniper",
+        "alternativas": [
+          "alfombrillas-delanteras-de-goma-tpe-gafat",
+          "juego-completo-de-6-alfombrillas-para-model-3-highland"
+        ],
+        "pros": [
+          "Incluye el maletero",
+          "Los compradores destacan que ajustan como un guante"
+        ],
+        "contras": [
+          "Solo Model Y Juniper",
+          "Algún comprador apunta que no es de las baratas"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "alfombrillas-maletero",
-  "grupo": "Interior",
-  "icono": "🧳",
-  "nombre": "Protectores de maletero",
-  "intro": "Protegen el suelo del maletero y el borde de carga, que es lo primero que se araña.",
-  "productos": [
-   {
-    "slug": "protector-de-umbral-del-maletero-spigen",
-    "alternativas": [
-     "set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero",
-     "alfombrilla-de-maletero-3w"
-    ],
-    "pros": [
-     "Marca conocida",
-     "Fácil de instalar según compradores"
-    ],
-    "contras": [
-     "Algunos dicen que el velcro queda suelto",
-     "Solo cubre el umbral"
+  },
+  {
+    "id": "alfombrillas-maletero",
+    "grupo": "Interior",
+    "icono": "🧳",
+    "nombre": "Protectores de maletero",
+    "intro": "Protegen el suelo del maletero y el borde de carga, que es lo primero que se araña.",
+    "productos": [
+      {
+        "slug": "protector-de-umbral-del-maletero-spigen",
+        "alternativas": [
+          "set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero",
+          "alfombrilla-de-maletero-3w"
+        ],
+        "pros": [
+          "Marca conocida",
+          "Fácil de instalar según compradores"
+        ],
+        "contras": [
+          "Algunos dicen que el velcro queda suelto",
+          "Solo cubre el umbral"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "organizadores-consola",
-  "grupo": "Almacenaje",
-  "icono": "🗂️",
-  "nombre": "Almacenaje en consola",
-  "intro": "Para que cables, gafas y monedas dejen de bailar en el hueco de la consola central.",
-  "productos": [
-   {
-    "slug": "organizador-de-consola-central-con-flocado",
-    "alternativas": [
-     "bandeja-organizadora-con-reposabrazos-spigen",
-     "extension-del-organizador-de-consola-spigen"
-    ],
-    "pros": [
-     "Muy barato",
-     "Forro flocado que evita ruidos"
-    ],
-    "contras": [
-     "Algún comprador nota que se desliza al frenar"
+  },
+  {
+    "id": "organizadores-consola",
+    "grupo": "Almacenaje",
+    "icono": "🗂️",
+    "nombre": "Almacenaje en consola",
+    "intro": "Para que cables, gafas y monedas dejen de bailar en el hueco de la consola central.",
+    "productos": [
+      {
+        "slug": "organizador-de-consola-central-con-flocado",
+        "alternativas": [
+          "bandeja-organizadora-con-reposabrazos-spigen",
+          "extension-del-organizador-de-consola-spigen"
+        ],
+        "pros": [
+          "Muy barato",
+          "Forro flocado que evita ruidos"
+        ],
+        "contras": [
+          "Algún comprador nota que se desliza al frenar"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "organizadores-maletero",
-  "grupo": "Almacenaje",
-  "icono": "📦",
-  "nombre": "Almacenaje en maletero y frunk",
-  "intro": "Separadores y cajas para que la compra no ruede.",
-  "productos": [
-   {
-    "slug": "organizador-de-frunk-con-divisores-spigen-pack-de-2",
-    "alternativas": [
-     "organizador-enfriador-para-el-frunk-del-model-y",
-     "organizador-enfriador-para-el-frunk-del-model-3"
-    ],
-    "pros": [
-     "Pack de 2 con divisores",
-     "Compradores destacan calidad y ajuste"
-    ],
-    "contras": [
-     "Solo Model Y Juniper"
+  },
+  {
+    "id": "organizadores-maletero",
+    "grupo": "Almacenaje",
+    "icono": "📦",
+    "nombre": "Almacenaje en maletero y frunk",
+    "intro": "Separadores y cajas para que la compra no ruede.",
+    "productos": [
+      {
+        "slug": "organizador-de-frunk-con-divisores-spigen-pack-de-2",
+        "alternativas": [
+          "organizador-enfriador-para-el-frunk-del-model-y",
+          "organizador-enfriador-para-el-frunk-del-model-3"
+        ],
+        "pros": [
+          "Pack de 2 con divisores",
+          "Compradores destacan calidad y ajuste"
+        ],
+        "contras": [
+          "Solo Model Y Juniper"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "parasoles",
-  "grupo": "Confort",
-  "icono": "☀️",
-  "nombre": "Parasoles",
-  "intro": "El techo de cristal calienta mucho en verano. Hay desde cortinas plegables hasta persianas eléctricas.",
-  "productos": [
-   {
-    "slug": "parasol-de-techo-vion",
-    "alternativas": [
-     "techo-de-accesorios-con-parasol-para-model-y-juniper",
-     "parasol-de-techo-vion-para-model-y"
-    ],
-    "pros": [
-     "Los compradores destacan que reduce mucho el calor",
-     "Aspecto de fábrica"
-    ],
-    "contras": [
-     "Opiniones divididas sobre el precio"
+  },
+  {
+    "id": "parasoles",
+    "grupo": "Confort",
+    "icono": "☀️",
+    "nombre": "Parasoles",
+    "intro": "El techo de cristal calienta mucho en verano. Hay desde cortinas plegables hasta persianas eléctricas.",
+    "productos": [
+      {
+        "slug": "parasol-de-techo-vion",
+        "alternativas": [
+          "techo-de-accesorios-con-parasol-para-model-y-juniper",
+          "parasol-de-techo-vion-para-model-y"
+        ],
+        "pros": [
+          "Los compradores destacan que reduce mucho el calor",
+          "Aspecto de fábrica"
+        ],
+        "contras": [
+          "Opiniones divididas sobre el precio"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "protectores-pantalla",
-  "grupo": "Electrónica",
-  "icono": "📱",
-  "nombre": "Protectores de pantalla",
-  "intro": "Evitan rayas y, en versión mate, reducen reflejos y huellas.",
-  "productos": [
-   {
-    "slug": "protector-de-pantalla-mate-spigen-ez-fit-15-4",
-    "alternativas": [
-     "protector-de-pantalla-mate-para-la-pantalla-central",
-     "protector-para-la-pantalla-trasera-de-8"
-    ],
-    "pros": [
-     "Mate antirreflejos",
-     "Bandeja para ponerlo recto"
-    ],
-    "contras": [
-     "Opiniones divididas sobre el brillo",
-     "Solo pantalla de 15,4\""
+  },
+  {
+    "id": "protectores-pantalla",
+    "grupo": "Electrónica",
+    "icono": "📱",
+    "nombre": "Protectores de pantalla",
+    "intro": "Evitan rayas y, en versión mate, reducen reflejos y huellas.",
+    "productos": [
+      {
+        "slug": "protector-de-pantalla-mate-spigen-ez-fit-15-4",
+        "alternativas": [
+          "protector-de-pantalla-mate-para-la-pantalla-central",
+          "protector-para-la-pantalla-trasera-de-8"
+        ],
+        "pros": [
+          "Mate antirreflejos",
+          "Bandeja para ponerlo recto"
+        ],
+        "contras": [
+          "Opiniones divididas sobre el brillo",
+          "Solo pantalla de 15,4\""
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "soportes-movil",
-  "grupo": "Electrónica",
-  "icono": "📲",
-  "nombre": "Soportes de móvil",
-  "intro": "Magnéticos o con carga inalámbrica, sin tapar la pantalla.",
-  "productos": [
-   {
-    "slug": "soporte-de-movil-magsafe-spigen",
-    "alternativas": [
-     "soporte-de-movil-de-aleacion-vion",
-     "soporte-de-movil-de-aleacion-vion-2"
-    ],
-    "pros": [
-     "El más barato",
-     "Compradores destacan el agarre"
-    ],
-    "contras": [
-     "Alguno oye crujir la rejilla"
+  },
+  {
+    "id": "soportes-movil",
+    "grupo": "Electrónica",
+    "icono": "📲",
+    "nombre": "Soportes de móvil",
+    "intro": "Magnéticos o con carga inalámbrica, sin tapar la pantalla.",
+    "productos": [
+      {
+        "slug": "soporte-de-movil-magsafe-spigen",
+        "alternativas": [
+          "soporte-de-movil-de-aleacion-vion",
+          "soporte-de-movil-de-aleacion-vion-2"
+        ],
+        "pros": [
+          "El más barato",
+          "Compradores destacan el agarre"
+        ],
+        "contras": [
+          "Alguno oye crujir la rejilla"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "carga-movil-usb",
-  "grupo": "Electrónica",
-  "icono": "🔌",
-  "nombre": "Hubs USB y carga del móvil",
-  "intro": "Más puertos en la guantera y la consola para Centinela, dashcam y móviles.",
-  "productos": [
-   {
-    "slug": "hub-usb-4-en-1-para-la-guantera",
-    "alternativas": [
-     "leikaendi-hub-cargador-usb-para-tesla-con-2-cables-retractiles-tipo-c"
-    ],
-    "pros": [
-     "El más barato",
-     "Ideal para dashcam y pendrive"
-    ],
-    "contras": [
-     "Solo para la guantera"
+  },
+  {
+    "id": "carga-movil-usb",
+    "grupo": "Electrónica",
+    "icono": "🔌",
+    "nombre": "Hubs USB y carga del móvil",
+    "intro": "Más puertos en la guantera y la consola para Centinela, dashcam y móviles.",
+    "productos": [
+      {
+        "slug": "hub-usb-4-en-1-para-la-guantera",
+        "alternativas": [
+          "leikaendi-hub-cargador-usb-para-tesla-con-2-cables-retractiles-tipo-c"
+        ],
+        "pros": [
+          "El más barato",
+          "Ideal para dashcam y pendrive"
+        ],
+        "contras": [
+          "Solo para la guantera"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "fundas-asiento",
-  "grupo": "Interior",
-  "icono": "💺",
-  "nombre": "Fundas de asiento",
-  "intro": "Protegen la tapicería original de manchas, perros y niños.",
-  "productos": [
-   {
-    "slug": "fundas-para-los-asientos-delanteros-topabyte",
-    "alternativas": [
-     "funda-trasera-para-el-asiento-trasero",
-     "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20"
-    ],
-    "pros": [
-     "Muy baratas",
-     "Contra derrames y pelos"
-    ],
-    "contras": [
-     "Solo asientos delanteros"
+  },
+  {
+    "id": "fundas-asiento",
+    "grupo": "Interior",
+    "icono": "💺",
+    "nombre": "Fundas de asiento",
+    "intro": "Protegen la tapicería original de manchas, perros y niños.",
+    "productos": [
+      {
+        "slug": "fundas-para-los-asientos-delanteros-topabyte",
+        "alternativas": [
+          "funda-trasera-para-el-asiento-trasero",
+          "topabyte-funda-de-asiento-de-ajuste-para-tesla-model-y-juniper-2020-20"
+        ],
+        "pros": [
+          "Muy baratas",
+          "Contra derrames y pelos"
+        ],
+        "contras": [
+          "Solo asientos delanteros"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "iluminacion",
-  "grupo": "Confort",
-  "icono": "💡",
-  "nombre": "Iluminación ambiental",
-  "intro": "Luz ambiente para el interior. Revisa si la instalación pasa por desmontar embellecedores.",
-  "productos": []
- },
- {
-  "id": "tapacubos",
-  "grupo": "Exterior",
-  "icono": "⭕",
-  "nombre": "Tapacubos",
-  "intro": "Cambian la imagen de las llantas y protegen de bordillazos. Mide la pulgada exacta.",
-  "productos": []
- },
- {
-  "id": "guardabarros",
-  "grupo": "Exterior",
-  "icono": "🛡️",
-  "nombre": "Guardabarros",
-  "intro": "Frenan el barro y la gravilla que castigan los bajos y las puertas.",
-  "productos": [
-   {
-    "slug": "guardabarros-wigoo",
-    "alternativas": [
-     "gafat-tesla-model-3-highland-2024-2026-2027-standard-premium-guardabar",
-     "4-piezas-guardabarros-para-tesla-model-3-highland-2024-2025-2026-2027"
-    ],
-    "pros": [
-     "Compradores destacan ajuste y relación calidad-precio",
-     "Instalación rápida"
-    ],
-    "contras": [
-     "Solo Model Y Juniper"
+  },
+  {
+    "id": "iluminacion",
+    "grupo": "Confort",
+    "icono": "💡",
+    "nombre": "Iluminación ambiental",
+    "intro": "Luz ambiente para el interior. Revisa si la instalación pasa por desmontar embellecedores.",
+    "productos": []
+  },
+  {
+    "id": "tapacubos",
+    "grupo": "Exterior",
+    "icono": "⭕",
+    "nombre": "Tapacubos",
+    "intro": "Cambian la imagen de las llantas y protegen de bordillazos. Mide la pulgada exacta.",
+    "productos": []
+  },
+  {
+    "id": "guardabarros",
+    "grupo": "Exterior",
+    "icono": "🛡️",
+    "nombre": "Guardabarros",
+    "intro": "Frenan el barro y la gravilla que castigan los bajos y las puertas.",
+    "productos": [
+      {
+        "slug": "guardabarros-wigoo",
+        "alternativas": [
+          "gafat-tesla-model-3-highland-2024-2026-2027-standard-premium-guardabar",
+          "4-piezas-guardabarros-para-tesla-model-3-highland-2024-2025-2026-2027"
+        ],
+        "pros": [
+          "Compradores destacan ajuste y relación calidad-precio",
+          "Instalación rápida"
+        ],
+        "contras": [
+          "Solo Model Y Juniper"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "fundas-volante",
-  "grupo": "Conducción",
-  "icono": "🧤",
-  "nombre": "Fundas de volante",
-  "intro": "Mejor agarre y protección sin cambiar el volante.",
-  "productos": [
-   {
-    "slug": "funda-para-el-volante",
-    "alternativas": [
-     "tsldrv-funda-para-volante-de-piel-de-napa-para-tesla-model-y-juniper-a"
-    ],
-    "pros": [
-     "A medida del Model 3 Highland"
-    ],
-    "contras": [
-     "Solo Highland"
+  },
+  {
+    "id": "fundas-volante",
+    "grupo": "Conducción",
+    "icono": "🧤",
+    "nombre": "Fundas de volante",
+    "intro": "Mejor agarre y protección sin cambiar el volante.",
+    "productos": [
+      {
+        "slug": "funda-para-el-volante",
+        "alternativas": [
+          "tsldrv-funda-para-volante-de-piel-de-napa-para-tesla-model-y-juniper-a"
+        ],
+        "pros": [
+          "A medida del Model 3 Highland"
+        ],
+        "contras": [
+          "Solo Highland"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "pedales",
-  "grupo": "Conducción",
-  "icono": "🦶",
-  "nombre": "Pedales",
-  "intro": "Fundas de aluminio o acero para pisar con más agarre.",
-  "productos": [
-   {
-    "slug": "pedales-de-aluminio-tparts",
-    "alternativas": [
-     "cubrepedales-antideslizantes-de-aluminio",
-     "3w-5-piezas-de-proteccion-de-umbral-de-puerta-para-tesla-model-3-highl"
-    ],
-    "pros": [
-     "Barato",
-     "Compradores destacan que no resbala y se instala fácil"
-    ],
-    "contras": [
-     "Confirma tu versión"
+  },
+  {
+    "id": "pedales",
+    "grupo": "Conducción",
+    "icono": "🦶",
+    "nombre": "Pedales",
+    "intro": "Fundas de aluminio o acero para pisar con más agarre.",
+    "productos": [
+      {
+        "slug": "pedales-de-aluminio-tparts",
+        "alternativas": [
+          "cubrepedales-antideslizantes-de-aluminio",
+          "3w-5-piezas-de-proteccion-de-umbral-de-puerta-para-tesla-model-3-highl"
+        ],
+        "pros": [
+          "Barato",
+          "Compradores destacan que no resbala y se instala fácil"
+        ],
+        "contras": [
+          "Confirma tu versión"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "id": "umbrales",
-  "grupo": "Exterior",
-  "icono": "🚪",
-  "nombre": "Protectores de umbral",
-  "intro": "El umbral de las puertas es donde más se raya al subir y bajar.",
-  "productos": []
- },
- {
-  "id": "fundas-llave",
-  "grupo": "Confort",
-  "icono": "🔑",
-  "nombre": "Fundas de llave",
-  "intro": "Para no llevar la tarjeta llave suelta en la cartera.",
-  "productos": [
-   {
-    "slug": "llavero-spigen-para-la-tarjeta-llave",
-    "alternativas": [],
-    "pros": [
-     "Marca conocida",
-     "Barato"
-    ],
-    "contras": [
-     "Es para la tarjeta, no para el mando"
+  },
+  {
+    "id": "umbrales",
+    "grupo": "Exterior",
+    "icono": "🚪",
+    "nombre": "Protectores de umbral",
+    "intro": "El umbral de las puertas es donde más se raya al subir y bajar.",
+    "productos": []
+  },
+  {
+    "id": "fundas-llave",
+    "grupo": "Confort",
+    "icono": "🔑",
+    "nombre": "Fundas de llave",
+    "intro": "Para no llevar la tarjeta llave suelta en la cartera.",
+    "productos": [
+      {
+        "slug": "llavero-spigen-para-la-tarjeta-llave",
+        "alternativas": [],
+        "pros": [
+          "Marca conocida",
+          "Barato"
+        ],
+        "contras": [
+          "Es para la tarjeta, no para el mando"
+        ]
+      }
     ]
-   }
-  ]
- }
+  },
+  {
+    "id": "carga",
+    "grupo": "Carga",
+    "icono": "⚡",
+    "nombre": "Cables y cargadores",
+    "intro": "Cargar en casa y fuera: cables Tipo 2, cargadores portátiles, wallbox y soportes.",
+    "productos": []
+  },
+  {
+    "id": "rejillas-ventilacion",
+    "grupo": "Interior",
+    "icono": "🌬️",
+    "nombre": "Rejillas de ventilación",
+    "intro": "Para que no caigan migas, hojas ni pelo en las salidas de aire.",
+    "productos": []
+  },
+  {
+    "id": "reposabrazos",
+    "grupo": "Interior",
+    "icono": "🛋️",
+    "nombre": "Fundas de reposabrazos",
+    "intro": "Protegen la tapa de la consola central de arañazos, sudor y uso.",
+    "productos": []
+  }
 ]

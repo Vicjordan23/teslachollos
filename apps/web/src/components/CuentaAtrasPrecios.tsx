@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** La web carga los precios nuevos a estas horas de Madrid (lo lanza cron-job.org: «50 6,9,12,15,18,21 * * *»). */
-const MINUTOS_MADRID = [6, 9, 12, 15, 18, 21].map((h) => h * 60 + 50);
+/** Los precios se revisan a las 9:00 de Madrid y la web los carga a las 9:20 (cron-job.org). */
+const MINUTOS_MADRID = [9 * 60 + 25];
 
 const madrid = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
@@ -36,14 +36,14 @@ export function CuentaAtrasPrecios() {
   const reciente = resta === null || resta <= 3 * 3600 * 1000;
 
   return (
-    <div className="cuenta-banda" role="timer" aria-label={reciente ? `Próxima revisión de precios en ${reloj}` : "Revisamos los precios 6 veces al día"}>
+    <div className="cuenta-banda" role="timer" aria-label={reciente ? `Próxima revisión de precios en ${reloj}` : "Revisamos los precios cada día a las 9:00"}>
       <div className="cuenta-banda-fila">
         <span className="cuenta-banda-texto">
           <span aria-hidden>⏱</span>
           {reciente ? "Los precios se actualizan otra vez en" : "Actualizamos los precios"}
         </span>
         <span className="cuenta-fomo-reloj tabular-nums" suppressHydrationWarning>
-          {reciente ? reloj : "6 veces al día"}
+          {reciente ? reloj : "cada día a las 9:00"}
         </span>
       </div>
     </div>

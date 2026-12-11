@@ -41,6 +41,7 @@ export const metadata: Metadata = {
 const MENU = [
   { href: "/comparativas", texto: "Comparativas" },
   { href: "/buscar?orden=descuento", texto: "Ofertas" },
+  { href: "/#chollos-hoy", texto: "Chollos de hoy" },
   { href: "/bajadas-de-precio", texto: "Bajadas" },
   { href: "/chollos-tesla-esta-semana", texto: "Esta semana" },
   { href: "/guias", texto: "Guías" },

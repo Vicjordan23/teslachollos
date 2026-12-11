@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { aplicarAfiliado, fotoConAncho, formatoEuros } from "@chollesla/core";
+import { formatoFecha } from "@/datos/chollos";
+import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
+import { atributosSalida, enlaceSalida } from "@/lib/salida";
+
+const CUANTOS = 8;
+
+/** Los descuentos más altos de hoy, arriba de la portada. Si hoy no hay ninguno real, no se pinta nada. */
+export function ChollosDelDia() {
+  if (!OFERTAS_HOY.length) return null;
+  return (
+    <section id="chollos-hoy" className="flex scroll-mt-28 flex-col gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-2xl font-semibold">🔥 Chollos Tesla de hoy</h2>
+        <a href="https://t.me/teslaaccesorios" target="_blank" rel="noopener" className="font-semibold text-verde-boton hover:underline">
+          Recíbelos en Telegram →
+        </a>
+      </div>
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {OFERTAS_HOY.slice(0, CUANTOS).map(({ oferta, chollo }, i) => {
+          const comprar = enlaceSalida(chollo.slug, aplicarAfiliado(chollo.enlace), chollo.enlaceAfiliado);
+          return (
+            <li key={chollo.id} className="flex flex-col gap-2 rounded-2xl border border-tarjeta-borde bg-tarjeta p-3">
+              <Link href={`/chollo/${chollo.slug}`} className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fotoConAncho(chollo.foto, 440)} alt={chollo.titulo} loading={i < 2 ? "eager" : "lazy"} className="aspect-square w-full rounded-xl bg-white object-contain p-2" />
+                <span className="absolute left-2 top-2 rounded-md bg-verde-boton px-2 py-1 text-sm font-bold text-white">−{oferta.pct} %</span>
+                {oferta.flash && <span className="absolute right-2 top-2 rounded-md bg-[#FFA41C] px-2 py-1 text-xs font-bold text-black">Oferta flash</span>}
+              </Link>
+              <Link href={`/chollo/${chollo.slug}`} className="line-clamp-2 text-sm font-medium hover:underline">{chollo.titulo}</Link>
+              <p className="mt-auto flex flex-wrap items-baseline gap-x-2">
+                <strong className="text-xl">{formatoEuros(oferta.ahora)}</strong>
+                <span className="text-xs text-texto-suave">{oferta.ref === "pvpr" ? "PVPR" : "Antes"} <s>{formatoEuros(oferta.antes)}</s></span>
+              </p>
+              {comprar && (
+                <a href={comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(chollo.slug, chollo.titulo, chollo.tienda)} className="rounded-full bg-verde-boton px-3 py-2 text-center text-sm font-bold text-white hover:bg-verde-boton-hover">
+                  Ver en Amazon
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-xs text-texto-suave">
+        Precios y descuentos de Amazon.es consultados el {formatoFecha(FECHA_OFERTAS)} a las 9:00; pueden cambiar. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.
+      </p>
+    </section>
+  );
+}

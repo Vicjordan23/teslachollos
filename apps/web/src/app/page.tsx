@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
 import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
+import { ChollosDelDia } from "@/components/ChollosDelDia";
 import { CHOLLOS } from "@/datos/chollos";
 import { MasClicados } from "@/components/MasClicados";
 import { Comparativas } from "@/components/RejillaComparativas";
@@ -48,6 +49,7 @@ export default function Inicio() {
           Elige el tipo de accesorio: varias opciones de Amazon.es, con su precio, pros y contras.
         </p>
       </section>
+      <ChollosDelDia />
       <LoMasBuscado grande />
       <MasClicados inicial={destacados()} />
       <CuentaAtrasPrecios />

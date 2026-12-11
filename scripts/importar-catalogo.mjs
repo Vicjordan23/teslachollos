@@ -108,6 +108,17 @@ try {
   console.warn("Sin stock de Amazon:", e.message);
 }
 
+// Chollos del día (11/12/2026): mayor descuento real de hoy, calculado por el agente tras revisar los precios.
+try {
+  const { f, items } = leer("ofertas_dia.json");
+  const porId = new Map(chollos.map((c) => [c.id, c]));
+  const vigentes = items.filter((o) => porId.get(o.asin)?.precioTienda === o.ahora);
+  writeFileSync(join(dirname(destino), "ofertas.json"), JSON.stringify({ f, items: vigentes }, null, 1) + "\n");
+  console.log("Chollos del día:", vigentes.length);
+} catch (e) {
+  console.warn("Sin chollos del día:", e.message);
+}
+
 const porTienda = chollos.reduce((a, c) => ((a[c.tienda] = (a[c.tienda] ?? 0) + 1), a), {});
 console.log(`Importados ${chollos.length} chollos →`, destino);
 console.log("Por tienda:", porTienda);
