@@ -135,7 +135,7 @@ export function PestanaOrigen({ d }: { d: DatosTrafico }) {
       <Lista
         ancha
         titulo="De dónde llegan las visitas"
-        filas={d.detalleOrigenes.map((o) => ({ nombre: o.nombre, n: o.n, extra: `entran sobre todo por ${o.pagina}` }))}
+        filas={d.detalleOrigenes.map((o) => ({ nombre: o.nombre, n: o.n }))}
         nota="«Directo o sin dato» incluye quien escribe la dirección, los enlaces de bio sin marca y las apps que no dicen de dónde vienen."
       />
       <Lista titulo="Canales de Telegram que traen visitas" filas={d.telegram} vacio="Los enlaces a la web ya van marcados con su canal: aparecerán con las próximas publicaciones." nota="«sin canal» = enlaces antiguos o t.me sin marca. Los botones de compra van directos a la tienda y no pasan por la web." />
