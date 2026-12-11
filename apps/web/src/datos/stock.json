@@ -1,5 +1,5 @@
 {
- "f": "2026-12-10",
+ "f": "2026-12-11",
  "items": {
   "B0GY6GB73J": {
    "t": "IN_STOCK",
@@ -323,7 +323,7 @@
   "B0G7X65K5X": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 24
   },
   "B0CMQ1CZN7": {
    "t": "IN_STOCK",
@@ -417,9 +417,9 @@
    "max": 30
   },
   "B0F9VYP9WL": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 6
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 5 en stock.",
+   "max": 5
   },
   "B0FG6QY4NP": {
    "t": "IN_STOCK",
@@ -518,11 +518,11 @@
   "B0F3R8JR5B": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 7
+   "max": 9
   },
   "B0CR2VVM6P": {
    "t": "AVAILABLE_DATE",
-   "max": 7
+   "max": 6
   },
   "B0FLQ76FVW": {
    "t": "IN_STOCK",
@@ -625,6 +625,11 @@
    "m": "En stock",
    "max": 30
   },
+  "B0FJM6K3JP": {
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 1 en stock.",
+   "max": 1
+  },
   "B0CRZZZZVL": {
    "t": "AVAILABLE_DATE",
    "max": 2
@@ -657,7 +662,7 @@
   "B0FN3Z95PN": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15
+   "max": 14
   },
   "B0FDKM56D9": {
    "t": "IN_STOCK",
@@ -677,7 +682,7 @@
   "B0FD2C1TDD": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 17
+   "max": 16
   },
   "B0F1FPH4QY": {
    "t": "IN_STOCK",
@@ -687,11 +692,7 @@
   "B0H713QQZN": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 16
-  },
-  "B0H3TM16MQ": {
-   "t": "AVAILABLE_DATE",
-   "max": 1
+   "max": 20
   },
   "B0H7SDZXTY": {
    "t": "IN_STOCK",
@@ -772,7 +773,7 @@
   "B0DNSPBBK2": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 6
+   "max": 7
   },
   "B0H5W4M191": {
    "t": "IN_STOCK",
@@ -801,8 +802,8 @@
   },
   "B0FL7S431F": {
    "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 3 en stock.",
-   "max": 3
+   "m": "Sólo queda(n) 2 en stock.",
+   "max": 2
   },
   "B0F1YZRNK6": {
    "t": "IN_STOCK",
@@ -939,7 +940,7 @@
   "B0DKR1N9HB": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 19
+   "max": 24
   },
   "B0HF4K42QN": {
    "t": "IN_STOCK",
@@ -984,7 +985,7 @@
   "B0H45CMGCG": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 20
+   "max": 21
   }
  }
 }
