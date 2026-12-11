@@ -8,8 +8,6 @@ import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
 import { SeccionAfiliados, SeccionModeracion, SeccionRedes } from "./Secciones";
 import { Cifras, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
 
-const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"]]);
-
 interface Canal { id: string; suscriptores: number | null }
 interface Avisos {
   bot: boolean;
@@ -24,7 +22,6 @@ const PESTANAS = [["resumen", "Resumen"], ["trafico", "Tráfico"], ["origen", "D
 type Pestana = (typeof PESTANAS)[number][0];
 const DE_TRAFICO: Pestana[] = ["trafico", "origen", "contenido", "productos"];
 const pestanaDe = (hash: string): Pestana => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? "resumen";
-const DIA = 864e5;
 const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
 const Icono = ({ children }: { children: React.ReactNode }) => (
@@ -131,7 +128,6 @@ function Panel({ sesion }: { sesion: Session }) {
   const [avisos, setAvisos] = useState<Avisos | null>(null);
   const [accion, setAccion] = useState<{ ocupado: boolean; texto: string }>({ ocupado: false, texto: "" });
   const [version, setVersion] = useState(0);
-  const [ahora] = useState(() => Date.now());
   const [pestana, setPestana] = useState<Pestana>("resumen");
   const trafico = useTrafico(sesion.access_token, version);
   useEffect(() => {
@@ -195,22 +191,8 @@ function Panel({ sesion }: { sesion: Session }) {
   }
 
   const principal = canales.find((c) => c.id === "principal")?.suscriptores ?? null;
-  const tiendas = canales.filter((c) => c.id !== "principal");
-  const maxTienda = Math.max(1, ...tiendas.map((c) => c.suscriptores ?? 0));
-  const totalTiendas = tiendas.reduce((t, c) => t + (c.suscriptores ?? 0), 0);
   const hoy = diaMadrid(new Date());
-  const eventos = avisos?.eventos ?? [];
-  /** Altas y bajas de un canal (hoy, últimos 7 días y 30 días). */
-  const movimientos = (canal: string) => {
-    const mios = eventos.filter((e) => e.canal.toLowerCase() === canal.toLowerCase());
-    const cuenta = (tipo: "alta" | "baja", f: (t: number, d: string) => boolean) => mios.filter((e) => e.tipo === tipo && f(new Date(e.creado).getTime(), diaMadrid(e.creado))).length;
-    return {
-      altasHoy: cuenta("alta", (_t, d) => d === hoy), bajasHoy: cuenta("baja", (_t, d) => d === hoy),
-      altas7: cuenta("alta", (t) => ahora - t < 7 * DIA), bajas7: cuenta("baja", (t) => ahora - t < 7 * DIA),
-      altas30: cuenta("alta", () => true), bajas30: cuenta("baja", () => true),
-    };
-  };
-  const mp = movimientos("teslaaccesorios");
+  const deHoy = (tipo: "alta" | "baja") => (avisos?.eventos ?? []).filter((e) => e.canal.toLowerCase() === "teslaaccesorios" && e.tipo === tipo && diaMadrid(e.creado) === hoy).length;
   const marca = (
     <Link className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -232,9 +214,7 @@ function Panel({ sesion }: { sesion: Session }) {
         <p className="ctl-nota" style={{ marginTop: 6 }}>
           {avisos?.eventos ? (
             <>
-              <span style={{ color: "var(--c-ok)" }}>▲ {mp.altasHoy} hoy</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajasHoy}</span>
-              {" · "}7 días: <span style={{ color: "var(--c-ok)" }}>▲ {mp.altas7}</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajas7}</span>
-              {" · "}30 días: <span style={{ color: "var(--c-ok)" }}>▲ {mp.altas30}</span> <span style={{ color: "var(--c-bad)" }}>▼ {mp.bajas30}</span>
+              Hoy: <span style={{ color: "var(--c-ok)" }}>▲ {deHoy("alta")} altas</span> <span style={{ color: "var(--c-bad)" }}>▼ {deHoy("baja")} bajas</span>
               {" · "}sin contarte a ti ni al bot
             </>
           ) : (
@@ -256,26 +236,6 @@ function Panel({ sesion }: { sesion: Session }) {
         {avisos?.ultimoError && <p className="ctl-error">Último error de Telegram: {avisos.ultimoError.mensaje}</p>}
         {accion.texto && <p className="ctl-nota" role="status" style={{ marginTop: 8 }}>{accion.texto}</p>}
         <div className="ctl-upd">{estado === "error" ? "No se pudo leer Telegram. Pulsa actualizar." : cuando ? `Actualizado a las ${hora(cuando)} · t.me (público)` : "Cargando…"}</div>
-      </section>
-      <section className="ctl-card" style={{ "--n": 2 } as React.CSSProperties}>
-        <h2>Canales por tienda <span className="ctl-fase">{totalTiendas} en total</span></h2>
-        <div className="ctl-lista">
-          {tiendas.map((c) => {
-            const m = movimientos(NOMBRE_CANAL[c.id] ?? c.id);
-            return (
-              <div className="ctl-li" key={c.id}>
-                <span>
-                  {NOMBRE_CANAL[c.id] ?? c.id}
-                  {avisos?.eventos && <small className="ctl-sub"> · hoy ▲{m.altasHoy} ▼{m.bajasHoy} · 7 d ▲{m.altas7} ▼{m.bajas7}</small>}
-                </span>
-                <b>{c.suscriptores ?? "—"}</b>
-                <div className="ctl-bar"><span style={{ "--v": (c.suscriptores ?? 0) / maxTienda } as React.CSSProperties} /></div>
-              </div>
-            );
-          })}
-          {!tiendas.length && <div className="ctl-vacio">{estado === "cargando" ? "Cargando…" : "Sin datos de Telegram."}</div>}
-        </div>
-        <div className="ctl-upd">Te aviso por el bot con cada alta en cualquiera de estos canales (el bot debe ser administrador del canal).</div>
       </section>
     </>
   );

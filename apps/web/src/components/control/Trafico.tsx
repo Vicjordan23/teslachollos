@@ -19,7 +19,7 @@ const pais = (c: string) => {
 
 /** Lectura del panel de tráfico para el periodo elegido; la comparten las pestañas. */
 export function useTrafico(token: string, refresco: number) {
-  const [periodo, setPeriodo] = useState("30");
+  const [periodo, setPeriodo] = useState("hoy");
   const [datos, setDatos] = useState<(DatosTrafico & { periodo: string }) | null>(null);
   const [error, setError] = useState("");
   const cargar = useCallback(async () => {
@@ -65,7 +65,7 @@ export function Cifras({ d }: { d: DatosTrafico }) {
       <div className="ctl-kpis">
         <Cifra titulo="visitas" valor={d.total.entradas} antes={d.anterior.entradas} />
         <Cifra titulo="páginas vistas" valor={d.total.paginas} antes={d.anterior.paginas} />
-        <Cifra titulo="clics a tiendas" valor={d.total.clics} antes={d.anterior.clics} />
+        <Cifra titulo="clics a Amazon" valor={d.total.clics} antes={d.anterior.clics} />
         <Cifra titulo="a la cesta" valor={d.total.cestas} antes={d.anterior.cestas} />
         <div><div className="ctl-big">{entre(d.total.paginas, d.total.entradas)}</div><small>páginas por visita</small></div>
         <div><div className="ctl-big">{d.total.entradas ? `${num(Math.round((d.total.clics / d.total.entradas) * 100))} %` : "—"}</div><small>clics por visita</small></div>
@@ -96,7 +96,7 @@ export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", not
   );
 }
 
-function Columnas({ titulo, datos }: { titulo: string; datos: { etiqueta: string; v: number }[] }) {
+export function Columnas({ titulo, datos }: { titulo: string; datos: { etiqueta: string; v: number }[] }) {
   const max = Math.max(1, ...datos.map((x) => x.v));
   return (
     <section className="ctl-card">
@@ -114,10 +114,15 @@ function Columnas({ titulo, datos }: { titulo: string; datos: { etiqueta: string
 export function PestanaTrafico({ d }: { d: DatosTrafico }) {
   return (
     <>
-      <Columnas titulo="Visitas por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.entradas }))} />
-      <Columnas titulo="Clics a tiendas por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.clics }))} />
-      <Columnas titulo="Páginas vistas según la hora" datos={d.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
-      <Columnas titulo="Según el día de la semana" datos={d.semana.map((v, i) => ({ etiqueta: DIAS_SEMANA[i]!, v }))} />
+      <Columnas titulo="Páginas vistas hora a hora" datos={d.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
+      <Columnas titulo="Clics a Amazon hora a hora" datos={d.horasClics.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
+      {d.dias.length > 1 && (
+        <>
+          <Columnas titulo="Visitas por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.entradas }))} />
+          <Columnas titulo="Clics a Amazon por día" datos={d.dias.map((x) => ({ etiqueta: dia(x.dia), v: x.clics }))} />
+          <Columnas titulo="Según el día de la semana" datos={d.semana.map((v, i) => ({ etiqueta: DIAS_SEMANA[i]!, v }))} />
+        </>
+      )}
       <Lista titulo="Móvil u ordenador" filas={d.aparatos} vacio="Se anota desde el 10/12 por la noche." />
       <Lista titulo="Países" filas={d.paises.map((p) => ({ nombre: pais(p.nombre), n: p.n }))} vacio="Se anota desde el 10/12 por la noche." nota="Sirve para decidir si merece la pena la versión en inglés o para Latinoamérica." />
     </>
@@ -156,7 +161,6 @@ export function PestanaProductos({ d }: { d: DatosTrafico }) {
   return (
     <>
       <Lista titulo="Productos en los que pinchan" filas={d.productos} vacio="Sin clics en el periodo." />
-      <Lista titulo="A qué tienda van" filas={d.tiendas} vacio="Sin clics en el periodo." />
     </>
   );
 }

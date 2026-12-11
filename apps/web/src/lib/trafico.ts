@@ -83,6 +83,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   const porOrigen = new Map<string, Map<string, number>>();
   const horas = Array.from({ length: 24 }, () => 0);
   const semana = Array.from({ length: 7 }, () => 0);
+  const horasClics = Array.from({ length: 24 }, () => 0);
   for (const f of filas) {
     const diaTexto = diaMadrid(Date.parse(f.creado));
     const dia = dias.get(diaTexto);
@@ -119,6 +120,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
       }
     } else {
       if (dia) dia.clics++;
+      horasClics[horaMadrid(f.creado)]!++;
       const titulo = esCesta(f) ? f.titulo!.slice(MARCA_CESTA.length) : f.titulo;
       sumar(m.productos, titulo || f.slug);
       sumar(m.tiendas, f.tienda ?? "sin tienda");
@@ -128,6 +130,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
     total: totales(filas, tiendaVisita),
     dias: [...dias].map(([dia, c]) => ({ dia, ...c })),
     horas,
+    horasClics,
     semana,
     origenes: ordenar(m.origenes),
     detalleOrigenes: ordenar(m.origenes).map((o) => ({ ...o, pagina: ordenar(porOrigen.get(o.nombre) ?? mapa(), 1)[0]?.nombre ?? "—" })),

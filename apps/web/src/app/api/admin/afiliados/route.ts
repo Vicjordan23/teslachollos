@@ -1,4 +1,7 @@
+import { CHOLLOS, ULTIMA_REVISION } from "@/datos/chollos";
+import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
+import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { TIENDA_VISITA } from "@/lib/clics";
 import { esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
@@ -45,7 +48,20 @@ export async function GET(req: Request) {
   const ultimos: Record<string, string> = {};
   for (const i of todos) if (!esResumen(i) && (ultimos[i.tienda] ?? "") < i.fecha) ultimos[i.tienda] = i.fecha;
 
+  const horas = Array.from({ length: 24 }, () => 0);
+  for (const c of clics) horas[Number(new Date(c.creado).toLocaleString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" }))]!++;
+  const estados = Object.values((stock as { items: Record<string, { t?: string; deal?: object }> }).items);
+
   return respuesta({
+    horas,
+    ofertas: OFERTAS_HOY.map(({ oferta, chollo }) => ({ slug: chollo.slug, titulo: chollo.titulo, ahora: oferta.ahora, antes: oferta.antes, pct: oferta.pct, flash: oferta.flash, clics: porChollo.get(chollo.slug)?.clics ?? 0 })),
+    catalogo: {
+      productos: CHOLLOS.length,
+      revisado: ULTIMA_REVISION,
+      fechaOfertas: FECHA_OFERTAS,
+      sinStock: estados.filter((e) => e.t && e.t !== "IN_STOCK").length,
+      flash: estados.filter((e) => e.deal).length,
+    },
     periodo: per.etiqueta,
     visitas: { entradas, paginas },
     fechaDesde: per.fechaDesde,

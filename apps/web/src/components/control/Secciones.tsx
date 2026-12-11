@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { Columnas } from "./Trafico";
 
 /** Secciones Afiliados, Redes y Moderación del panel /admin. Solo cifras reales: lo que no hay sale vacío, nunca inventado. */
 
@@ -19,7 +20,6 @@ const hoy = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Mad
 const euros = (cents: number) => (cents / 100).toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 const diaCorto = (dia: string) => new Date(`${dia}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 const num = (n: number | null | undefined) => (n === null || n === undefined ? "—" : n.toLocaleString("es-ES"));
-const v = (x: number) => ({ "--v": x }) as React.CSSProperties;
 const n = (i: number) => ({ "--n": i }) as React.CSSProperties;
 
 /** GET autenticado con estado de carga, error y hora de la última lectura. */
@@ -62,6 +62,9 @@ interface DatosAfiliados {
   ingresos: Ingreso[];
   resumenes: Ingreso[];
   ultimos: Record<string, string>;
+  horas: number[];
+  ofertas: { slug: string; titulo: string; ahora: number; antes: number; pct: number; flash: boolean; clics: number }[];
+  catalogo: { productos: number; revisado: string; fechaOfertas: string; sinStock: number; flash: number };
 }
 
 const cuenta = (n: number | null | undefined) => (n == null ? "—" : num(n));
@@ -78,13 +81,66 @@ function TablaCifras({ primera, filas, total }: { primera: string; filas: (Fila 
   return (
     <div className="ctl-scroll">
       <div className="ctl-tabla ctl-tres" role="table">
-        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics web</span><span role="columnheader">A la cesta</span></div>
+        <div className="ctl-tr ctl-th" role="row"><span role="columnheader">{primera}</span><span role="columnheader">Clics a Amazon</span><span role="columnheader">A la cesta</span></div>
         {filas.map((f) => (
           <div className="ctl-tr" role="row" key={f.clave}><span role="cell">{f.nombre}</span>{celdas(f)}</div>
         ))}
         <div className="ctl-tr ctl-total" role="row"><span role="cell">Total</span>{celdas(total)}</div>
       </div>
     </div>
+  );
+}
+
+const Kpi = ({ valor, texto }: { valor: string; texto: string }) => (
+  <div><div className="ctl-big">{valor}</div><small>{texto}</small></div>
+);
+
+/** Pedidos y comisión: Amazon no los da por API, se copian del informe de Afiliados. */
+function Ingresos({ datos, token, guardado }: { datos: DatosAfiliados | null; token: string; guardado: () => void }) {
+  const [form, setForm] = useState({ fecha: hoy(), clics_tienda: "", pedidos: "", ventas: "", comision: "" });
+  const [estado, setEstado] = useState("");
+  const p = datos?.total.programa ?? null;
+  const guardar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setEstado("Guardando…");
+    const r = await fetch("/api/admin/afiliados", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ ...form, tienda: "amazon" }) }).catch(() => null);
+    setEstado(r?.ok ? "Guardado." : "No se pudo guardar.");
+    if (r?.ok) guardado();
+  };
+  const campo = (k: "clics_tienda" | "pedidos" | "ventas" | "comision", t: string) => (
+    <label className="ctl-campo">
+      {t}
+      <input className="ctl-input" inputMode="decimal" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value.replace(",", ".").replace(/[^0-9.]/g, "") })} />
+    </label>
+  );
+  return (
+    <section className="ctl-card ctl-ancha">
+      <h2>Ventas en Amazon</h2>
+      <div className="ctl-kpis">
+        <Kpi valor={p ? euros(p.comision) : "—"} texto="comisión" />
+        <Kpi valor={p ? euros(p.ventas) : "—"} texto="ventas" />
+        <Kpi valor={p ? num(p.pedidos) : "—"} texto="artículos pedidos" />
+        <Kpi valor={p ? num(p.clics) : "—"} texto="clics según Amazon" />
+        <Kpi valor={p ? porcentaje(p.pedidos, p.clics) : "—"} texto="clics que compran" />
+        <Kpi valor={p && p.clics ? euros(p.comision / p.clics) : "—"} texto="comisión por clic" />
+      </div>
+      <details className="ctl-plegable">
+        <summary>Anotar un día del informe de Amazon Afiliados</summary>
+        <form onSubmit={guardar} className="ctl-form">
+          <label className="ctl-campo">
+            Fecha
+            <input className="ctl-input" type="date" required value={form.fecha} max={hoy()} onChange={(e) => setForm({ ...form, fecha: e.target.value })} />
+          </label>
+          {campo("clics_tienda", "Clics")}
+          {campo("pedidos", "Artículos pedidos")}
+          {campo("ventas", "Ventas (€)")}
+          {campo("comision", "Comisión (€)")}
+          <button className="ctl-btn">Guardar</button>
+        </form>
+        {estado && <p className="ctl-nota" role="status">{estado}</p>}
+      </details>
+      <div className="ctl-upd">«—» = no hay datos anotados en este periodo (no significa cero). Amazon no ofrece estas cifras de forma automática.</div>
+    </section>
   );
 }
 
@@ -97,9 +153,8 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
     if (refresco > 0) queueMicrotask(() => void cargar());
   }, [refresco, cargar]);
   const listos = datos && datos.periodo === periodo ? datos : null;
-  const dias = [...(listos?.dias ?? [])].sort((a, b) => a.dia.localeCompare(b.dia));
-  const maxDia = Math.max(1, ...dias.map((d) => d.clics));
   const unDia = listos ? listos.fechaDesde === listos.fechaHasta : true;
+  const k = (f: (d: DatosAfiliados) => string) => (listos ? f(listos) : "…");
   return (
     <div className={`ctl-grid dos${primera ? " ctl-entra" : ""}`}>
       <div className="ctl-seg ctl-ancha" role="group" aria-label="Periodo">
@@ -112,61 +167,72 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0 }: { toke
       <section className="ctl-card ctl-ancha" style={n(0)}>
         <h2>Resumen {listos ? (unDia ? `· ${diaCorto(listos.fechaDesde)}` : `· ${diaCorto(listos.fechaDesde)} – ${diaCorto(listos.fechaHasta)}`) : ""}</h2>
         <div className="ctl-kpis">
-          <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.entradas) : "…"}</div><small>visitas</small></div>
-          <div><div className="ctl-big">{listos ? cuenta(listos.visitas?.paginas) : "…"}</div><small>páginas vistas</small></div>
-          <div><div className="ctl-big">{listos ? num(listos.total.clics) : "…"}</div><small>clics en la web</small></div>
-          <div><div className="ctl-big">{listos ? num(listos.total.cestas) : "…"}</div><small>de ellos, a la cesta</small></div>
-          <div><div className="ctl-big">{listos ? porcentaje(listos.total.clics, listos.visitas?.entradas) : "…"}</div><small>clics por visita</small></div>
-          <div><div className="ctl-big">{listos ? porcentaje(listos.total.cestas, listos.total.clics) : "…"}</div><small>clics que van a cesta</small></div>
-          <div><div className="ctl-big">{listos ? (listos.visitas?.paginas && listos.visitas.entradas ? (listos.visitas.paginas / listos.visitas.entradas).toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "—") : "…"}</div><small>páginas por visita</small></div>
+          <Kpi valor={k((d) => cuenta(d.visitas?.entradas))} texto="visitas" />
+          <Kpi valor={k((d) => cuenta(d.visitas?.paginas))} texto="páginas vistas" />
+          <Kpi valor={k((d) => num(d.total.clics))} texto="clics a Amazon" />
+          <Kpi valor={k((d) => num(d.total.cestas))} texto="de ellos, a la cesta" />
+          <Kpi valor={k((d) => porcentaje(d.total.clics, d.visitas?.entradas))} texto="clics por visita" />
+          <Kpi valor={k((d) => porcentaje(d.total.cestas, d.total.clics))} texto="clics que van a cesta" />
         </div>
-        {!unDia && dias.length > 0 && (
-          <>
-            <div className="ctl-cols" role="img" aria-label={`Clics en la web por día, del ${diaCorto(dias[0].dia)} al ${diaCorto(dias[dias.length - 1].dia)}`}>
-              {dias.map((d) => (
-                <span key={d.dia} title={`${diaCorto(d.dia)}: ${d.clics} clics`}><i style={v(d.clics / maxDia)} /></span>
-              ))}
-            </div>
-            <div className="ctl-fila ctl-eje"><span>{diaCorto(dias[0].dia)}</span><span>máx. {maxDia} clics/día</span><span>{diaCorto(dias[dias.length - 1].dia)}</span></div>
-          </>
-        )}
         <div className="ctl-upd">
           {cuando ? `Actualizado a las ${hora(cuando)}. ` : "Cargando… "}
-          Visitas, páginas vistas y clics los cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots que no ejecutan la página. Hasta el 1/12 los clics incluían robots y no se contaban visitas. Google Analytics solo cuenta a quien acepta las cookies, así que dará menos.
+          Lo cuenta la propia web, sin cookies, sin tus navegadores excluidos y sin robots. Los clics de Telegram y redes van directos a Amazon y no salen aquí.
         </div>
       </section>
+
+      {listos && <Columnas titulo="Clics a Amazon hora a hora" datos={listos.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />}
+
+      <Ingresos datos={listos} token={token} guardado={() => void cargar()} />
 
       {extra}
 
-      <section className="ctl-card ctl-ancha" style={n(1)}>
-        <h2>Por tienda</h2>
-        {listos && listos.tiendas.length ? (
-          <TablaCifras primera="Tienda" filas={listos.tiendas.map((f) => ({ ...f, clave: f.tienda, nombre: f.tienda }))} total={listos.total} />
-        ) : (
-          <div className="ctl-vacio">{listos ? "Sin clics ni datos de tiendas en este periodo." : "Cargando…"}</div>
-        )}
-        {listos && !unDia && (
-          <details className="ctl-plegable">
-            <summary>Día a día</summary>
-            <TablaCifras primera="Día" filas={listos.dias.map((f) => ({ ...f, clave: f.dia, nombre: diaCorto(f.dia) }))} total={listos.total} />
-          </details>
-        )}
+      <section className="ctl-card" style={n(2)}>
+        <h2>Chollos de hoy {listos && <span className="ctl-fase">{listos.ofertas.length}</span>}</h2>
+        <div className="ctl-lista">
+          {(listos?.ofertas ?? []).map((o) => (
+            <div className="ctl-fila ctl-top10" key={o.slug}>
+              <a href={`/chollo/${o.slug}`} target="_blank" rel="noreferrer">
+                {o.titulo}
+                <small className="ctl-sub"> · −{o.pct} % · {euros(o.ahora)}{o.flash ? " · flash" : ""}</small>
+              </a>
+              <b>{o.clics}</b>
+            </div>
+          ))}
+          {listos && !listos.ofertas.length && <div className="ctl-vacio">Hoy no hay descuentos o aún no se han revisado los precios.</div>}
+        </div>
+        <div className="ctl-upd">La cifra de la derecha son los clics a Amazon del periodo elegido.</div>
       </section>
 
-      <section className="ctl-card" style={n(2)}>
+      <section className="ctl-card" style={n(3)}>
         <h2>Chollos más pulsados</h2>
         <div className="ctl-lista">
           {(listos?.chollos ?? []).slice(0, 15).map((c, i) => (
             <div className="ctl-fila ctl-top10" key={c.slug}>
-              <a href={`/chollo/${c.slug}`} target="_blank" rel="noreferrer"><small className="ctl-sub">{i + 1}.</small> {c.titulo ?? c.slug}<small className="ctl-sub"> · {c.tienda ?? "—"}</small></a>
+              <a href={`/chollo/${c.slug}`} target="_blank" rel="noreferrer"><small className="ctl-sub">{i + 1}.</small> {c.titulo ?? c.slug}</a>
               <b>{c.clics}{c.cestas > 0 && <small className="ctl-sub"> ({c.cestas} cesta)</small>}</b>
             </div>
           ))}
           {listos && !listos.chollos.length && <div className="ctl-vacio">Sin clics en este periodo.</div>}
         </div>
-        <div className="ctl-upd">Los clics desde Telegram, Facebook e Instagram aún van directos a la tienda: solo salen en «Clics tienda».</div>
       </section>
 
+      <section className="ctl-card ctl-ancha" style={n(4)}>
+        <h2>Catálogo Amazon</h2>
+        <div className="ctl-kpis">
+          <Kpi valor={k((d) => num(d.catalogo.productos))} texto="productos publicados" />
+          <Kpi valor={k((d) => num(d.ofertas.length))} texto="chollos hoy" />
+          <Kpi valor={k((d) => num(d.catalogo.flash))} texto="ofertas flash de Amazon" />
+          <Kpi valor={k((d) => num(d.catalogo.sinStock))} texto="sin stock" />
+          <Kpi valor={k((d) => diaCorto(d.catalogo.revisado))} texto="precios revisados" />
+        </div>
+        {listos && listos.catalogo.revisado < hoy() && <p className="ctl-error">Los precios de hoy todavía no se han cargado (se revisan a las 9:00).</p>}
+        {listos && !unDia && (
+          <details className="ctl-plegable">
+            <summary>Clics día a día</summary>
+            <TablaCifras primera="Día" filas={listos.dias.map((f) => ({ ...f, clave: f.dia, nombre: diaCorto(f.dia) }))} total={listos.total} />
+          </details>
+        )}
+      </section>
     </div>
   );
 }
