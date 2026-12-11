@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fotoConAncho, formatoEuros, TIENDAS } from "@chollesla/core";
-import { Estrellas } from "@/components/Estrellas";
 import { Faq } from "@/components/Faq";
 import { Migas } from "@/components/Migas";
 import { Volver } from "@/components/Volver";
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/comparativas/[tip
   const g = GUIAS_CATEGORIA[c.id];
   return metaPagina({
     titulo: g?.titulo ?? `${c.nombre} para Tesla: comparativa y precios`,
-    descripcion: g?.descripcion ?? `Comparativa de ${c.nombre.toLowerCase()} para Tesla Model 3 y Model Y: precio actualizado en cada tienda.`,
+    descripcion: g?.descripcion ?? `Comparativa de ${c.nombre.toLowerCase()} para Tesla Model 3 y Model Y: precios actualizados de Amazon.es.`,
     ruta: `/comparativas/${c.id}`,
     ingles: rutaEn(c.id) ?? undefined,
   });
@@ -64,7 +63,6 @@ function Producto({ x, n }: { x: Comparado; n: number }) {
         <h2 className="line-clamp-3 text-lg font-semibold normal-case tracking-normal">
           <Link href={`/chollo/${c.slug}`} className="hover:underline">{c.titulo}</Link>
         </h2>
-        {x.nota ? <Estrellas media={x.nota.media} opiniones={x.nota.opiniones} /> : <p className="text-sm text-texto-suave">Sin opiniones suficientes para puntuarlo</p>}
         {x.resumen && <p className="text-sm text-texto-suave">{x.resumen}</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           <ul className="flex flex-col gap-1 text-sm">
@@ -216,12 +214,10 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
 
       {lista.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-tarjeta-borde">
-          <table className="w-full min-w-[560px] border-collapse text-sm">
+          <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
               <tr className="text-left text-texto-suave">
                 <th className="p-3">Producto</th>
-                <th className="p-3">Tienda</th>
-                <th className="p-3">Opiniones</th>
                 <th className="p-3 text-right">Precio final</th>
               </tr>
             </thead>
@@ -229,8 +225,6 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
               {lista.map((x, i) => (
                 <tr key={x.chollo.slug} className="border-t border-tarjeta-borde">
                   <td className="max-w-80 p-3"><a href={`#p${i + 1}`} className="line-clamp-2 hover:underline">{i + 1}. {x.chollo.titulo}</a></td>
-                  <td className="p-3">{TIENDAS[x.chollo.tienda].nombre}</td>
-                  <td className="whitespace-nowrap p-3">{x.nota ? `★ ${x.nota.media.toLocaleString("es-ES", { maximumFractionDigits: 1 })} (${x.nota.opiniones})` : "—"}</td>
                   <td className="whitespace-nowrap p-3 text-right font-bold">{formatoEuros(x.final)}</td>
                 </tr>
               ))}
@@ -282,8 +276,8 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
       <section className="flex max-w-3xl flex-col gap-2 text-sm text-texto-suave">
         <h2 className="text-lg font-semibold text-texto">Cómo comparamos</h2>
         <p>
-          Elegimos como mucho un producto por tienda. Las estrellas son la media que publica la propia tienda con las opiniones de sus compradores, y solo salen a partir de tres.
-          Amazon no permite copiar su nota, así que resumimos lo que cuentan quienes lo han comprado. No hemos probado los productos: los pros y los contras salen de sus fichas y de esas opiniones.
+          Todos los productos se venden en Amazon.es y los ordenamos para que haya opciones de distinto precio. No hemos probado los productos: los pros y los contras salen de lo que anuncia
+          cada vendedor y, cuando lo hay, del resumen de las opiniones de compradores. Amazon no permite copiar su nota.
         </p>
         <p>Los enlaces son de afiliado: Chollesla puede ganar una comisión si compras, sin coste extra para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.</p>
       </section>

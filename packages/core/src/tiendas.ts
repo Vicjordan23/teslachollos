@@ -1,5 +1,5 @@
-/** Tiendas con programa de afiliados de Vic. Cada una con SU enlace: nunca se mezclan. */
-export type IdTienda = "amazon" | "jowua" | "hansshow" | "tesery" | "aliexpress" | "temu" | "yeslak";
+/** Tienda del programa de afiliados de Vic. Desde el 11/12/2026, solo Amazon. */
+export type IdTienda = "amazon";
 
 export interface Tienda {
   id: IdTienda;
@@ -14,15 +14,6 @@ export interface Tienda {
 
 export const TIENDAS: Record<IdTienda, Tienda> = {
   amazon: { id: "amazon", nombre: "Amazon.es", dominios: ["amazon.es"], descuento: 0, codigo: null },
-  jowua: { id: "jowua", nombre: "Jowua", dominios: ["jowua-life.com"], descuento: 0.05, codigo: "ACCESORIOSTESLA" },
-  hansshow: { id: "hansshow", nombre: "Hansshow", dominios: ["hansshow.com"], descuento: 0.2, codigo: "VICTOR" },
-  tesery: { id: "tesery", nombre: "Tesery", dominios: ["tesery.com"], descuento: 0.05, codigo: "ACCESORIOSTESLA" },
-  // AliExpress Portals: el enlace de afiliado lo genera su API con el tracking ID de Vic (no se puede construir aquí).
-  aliexpress: { id: "aliexpress", nombre: "AliExpress", dominios: ["aliexpress.com"], descuento: 0, codigo: null },
-  // Temu: solo se reconocen los enlaces cortos de afiliado de Vic (temu.to/k/...), que se generan en su panel de afiliados y se usan tal cual.
-  temu: { id: "temu", nombre: "Temu", dominios: ["temu.to"], descuento: 0, codigo: null },
-  // Yeslak (GoAffPro, 27/11/2026): código de Vic 15 %, comisión 3 %.
-  yeslak: { id: "yeslak", nombre: "Yeslak", dominios: ["yeslak.com"], descuento: 0.15, codigo: "VICTORMARTINJUA" },
 };
 
 /** Acortadores que hay que resolver en el servidor antes de saber la tienda real. */

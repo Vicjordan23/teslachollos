@@ -14,7 +14,6 @@ import { INDEXAR, SITIO } from "@/lib/sitio";
 import { OG_POR_DEFECTO } from "@/lib/seo";
 import "./globals.css";
 import { TELEGRAM } from "@/lib/telegram";
-import { CintaCanales } from "@/components/CintaCanales";
 import { SoloSitio } from "@/components/SoloSitio";
 import { MenuLateral } from "@/components/MenuLateral";
 import { COMPARATIVAS } from "@/lib/comparativas";
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s · Chollesla",
   },
   description:
-    "Chollos de accesorios para Tesla Model 3 y Model Y en España con el precio final después del código de descuento.",
+    "Chollos de accesorios para Tesla Model 3 y Model Y en España con su precio en Amazon.es, revisado cada día.",
   applicationName: "Chollesla",
   openGraph: { siteName: "Chollesla", locale: "es_ES", type: "website", images: [OG_POR_DEFECTO] },
   twitter: { card: "summary_large_image", images: [OG_POR_DEFECTO] },
@@ -44,7 +43,6 @@ const MENU = [
   { href: "/buscar?orden=descuento", texto: "Ofertas" },
   { href: "/bajadas-de-precio", texto: "Bajadas" },
   { href: "/chollos-tesla-esta-semana", texto: "Esta semana" },
-  { href: "/codigos-descuento", texto: "Códigos" },
   { href: "/guias", texto: "Guías" },
   { href: "/comunidad", texto: "Comunidad" },
   { href: "/alertas", texto: "Alertas" },
@@ -77,6 +75,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <SoloSitio>
+        <a
+          href={TELEGRAM}
+          target="_blank"
+          rel="noopener"
+          className="flex items-center justify-center gap-3 bg-[#229ED9] px-3 py-2 text-center text-sm font-bold text-white hover:bg-[#1b8bc0] sm:text-base"
+        >
+          <span>📢 Chollos Tesla cada día en nuestro canal de Telegram</span>
+          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[#1b6f99]">Unirme gratis</span>
+        </a>
         <header className="relative z-30 border-b-2 border-b-verde-boton bg-superficie">
           <div className="mx-auto flex max-w-[1250px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
@@ -132,13 +139,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
 
         <SoloSitio>
-        <CintaCanales />
         <footer className="border-t border-borde bg-superficie px-4 py-6 text-sm text-texto-suave">
           <div className="mx-auto flex max-w-[1250px] flex-col gap-2">
             <p>Chollesla no es una web oficial de Tesla ni está relacionada con Tesla, Inc.</p>
-            <p>Precios revisados con frecuencia en cada tienda. Última revisión: {formatoFecha(ULTIMA_REVISION)}. Pueden cambiar sin aviso.</p>
+            <p>Precios de Amazon.es revisados cada día. Última revisión: {formatoFecha(ULTIMA_REVISION)}. Pueden cambiar sin aviso.</p>
             <p>
-              Los enlaces a tiendas son de afiliado: Chollesla puede ganar una comisión si compras, sin coste extra para
+              Los enlaces a Amazon son de afiliado: Chollesla puede ganar una comisión si compras, sin coste extra para
               ti. {AVISO_AMAZON}
             </p>
             <p>
@@ -151,7 +157,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/modelo/model-y-juniper" className="hover:text-texto hover:underline">Accesorios Model Y Juniper</Link>
               <Link href="/modelo/model-3-highland" className="hover:text-texto hover:underline">Accesorios Model 3 Highland</Link>
               <Link href="/chollos-tesla-esta-semana" className="hover:text-texto hover:underline">Chollos de esta semana</Link>
-              <Link href="/codigos-descuento" className="hover:text-texto hover:underline">Códigos de descuento</Link>
               <Link href="/guias" className="hover:text-texto hover:underline">Guías de compra</Link>
               <Link href="/en" hrefLang="en" lang="en" className="hover:text-texto hover:underline">Tesla accessories in English</Link>
               <Link href="/categoria/alfombrillas" className="hover:text-texto hover:underline">Alfombrillas</Link>

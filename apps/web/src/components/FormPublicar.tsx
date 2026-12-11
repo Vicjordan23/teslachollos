@@ -69,7 +69,7 @@ export function FormPublicar() {
       <label className="flex flex-col gap-1">
         <span className="font-medium">Enlace del producto</span>
         <input required type="url" value={datos.enlace} onChange={cambiar("enlace")} placeholder="https://www.amazon.es/dp/…" className={campo} />
-        <span className="text-sm text-texto-suave">Amazon.es, Jowua, Hansshow, Tesery, Yeslak, Tesla o AliExpress. Se publica con el enlace de afiliado de Chollesla.</span>
+        <span className="text-sm text-texto-suave">Amazon.es o Tesla. Se publica con el enlace de afiliado de Chollesla.</span>
       </label>
       <label className="flex flex-col gap-1">
         <span className="font-medium">Título</span>
@@ -79,7 +79,7 @@ export function FormPublicar() {
         <label className="flex flex-col gap-1">
           <span className="font-medium">Precio en la tienda (€)</span>
           <input required inputMode="decimal" value={datos.precio} onChange={cambiar("precio")} placeholder="39,99" className={campo} />
-          <span className="text-sm text-texto-suave">El que ves ahora en la tienda. Si hay código de Chollesla, lo aplicamos nosotros.</span>
+          <span className="text-sm text-texto-suave">El que ves ahora en la tienda.</span>
         </label>
         <label className="flex flex-col gap-1">
           <span className="font-medium">Modelos compatibles</span>
@@ -93,7 +93,7 @@ export function FormPublicar() {
       <label className="flex flex-col gap-1">
         <span className="font-medium">Foto (opcional)</span>
         <input type="url" value={datos.foto} onChange={cambiar("foto")} placeholder="Dirección de la imagen del producto en la tienda" className={campo} />
-        <span className="text-sm text-texto-suave">Solo fotos de la propia tienda (Amazon, Shopify o AliExpress). Clic derecho en la foto → «Copiar dirección de imagen».</span>
+        <span className="text-sm text-texto-suave">Solo fotos de la propia tienda (Amazon). Clic derecho en la foto → «Copiar dirección de imagen».</span>
       </label>
       <label className="flex flex-col gap-1">
         <span className="font-medium">¿Hasta cuándo dura la oferta? (opcional)</span>

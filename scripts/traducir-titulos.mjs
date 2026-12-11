@@ -3,7 +3,7 @@
 // Si el traductor falla, deja el texto original (nunca rompe nada). Uso: node scripts/traducir-titulos.mjs
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const ARCHIVOS = ["apps/web/src/datos/aliexpress.json", "apps/web/src/datos/oficiales.json"];
+const ARCHIVOS = ["apps/web/src/datos/oficiales.json"];
 const CACHE = "scripts/traducciones.json";
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 

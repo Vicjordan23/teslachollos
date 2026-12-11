@@ -1,5 +1,5 @@
 import { leerSuscriptores, leerVistas } from "@chollesla/core";
-import { CANALES_TIENDA, TELEGRAM } from "@/lib/telegram";
+import { TELEGRAM } from "@/lib/telegram";
 
 export interface DatosCanal {
   id: string;
@@ -11,7 +11,7 @@ export interface DatosCanal {
   posts: number;
 }
 
-export const CANALES = [{ id: "principal", url: TELEGRAM }, ...CANALES_TIENDA].map((c) => ({ id: c.id, usuario: c.url.split("/").pop()! }));
+export const CANALES = [{ id: "principal", url: TELEGRAM }].map((c) => ({ id: c.id, usuario: c.url.split("/").pop()! }));
 
 async function pagina(url: string): Promise<string | null> {
   try {

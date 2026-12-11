@@ -3,7 +3,7 @@ import { CATEGORIAS, MODELOS_WEB, TIENDAS } from "@chollesla/core";
 import { CHOLLOS, chollosDeCategoria, chollosDeVersionCategoria, ULTIMA_REVISION } from "@/datos/chollos";
 import { RETIRADOS } from "@/datos/retirados";
 import { fichaIndexable } from "@/datos/textos";
-import { HUBS_VERSION, IDS_CODIGOS } from "@/lib/contenido";
+import { HUBS_VERSION } from "@/lib/contenido";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS } from "@/lib/guias";
 import { GUIDES_EN } from "@/lib/guias-en";
@@ -20,14 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITIO}/`, lastModified: revision, changeFrequency: "daily", priority: 1 },
     { url: `${SITIO}/chollos-tesla-esta-semana`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITIO}/bajadas-de-precio`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITIO}/codigos-descuento`, lastModified: revision, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITIO}/comparativas`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     ...COMPARATIVAS.map((c) => ({ url: `${SITIO}/comparativas/${c.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
     { url: `${SITIO}/en`, lastModified: revision, changeFrequency: "weekly", priority: 0.7 },
     ...Object.values(GUIDES_EN).map((g) => ({ url: `${SITIO}/en/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
     ...GUIAS.map((g) => ({ url: `${SITIO}/guias/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),
-    ...IDS_CODIGOS.map((t) => ({ url: `${SITIO}/codigos-descuento/${t}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...hubsVersion.map((h) => ({ url: `${SITIO}/modelo/${h.version}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
     ...hubsVersion.flatMap((h) =>
       CATEGORIAS.filter((c) => c.id !== "otros" && chollosDeVersionCategoria(h.version, c.id).length >= MINIMO_VERSION_CATEGORIA).map((c) => ({
@@ -39,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...MODELOS_WEB.map((m) => ({ url: `${SITIO}/modelo/${m.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.8 })),
     ...CATEGORIAS.filter((c) => chollosDeCategoria(c.id).length > 0).map((c) => ({ url: `${SITIO}/categoria/${c.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.7 })),
-    ...Object.keys(TIENDAS).map((t) => ({ url: `${SITIO}/tienda/${t}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.5 })),
     { url: `${SITIO}/comunidad`, changeFrequency: "daily" as const, priority: 0.4 },
     ...CHOLLOS.filter(fichaIndexable).map((c) => ({ url: `${SITIO}/chollo/${c.slug}`, lastModified: c.fecha, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...RETIRADOS.filter((r) => r.conservar).map((r) => ({ url: `${SITIO}/chollo/${r.slug}`, lastModified: r.visto, changeFrequency: "monthly" as const, priority: 0.4 })),

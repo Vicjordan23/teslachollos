@@ -27,7 +27,7 @@ export const HUBS_VERSION: Record<string, HubVersion> = {
     modelo: "model-y",
     parrafos: [
       "Juniper es el nombre en clave de la renovación del Model Y que se vende desde 2025. Cambió el frontal y la zaga, la iluminación y varios detalles del interior, y por eso muchos accesorios pensados para el Model Y anterior (2020 a 2024) ya no encajan igual.",
-      "En esta página reunimos los accesorios cuya ficha dice que valen para el Model Y Juniper, con el precio final después del código de descuento de cada tienda. Están agrupados por tipo de producto: alfombrillas, protectores de pantalla, carga, iluminación, organizadores y más. Cada ficha enlaza a la tienda, donde conviene confirmar el año y la versión antes de pagar.",
+      "En esta página reunimos los accesorios cuya ficha dice que valen para el Model Y Juniper, con su precio en Amazon.es. Están agrupados por tipo de producto: alfombrillas, protectores de pantalla, carga, iluminación, organizadores y más. Cada ficha enlaza a Amazon, donde conviene confirmar el año y la versión antes de pagar.",
       "Una regla útil: lo que va a medida (alfombrillas, protectores de pantalla, embellecedores, piezas de exterior) suele ser específico de cada generación, mientras que soportes, organizadores universales y cargadores suelen servir en cualquier versión. Si dudas, mira el año que indica la tienda.",
     ],
     preguntas: [
@@ -49,7 +49,7 @@ export const HUBS_VERSION: Record<string, HubVersion> = {
       {
         pregunta: "¿El precio que veo es el final?",
         respuesta:
-          "Sí: es el precio de la tienda con el código de descuento ya aplicado cuando la tienda tiene uno. Los precios se revisan con frecuencia, pero pueden cambiar; confirma siempre el importe en la tienda antes de pagar.",
+          "Es el precio de Amazon.es en la última revisión; se actualiza cada día. Confirma el importe en Amazon antes de pagar.",
       },
     ],
     nota: "Para el Model Y Juniper, fíjate en que el producto indique 2025 o posterior (o la palabra Juniper). Un accesorio del Model Y de 2020 a 2024 puede no encajar.",
@@ -61,7 +61,7 @@ export const HUBS_VERSION: Record<string, HubVersion> = {
     modelo: "model-3",
     parrafos: [
       "Highland es el nombre en clave del Model 3 renovado que se vende desde 2024. Trae un frontal y una zaga rediseñados, nueva iluminación, pantalla para los pasajeros de atrás y un interior distinto, por lo que muchos accesorios del Model 3 anterior no valen.",
-      "En esta página reunimos los accesorios cuya ficha dice que valen para el Model 3 Highland, con el precio final después del código de descuento de cada tienda. Están agrupados por tipo de producto para que llegues antes a lo que buscas, y cada ficha te lleva a la tienda, donde conviene confirmar el año antes de pagar.",
+      "En esta página reunimos los accesorios cuya ficha dice que valen para el Model 3 Highland, con su precio en Amazon.es. Están agrupados por tipo de producto para que llegues antes a lo que buscas, y cada ficha te lleva a Amazon, donde conviene confirmar el año antes de pagar.",
       "Una regla útil: lo que va a medida (alfombrillas, protectores de pantalla, embellecedores, piezas de exterior) suele ser específico de cada generación, mientras que soportes, organizadores universales y cargadores suelen servir en cualquier versión.",
     ],
     preguntas: [
@@ -83,7 +83,7 @@ export const HUBS_VERSION: Record<string, HubVersion> = {
       {
         pregunta: "¿El precio que veo es el final?",
         respuesta:
-          "Sí: es el precio de la tienda con el código de descuento ya aplicado cuando la tienda tiene uno. Los precios se revisan con frecuencia, pero pueden cambiar; confirma siempre el importe en la tienda antes de pagar.",
+          "Es el precio de Amazon.es en la última revisión; se actualiza cada día. Confirma el importe en Amazon antes de pagar.",
       },
     ],
     nota: "Para el Model 3 Highland, fíjate en que el producto indique 2024 o posterior (o la palabra Highland). Un accesorio del Model 3 anterior puede no encajar.",
@@ -119,36 +119,3 @@ export const CONSEJOS_CATEGORIA: Record<IdCategoria, string> = {
   otros:
     "En esta categoría hay productos variados que no encajan en las demás: revisa en cada ficha para qué modelo y año están pensados antes de comprar.",
 };
-
-export interface InfoCodigo {
-  tienda: IdTienda;
-  /** Texto de «cómo funciona» propio de la tienda. */
-  como: string;
-  /** Aviso honesto sobre envíos, plazos o límites conocidos. */
-  aviso: string;
-}
-
-export const CODIGOS: Partial<Record<IdTienda, InfoCodigo>> = {
-  jowua: {
-    tienda: "jowua",
-    como: "Jowua vende accesorios para Tesla desde su propia tienda online. Nuestro enlace ya viaja con el código en la dirección, y si la tienda te lo pide en el carrito, escríbelo en el campo de código de descuento.",
-    aviso: "Revisa en el carrito que el descuento aparece antes de pagar y confirma los gastos de envío a España.",
-  },
-  hansshow: {
-    tienda: "hansshow",
-    como: "Hansshow vende accesorios y mejoras para Tesla: volantes y piezas de fibra de carbono, iluminación, soportes de pantalla y piezas de exterior. El 20 % se aplica con el código en el carrito; los precios de Chollesla ya lo incluyen.",
-    aviso: "Es el mayor descuento de nuestras tiendas. Confirma en el carrito que el código se aplica y revisa envío y plazos.",
-  },
-  yeslak: {
-    tienda: "yeslak",
-    como: "Yeslak es una tienda especializada en accesorios para Tesla (protectores, fibra de carbono, organizadores, tapacubos, parasoles). Los precios de Chollesla ya llevan el 15 % del código aplicado: escríbelo en el campo de descuento al pagar.",
-    aviso: "Chollesla participa en el programa de afiliados de Yeslak (GoAffPro). El código no se aplica a los artículos que la tienda ya marca como rebajados; confirma en el carrito el descuento, el envío a España y el plazo.",
-  },
-  tesery: {
-    tienda: "tesery",
-    como: "Tesery es una tienda especializada en accesorios para Tesla con un catálogo muy amplio (alfombrillas, protectores, iluminación, organización). Los precios de Chollesla ya llevan el 5 % del código aplicado.",
-    aviso: "Las tiendas suelen limitar un solo código por pedido: no se acumulan. Confirma el importe final en el carrito.",
-  },
-};
-
-export const IDS_CODIGOS = Object.keys(CODIGOS) as IdTienda[];

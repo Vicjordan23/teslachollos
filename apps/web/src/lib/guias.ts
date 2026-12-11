@@ -6,7 +6,7 @@ import { GUIAS_MEJORES } from "./guias-mejores";
 /**
  * Guías de compra (páginas editoriales). El texto son consejos generales verdaderos para cualquier unidad;
  * los números (productos, precios, fechas) y los productos de cada bloque se calculan en la página con el catálogo real.
- * Sin puntuaciones ni opiniones inventadas: las guías «mejores X» (30/11/2026) son selecciones con precio final, no rankings probados.
+ * Sin puntuaciones ni opiniones inventadas: las guías «mejores X» (30/11/2026) son selecciones con precio, no rankings probados.
  */
 
 export interface BloqueGuia {
@@ -49,12 +49,6 @@ export interface Guia {
   /** Otra guía que se enlaza destacada bajo la introducción. */
   destacada?: { slug: string; texto: string };
 }
-
-const PREGUNTA_CODIGO: PreguntaFrecuente = {
-  pregunta: "¿Por qué el precio es menor que en la web de la tienda?",
-  respuesta:
-    "Porque mostramos el precio final: el de la tienda con su código de descuento ya aplicado (por ejemplo Hansshow un 20 %, Jowua y Tesery un 5 %). Amazon, AliExpress y Temu no tienen código. Confirma siempre el importe en la tienda antes de pagar, porque los precios cambian.",
-};
 
 const PREGUNTA_AFILIADO: PreguntaFrecuente = {
   pregunta: "¿Los enlaces son de afiliado?",
@@ -103,19 +97,19 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios imprescindibles para Tesla Model Y Juniper: guía de compra",
     h1: "Qué accesorios comprar para tu Tesla Model Y Juniper",
     descripcion:
-      "Guía para elegir los primeros accesorios del Model Y Juniper: alfombrillas, protector de pantalla, carga y organización, con el precio final y qué comprobar antes de comprar.",
+      "Guía para elegir los primeros accesorios del Model Y Juniper: alfombrillas, protector de pantalla, carga y organización, con su precio en Amazon y qué comprobar antes de comprar.",
     resumen: "Por dónde empezar con el Model Y Juniper: alfombrillas, pantalla, carga y organización, en orden de prioridad.",
     version: "model-y-juniper",
     intro: [
       "Si acabas de recibir tu Model Y Juniper, la renovación que se vende desde 2025, la pregunta habitual es por dónde empezar. Esta guía ordena los accesorios por prioridad: primero lo que protege el coche, después lo que organiza el día a día y al final los extras.",
-      "Nuestro orden recomendado es este: alfombrillas a medida, protector de pantalla, cable o cargador para casa, organizadores de consola y maletero, y por último soportes e iluminación. Es una opinión de compra, no un ranking de calidad: cada producto viene de una tienda real y lo mostramos con su precio final tras el código de descuento.",
+      "Nuestro orden recomendado es este: alfombrillas a medida, protector de pantalla, cable o cargador para casa, organizadores de consola y maletero, y por último soportes e iluminación. Es una opinión de compra, no un ranking de calidad: todos se venden en Amazon.es y los mostramos con su precio actualizado.",
     ],
     comoElegir: [
       "Comprueba que la ficha nombre el Model Y Juniper o indique 2025 en adelante. Un accesorio del Model Y de 2020 a 2024 puede no encajar.",
       "Alfombrillas, protectores de pantalla y embellecedores van a medida. Compara el juego completo (plazas delanteras, traseras, maletero y frunk) y no solo el precio.",
       "En cables y cargadores, el conector en Europa es Tipo 2. Mira la potencia que admite tu coche y la longitud del cable.",
       "Si dos productos cuestan parecido, elige la tienda con devolución clara: cambiar una pieza que no encaja es mucho más fácil.",
-      "Fíjate en la fecha de revisión del precio de cada ficha: los precios cambian y conviene confirmar el importe en la tienda.",
+      "Fíjate en la fecha de revisión del precio de cada ficha: los precios cambian y conviene confirmar el importe en Amazon.",
     ],
     bloques: [
       { titulo: "Alfombrillas para Model Y Juniper", version: "model-y-juniper", categoria: "alfombrillas" },
@@ -136,7 +130,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Los universales (soportes genéricos, cargadores, organizadores sueltos) suelen valer. Lo que va a medida, como alfombrillas, protectores de pantalla y piezas de exterior, suele ser específico de cada generación. Comprueba el año en la ficha.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -145,19 +138,19 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios imprescindibles para Tesla Model 3 Highland: guía de compra",
     h1: "Qué accesorios comprar para tu Tesla Model 3 Highland",
     descripcion:
-      "Guía para elegir los primeros accesorios del Model 3 Highland: alfombrillas, protector de pantalla, carga y organización, con el precio final y qué comprobar antes de comprar.",
+      "Guía para elegir los primeros accesorios del Model 3 Highland: alfombrillas, protector de pantalla, carga y organización, con su precio en Amazon y qué comprobar antes de comprar.",
     resumen: "Por dónde empezar con el Model 3 Highland: alfombrillas, pantalla, carga y organización, en orden de prioridad.",
     version: "model-3-highland",
     intro: [
       "El Model 3 Highland, el Model 3 renovado que se vende desde 2024, cambió el frontal, la iluminación y buena parte del interior, incluida una pantalla para los pasajeros de atrás. Por eso muchos accesorios pensados para el Model 3 anterior ya no encajan y conviene elegir con cuidado.",
-      "Esta guía sigue el orden que recomendamos: alfombrillas a medida, protector de pantalla, cable o cargador para casa, organizadores de consola y maletero, y al final soportes e iluminación. Es una opinión de compra, no un ranking de calidad: mostramos cada producto con su precio final tras el código de descuento de la tienda.",
+      "Esta guía sigue el orden que recomendamos: alfombrillas a medida, protector de pantalla, cable o cargador para casa, organizadores de consola y maletero, y al final soportes e iluminación. Es una opinión de compra, no un ranking de calidad: mostramos cada producto con su precio en Amazon.",
     ],
     comoElegir: [
       "Comprueba que la ficha nombre el Model 3 Highland o indique 2024 en adelante. Un accesorio del Model 3 anterior puede no encajar.",
       "Las piezas a medida (alfombrillas, protectores de pantalla, embellecedores) cambian con la renovación. Si el producto no indica año, desconfía.",
       "Si quieres proteger también la pantalla de atrás, busca protectores que la mencionen de forma expresa.",
       "En cables y cargadores, el conector en Europa es Tipo 2. Revisa la potencia que admite tu coche y la longitud del cable.",
-      "Mira la fecha de revisión del precio de cada ficha y confirma el importe en la tienda antes de pagar.",
+      "Mira la fecha de revisión del precio de cada ficha y confirma el importe en Amazon antes de pagar.",
     ],
     bloques: [
       { titulo: "Alfombrillas para Model 3 Highland", version: "model-3-highland", categoria: "alfombrillas" },
@@ -178,7 +171,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Los universales suelen valer. Lo que va a medida (alfombrillas, protectores, embellecedores y exterior) suele ser específico de cada generación porque el Highland rediseñó el interior. Comprueba el año en la ficha.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -187,15 +179,15 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios Tesla baratos: los mejores precios por menos de 20 €",
     h1: "Accesorios para Tesla por menos de 20 €",
     descripcion:
-      "Accesorios para Tesla Model 3 y Model Y por 20 € o menos, con el precio final tras el código de descuento. Qué merece la pena comprar barato y qué no.",
-    resumen: "Accesorios Tesla por 20 € o menos, con el precio final y consejos para no tirar el dinero.",
+      "Accesorios para Tesla Model 3 y Model Y por 20 € o menos, con el precio en Amazon. Qué merece la pena comprar barato y qué no.",
+    resumen: "Accesorios Tesla por 20 € o menos, con su precio en Amazon y consejos para no tirar el dinero.",
     intro: [
-      "Hay accesorios para Tesla muy baratos que cumplen y otros que solo son baratos. Esta guía reúne los de 20 € o menos con el precio final tras el código de descuento, para que compares sin hacer cuentas.",
-      "Una pauta general: lo universal y sencillo (organizadores, soportes, cables cortos, pequeños detalles) suele salir bien por poco dinero. Lo que va a medida o toca la seguridad merece más cuidado: ahí conviene mirar la ficha entera y la política de devolución de la tienda.",
+      "Hay accesorios para Tesla muy baratos que cumplen y otros que solo son baratos. Esta guía reúne los de 20 € o menos con el precio en Amazon, para que compares sin hacer cuentas.",
+      "Una pauta general: lo universal y sencillo (organizadores, soportes, cables cortos, pequeños detalles) suele salir bien por poco dinero. Lo que va a medida o toca la seguridad merece más cuidado: ahí conviene mirar la ficha entera y la política de devolución del vendedor.",
     ],
     comoElegir: [
       "Lee la descripción completa: un precio bajo no compensa si el producto no indica para qué modelo y año está pensado.",
-      "En las tiendas generalistas, comprueba que el envío y la devolución son claros antes de pedir. Un envío caro anula el ahorro.",
+      "En Amazon, mira quién vende y quién envía y comprueba que la devolución es clara antes de pedir. Un envío caro anula el ahorro.",
       "Para lo que toca la carga o la electricidad, no escatimes: elige productos que indiquen conector y potencia.",
       "Compra por categorías y no por impulso: con 20 € se resuelven varias cosas pequeñas, pero no todas a la vez.",
     ],
@@ -217,7 +209,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Mira el modelo y el año que indica la ficha. Para el Model 3 de 2024 en adelante (Highland) y el Model Y de 2025 en adelante (Juniper), muchos accesorios cambian respecto a la generación anterior.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -226,10 +217,10 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores cargadores y cables para Tesla Model 3 y Model Y",
     h1: "Mejores cargadores y cables para tu Tesla",
     descripcion:
-      "Cómo elegir cable, cargador y adaptadores para tu Tesla Model 3 o Model Y en España: conector Tipo 2, potencia y longitud, con precio final y ofertas.",
-    resumen: "Cable Tipo 2, cargador portátil y adaptadores: qué mirar antes de comprar y opciones con precio final.",
+      "Cómo elegir cable, cargador y adaptadores para tu Tesla Model 3 o Model Y en España: conector Tipo 2, potencia y longitud, con precio actualizado y ofertas.",
+    resumen: "Cable Tipo 2, cargador portátil y adaptadores: qué mirar antes de comprar y opciones con precio actualizado.",
     intro: [
-      "Elegir un cable o un cargador para el Tesla parece sencillo hasta que aparecen siglas, amperios y longitudes. Esta guía resume lo que importa y reúne las opciones del catálogo con el precio final.",
+      "Elegir un cable o un cargador para el Tesla parece sencillo hasta que aparecen siglas, amperios y longitudes. Esta guía resume lo que importa y reúne las opciones del catálogo con su precio en Amazon.",
       "En Europa el conector de carga en corriente alterna es el Tipo 2. Lo que cambia de un producto a otro es la potencia que admite, la longitud del cable, si es monofásico o trifásico y cuánto aguanta a la intemperie. La potencia a la que carga tu coche en corriente alterna depende de él y de la instalación: consúltalo en el manual del vehículo y en la ficha técnica de tu instalación.",
     ],
     comoElegir: [
@@ -256,7 +247,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "No. La velocidad la limitan el cargador de a bordo del coche y la instalación. Un cable que admite más potencia solo te da margen, no velocidad.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -265,13 +255,13 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores alfombrillas para Tesla Model 3 y Model Y (TPE y 3D)",
     h1: "Mejores alfombrillas para Tesla Model 3 y Model Y: cómo elegir",
     descripcion:
-      "Cómo elegir alfombrillas para tu Tesla Model 3 o Model Y: de maletero, TPE o 3D, a medida por versión, con el precio final y qué piezas lleva cada juego.",
+      "Cómo elegir alfombrillas para tu Tesla Model 3 o Model Y: de maletero, TPE o 3D, a medida por versión, con su precio en Amazon y qué piezas lleva cada juego.",
     resumen: "Ajuste a medida, material y qué juego comprar para el Model 3 y el Model Y, con precios finales.",
     intro: [
       "Las alfombrillas son el accesorio que más se nota con el uso diario: protegen la moqueta del barro y del agua y se limpian en un momento. Pero el suelo de cada generación es distinto, y una alfombrilla que no encaja se mueve y se arruga.",
-      "Antes de comprar, decide si quieres solo las de las plazas delanteras o el juego completo con traseras, maletero y frunk. Algunas tiendas venden las piezas por separado y otras en pack: compara el total, no el precio de una pieza.",
+      "Antes de comprar, decide si quieres solo las de las plazas delanteras o el juego completo con traseras, maletero y frunk. Algunos vendedores ofrecen las piezas por separado y otros en pack: compara el total, no el precio de una pieza.",
       "Las alfombrillas de maletero merecen mención aparte: es la zona donde más se arrastra barro, arena, bolsas de la compra o material deportivo, y una bandeja con borde elevado protege la moqueta y el fondo del maletero. En un Tesla hay además maletero trasero, subsuelo y frunk (el maletero delantero), cada uno con su pieza.",
-      "Esta guía sirve tanto para el Model 3 Highland como para el Model Y Juniper. Más abajo tienes los juegos de cada versión, las piezas de maletero y los más baratos, siempre con el precio final tras el código de descuento de cada tienda.",
+      "Esta guía sirve tanto para el Model 3 Highland como para el Model Y Juniper. Más abajo tienes los juegos de cada versión, las piezas de maletero y los más baratos, siempre con el precio en Amazon.",
     ],
     comoElegir: [
       "Versión: el Model 3 Highland (2024 en adelante) y el Model Y Juniper (2025 en adelante) cambian respecto a las generaciones anteriores. Comprueba el año en la ficha.",
@@ -281,7 +271,7 @@ const GUIAS_BASE: Guia[] = [
       "Sujeción: busca anclajes o un reverso antideslizante para que no se desplace bajo el pedal.",
       "Maletero: elige una bandeja con borde elevado si transportas barro, arena o bolsas; comprueba si incluye el subsuelo y el frunk, o si se venden aparte.",
       "TPE o 3D: las de TPE son más finas y flexibles; las 3D o con relieve profundo contienen más líquido, pero son más rígidas y algo más caras.",
-      "Olor y acabado: el TPE de calidad no huele a goma; si una opinión en la tienda lo menciona, conviene leerla antes de comprar.",
+      "Olor y acabado: el TPE de calidad no huele a goma; si una opinión en Amazon lo menciona, conviene leerla antes de comprar.",
     ],
     bloques: [
       { titulo: "Alfombrillas para Model Y Juniper", version: "model-y-juniper", categoria: "alfombrillas" },
@@ -322,7 +312,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "No. Aunque comparten mecánica, el suelo y el maletero son distintos. Elige siempre el juego de tu modelo y versión.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -331,7 +320,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Alfombrillas para maletero Tesla Model Y y Model 3: precios",
     h1: "Alfombrillas para el maletero de tu Tesla",
     descripcion:
-      "Alfombrillas de maletero y frunk para Tesla Model Y Juniper y Model 3 Highland: qué piezas hay, cómo comprobar que encajan y precio final de cada una.",
+      "Alfombrillas de maletero y frunk para Tesla Model Y Juniper y Model 3 Highland: qué piezas hay, cómo comprobar que encajan y precio actualizado de cada una.",
     resumen: "Maletero, subsuelo, frunk y laterales: qué pieza protege cada zona y cuál encaja en tu versión.",
     intro: [
       "Un Tesla tiene varias zonas de carga y casi siempre cada una lleva su propia alfombrilla: el maletero trasero, el subsuelo, el maletero delantero (frunk) y, en algunos juegos, los respaldos traseros o los laterales.",
@@ -364,7 +353,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Es mejor un juego completo o piezas sueltas?",
         respuesta: "Depende de lo que quieras proteger. Suma el precio de las piezas sueltas que necesitas y compáralo con el del juego que las incluye.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -373,8 +361,8 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores organizadores para Tesla: consola, maletero y frunk",
     h1: "Mejores organizadores y almacenaje para tu Tesla",
     descripcion:
-      "Organizadores de consola, maletero y frunk para Tesla Model 3 y Model Y: cómo elegir los que encajan y opciones con el precio final.",
-    resumen: "Organizadores de consola, maletero y frunk: qué encaja y opciones con precio final.",
+      "Organizadores de consola, maletero y frunk para Tesla Model 3 y Model Y: cómo elegir los que encajan y opciones con su precio en Amazon.",
+    resumen: "Organizadores de consola, maletero y frunk: qué encaja y opciones con precio actualizado.",
     intro: [
       "Un Tesla tiene pocos huecos a la vista: la consola central, los laterales del maletero y el frunk. Si no los organizas, las cosas acaban rodando por el coche. Un buen organizador es de los accesorios que más se agradecen con el tiempo.",
       "La clave es el ajuste: los moldeados a medida aprovechan huecos concretos de cada generación, y los cajones o bolsas genéricos valen para casi cualquier versión. Elige según lo que quieras guardar.",
@@ -403,7 +391,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Depende de lo que lleves. Un cajón plegable con tapa es versátil; uno moldeado aprovecha mejor el hueco pero solo encaja en una generación concreta.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -412,7 +399,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores protectores de pantalla para Tesla Model 3 y Model Y",
     h1: "Mejores protectores de pantalla para tu Tesla",
     descripcion:
-      "Cómo elegir el protector de pantalla de tu Tesla Model 3 o Model Y: cristal templado, acabado mate o brillo y tamaño, con precio final y opciones por versión.",
+      "Cómo elegir el protector de pantalla de tu Tesla Model 3 o Model Y: cristal templado, acabado mate o brillo y tamaño, con precio actualizado y opciones por versión.",
     resumen: "Cristal templado, mate o brillo y tamaño exacto: cómo elegir el protector de la pantalla del Tesla.",
     intro: [
       "La pantalla central es lo que más tocas del coche y también lo que más huellas y arañazos acumula. Un protector es barato frente a lo que cuesta reponer la pantalla, pero tiene trampa: hay que elegir el tamaño exacto y colocarlo bien.",
@@ -442,7 +429,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Con la pantalla limpia, sin polvo y apagada, y mejor con una guía o marco de colocación. Si el kit lo incluye, úsalo; despega el protector poco a poco y presiona de un lado al otro.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -451,19 +437,19 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios para Tesla Model Y y Model 3 Standard: guía de compra",
     h1: "Accesorios para tu Tesla Model Y o Model 3 Standard",
     descripcion:
-      "Qué accesorios comprar para el Tesla Model Y o Model 3 Standard, la versión básica: cómo comprobar la compatibilidad y opciones con el precio final.",
+      "Qué accesorios comprar para el Tesla Model Y o Model 3 Standard, la versión básica: cómo comprobar la compatibilidad y opciones con su precio en Amazon.",
     resumen: "Model Y y Model 3 Standard, la versión básica: cómo comprobar que un accesorio encaja y por dónde empezar.",
     version: "model-y-standard",
     intro: [
       "El Model Y y el Model 3 Standard son las versiones básicas de cada modelo. Comparten buena parte de la carrocería con las versiones renovadas (Juniper en el Model Y y Highland en el Model 3), pero el equipamiento y algunos detalles pueden cambiar, así que no todo lo que se vende para la versión completa encaja sin más.",
-      "Por eso en esta guía la regla es una: comprobar la compatibilidad antes de comprar. Si la ficha nombra el Standard, perfecto; si solo nombra Juniper o Highland, confirma con la tienda que valga para tu versión. Después, el orden habitual: alfombrillas, protector de pantalla, carga y organización.",
+      "Por eso en esta guía la regla es una: comprobar la compatibilidad antes de comprar. Si la ficha nombra el Standard, perfecto; si solo nombra Juniper o Highland, pregunta al vendedor en Amazon que valga para tu versión. Después, el orden habitual: alfombrillas, protector de pantalla, carga y organización.",
     ],
     comoElegir: [
-      "Busca fichas que nombren expresamente Model Y Standard o Model 3 Standard. Si solo indican Juniper o Highland, pregunta a la tienda antes de pagar.",
+      "Busca fichas que nombren expresamente Model Y Standard o Model 3 Standard. Si solo indican Juniper o Highland, pregunta al vendedor antes de pagar.",
       "Las piezas a medida (alfombrillas, protectores de pantalla, embellecedores) dependen del año y de la versión: no te fíes de una ficha que no indique el año.",
       "Los accesorios universales (soportes, organizadores sueltos, cables y cargadores) suelen valer para cualquier versión.",
       "Para la carga, el conector en Europa es Tipo 2: mira la potencia que admite tu coche y la longitud del cable.",
-      "Revisa la política de devolución de la tienda: cambiar una pieza que no encaja es mucho más fácil si la devolución está clara.",
+      "Revisa la política de devolución del vendedor: cambiar una pieza que no encaja es mucho más fácil si la devolución está clara.",
     ],
     bloques: [
       { titulo: "Accesorios para Model Y Standard", version: "model-y-standard", texto: "Productos del catálogo que indican el Model Y Standard. Confirma siempre la versión en la ficha." },
@@ -475,14 +461,13 @@ const GUIAS_BASE: Guia[] = [
       {
         pregunta: "¿Valen los accesorios del Model Y Juniper para el Model Y Standard?",
         respuesta:
-          "A veces sí, sobre todo los universales y los que van al exterior de la misma carrocería, pero no hay garantía. Mira que la ficha nombre el Standard o confirma con la tienda antes de comprar.",
+          "A veces sí, sobre todo los universales y los que van al exterior de la misma carrocería, pero no hay garantía. Mira que la ficha nombre el Standard o pregunta al vendedor en Amazon antes de comprar.",
       },
       {
         pregunta: "¿Qué accesorio compro primero para un Tesla Standard?",
         respuesta:
           "Unas alfombrillas a medida y un protector de pantalla: son lo que más protege desde el primer día. Después, un cable de carga adecuado y un organizador de consola.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -491,7 +476,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores tapacubos para Tesla Model 3 y Model Y",
     h1: "Mejores tapacubos para tu Tesla: cuáles encajan",
     descripcion:
-      "Cómo elegir los tapacubos de tu Tesla Model 3 o Model Y: diámetro de llanta, ajuste y montaje, con opciones del catálogo y precio final.",
+      "Cómo elegir los tapacubos de tu Tesla Model 3 o Model Y: diámetro de llanta, ajuste y montaje, con opciones del catálogo y precio actualizado.",
     resumen: "Diámetro de llanta, ajuste y montaje: cómo elegir los tapacubos del Tesla.",
     intro: [
       "Los tapacubos cambian el aspecto del coche sin tocar la llanta y protegen el diseño original del polvo y los roces. Son un accesorio sencillo, pero el ajuste importa: uno de otro diámetro no encaja o se suelta.",
@@ -514,14 +499,13 @@ const GUIAS_BASE: Guia[] = [
       {
         pregunta: "¿Cómo sé qué diámetro de tapacubos necesito?",
         respuesta:
-          "Es el de tu llanta. Viene marcado en el lateral del neumático (por ejemplo, el número después de la R). Si tienes dudas, confírmalo en el manual del coche o con la tienda.",
+          "Es el de tu llanta. Viene marcado en el lateral del neumático (por ejemplo, el número después de la R). Si tienes dudas, confírmalo en el manual del coche.",
       },
       {
         pregunta: "¿Se pueden poner sin herramientas?",
         respuesta:
           "Los de ajuste a presión sí. Otros llevan clips o tornillos, y la ficha de cada producto indica el sistema de montaje.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -530,7 +514,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores soportes de móvil para Tesla Model 3 y Model Y",
     h1: "Mejores soportes de móvil para tu Tesla",
     descripcion:
-      "Cómo elegir el soporte de móvil de tu Tesla Model 3 o Model Y: imán o MagSafe, dónde colocarlo y qué comprobar, con precio final.",
+      "Cómo elegir el soporte de móvil de tu Tesla Model 3 o Model Y: imán o MagSafe, dónde colocarlo y qué comprobar, con precio actualizado.",
     resumen: "Imán, MagSafe o pinza, y dónde colocarlo sin tapar nada: cómo elegir el soporte de móvil del Tesla.",
     intro: [
       "Un Tesla no trae soporte para el móvil, y lo habitual es colocarlo en la consola o junto a la pantalla. Hay soportes magnéticos, compatibles con MagSafe, de pinza y de ventosa, y la mejor opción depende de tu móvil y de cómo lo uses.",
@@ -560,7 +544,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Los imanes de estos soportes no suelen dañar un móvil actual. Aun así, evita colocar tarjetas con banda magnética entre el móvil y el imán.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -569,7 +552,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores luces ambientales y LED para Tesla Model 3 y Model Y",
     h1: "Mejores luces ambientales y LED para tu Tesla",
     descripcion:
-      "Cómo elegir luces de ambiente, tiras LED y luces de cortesía para tu Tesla Model 3 o Model Y: conexión, compatibilidad y opciones con el precio final.",
+      "Cómo elegir luces de ambiente, tiras LED y luces de cortesía para tu Tesla Model 3 o Model Y: conexión, compatibilidad y opciones con su precio en Amazon.",
     resumen: "Luces de ambiente, tiras LED y luces de umbral: cómo se conectan y qué comprobar antes de comprar.",
     intro: [
       "La iluminación interior es de los cambios que más se notan en un Tesla: una tira de luz ambiental, unas luces en las puertas o en el maletero cambian por completo el aspecto de la cabina. Hay opciones muy distintas en precio y en cómo se instalan.",
@@ -599,7 +582,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Depende de dónde la quieras y de cuánto quieras controlar. Las de varios colores con mando o aplicación dan más juego; las sencillas de un color son más baratas y fáciles de poner.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -616,7 +598,7 @@ const GUIAS_BASE: Guia[] = [
     ],
     comoElegir: [
       "Anota tu versión: Model 3 anterior (2017-2023) o Highland (2024 en adelante); Model Y anterior (2020-2024), Juniper (2025 en adelante) o versión Standard.",
-      "Busca fichas que nombren tu versión de forma expresa. Si solo indican «Model 3» o «Model Y» sin año, pregunta a la tienda.",
+      "Busca fichas que nombren tu versión de forma expresa. Si solo indican «Model 3» o «Model Y» sin año, pregunta al vendedor.",
       "Las piezas a medida cambian entre generaciones: alfombrillas, protectores de pantalla, consola, puertas y exterior.",
       "Los accesorios universales (soportes, cargadores, cables, organizadores sueltos) suelen valer para cualquier versión.",
       "Antes de pagar, revisa la devolución: cambiar una pieza que no encaja es mucho más fácil con una política clara.",
@@ -638,7 +620,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Ocurre lo mismo: lo universal suele valer y lo hecho a medida suele ser específico de cada generación. Busca fichas que nombren el Juniper o el año 2025 en adelante.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -647,7 +628,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Cubrecoche y protección exterior para Tesla Model 3 y Model Y: guía de compra",
     h1: "Cubrecoche y protección exterior para tu Tesla",
     descripcion:
-      "Cómo elegir el cubrecoche y los protectores exteriores de tu Tesla Model 3 o Model Y: ajuste, materiales y qué comprobar, con opciones y precio final.",
+      "Cómo elegir el cubrecoche y los protectores exteriores de tu Tesla Model 3 o Model Y: ajuste, materiales y qué comprobar, con opciones y precios en Amazon.",
     resumen: "Cubrecoche, protectores y piezas de exterior: ajuste, material y qué comprobar antes de comprar.",
     intro: [
       "Un Tesla aparcado en la calle acumula polvo, lluvia y sol. Un cubrecoche a medida y unos protectores de exterior alargan la vida de la pintura y de las piezas, pero el ajuste es lo que decide si funcionan o no.",
@@ -677,44 +658,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Depende del diseño. Algunos dejan el puerto de carga accesible; otros obligan a retirarlo. Mira lo que indica la ficha.",
       },
-      PREGUNTA_CODIGO,
-      PREGUNTA_AFILIADO,
-    ],
-  },
-  {
-    slug: "donde-comprar-accesorios-tesla-amazon-aliexpress-temu-tiendas-oficiales",
-    titulo: "Dónde comprar accesorios para Tesla: Amazon, AliExpress, Temu y tiendas especializadas",
-    h1: "Dónde comprar accesorios para tu Tesla: qué ofrece cada tienda",
-    descripcion:
-      "Comparativa de dónde comprar accesorios para Tesla Model 3 y Model Y en España: Amazon, AliExpress, Temu, Jowua, Hansshow y Tesery, con códigos de descuento y qué comprobar.",
-    resumen: "Amazon, AliExpress, Temu y tiendas especializadas: códigos, envíos y qué mirar en cada una.",
-    intro: [
-      "Los accesorios para Tesla se venden en tres tipos de sitios: grandes tiendas como Amazon, marketplaces como AliExpress y Temu, y tiendas especializadas en Tesla como Jowua, Hansshow o Tesery. Cada una tiene sus ventajas, y el precio no es lo único que cuenta.",
-      "En Chollesla mostramos el precio final: el de la tienda con su código de descuento ya aplicado cuando lo hay. Amazon, AliExpress y Temu no llevan código; las tiendas especializadas suelen ofrecer uno, que ya está incluido en el precio de la ficha.",
-    ],
-    comoElegir: [
-      "Compara el precio final, no el de lista: las tiendas especializadas con código pueden salir más baratas que su precio original.",
-      "Mira el envío y el plazo: en marketplaces depende del vendedor, y alguna tienda de la UE cobra gastos de envío a España aparte del precio.",
-      "Revisa la política de devolución antes de pagar, sobre todo en piezas a medida que pueden no encajar.",
-      "Comprueba que la ficha nombre tu modelo y versión; es más importante que la tienda.",
-      "En marketplaces, elige la variante correcta en la página del producto antes de añadir al carrito.",
-    ],
-    bloques: [
-      { titulo: "Los más baratos del catálogo", orden: "barato" },
-      { titulo: "Con más descuento", orden: "descuento" },
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Qué tienda es más barata para accesorios Tesla?",
-        respuesta:
-          "Depende del producto. Las tiendas especializadas con código de descuento suelen ser competitivas en piezas a medida; los marketplaces destacan en accesorios sencillos. Compara siempre el precio final y el envío.",
-      },
-      {
-        pregunta: "¿Hay que pagar el código de descuento?",
-        respuesta:
-          "No. El código no se paga: es un descuento que la tienda aplica. En Chollesla el precio de cada ficha ya lo incluye, y si la tienda te lo pide al pagar, lo copias y lo pegas.",
-      },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -723,7 +666,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Cargador y cable Tipo 2 para Tesla en España: qué comprar",
     h1: "Cargador y cable Tipo 2 para tu Tesla en España",
     descripcion:
-      "Qué cable o cargador Tipo 2 comprar para tu Tesla Model 3 o Model Y en España: potencia, longitud y qué comprobar antes de comprar, con opciones y precio final.",
+      "Qué cable o cargador Tipo 2 comprar para tu Tesla Model 3 o Model Y en España: potencia, longitud y qué comprobar antes de comprar, con opciones y precios en Amazon.",
     resumen: "Conector Tipo 2, potencia y longitud: cómo elegir el cable o el cargador del Tesla.",
     intro: [
       "En Europa, los Tesla se cargan con el conector Tipo 2, el mismo de la mayoría de puntos de carga públicos. Para cargar en casa o en destino necesitas un cable adecuado o un cargador portátil, y ahí hay opciones muy distintas en potencia, longitud y precio.",
@@ -753,7 +696,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "No. La velocidad la marca el cargador interno del coche, la potencia del punto de carga y la instalación. Un cable de más potencia no acelera nada, pero tampoco hace daño.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -762,8 +704,8 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Tesla Wall Connector: precio, potencia y alternativas en España",
     h1: "Tesla Wall Connector: cuánto cuesta, qué potencia da y qué alternativas hay",
     descripcion:
-      "Todo sobre el Tesla Wall Connector en España: potencia real (7 u 11 kW), instalación, qué mira el instalador y wallbox alternativos con precio final.",
-    resumen: "Wall Connector de Tesla o wallbox alternativo: potencia real, instalación y precio final.",
+      "Todo sobre el Tesla Wall Connector en España: potencia real (7 u 11 kW), instalación, qué mira el instalador y wallbox alternativos con precio actualizado.",
+    resumen: "Wall Connector de Tesla o wallbox alternativo: potencia real, instalación y precio actualizado.",
     intro: [
       "El Wall Connector es el cargador de pared de Tesla. Es una opción cómoda, pero no es la única: hay wallbox de otras marcas con conector Tipo 2 que cargan igual de rápido y a veces cuestan menos.",
       "Antes de comprar nada conviene saber dos cosas: la potencia que admite tu coche y la que permite tu instalación. Cargar más rápido de lo que acepta el cargador interno del coche no sirve de nada.",
@@ -797,7 +739,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "No es recomendable: un punto de recarga necesita circuito dedicado y protecciones, y debe instalarlo un profesional autorizado. Pide presupuesto a un instalador antes de comprar el cargador.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -806,8 +747,8 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Volante para Tesla Model 3 y Model Y: fibra de carbono, alcantara y más",
     h1: "Volante para Tesla Model 3 y Model Y: qué tipos hay y cuál encaja",
     descripcion:
-      "Volantes de recambio y molduras para Tesla Model 3 Highland y Model Y Juniper: fibra de carbono, alcantara, nappa y calefactados, con el precio final.",
-    resumen: "Volante de fibra de carbono, alcantara o nappa para tu Tesla: tipos, compatibilidad y precio final.",
+      "Volantes de recambio y molduras para Tesla Model 3 Highland y Model Y Juniper: fibra de carbono, alcantara, nappa y calefactados, con su precio en Amazon.",
+    resumen: "Volante de fibra de carbono, alcantara o nappa para tu Tesla: tipos, compatibilidad y precio actualizado.",
     intro: [
       "El volante es lo que más tocas del coche, y por eso es una de las mejoras interiores más buscadas. Hay desde un simple kit de molduras de fibra de carbono hasta un volante completo de recambio en alcantara o cuero nappa.",
       "No todos son iguales: unos se pegan sobre el volante original y otros lo sustituyen entero. Mira bien qué incluye cada uno y para qué versión y año está hecho.",
@@ -842,7 +783,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Depende de lo que busques: la fibra de carbono es más deportiva y rígida; el alcantara y el nappa dan más agarre y un tacto más cálido.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -851,7 +791,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Regalos para dueños de Tesla: ideas por presupuesto",
     h1: "Qué regalar a quien tiene un Tesla: ideas por presupuesto",
     descripcion:
-      "Ideas de regalo para dueños de un Tesla Model 3 o Model Y: accesorios útiles por presupuesto, con el precio final y consejos para acertar con la versión.",
+      "Ideas de regalo para dueños de un Tesla Model 3 o Model Y: accesorios útiles por presupuesto, con su precio en Amazon y consejos para acertar con la versión.",
     resumen: "Ideas de regalo para quien tiene un Tesla, por presupuesto, y cómo acertar con la versión.",
     intro: [
       "Acertar con un regalo para alguien que tiene un Tesla es más fácil de lo que parece: los accesorios útiles se agradecen más que los decorativos, y hay opciones desde unos pocos euros.",
@@ -861,7 +801,7 @@ const GUIAS_BASE: Guia[] = [
       "Averigua el modelo y el año del coche antes de comprar. Es lo único imprescindible para acertar con piezas a medida.",
       "Si no estás seguro, elige algo universal: soportes, organizadores sueltos, cables o luces.",
       "Ten en cuenta lo que ya tiene: un accesorio repetido no sirve, así que mejor preguntar con disimulo.",
-      "Revisa la devolución de la tienda, por si el regalo no encaja.",
+      "Revisa la devolución en Amazon, por si el regalo no encaja.",
       "Para sorprender de verdad, elige algo que use todos los días: soporte de móvil, organizador de consola o protector de pantalla.",
     ],
     bloques: [
@@ -880,7 +820,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Pregunta el modelo y el año del coche, o elige un accesorio universal que valga para cualquier versión.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -889,7 +828,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Protectores de interior para Tesla: consola, umbrales y asientos",
     h1: "Protectores de interior para tu Tesla: consola, umbrales y asientos",
     descripcion:
-      "Cómo elegir protectores de interior para tu Tesla Model 3 o Model Y: consola central, umbrales de puerta y fundas de asiento, con precio final y qué comprobar.",
+      "Cómo elegir protectores de interior para tu Tesla Model 3 o Model Y: consola central, umbrales de puerta y fundas de asiento, con precio actualizado y qué comprobar.",
     resumen: "Consola, umbrales y asientos: cómo elegir los protectores de interior del Tesla.",
     intro: [
       "El interior de un Tesla es minimalista, y por eso las zonas de uso diario, como la consola central, los umbrales de las puertas y los asientos, se marcan antes de lo que parece. Los protectores evitan arañazos y desgaste, y suelen ser baratos frente a lo que cuesta reponer la pieza.",
@@ -919,7 +858,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "Con la superficie limpia, seca y sin grasa, y presionando bien desde el centro hacia los bordes. Evita colocarlo con mucho frío o calor.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -928,7 +866,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores parasoles para Tesla Model 3 y Model Y",
     h1: "Mejores parasoles para tu Tesla: parabrisas y techo de cristal",
     descripcion:
-      "Guía para elegir parasol en un Tesla Model 3 o Model Y: parabrisas o techo panorámico, ajuste a medida y precio final con el código de cada tienda.",
+      "Guía para elegir parasol en un Tesla Model 3 o Model Y: parabrisas o techo panorámico, ajuste a medida y precio en Amazon.",
     resumen: "Parabrisas o techo de cristal: qué parasol encaja con tu Tesla y qué comprobar antes de comprarlo.",
     intro: [
       "El techo de cristal y el gran parabrisas de un Tesla dejan pasar mucha luz y calor, sobre todo en verano y con el coche aparcado al sol. Un parasol baja la temperatura del habitáculo y protege la pantalla y el salpicadero, y es de los accesorios más baratos que se notan desde el primer día.",
@@ -955,44 +893,7 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Tapa el parasol las cámaras del parabrisas?",
         respuesta: "Se coloca con el coche aparcado, no en marcha. Aun así, comprueba que no obligue a pegar nada junto a las cámaras o sensores.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
-    ],
-  },
-  {
-    slug: "tesery-para-tesla-que-vende-y-como-comprar",
-    titulo: "Tesery para Tesla: qué venden y cómo comprar con el código ACCESORIOSTESLA",
-    h1: "Tesery para tu Tesla: qué venden y qué mirar antes de comprar",
-    descripcion:
-      "Qué accesorios para Tesla Model 3 y Model Y vende Tesery, cómo aplicar el código ACCESORIOSTESLA y qué comprobar antes de pagar: envío, devoluciones y compatibilidad.",
-    resumen: "Qué vende Tesery, cómo usar el código ACCESORIOSTESLA y qué revisar antes de pagar.",
-    intro: [
-      "Tesery es una tienda especializada en accesorios para Tesla con un catálogo muy amplio: alfombrillas, protecciones, volantes, kits de carrocería, iluminación y más. En Chollesla mostramos sus productos con el precio ya calculado tras aplicar el código.",
-      "No publicamos valoraciones de compradores ni puntuaciones: aquí solo encontrarás el catálogo, el precio final y los puntos que conviene comprobar en la propia tienda antes de pagar.",
-    ],
-    comoElegir: [
-      "Comprueba que la ficha nombre tu modelo y versión (Highland, Juniper o anterior) antes de añadir al carrito.",
-      "Introduce el código ACCESORIOSTESLA en el carrito si la tienda no lo aplica sola; Chollesla muestra ya el precio con ese 5 %.",
-      "Revisa en la tienda el plazo y el coste de envío a España y la política de devoluciones antes de pagar.",
-      "En ofertas relámpago, confirma que el precio y las variantes siguen vigentes; pueden cambiar sin aviso.",
-      "Compara con Amazon o Hansshow si el mismo accesorio es muy barato: a veces cambia el envío más que el precio.",
-    ],
-    bloques: [
-      { titulo: "Lo más destacado de Tesery", tienda: "tesery" },
-      { titulo: "Tesery para Model Y Juniper", tienda: "tesery", version: "model-y-juniper" },
-      { titulo: "Tesery para Model 3 Highland", tienda: "tesery", version: "model-3-highland" },
-      { titulo: "Lo más barato de Tesery", tienda: "tesery", orden: "barato" },
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Qué código de descuento tiene Tesery?",
-        respuesta: "El código es ACCESORIOSTESLA y da un 5 %. Los precios de Chollesla ya lo llevan descontado; confirma el importe final en el carrito.",
-      },
-      {
-        pregunta: "¿Los enlaces a Tesery son de afiliado?",
-        respuesta: "Sí, como el resto. Si compras desde ellos nos llega una pequeña comisión sin coste extra para ti.",
-      },
-      PREGUNTA_CODIGO,
     ],
   },
   {
@@ -1000,11 +901,11 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores memorias y accesorios para el modo Centinela Tesla",
     h1: "Mejores accesorios para la dashcam y el modo Centinela",
     descripcion:
-      "Qué comprar para grabar con la dashcam y el modo Centinela de tu Tesla: memoria USB o SSD, hub USB y cámaras, con el precio final y qué comprobar.",
+      "Qué comprar para grabar con la dashcam y el modo Centinela de tu Tesla: memoria USB o SSD, hub USB y cámaras, con su precio en Amazon y qué comprobar.",
     resumen: "Memorias, SSD, hubs USB y cámaras para grabar con la dashcam y el modo Centinela.",
     intro: [
       "El Tesla graba con sus cámaras laterales, frontal y trasera, pero necesita una unidad USB para guardar los vídeos de la dashcam y del modo Centinela. La elección de esa unidad es lo que más afecta a la fiabilidad: una memoria inadecuada se llena rápido o falla con el calor.",
-      "Aquí reunimos las unidades de almacenamiento, hubs y cámaras del catálogo con su precio final. Consulta siempre en el manual de tu coche los formatos y capacidades admitidos antes de comprar.",
+      "Aquí reunimos las unidades de almacenamiento, hubs y cámaras del catálogo con su precio actualizado. Consulta siempre en el manual de tu coche los formatos y capacidades admitidos antes de comprar.",
     ],
     comoElegir: [
       "Para grabación continua es mejor un SSD o una memoria pensada para vídeo (alta resistencia de escritura) que un pendrive corriente.",
@@ -1026,7 +927,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Vale cualquier pendrive?",
         respuesta: "Puede funcionar, pero en grabación continua se desgasta pronto. Un SSD o una unidad pensada para vídeo suele ser más fiable.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1035,12 +935,12 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores fundas de asiento para Tesla Model 3 y Model Y",
     h1: "Mejores fundas de asiento para tu Tesla",
     descripcion:
-      "Cómo elegir fundas de asiento para Tesla Model 3 y Model Y: ajuste a medida, airbags laterales y calefacción, con el precio final de cada tienda.",
+      "Cómo elegir fundas de asiento para Tesla Model 3 y Model Y: ajuste a medida, airbags laterales y calefacción, con su precio en Amazon.",
     resumen: "Fundas de asiento a medida: ajuste, airbags y calefacción antes de comprar.",
     intro: [
       "Las fundas protegen la tapicería de roces, manchas y del desgaste diario, y mantienen mejor el valor del coche. En un Tesla es importante elegir bien: los asientos incluyen calefacción y airbags laterales que la funda no debe estorbar.",
       "Lo más seguro es una funda específica para tu modelo y año. Las universales pueden costar menos pero se mueven y arrugan.",
-      "Si buscas fundas de asiento para Tesla Model 3, fíjate primero en el año: varias tiendas venden variantes distintas para el Model 3 anterior y para el Highland (2024 en adelante), y para el Model Y Juniper.",
+      "Si buscas fundas de asiento para Tesla Model 3, fíjate primero en el año: hay variantes distintas para el Model 3 anterior y para el Highland (2024 en adelante), y para el Model Y Juniper.",
     ],
     comoElegir: [
       "Comprueba modelo, año y número de plazas (cinco plazas o siete en Model Y) en la ficha.",
@@ -1057,7 +957,7 @@ const GUIAS_BASE: Guia[] = [
     preguntas: [
       {
         pregunta: "¿Una funda para el Model 3 anterior vale para el Highland?",
-        respuesta: "No lo des por hecho. Revisa los años que indica la ficha y elige la variante de tu coche antes de comprar; si no menciona el Highland, pregunta a la tienda.",
+        respuesta: "No lo des por hecho. Revisa los años que indica la ficha y elige la variante de tu coche antes de comprar; si no menciona el Highland, pregunta al vendedor.",
       },
       {
         pregunta: "¿Una funda interfiere con los airbags laterales?",
@@ -1067,7 +967,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Se pueden usar con asientos calefactados?",
         respuesta: "Sí, si el material es fino y transpirable. Una funda gruesa o aislante reduce el efecto de la calefacción.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1076,8 +975,8 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Funda de llave y tarjeta para Tesla: llaveros y protectores",
     h1: "Funda de llave y tarjeta para tu Tesla: qué hay y cómo elegir",
     descripcion:
-      "Fundas, llaveros y tarjeteros para la llave Tesla y la tarjeta de acceso: materiales, ajuste y precio final de cada tienda para Model 3 y Model Y.",
-    resumen: "Fundas y llaveros para la llave y la tarjeta del Tesla, con el precio final.",
+      "Fundas, llaveros y tarjeteros para la llave Tesla y la tarjeta de acceso: materiales, ajuste y precio en Amazon para Model 3 y Model Y.",
+    resumen: "Fundas y llaveros para la llave y la tarjeta del Tesla, con su precio en Amazon.",
     intro: [
       "La llave del Tesla, con su forma de coche en miniatura, y la tarjeta de acceso se rayan y se pierden fácilmente en el bolso o el bolsillo. Una funda o un llavero protege el plástico y ayuda a tenerlas siempre a mano.",
       "Hay dos productos distintos: fundas para el mando con forma de coche y tarjeteros o llaveros para la tarjeta. Comprueba cuál tienes tú antes de elegir.",
@@ -1101,7 +1000,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Qué pasa si pierdo la llave o la tarjeta?",
         respuesta: "Puedes usar el móvil como llave y registrar nuevas llaves desde el coche. Consulta el manual de tu modelo para el procedimiento.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1110,7 +1008,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Tuning para Tesla Model 3 y Model Y: alerones, fibra de carbono y detalles",
     h1: "Tuning para tu Tesla: alerones, fibra de carbono y detalles de carrocería",
     descripcion:
-      "Guía de tuning para Tesla Model 3 y Model Y: alerón, piezas de fibra de carbono, carcasas de retrovisor y detalles exteriores, con precio final y qué comprobar.",
+      "Guía de tuning para Tesla Model 3 y Model Y: alerón, piezas de fibra de carbono, carcasas de retrovisor y detalles exteriores, con precio actualizado y qué comprobar.",
     resumen: "Alerones, fibra de carbono y detalles exteriores: cómo personalizar tu Tesla sin pasarte.",
     intro: [
       "Personalizar el exterior de un Tesla es sencillo porque el diseño es limpio: un alerón, unas carcasas de retrovisor o unos detalles en fibra de carbono cambian mucho el aspecto con poco dinero. Lo importante es que encajen con tu versión y se fijen bien.",
@@ -1136,9 +1034,8 @@ const GUIAS_BASE: Guia[] = [
       },
       {
         pregunta: "¿La fibra de carbono es real en todos los productos?",
-        respuesta: "No. Algunos son fibra real y otros acabado imitación. Lee la descripción de la ficha en la tienda para saber el material.",
+        respuesta: "No. Algunos son fibra real y otros acabado imitación. Lee la descripción de la ficha en Amazon para saber el material.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1147,7 +1044,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios Tesla para invierno: frío, hielo y nieve",
     h1: "Accesorios para el Tesla en invierno: frío, hielo y nieve",
     descripcion:
-      "Qué accesorios ayudan a tu Tesla Model 3 o Model Y en invierno: protección contra el hielo, alfombrillas de goma, carga y calefacción, con precio final.",
+      "Qué accesorios ayudan a tu Tesla Model 3 o Model Y en invierno: protección contra el hielo, alfombrillas de goma, carga y calefacción, con precio actualizado.",
     resumen: "Protege tu Tesla del frío: hielo, alfombrillas de goma, carga y detalles de invierno.",
     intro: [
       "En invierno, el hielo en los cristales, la nieve que entra en el habitáculo y el frío al cargar son las molestias más habituales. Algunos accesorios sencillos las reducen sin tocar el coche.",
@@ -1175,44 +1072,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Hace falta algo especial para cargar con frío?",
         respuesta: "No es obligatorio, pero un cable flexible a bajas temperaturas se maneja mejor. Consulta el manual para las recomendaciones de carga con frío.",
       },
-      PREGUNTA_CODIGO,
-      PREGUNTA_AFILIADO,
-    ],
-  },
-  {
-    slug: "hansshow-y-jowua-para-tesla-que-vende-cada-una",
-    titulo: "Hansshow y Jowua para Tesla: qué vende cada tienda y códigos de descuento",
-    h1: "Hansshow y Jowua para tu Tesla: qué vende cada una y qué código usar",
-    descripcion:
-      "Compara Hansshow (código VICTOR, 20 %) y Jowua (código ACCESORIOSTESLA, 5 %) para Tesla Model 3 y Model Y: qué venden, precios finales y qué revisar antes de comprar.",
-    resumen: "Hansshow con VICTOR (20 %) y Jowua con ACCESORIOSTESLA (5 %): qué venden y cuándo conviene cada una.",
-    intro: [
-      "Hansshow y Jowua son dos tiendas especializadas en accesorios para Tesla con catálogos amplios. Las dos tienen código de descuento, y en Chollesla verás el precio ya calculado con el código aplicado.",
-      "Hansshow aplica un 20 % con el código VICTOR y Jowua un 5 % con ACCESORIOSTESLA. El mejor precio final no siempre sale de la tienda con más descuento, así que conviene comparar el mismo tipo de producto.",
-    ],
-    comoElegir: [
-      "Compara el precio final de productos equivalentes entre tiendas, no solo el porcentaje de descuento.",
-      "Revisa en cada tienda el plazo y el coste de envío a España y la política de devoluciones antes de pagar.",
-      "Introduce el código en el carrito si no se aplica solo y confirma el importe antes de pagar.",
-      "Comprueba siempre que la ficha indique tu modelo y versión (Highland, Juniper o anterior).",
-      "Si el producto se vende también en Amazon, compara: a veces compensa por plazo de entrega o devolución más sencilla.",
-    ],
-    bloques: [
-      { titulo: "Lo más destacado de Hansshow", tienda: "hansshow" },
-      { titulo: "Hansshow más barato", tienda: "hansshow", orden: "barato" },
-      { titulo: "Lo más destacado de Jowua", tienda: "jowua" },
-      { titulo: "Jowua más barato", tienda: "jowua", orden: "barato" },
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Qué código usar en Hansshow y en Jowua?",
-        respuesta: "En Hansshow, VICTOR (20 %). En Jowua, ACCESORIOSTESLA (5 %). Los precios de Chollesla ya los llevan aplicados; confirma el importe final en el carrito.",
-      },
-      {
-        pregunta: "¿Cuál es mejor, Hansshow o Jowua?",
-        respuesta: "Depende del producto. Compara el precio final de lo que buscas, el plazo de envío y la política de devoluciones de cada tienda.",
-      },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1221,7 +1080,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Accesorios de camping y viaje para Tesla: colchón, nevera y energía",
     h1: "Accesorios de camping y viaje para tu Tesla",
     descripcion:
-      "Accesorios para viajar o hacer camping con un Tesla Model 3 o Model Y: colchón, mesa, parasol lateral, inversor y organización del maletero, con precio final.",
+      "Accesorios para viajar o hacer camping con un Tesla Model 3 o Model Y: colchón, mesa, parasol lateral, inversor y organización del maletero, con precio actualizado.",
     resumen: "Colchón, mesa, sombrillas laterales, inversor y organización para escapadas con tu Tesla.",
     intro: [
       "El maletero amplio y la batería del Tesla lo hacen cómodo para escapadas y noches de camping. Con unos pocos accesorios, el coche pasa de ser transporte a tener un espacio para dormir o descansar.",
@@ -1249,39 +1108,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Se pueden alimentar equipos desde la batería?",
         respuesta: "Algunos accesorios usan las tomas del coche, pero hay límites de potencia. Consulta el manual de tu modelo antes de conectar nada.",
       },
-      PREGUNTA_CODIGO,
-      PREGUNTA_AFILIADO,
-    ],
-  },
-  {
-    slug: "black-friday-tesla-2026-hansshow-codigo-victor",
-    titulo: "Black Friday Tesla 2026: 20 % en Hansshow con el código VICTOR",
-    h1: "Black Friday Tesla 2026: 20 % en Hansshow con VICTOR",
-    descripcion:
-      "Black Friday 2026 para Tesla Model 3 y Model Y: 20 % en Hansshow con el código VICTOR, sin pedido mínimo. Soporte giratorio, umbrales LED y luz ambiental.",
-    resumen: "El código VICTOR da un 20 % en Hansshow sin pedido mínimo: qué mirar en Black Friday.",
-    intro: [
-      "En Hansshow, el código VICTOR descuenta un 20 % sin pedido mínimo. Lo comprobamos en su carrito el 26 de noviembre de 2026.",
-      "Los precios de esta página ya llevan el código aplicado. Las campañas y los precios cambian estos días, así que confirma el importe en el carrito antes de pagar.",
-    ],
-    comoElegir: [
-      "Comprueba que la ficha indique tu modelo y versión: Highland, Juniper o anterior. Algunas piezas no valen para las versiones Performance.",
-      "Escribe VICTOR en la casilla de código del carrito y revisa que el descuento aparezca antes de pagar.",
-      "No cuentes con sumar dos códigos ni con aplicar VICTOR sobre artículos en liquidación: Hansshow indica que sus ofertas de campaña no se combinan.",
-      "Revisa el plazo y el coste de envío a España y la política de devoluciones.",
-    ],
-    bloques: [
-      { titulo: "Soporte giratorio de pantalla", tienda: "hansshow", buscar: "giratori" },
-      { titulo: "Luz ambiental para el interior", tienda: "hansshow", buscar: "ambient" },
-      { titulo: "Umbrales de puerta con LED", tienda: "hansshow", buscar: "umbral" },
-      { titulo: "Más de Hansshow", tienda: "hansshow" },
-    ],
-    preguntas: [
-      {
-        pregunta: "¿Qué descuento tiene el código VICTOR en Black Friday?",
-        respuesta: "Un 20 % sin pedido mínimo, comprobado en el carrito de Hansshow el 26 de noviembre de 2026. Confirma el importe antes de pagar.",
-      },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1301,7 +1127,7 @@ const GUIAS_BASE: Guia[] = [
       "Revisa qué incluye el kit: solo motorización, cierre por succión, control remoto o sensor de pie. El precio cambia mucho según el contenido.",
       "Lee las instrucciones de montaje y comprueba si exige cortar cables o taladrar.",
       "Comprueba que tenga detección de obstáculos y pruébala con cuidado después de instalarlo.",
-      "Mira el plazo de entrega, la garantía de la tienda y quién paga el envío si hay que devolverlo.",
+      "Mira el plazo de entrega, la garantía del vendedor y quién paga el envío si hay que devolverlo.",
     ],
     bloques: [
       { titulo: "Frunk eléctrico", buscar: "power frunk|frunk el[eé]ctric" },
@@ -1314,9 +1140,8 @@ const GUIAS_BASE: Guia[] = [
       },
       {
         pregunta: "¿Lo puedo montar yo?",
-        respuesta: "Depende del kit y de tu experiencia. Lee las instrucciones de la tienda antes de comprar y, si hay que tocar el cableado, lo prudente es que lo haga un profesional.",
+        respuesta: "Depende del kit y de tu experiencia. Lee las instrucciones del vendedor antes de comprar y, si hay que tocar el cableado, lo prudente es que lo haga un profesional.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1334,7 +1159,7 @@ const GUIAS_BASE: Guia[] = [
     comoElegir: [
       "Comprueba el modelo, la versión y el año admitidos en la ficha.",
       "Revisa cómo se alimenta y de dónde obtiene los datos, y si hay que desmontar molduras.",
-      "Pregunta a la tienda si sigue funcionando tras las actualizaciones de software y cómo se actualiza.",
+      "Pregunta al vendedor si sigue funcionando tras las actualizaciones de software y cómo se actualiza.",
       "Colócala sin tapar la visión de la carretera ni zonas de airbag, y ajusta el brillo para la noche.",
       "Si dudas sobre la garantía o la inspección técnica, consúltalo antes de instalarla.",
     ],
@@ -1351,9 +1176,8 @@ const GUIAS_BASE: Guia[] = [
       },
       {
         pregunta: "¿Pueden dejar de funcionar con una actualización?",
-        respuesta: "Puede ocurrir, porque dependen de datos del coche. Pregunta a la tienda por su política de actualizaciones y devoluciones antes de comprar.",
+        respuesta: "Puede ocurrir, porque dependen de datos del coche. Pregunta al vendedor por su política de actualizaciones y devoluciones antes de comprar.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1363,7 +1187,7 @@ const GUIAS_BASE: Guia[] = [
     h1: "Tu primera semana con un Tesla: la lista",
     destacada: { slug: "tesla-sin-bateria-como-salir", texto: "Antes de necesitarlo: cómo salir de tu Tesla si se queda sin batería contigo dentro" },
     descripcion:
-      "Checklist para tu primera semana con un Tesla Model 3 o Model Y: revisión de entrega, llave, carga en casa y accesorios básicos con precio final.",
+      "Checklist para tu primera semana con un Tesla Model 3 o Model Y: revisión de entrega, llave, carga en casa y accesorios básicos con precio actualizado.",
     resumen: "Qué revisar, qué configurar y qué comprar (y qué puede esperar) los primeros siete días.",
     intro: [
       "Día 1: revisa pintura, cristales, llantas e interior, anota con fotos lo que veas y comunícalo a Tesla cuanto antes. Configura la llave del móvil, guarda las tarjetas llave y crea tu perfil de conductor.",
@@ -1392,7 +1216,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Qué reviso al recibir el coche?",
         respuesta: "Pintura, cristales, llantas, tapicería, puertas y maleteros, y que estén las tarjetas llave. Documenta con fotos cualquier defecto y avisa a Tesla cuanto antes.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1481,7 +1304,6 @@ const GUIAS_BASE: Guia[] = [
         respuesta:
           "No es recomendable ni legal para un punto fijo: en España debe hacerlo un instalador autorizado, que revisa el cableado y las protecciones y entrega la documentación.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1490,7 +1312,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Volante yoke y deportivo para Tesla Model 3 y Model Y: qué revisar",
     h1: "Volante yoke o deportivo para tu Tesla: qué revisar antes de comprar",
     descripcion:
-      "Volantes tipo yoke, en forma de D y fundas para Tesla Model 3 y Model Y: compatibilidad, airbag, calefacción y trámites antes de cambiarlo, con precio final.",
+      "Volantes tipo yoke, en forma de D y fundas para Tesla Model 3 y Model Y: compatibilidad, airbag, calefacción y trámites antes de cambiarlo, con precio actualizado.",
     resumen: "Yoke, forma de D o funda: compatibilidad, airbag y trámites antes de cambiar el volante.",
     intro: [
       "En el catálogo hay dos formas muy distintas de cambiar el tacto del volante: sustituirlo entero por uno tipo yoke o deportivo, o poner una funda o un embellecedor encima del original.",
@@ -1517,7 +1339,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Puedo montarlo yo?",
         respuesta: "No es recomendable. El volante aloja el airbag y una manipulación incorrecta puede ser peligrosa: acude a un taller.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1526,8 +1347,8 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Palanca de intermitentes para Tesla Model 3 Highland y Model Y: opciones",
     h1: "Palanca de intermitentes y de cambios para tu Tesla",
     descripcion:
-      "Kits de palanca de intermitentes y de cambio de marchas para Tesla Model 3 Highland y Model Y: qué comprobar de compatibilidad e instalación, con precio final.",
-    resumen: "Recuperar la palanca de intermitentes: compatibilidad, instalación y opciones con precio final.",
+      "Kits de palanca de intermitentes y de cambio de marchas para Tesla Model 3 Highland y Model Y: qué comprobar de compatibilidad e instalación, con precio actualizado.",
+    resumen: "Recuperar la palanca de intermitentes: compatibilidad, instalación y opciones con precio actualizado.",
     version: "model-3-highland",
     intro: [
       "El Model 3 Highland llegó con los intermitentes en botones del volante. Hay kits que añaden una palanca, tanto de la propia Tesla como de otras marcas.",
@@ -1551,7 +1372,6 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Sirve cualquier kit?",
         respuesta: "No. Elige solo uno que indique tu modelo, versión y año.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
@@ -1560,7 +1380,7 @@ const GUIAS_BASE: Guia[] = [
     titulo: "Mejores guardabarros para Tesla Model 3 y Model Y",
     h1: "Mejores guardabarros para tu Tesla Model 3 o Model Y",
     descripcion:
-      "Guardabarros para Tesla Model 3 Highland y Model Y Juniper: compatibilidad, montaje con o sin taladrar y opciones con precio final.",
+      "Guardabarros para Tesla Model 3 Highland y Model Y Juniper: compatibilidad, montaje con o sin taladrar y opciones con precio actualizado.",
     resumen: "Faldillas contra barro y gravilla: compatibilidad, montaje y precios.",
     intro: [
       "Los guardabarros o faldillas reducen la gravilla, el barro y el agua que las ruedas lanzan contra los bajos y los laterales.",
@@ -1585,13 +1405,12 @@ const GUIAS_BASE: Guia[] = [
         pregunta: "¿Valen los mismos para Highland y Juniper?",
         respuesta: "Solo si la ficha nombra los dos. Si menciona uno, no des por hecho que sirve para el otro.",
       },
-      PREGUNTA_CODIGO,
       PREGUNTA_AFILIADO,
     ],
   },
 ];
 
-export const GUIAS: Guia[] = [...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_CODIGO] }))];
+export const GUIAS: Guia[] = [...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 

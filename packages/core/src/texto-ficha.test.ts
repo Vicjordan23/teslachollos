@@ -92,12 +92,9 @@ describe("generarTextoFicha", () => {
     }
   });
 
-  it("los precios del texto son el precio final calculado", () => {
-    const e: EntradaFicha = { ...entradas[0]!, tienda: "hansshow", precioTienda: 10000, desde: false };
-    const plano = textoPlano(generarTextoFicha(e, ctx));
-    expect(plano).toContain("80,00 €");
-    expect(plano).toContain("100,00 €");
-    expect(plano).toContain("VICTOR");
+  it("los precios del texto son el precio de Amazon", () => {
+    const e: EntradaFicha = { ...entradas[0]!, tienda: "amazon", precioTienda: 10000, desde: false };
+    expect(textoPlano(generarTextoFicha(e, ctx))).toContain("100,00 €");
   });
 
   it("un precio «desde» lo dice", () => {

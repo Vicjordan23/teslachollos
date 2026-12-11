@@ -1,5 +1,4 @@
 import { modelosDe, versionesDe, precioFinal, porcentajeAhorro, type IdCategoria, type IdModelo, type IdTienda, type IdVersion } from "@chollesla/core";
-import aliexpress from "./aliexpress.json";
 import bajadas from "./bajadas.json";
 import stockAmazon from "./stock.json";
 import datos from "./oficiales.json";
@@ -21,8 +20,11 @@ export interface CholloOficial {
   desde: boolean;
   /** Fecha del precio, ISO (aaaa-mm-dd). */
   fecha: string;
-  /** Enlace de afiliado ya generado por la tienda (AliExpress: lo crea su API con el tracking ID de Vic). */
+  /** Enlace de afiliado propio (si no, se construye con el tag). */
   enlaceAfiliado?: string;
+  /** Tipo de comparativa y ventajas que anuncia el vendedor (11/12/2026). */
+  tipo?: string;
+  puntos?: string[];
 }
 
 export const POR_PAGINA = 24;
@@ -49,40 +51,7 @@ function barajar<T>(lista: T[], semilla: number): T[] {
   return copia;
 }
 
-/** Mezcla las tiendas en proporción a su tamaño, para que ninguna acapare la lista. */
-function proporcional(lista: CholloOficial[]): CholloOficial[] {
-  const grupos = new Map<IdTienda, CholloOficial[]>();
-  for (const c of lista) grupos.set(c.tienda, [...(grupos.get(c.tienda) ?? []), c]);
-  const colas = [...grupos.values()].map((g) => ({ cola: barajar(g, 2026), total: g.length, usados: 0 }));
-  const salida: CholloOficial[] = [];
-  while (salida.length < lista.length) {
-    const siguiente = colas
-      .filter((c) => c.usados < c.total)
-      .sort((a, b) => a.usados / a.total - b.usados / b.total || b.total - a.total)[0]!;
-    salida.push(siguiente.cola[siguiente.usados++]!);
-  }
-  return salida;
-}
-
-/**
- * Orden de la portada: 3 de cada 5 son de Amazon mientras queden (decisión de Vic, 26/11: es la tienda que da ventas);
- * los otros 2 se reparten entre el resto en proporción a su tamaño.
- */
-function intercalar(lista: CholloOficial[]): CholloOficial[] {
-  const amazon = barajar(lista.filter((c) => c.tienda === "amazon"), 2026);
-  const resto = proporcional(lista.filter((c) => c.tienda !== "amazon"));
-  const salida: CholloOficial[] = [];
-  let a = 0;
-  let r = 0;
-  while (a < amazon.length || r < resto.length) {
-    const tocaAmazon = [0, 2, 4].includes(salida.length % 5);
-    if (a < amazon.length && (tocaAmazon || r >= resto.length)) salida.push(amazon[a++]!);
-    else salida.push(resto[r++]!);
-  }
-  return salida;
-}
-
-const TODOS: CholloOficial[] = [...(datos as unknown as CholloOficial[]), ...(aliexpress as unknown as CholloOficial[])];
+const TODOS = datos as unknown as CholloOficial[];
 
 /** Fecha de la revisión de precios más reciente del catálogo (aaaa-mm-dd). */
 export const ULTIMA_REVISION = TODOS.reduce((max, c) => (c.fecha > max ? c.fecha : max), "");
@@ -91,7 +60,7 @@ export const ULTIMA_REVISION = TODOS.reduce((max, c) => (c.fecha > max ? c.fecha
 const DIAS_CADUCIDAD = 10;
 const LIMITE = ULTIMA_REVISION ? new Date(Date.parse(ULTIMA_REVISION) - DIAS_CADUCIDAD * 86_400_000).toISOString().slice(0, 10) : "";
 
-export const CHOLLOS: CholloOficial[] = intercalar(TODOS.filter((c) => c.fecha >= LIMITE));
+export const CHOLLOS: CholloOficial[] = barajar(TODOS.filter((c) => c.fecha >= LIMITE), 2026);
 
 const PORSLUG = new Map(CHOLLOS.map((c) => [c.slug, c]));
 
@@ -138,9 +107,9 @@ export function bajadaDe(c: CholloOficial): { antes: number; fecha: string } | u
   return b && b.antes > c.precioTienda ? b : undefined;
 }
 
-/** Productos que han bajado de precio: primero Amazon y, dentro, los que más bajan en proporción. */
+/** Productos que han bajado de precio: primero los que más bajan en proporción. */
 export const CHOLLOS_BAJADOS: CholloOficial[] = CHOLLOS.filter((c) => bajadaDe(c)).sort(
-  (a, b) => Number(b.tienda === "amazon") - Number(a.tienda === "amazon") || (bajadaDe(b)!.antes - b.precioTienda) / bajadaDe(b)!.antes - (bajadaDe(a)!.antes - a.precioTienda) / bajadaDe(a)!.antes,
+  (a, b) => (bajadaDe(b)!.antes - b.precioTienda) / bajadaDe(b)!.antes - (bajadaDe(a)!.antes - a.precioTienda) / bajadaDe(a)!.antes,
 );
 
 export interface Urgencia {
@@ -196,15 +165,9 @@ export function formatoFecha(iso: string): string {
   return `${d}/${m}/${a}`;
 }
 
-/** Precio máximo (€ finales), descuento mínimo (%) y tienda. Lo que no viene informado no filtra. */
-export function filtrarExtra(lista: CholloOficial[], f: { max?: number; dto?: number; tienda?: IdTienda | "oficiales" }): CholloOficial[] {
-  return lista.filter((c) => {
-    if (f.max && finalDe(c) > f.max * 100) return false;
-    if (f.dto && ahorroDe(c) < f.dto) return false;
-    if (f.tienda === "oficiales") return c.tienda !== "amazon" && c.tienda !== "aliexpress" && c.tienda !== "temu";
-    if (f.tienda) return c.tienda === f.tienda;
-    return true;
-  });
+/** Precio máximo (€) y descuento mínimo (%). Lo que no viene informado no filtra. */
+export function filtrarExtra(lista: CholloOficial[], f: { max?: number; dto?: number }): CholloOficial[] {
+  return lista.filter((c) => !(f.max && finalDe(c) > f.max * 100) && !(f.dto && ahorroDe(c) < f.dto));
 }
 
 /** Descripción real mínima (caracteres) para considerar que una ficha trae descripción propia de la tienda. La puerta de indexación está en datos/textos.ts. */

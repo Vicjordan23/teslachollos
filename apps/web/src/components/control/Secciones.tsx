@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { CANALES_TIENDA } from "@/lib/telegram";
 
 /** Secciones Afiliados, Redes y Moderación del panel /admin. Solo cifras reales: lo que no hay sale vacío, nunca inventado. */
 
-const NOMBRE: Record<string, string> = Object.fromEntries([["principal", "teslaaccesorios"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
+const NOMBRE: Record<string, string> = Object.fromEntries([["principal", "teslaaccesorios"]]);
 const REDES = [
   { id: "instagram", texto: "Instagram" },
   { id: "facebook", texto: "Facebook" },

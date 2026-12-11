@@ -19,30 +19,6 @@ describe("aplicarAfiliado", () => {
     expect(url("https://www.amazon.es/s?k=tesla&tag=otro-21")).toBe("https://www.amazon.es/s?k=tesla&tag=teslaweb-21");
   });
 
-  it("Hansshow: sustituye bg_ref", () => {
-    expect(url("https://www.hansshow.com/products/volante?bg_ref=AJENO&variant=1")).toBe(
-      "https://www.hansshow.com/products/volante?variant=1&bg_ref=nBeGMuizu9",
-    );
-  });
-
-  it("Jowua: pone ghref y código de descuento", () => {
-    expect(url("https://www.jowua-life.com/products/parasol?ghref=1:2")).toBe(
-      "https://www.jowua-life.com/products/parasol?ghref=5866%3A1343863&discount=accesoriostesla",
-    );
-  });
-
-  it("Yeslak: pasa a /es/, quita el afiliado ajeno y pone el de Vic", () => {
-    expect(url("https://www.yeslak.com/products/gancho?ref=OTRO")).toBe("https://www.yeslak.com/es/products/gancho?ref=Chollesla");
-    expect(url("https://www.yeslak.com/es/products/gancho")).toBe("https://www.yeslak.com/es/products/gancho?ref=Chollesla");
-  });
-
-  it("Tesery: pasa a /es-es/ y añade GoAffPro", () => {
-    expect(url("https://www.tesery.com/products/gancho?ref=OTRO&utm_source=x")).toBe(
-      "https://www.tesery.com/es-es/products/gancho?ref=AccesoriosTesla&utm_medium=affiliate&utm_source=goaffpro",
-    );
-    expect(url("https://www.tesery.com/fr-fr/products/gancho")).toContain("/es-es/products/gancho?");
-  });
-
   it("Tienda fuera del programa: enlace limpio sin afiliados ni utm", () => {
     const r = aplicarAfiliado("http://tienda-ejemplo.com/p/alfombrillas?ref=yo&utm_campaign=z&color=negro#opiniones");
     expect(r).toEqual({ estado: "ok", url: "https://tienda-ejemplo.com/p/alfombrillas?color=negro", tienda: null });
@@ -70,20 +46,7 @@ describe("avisoAfiliado", () => {
     expect(avisoAfiliado("amazon")).toBe(AVISO_AMAZON);
     expect(AVISO_AMAZON).toBe("En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.");
   });
-  it("Otras tiendas del programa llevan aviso general; fuera del programa, ninguno", () => {
-    expect(avisoAfiliado("tesery")).toMatch(/comisión/);
+  it("Fuera del programa no hay aviso", () => {
     expect(avisoAfiliado(null)).toBeNull();
-  });
-});
-
-describe("AliExpress", () => {
-  it("deja la ficha limpia y obliga a resolver los enlaces de afiliado ajenos", () => {
-    expect(aplicarAfiliado("https://es.aliexpress.com/item/1005006.html?aff_fcid=x&spm=y")).toEqual({
-      estado: "ok",
-      url: "https://es.aliexpress.com/item/1005006.html",
-      tienda: "aliexpress",
-    });
-    expect(aplicarAfiliado("https://www.aliexpress.com/item/1005006.html").estado).toBe("ok");
-    expect(aplicarAfiliado("https://s.click.aliexpress.com/e/_abc").estado).toBe("resolver");
   });
 });

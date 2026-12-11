@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { crearContexto, datosDelTitulo, generarTextoFicha, validarTextoFicha, shingles, jaccard, textoPlano, UMBRAL_DUPLICADO } from "../packages/core/dist/index.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(`../apps/web/src/datos/${f}`, import.meta.url), "utf8"));
-const todos = [...leer("oficiales.json"), ...leer("aliexpress.json")];
+const todos = [...leer("oficiales.json")];
 const opiniones = leer("opiniones.json");
 const ultima = todos.reduce((m, c) => (c.fecha > m ? c.fecha : m), "");
 const limite = new Date(Date.parse(ultima) - 10 * 86_400_000).toISOString().slice(0, 10);

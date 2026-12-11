@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buscar, normalizar, terminos } from "./buscar";
 
 const LISTA = [
-  { titulo: "Alfombrillas de todo tiempo (Jowua)", modelos: "Model Y Juniper", descripcion: "Goma TPE" },
+  { titulo: "Alfombrillas de todo tiempo", modelos: "Model Y Juniper", descripcion: "Goma TPE" },
   { titulo: "Protector de pantalla mate", modelos: "Model 3/Y 2024-2026", descripcion: "Cristal templado" },
   { titulo: "Cargador inalámbrico", modelos: "Model S y Model X", descripcion: "Carga rápida para la consola" },
   { titulo: "Organizador de consola central", modelos: "Model 3", descripcion: "Con alfombrilla de silicona" },
@@ -30,7 +30,7 @@ describe("terminos", () => {
 describe("buscar", () => {
   it("encuentra por prefijo, sin acentos y en singular o plural", () => {
     expect(buscar(LISTA, "alfombrilla").map((c) => c.titulo)).toEqual([
-      "Alfombrillas de todo tiempo (Jowua)",
+      "Alfombrillas de todo tiempo",
       "Organizador de consola central",
     ]);
     expect(buscar(LISTA, "inalambrico")).toHaveLength(1);
@@ -40,7 +40,7 @@ describe("buscar", () => {
     expect(buscar(LISTA, "pantalla model y")).toHaveLength(1);
     expect(buscar(LISTA, "pantalla model s")).toHaveLength(0);
     expect(buscar(LISTA, "MY").map((c) => c.titulo)).toEqual([
-      "Alfombrillas de todo tiempo (Jowua)",
+      "Alfombrillas de todo tiempo",
       "Protector de pantalla mate",
     ]);
   });

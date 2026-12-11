@@ -5,7 +5,7 @@ import { fotoConAncho, jsonLdMigas } from "@chollesla/core";
 import { JsonLd } from "@/components/JsonLd";
 import { ULTIMA_REVISION } from "@/datos/chollos";
 import { GUIDES_EN, ID_POR_SLUG_EN, rutaEn } from "@/lib/guias-en";
-import { dolares, productosEn } from "@/lib/productos-en";
+import { euros, productosEn } from "@/lib/productos-en";
 import { atributosSalida } from "@/lib/salida";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
@@ -48,7 +48,7 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
           "@type": "Article",
           headline: g.title,
           description: g.description,
-          inLanguage: "en-US",
+          inLanguage: "en",
           dateModified: ULTIMA_REVISION,
           mainEntityOfPage: url,
           author: { "@type": "Organization", name: "Chollesla", url: SITIO },
@@ -69,22 +69,17 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
       <p className="max-w-3xl">{g.what}</p>
       <div className="max-w-3xl"><Lista items={g.uses} /></div>
 
-      <h2 className={H2}>Where to buy (ships to the US)</h2>
-      {productos.length === 0 && <p className="text-texto-suave">We do not currently list a product in this category from a store with verified US shipping.</p>}
+      <h2 className={H2}>Where to buy (Amazon Spain)</h2>
+      {productos.length === 0 && <p className="text-texto-suave">We do not currently list a product in this category.</p>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {productos.map((x) => (
           <article key={x.slug} className="flex flex-col gap-2 rounded-2xl border border-tarjeta-borde bg-tarjeta p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={fotoConAncho(x.foto, 440)} alt={x.titulo} loading="lazy" className="aspect-square w-full rounded-xl bg-white object-contain p-2" />
             <h3 className="line-clamp-3 font-semibold">{x.titulo}</h3>
-            <p className="text-2xl font-semibold">{x.desde ? "from " : ""}{dolares(x.final)}</p>
-            {x.codigo && (
-              <p className="text-sm">
-                <s className="text-texto-suave">{dolares(x.lista)}</s> with code <strong className="select-all">{x.codigo}</strong>
-              </p>
-            )}
-            <a href={x.url} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.slug, x.titulo, x.tienda)} className="mt-auto rounded-full bg-verde-boton px-5 py-2.5 text-center font-bold text-white hover:bg-verde-boton-hover">
-              Buy at {x.nombreTienda}
+            <p className="text-2xl font-semibold">{euros(x.final)}</p>
+            <a href={x.url} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.slug, x.titulo, "amazon")} className="mt-auto rounded-full bg-verde-boton px-5 py-2.5 text-center font-bold text-white hover:bg-verde-boton-hover">
+              View on Amazon.es
             </a>
           </article>
         ))}

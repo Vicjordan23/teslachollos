@@ -1,4 +1,4 @@
-// Copia los chollos oficiales (apps/web/src/datos/oficiales.json y aliexpress.json) a la tabla `chollos` de Supabase, para que
+// Copia los chollos oficiales (apps/web/src/datos/oficiales.json) a la tabla `chollos` de Supabase, para que
 // se puedan votar, guardar y reportar. La web los sigue pintando desde el JSON (estático y rápido).
 // Uso: SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node scripts/sincronizar-supabase.mjs [--prueba]
 // Lo ejecuta la acción «Sincronizar Supabase» con los secretos del repo. Requiere `npm run build -w packages/core`.
@@ -14,7 +14,7 @@ if (!prueba && (!url || !clave)) {
 }
 
 const leerJson = (f) => JSON.parse(readFileSync(new URL(`../apps/web/src/datos/${f}`, import.meta.url), "utf8"));
-const datos = [...leerJson("oficiales.json"), ...leerJson("aliexpress.json")];
+const datos = leerJson("oficiales.json");
 
 export function fila(c) {
   const enlace = aplicarAfiliado(c.enlace);
@@ -28,7 +28,6 @@ export function fila(c) {
     descripcion: c.descripcion.slice(0, 2000),
     modelos: c.modelos,
     enlace_original: c.enlace,
-    // AliExpress: el enlace de afiliado lo genera su API con el tracking ID de Vic.
     enlace: c.enlaceAfiliado ?? enlace.url,
     foto: c.foto,
     precio_tienda: c.precioTienda,

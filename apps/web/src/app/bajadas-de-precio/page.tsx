@@ -9,11 +9,11 @@ import { CHOLLOS_BAJADOS, formatoFecha, ULTIMA_REVISION } from "@/datos/chollos"
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
-const AMAZON = CHOLLOS_BAJADOS.filter((c) => c.tienda === "amazon");
+const AMAZON = CHOLLOS_BAJADOS;
 const OTRAS = CHOLLOS_BAJADOS.filter((c) => c.tienda !== "amazon");
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Bajadas de precio en accesorios Tesla (Amazon y más tiendas)",
+  titulo: "Bajadas de precio en accesorios Tesla en Amazon",
   descripcion: `${CHOLLOS_BAJADOS.length} accesorios para Tesla Model 3 y Model Y que han bajado de precio en los últimos 30 días, con el precio anterior y la fecha. Revisado el ${formatoFecha(ULTIMA_REVISION)}.`,
   ruta: "/bajadas-de-precio",
 });

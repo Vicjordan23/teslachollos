@@ -33,7 +33,7 @@ export default function AvisoLegal() {
 
       <h2>Qué es Chollesla</h2>
       <p>
-        Chollesla recopila ofertas de accesorios para coches Tesla vendidos por tiendas de terceros. Chollesla no vende
+        Chollesla recopila ofertas de accesorios para coches Tesla vendidos en Amazon.es por terceros. Chollesla no vende
         nada: la compra se hace siempre en la tienda, con sus condiciones, precios, envíos y garantías.
       </p>
       <p>
@@ -49,8 +49,8 @@ export default function AvisoLegal() {
 
       <h2>Precios</h2>
       <p>
-        Mostramos el precio final después del código de descuento indicado y la fecha en que se comprobó. Las tiendas
-        pueden cambiar precios, códigos y existencias en cualquier momento; el precio válido es el que muestra la tienda al
+        Mostramos el precio de Amazon.es y la fecha en que se comprobó. Amazon y sus vendedores
+        pueden cambiar precios y existencias en cualquier momento; el precio válido es el que muestra la tienda al
         comprar.
       </p>
 

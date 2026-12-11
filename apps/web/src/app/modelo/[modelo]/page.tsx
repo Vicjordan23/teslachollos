@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]">
     const n = chollosDeVersion(hub.version).length;
     return metaPagina({
       titulo: `Accesorios Tesla ${hub.nombre}: ${n.toLocaleString("es-ES")} chollos`,
-      descripcion: `Accesorios para el ${hub.completo} con el precio final tras el código de descuento: alfombrillas, protectores de pantalla, carga, iluminación y más. Amazon, AliExpress y tiendas especializadas.`,
+      descripcion: `Accesorios para el ${hub.completo} con el precio de Amazon.es revisado cada día: alfombrillas, protectores de pantalla, carga, iluminación y más.`,
       ruta: `/modelo/${hub.version}`,
     });
   }
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]">
   const n = chollosDeModelo(id).length;
   return metaPagina({
     titulo: `Accesorios para Tesla ${nombreModelo(id)}: ${n.toLocaleString("es-ES")} chollos`,
-    descripcion: `Accesorios compatibles con el Tesla ${nombreModelo(id)} con el precio final tras el código de descuento: alfombrillas, fundas, cargadores, organizadores y más. Amazon, AliExpress y tiendas especializadas.`,
+    descripcion: `Accesorios compatibles con el Tesla ${nombreModelo(id)} con el precio de Amazon.es revisado cada día: alfombrillas, fundas, cargadores, organizadores y más.`,
     ruta: `/modelo/${id}`,
   });
 }
@@ -115,7 +115,7 @@ function HubVersion({ id }: { id: string }) {
         datos={jsonLdColeccion({
           url: `${SITIO}${ruta}`,
           nombre: `Accesorios para ${hub.completo}`,
-          descripcion: `Accesorios compatibles con el ${hub.completo}, con precio final tras el código de descuento.`,
+          descripcion: `Accesorios compatibles con el ${hub.completo}, con precio de Amazon.es revisado cada día.`,
           elementos: secciones.flatMap((s) => primeros(s.lista, 2)).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
         })}
       />
@@ -128,7 +128,7 @@ function HubVersion({ id }: { id: string }) {
         ))}
         <p>
           Hoy hay <strong>{r.total.toLocaleString("es-ES")}</strong> accesorios para el {hub.nombre}, desde{" "}
-          <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong>, en {r.tiendas.length} tiendas. Precios
+          <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong> en Amazon.es. Precios
           revisados el {formatoFecha(ULTIMA_REVISION)}.
         </p>
       </section>
@@ -158,7 +158,7 @@ function HubVersion({ id }: { id: string }) {
       <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Más páginas útiles</h2>
         <p>
-          Consulta los <Link href="/codigos-descuento" className="font-medium text-verde-boton hover:underline">códigos de descuento</Link> de cada tienda, los{" "}
+          Mira las <Link href="/comparativas" className="font-medium text-verde-boton hover:underline">comparativas</Link>, los{" "}
           <Link href="/chollos-tesla-esta-semana" className="font-medium text-verde-boton hover:underline">chollos de esta semana</Link> o todos los{" "}
           <Link href={`/modelo/${hub.modelo}`} className="font-medium text-verde-boton hover:underline">accesorios para Tesla {nombreModelo(hub.modelo)}</Link>.
         </p>

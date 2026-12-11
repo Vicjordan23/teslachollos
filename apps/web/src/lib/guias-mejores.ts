@@ -18,7 +18,7 @@ export const GUIAS_MEJORES: Guia[] = [
     slug: "mejores-pedales-para-tesla",
     titulo: "Los mejores pedales para Tesla Model 3 y Model Y (2026)",
     h1: "Mejores pedales para Tesla: cubrepedales de aluminio",
-    descripcion: "Cubrepedales para Tesla Model 3, Highland, Model Y y Juniper: cómo se fijan, qué comprobar antes de comprar y precio final en cada tienda.",
+    descripcion: "Cubrepedales para Tesla Model 3, Highland, Model Y y Juniper: cómo se fijan, qué comprobar antes de comprar y precio en Amazon.es.",
     resumen: "Cubrepedales de aluminio: fijación, agarre y compatibilidad, con precio final.",
     intro: [
       "Los cubrepedales cambian el aspecto del puesto de conducción y pueden mejorar el agarre con el calzado mojado. Se montan sobre los pedales de serie, así que lo importante no es el diseño sino que queden firmes.",
@@ -118,7 +118,7 @@ export const GUIAS_MEJORES: Guia[] = [
     slug: "mejores-hub-usb-para-tesla",
     titulo: "Mejores hub USB para Tesla Highland y Juniper (2026)",
     h1: "Mejores hub USB para tu Tesla",
-    descripcion: "Hub USB para consola y guantera de Tesla: puertos, potencia, compatibilidad por versión y precio final en cada tienda.",
+    descripcion: "Hub USB para consola y guantera de Tesla: puertos, potencia, compatibilidad por versión y precio en Amazon.es.",
     resumen: "Más puertos en la consola y la guantera sin cables sueltos.",
     intro: [
       "Un hub añade puertos donde Tesla deja pocos: se encaja en la consola o la guantera y permite cargar varios dispositivos a la vez.",
@@ -212,7 +212,7 @@ export const GUIAS_MEJORES: Guia[] = [
       { titulo: "Alerones por menos de 120 €", buscar: "aler[oó]n|spoiler", maxEuros: 120, orden: "barato" },
     ],
     preguntas: [
-      { pregunta: "¿Un alerón mejora la autonomía?", respuesta: "No lo des por hecho: las tiendas no suelen aportar datos comprobables. Trátalo como un cambio estético." },
+      { pregunta: "¿Un alerón mejora la autonomía?", respuesta: "No lo des por hecho: los vendedores no suelen aportar datos comprobables. Trátalo como un cambio estético." },
       { pregunta: "¿Pasa la ITV?", respuesta: "Depende de la pieza y de cómo modifique el vehículo. Consulta en tu estación de ITV antes de montarlo." },
     ],
   },
@@ -725,7 +725,7 @@ export const GUIAS_MEJORES: Guia[] = [
     slug: "mejores-alfombrillas-para-model-y-juniper",
     titulo: "Mejores alfombrillas para el Tesla Model Y Juniper (2026)",
     h1: "Mejores alfombrillas para el Model Y Juniper",
-    descripcion: "Alfombrillas de TPE y goma para el Tesla Model Y Juniper (2025 en adelante): delanteras, juego completo y maletero, con precio final en cada tienda.",
+    descripcion: "Alfombrillas de TPE y goma para el Tesla Model Y Juniper (2025 en adelante): delanteras, juego completo y maletero, con precio en Amazon.es.",
     resumen: "Alfombrillas a medida del Model Y Juniper: juegos completos, maletero y precio final.",
     version: "model-y-juniper",
     intro: [

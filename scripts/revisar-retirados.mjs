@@ -8,7 +8,7 @@ const CONFIG = "apps/web/src/datos/retirados-config.json";
 const config = JSON.parse(readFileSync(CONFIG, "utf8"));
 const registro = cargarRegistro();
 const vivos = new Set(
-  ["apps/web/src/datos/oficiales.json", "apps/web/src/datos/aliexpress.json"].flatMap((a) => JSON.parse(readFileSync(a, "utf8")).map((c) => c.slug)),
+  ["apps/web/src/datos/oficiales.json"].flatMap((a) => JSON.parse(readFileSync(a, "utf8")).map((c) => c.slug)),
 );
 const retirados = new Set(Object.values(registro).map((e) => e.s).filter((s) => !vivos.has(s)));
 console.log(`Productos en el registro: ${Object.keys(registro).length}. Retirados: ${retirados.size}. Conservados: ${config.conservar.length}.`);

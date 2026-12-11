@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]/[
   const { hub, cat, lista } = r;
   return metaPagina({
     titulo: `${cat.nombre} para Tesla ${hub.nombre}: ${lista.length} opciones`,
-    descripcion: `${lista.length} ${cat.nombre.toLowerCase()} compatibles con el ${hub.completo}, con el precio final tras el código de descuento. Consejos de compra y comparativa de tiendas.`,
+    descripcion: `${lista.length} ${cat.nombre.toLowerCase()} compatibles con el ${hub.completo}, con su precio en Amazon.es`,
     ruta: `/modelo/${hub.version}/${cat.id}`,
   });
 }
@@ -56,11 +56,11 @@ export default async function PaginaVersionCategoria({ params }: PageProps<"/mod
   const preguntas = [
     {
       pregunta: `¿Cuánto cuestan las ${nombre} para el ${hub.nombre}?`,
-      respuesta: `En Chollesla hay ${lista.length} opciones de ${nombre} para el ${hub.nombre}, desde ${formatoEuros(res.minimo)} hasta ${formatoEuros(res.maximo)} (precio final con el código de descuento de la tienda, revisado el ${formatoFecha(ULTIMA_REVISION)}). Pueden cambiar: confirma el importe en la tienda.`,
+      respuesta: `En Chollesla hay ${lista.length} opciones de ${nombre} para el ${hub.nombre}, desde ${formatoEuros(res.minimo)} hasta ${formatoEuros(res.maximo)} (precio de Amazon.es revisado el ${formatoFecha(ULTIMA_REVISION)}). Pueden cambiar: confirma el importe en Amazon.`,
     },
     {
-      pregunta: `¿En qué tiendas se pueden comprar?`,
-      respuesta: `Las opciones de esta página vienen de ${res.tiendas.map((t) => TIENDAS[t].nombre).join(", ")}. Cada ficha te lleva a la tienda con nuestro enlace de afiliado, sin coste extra para ti.`,
+      pregunta: `¿Dónde se pueden comprar?`,
+      respuesta: "Todas las opciones de esta página se venden en Amazon.es. Cada ficha te lleva allí con nuestro enlace de afiliado, sin coste extra para ti.",
     },
     {
       pregunta: `¿Valen para mi coche?`,
@@ -91,7 +91,7 @@ export default async function PaginaVersionCategoria({ params }: PageProps<"/mod
         <p className="text-texto-suave">{hub.nota}</p>
         <p>
           Hoy hay <strong>{lista.length}</strong> opciones, desde <strong>{formatoEuros(res.minimo)}</strong> hasta{" "}
-          <strong>{formatoEuros(res.maximo)}</strong> con el código de descuento ya aplicado. Precios revisados el {formatoFecha(ULTIMA_REVISION)}.
+          <strong>{formatoEuros(res.maximo)}</strong> según Amazon.es. Precios revisados el {formatoFecha(ULTIMA_REVISION)}.
         </p>
       </section>
       <Rejilla chollos={mostrados} prioridad={3} />

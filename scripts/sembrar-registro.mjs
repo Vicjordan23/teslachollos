@@ -4,10 +4,10 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { claveDe, entrada, guardarRegistro } from "./registro.mjs";
 
-const TIENDAS = new Set(["amazon", "jowua", "hansshow", "tesery", "aliexpress", "temu", "yeslak"]);
+const TIENDAS = new Set(["amazon"]);
 // Retirados a propósito porque no son de Tesla: no se recuperan.
 const AJENOS = /\bMG ?4\b|mach-?e|volvo/i;
-const ARCHIVOS = ["apps/web/src/datos/oficiales.json", "apps/web/src/datos/aliexpress.json"];
+const ARCHIVOS = ["apps/web/src/datos/oficiales.json"];
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 
 const registro = {};

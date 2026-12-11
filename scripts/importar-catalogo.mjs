@@ -15,16 +15,9 @@ if (!origen) {
 }
 const leer = (f) => JSON.parse(readFileSync(join(origen, f), "utf8"));
 
-const precios = { ...leer("precios.json"), ...leer("precios_tesery.json"), ...leer("precios_temu.json"), ...leer("precios_yeslak.json") };
-const imagenes = { ...leer("imagenes_ig.json"), ...leer("imagenes_tesery.json"), ...leer("imagenes_temu.json"), ...leer("imagenes_yeslak.json") };
-const archivos = [
-  ["productos.json", "amazon"],
-  ["productos_jowua.json", "jowua"],
-  ["productos_hansshow.json", "hansshow"],
-  ["productos_tesery.json", "tesery"],
-  ["productos_temu.json", "temu"],
-  ["productos_yeslak.json", "yeslak"],
-];
+const precios = leer("precios.json");
+const imagenes = leer("imagenes_ig.json");
+const archivos = [["productos.json", "amazon"]];
 
 function slugify(texto) {
   return texto
@@ -76,6 +69,8 @@ for (const [archivo, tiendaPorDefecto] of archivos) {
       precioTienda: precio.p,
       desde: precio.d === 1,
       fecha: precio.f,
+      tipo: p.tipo,
+      puntos: p.puntos?.length ? p.puntos : undefined,
     });
   }
 }
@@ -111,23 +106,6 @@ try {
   console.log("Stock de Amazon:", Object.keys(stock).length);
 } catch (e) {
   console.warn("Sin stock de Amazon:", e.message);
-}
-
-// Guías en inglés (10/12/2026): título, precio en dólares y enlace de afiliado de las tiendas con envío a EE. UU.
-try {
-  const en = leer("catalogo_en.json");
-  const hosts = { tesery: "https://www.tesery.com", hansshow: "https://www.hansshow.com", jowua: "https://www.jowua-life.com" };
-  const ids = new Set(chollos.map((c) => c.id));
-  const salida = {};
-  for (const [id, d] of Object.entries(en)) {
-    const enlace = ids.has(id) && hosts[d.tienda] ? aplicarAfiliado(`${hosts[d.tienda]}/products/${d.h}`) : null;
-    const foto = urlFoto(d.img);
-    if (enlace?.estado === "ok" && enlace.tienda === d.tienda && foto) salida[id] = { tienda: d.tienda, t: d.t, p: d.p, d: d.d, img: foto, url: enlace.url };
-  }
-  writeFileSync(join(dirname(destino), "catalogo-en.json"), JSON.stringify(salida, null, 1) + "\n");
-  console.log("Catálogo en inglés:", Object.keys(salida).length);
-} catch (e) {
-  console.warn("Sin catálogo en inglés:", e.message);
 }
 
 const porTienda = chollos.reduce((a, c) => ((a[c.tienda] = (a[c.tienda] ?? 0) + 1), a), {});

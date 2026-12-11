@@ -2,12 +2,9 @@ import { describe, expect, it } from "vitest";
 import { formatoEuros, porcentajeAhorro, precioFinal } from "./precio";
 
 describe("precioFinal", () => {
-  it("aplica el descuento de cada tienda como el agente de Telegram", () => {
-    expect(precioFinal(4199, "amazon")).toBe(4199);
-    expect(precioFinal(10000, "hansshow")).toBe(8000);
-    expect(precioFinal(2999, "jowua")).toBe(2849); // 2849,05 → 2849
-    expect(precioFinal(1990, "tesery")).toBe(1891); // 1890,5 → 1891
-    expect(precioFinal(5000, null)).toBe(5000);
+  it("Amazon no tiene código: el precio final es el de la tienda", () => {
+    expect(precioFinal(2999, "amazon")).toBe(2999);
+    expect(precioFinal(1990, null)).toBe(1990);
   });
 });
 

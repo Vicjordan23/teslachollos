@@ -5,11 +5,10 @@ import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";
-import { CANALES_TIENDA } from "@/lib/telegram";
 import { SeccionAfiliados, SeccionModeracion, SeccionRedes } from "./Secciones";
 import { Cifras, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
 
-const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"], ...CANALES_TIENDA.map((c) => [c.id, c.url.split("/").pop()!])]);
+const NOMBRE_CANAL: Record<string, string> = Object.fromEntries([["principal", "Principal"]]);
 
 interface Canal { id: string; suscriptores: number | null }
 interface Avisos {

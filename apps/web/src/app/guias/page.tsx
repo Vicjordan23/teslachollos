@@ -29,7 +29,7 @@ export default function IndiceGuias() {
       <section className="flex max-w-3xl flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Guías de compra de accesorios Tesla</h1>
         <p className="text-texto-suave">
-          Qué mirar antes de comprar, qué encaja con tu versión del Model 3 o del Model Y y opciones con el precio final tras el código de descuento. Sin
+          Qué mirar antes de comprar, qué encaja con tu versión del Model 3 o del Model Y y opciones con su precio en Amazon.es. Sin
           puntuaciones inventadas: solo consejos de compra y productos reales del catálogo.
         </p>
       </section>

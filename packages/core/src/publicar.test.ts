@@ -14,23 +14,14 @@ describe("eurosACentimos", () => {
 
 describe("prepararPublicacion", () => {
   const base = { titulo: "Wallbox de 11 kW", precio: "100" };
-  it("pone el afiliado de Vic y aplica su código", () => {
-    const r = prepararPublicacion({ ...base, enlace: "https://www.hansshow.com/products/x?bg_ref=OTRO" });
-    expect(r.ok).toBe(true);
-    if (r.ok !== true) return;
-    expect(r.chollo.enlace).toContain("bg_ref=nBeGMuizu9");
-    expect(r.chollo.enlace).not.toContain("OTRO");
-    expect(r.chollo.precio_final).toBe(8000);
-    expect(r.chollo.categoria).toBe("carga");
-  });
   it("Amazon con /dp/ y su tag", () => {
     const r = prepararPublicacion({ ...base, enlace: "https://www.amazon.es/dp/B0GY6GB73J?tag=otro-21" });
     expect(r.ok === true && r.chollo.enlace).toBe("https://www.amazon.es/dp/B0GY6GB73J?tag=teslaweb-21");
     expect(prepararPublicacion({ ...base, enlace: "https://www.amazon.es/s?k=tesla" }).ok).toBe(false);
   });
-  it("AliExpress y Tesla se aceptan limpios; otras tiendas no", () => {
-    const ali = prepararPublicacion({ ...base, enlace: "https://es.aliexpress.com/item/100500.html?aff_id=x&utm_source=y" });
-    expect(ali.ok === true && ali.chollo.enlace).toBe("https://es.aliexpress.com/item/100500.html");
+  it("Tesla se acepta limpio; otras tiendas no", () => {
+    const tesla = prepararPublicacion({ ...base, enlace: "https://shop.tesla.com/es_es/product/x?utm_source=y" });
+    expect(tesla.ok === true && tesla.chollo.enlace).toBe("https://shop.tesla.com/es_es/product/x");
     expect(prepararPublicacion({ ...base, enlace: "https://tienda-rara.com/x" }).ok).toBe(false);
   });
   it("los acortadores se resuelven en el servidor", () => {

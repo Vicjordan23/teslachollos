@@ -2,4 +2,4 @@
 import { readFileSync } from "node:fs";
 import { registrar } from "./registro.mjs";
 
-registrar(["oficiales", "aliexpress"].flatMap((n) => JSON.parse(readFileSync(`apps/web/src/datos/${n}.json`, "utf8"))));
+registrar(["oficiales"].flatMap((n) => JSON.parse(readFileSync(`apps/web/src/datos/${n}.json`, "utf8"))));

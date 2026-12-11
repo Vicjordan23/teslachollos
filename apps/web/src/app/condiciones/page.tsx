@@ -21,7 +21,7 @@ export default function Condiciones() {
 
       <h2>Publicar chollos</h2>
       <ul>
-        <li>Solo accesorios y productos para coches Tesla, de las tiendas admitidas.</li>
+        <li>Solo accesorios y productos para coches Tesla, que se vendan en Amazon.es.</li>
         <li>El precio y los datos deben ser reales en el momento de publicar. No publiques productos falsificados, peligrosos o ilegales.</li>
         <li>
           Los enlaces se publican con el enlace de afiliado de Chollesla: si alguien compra, Chollesla puede ganar una

@@ -32,7 +32,7 @@ export interface DatosChollo {
   /** Fecha del precio, ISO (aaaa-mm-dd). */
   fecha: string;
   oficial?: boolean;
-  /** Enlace de afiliado generado por la tienda (AliExpress). */
+  /** Enlace de afiliado generado por la tienda (si la tienda lo da). */
   enlaceAfiliado?: string;
   /** Alias del autor (chollos de la comunidad). */
   autor?: string | null;
@@ -45,7 +45,7 @@ export interface DatosChollo {
 }
 
 
-/** Descripciones de plantilla del catálogo («Accesorio de Tesery para tu Tesla.»): no aportan nada y se repiten cientos de veces. */
+/** Descripciones de plantilla del catálogo («Accesorio para tu Tesla.»): no aportan nada y se repiten cientos de veces. */
 const GENERICA = /^.{0,90}para tu Tesla\.?$|^Accesorio para tu Tesla, bien valorado/;
 
 export function IconoCesta({ className = "size-5" }: { className?: string }) {

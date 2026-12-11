@@ -5,53 +5,7 @@
   "icono": "🛞",
   "nombre": "Volantes",
   "intro": "Cambiar el volante transforma el interior, pero es la mejora más delicada: afecta al airbag y conviene que la monte un taller.",
-  "productos": [
-   {
-    "slug": "actualizacion-del-volante-tesla-model-y-juniper-yoke-2025-diseno-ergon",
-    "alternativas": [
-     "volante-de-carreras-de-gamuza-y-fibra-de-carbono-real-con-marcador-cen",
-     "volante-de-yugo-de-fibra-de-carbono-calefactable-para-2024-2026-nuevo"
-    ],
-    "pros": [
-     "Forma yoke ergonómica",
-     "Específico para Model Y Juniper"
-    ],
-    "contras": [
-     "Montaje con airbag: mejor en taller",
-     "La forma yoke exige adaptarse en maniobras"
-    ]
-   },
-   {
-    "slug": "hansshow-yoke-nappa-leather-steering-wheel-for-tesla-model-3-highland",
-    "alternativas": [
-     "model-3-highland-yoke-steering-wheel-for-tesla",
-     "model-3-highland-yoke-steering-wheel-with-full-real-carbon-fiber-for-t"
-    ],
-    "pros": [
-     "Cuero napa con costura a mano",
-     "El más barato de los tres"
-    ],
-    "contras": [
-     "Solo para Model 3 Highland",
-     "Forma yoke: requiere adaptación"
-    ]
-   },
-   {
-    "slug": "volante-de-alcantara-con-forma-de-d-para-model-3-highland-model-y-juni",
-    "alternativas": [
-     "volante-de-fibra-de-carbono-con-forma-de-d-para-model-3-highland-model",
-     "oferta-relampago-volante-deportivo-de-repuesto-de-fibra-de-carbono-tes"
-    ],
-    "pros": [
-     "Alcantara con buen agarre",
-     "Forma en D, más fácil de usar que un yoke"
-    ],
-    "contras": [
-     "La alcantara pide limpieza frecuente",
-     "Es el más caro"
-    ]
-   }
-  ]
+  "productos": []
  },
  {
   "id": "alerones",
@@ -60,20 +14,6 @@
   "nombre": "Alerones",
   "intro": "Un alerón cambia la silueta sin tocar la mecánica. Mira siempre si es de fibra real o de ABS y para qué versión sirve.",
   "productos": [
-   {
-    "slug": "model-y-y-juniper-real-carbon-fiber-tail-spoiler-wing-rear-trunk-lid-i",
-    "alternativas": [
-     "hansshow-model-3-highland-spoiler-wing-real-carbon-fiber-with-performa",
-     "tesla-model-3-highland-real-carbon-fiber-tail-spoiler-wing-rear-trunk"
-    ],
-    "pros": [
-     "Fibra de carbono real",
-     "Estilo Performance"
-    ],
-    "contras": [
-     "No vale para la versión Standard según la tienda: confírmalo"
-    ]
-   },
    {
     "slug": "topabyte-aleron-spoiler-para-tesla-model-y-juniper-2025-2026",
     "alternativas": [],
@@ -85,35 +25,6 @@
      "No indica que sea carbono real",
      "Solo Model Y Juniper"
     ]
-   },
-   {
-    "slug": "aleron-tesla-model-y-juniper-red-de-fibra-de-carbono-real",
-    "alternativas": [
-     "aleron-trasero-estilo-cuchilla-para-tesla-model-y-juniper-2025-03",
-     "aleron-trasero-de-fibra-de-carbono-estilo-v-para-model-y-juniper-estan"
-    ],
-    "pros": [
-     "Carbono real con trama roja",
-     "Aspecto muy llamativo"
-    ],
-    "contras": [
-     "Precio alto",
-     "El color no gusta a todo el mundo"
-    ]
-   },
-   {
-    "slug": "alerones-laterales-para-las-esquinas-del-parachoques-trasero-del-tesla",
-    "alternativas": [
-     "lip-spoiler-y-difusor-de-parachoques-trasero-con-luz-de-freno-piloto-l",
-     "aleron-trasero-de-fibra-de-carbono-real-para-el-modelo-y-juniper"
-    ],
-    "pros": [
-     "Discretos y baratos",
-     "Protegen visualmente las esquinas traseras"
-    ],
-    "contras": [
-     "No es un alerón de maletero"
-    ]
    }
   ]
  },
@@ -123,38 +34,7 @@
   "icono": "📟",
   "nombre": "Pantalla tras el volante",
   "intro": "Los Model 3 y Model Y no traen cuadro de instrumentos. Estas pantallas ponen velocidad y datos delante de tus ojos.",
-  "productos": [
-   {
-    "slug": "yeslak-panel-de-instrumentos-hud-inteligente-de-10-88-pulgadas-y-panta",
-    "alternativas": [
-     "pantalla-de-salpicadero-magnetica-circular-tita-hud-oled-para-tesla-mo",
-     "palancas-de-control-de-cambio-de-marchas-con-pantalla-hud-para-tesla-m"
-    ],
-    "pros": [
-     "Pantalla grande de 10,88\"",
-     "Incluye CarPlay"
-    ],
-    "contras": [
-     "Es la opción cara",
-     "Requiere conexión e instalación"
-    ]
-   },
-   {
-    "slug": "tita-ultra-hud-pantalla-oled-magnetica-para-el-tablero-del-model-y-jun",
-    "alternativas": [
-     "tesery-pantalla-tactil-de-7-pulgadas-para-la-palanca-de-cambios-del-sa",
-     "pantalla-de-salpicadero-tesery-de-8-9-con-iluminacion-ambiental-para-m"
-    ],
-    "pros": [
-     "Pantalla OLED magnética",
-     "Mucho más barata"
-    ],
-    "contras": [
-     "Más pequeña",
-     "La compatibilidad con actualizaciones de Tesla depende del fabricante"
-    ]
-   }
-  ]
+  "productos": []
  },
  {
   "id": "alfombrillas",
@@ -163,35 +43,6 @@
   "nombre": "Alfombrillas",
   "intro": "Lo primero que se compra. A medida y de TPE aguantan agua, barro y arena sin deformarse.",
   "productos": [
-   {
-    "slug": "alfombrillas-de-todo-tiempo-para-model-3-highland-jowua",
-    "alternativas": [
-     "alfombrillas-de-todo-tiempo-para-model-y-juniper-jowua",
-     "model-y-2021-2024-juego-de-alfombrillas-para-todo-clima-jowua"
-    ],
-    "pros": [
-     "Pensadas para agua, barro y nieve",
-     "Soporte propio de fijación"
-    ],
-    "contras": [
-     "Solo Model 3 Highland"
-    ]
-   },
-   {
-    "slug": "paquete-juego-completo-de-tapetes-y-revestimientos-highland-model-3-20",
-    "alternativas": [
-     "alfombrilla-antirreflejos-de-alcantara-para-tablero-para-model-3-highl",
-     "paquete-juego-completo-de-tapetes-y-revestimientos-model-y-juniper-202"
-    ],
-    "pros": [
-     "Juego completo de 8 piezas",
-     "Cubre habitáculo y maleteros"
-    ],
-    "contras": [
-     "Precio alto",
-     "Solo Model 3 Highland"
-    ]
-   },
    {
     "slug": "alfombrillas-completas-3w-para-model-y-juniper",
     "alternativas": [
@@ -206,20 +57,6 @@
      "Solo Model Y Juniper",
      "Algún comprador apunta que no es de las baratas"
     ]
-   },
-   {
-    "slug": "alfombrillas-tesery-3d-de-tpe-para-todo-tipo-de-clima-para-model-y-sta",
-    "alternativas": [
-     "alfombrillas-de-doble-capa-tesery-tpe-carpet-para-el-modelo-y-juniper",
-     "alfombrillas-de-bobina-para-tesla-model-3-highland-y-model-y-juniper"
-    ],
-    "pros": [
-     "TPE 3D para todo tipo de clima",
-     "Específicas para Model Y Standard"
-    ],
-    "contras": [
-     "Solo para la versión Standard"
-    ]
    }
   ]
  },
@@ -230,35 +67,6 @@
   "nombre": "Protectores de maletero",
   "intro": "Protegen el suelo del maletero y el borde de carga, que es lo primero que se araña.",
   "productos": [
-   {
-    "slug": "combo-de-protectores-de-interior-y-maletero-para-model-y-juniper-jowua",
-    "alternativas": [
-     "protector-de-maletero-de-todo-tiempo-para-model-3-highland-jowua",
-     "protector-de-maletero-impermeable-con-funda-para-los-respaldos-trasero"
-    ],
-    "pros": [
-     "Interior y maletero en un solo pack",
-     "Impermeables y a medida"
-    ],
-    "contras": [
-     "El más caro",
-     "Solo Model Y Juniper"
-    ]
-   },
-   {
-    "slug": "protector-de-umbral-de-maletero-de-alta-resistencia-para-tesla-model-y",
-    "alternativas": [
-     "alfombrilla-trasera-para-maletero-de-tpe-para-todo-tipo-de-clima-para",
-     "tapete-protector-para-tapa-de-maletero-para-todo-clima-tesla-model-y-j"
-    ],
-    "pros": [
-     "Protege el borde de carga",
-     "Barato"
-    ],
-    "contras": [
-     "Solo cubre el umbral"
-    ]
-   },
    {
     "slug": "protector-de-umbral-del-maletero-spigen",
     "alternativas": [
@@ -273,35 +81,6 @@
      "Algunos dicen que el velcro queda suelto",
      "Solo cubre el umbral"
     ]
-   },
-   {
-    "slug": "model-y-juniper-floor-mats-tpe-trunk-liners-stain-resistant-seat-back",
-    "alternativas": [
-     "model-y-juniper-y-l-3-highland-front-trunk-guard-anti-clogging-abs-ful",
-     "model-y-juniper-spoiler-real-carbon-fiber-wing-rear-trunk-matte-lip-li"
-    ],
-    "pros": [
-     "TPE lavable",
-     "Cubre maletero y respaldos"
-    ],
-    "contras": [
-     "Solo Model Y Juniper"
-    ]
-   },
-   {
-    "slug": "protector-de-umbral-del-maletero-con-pedal-de-bienvenida-iluminado-por",
-    "alternativas": [
-     "tesery-alfombrilla-delantera-trasera-de-tpe-para-maletero-de-model-y-s",
-     "tesery-alfombrilla-delantera-para-maletero-de-tpe-para-tesla-model-y-s"
-    ],
-    "pros": [
-     "Con iluminación LED",
-     "Acabado de aspecto de serie"
-    ],
-    "contras": [
-     "Necesita conexión eléctrica",
-     "Caro para ser un protector"
-    ]
    }
   ]
  },
@@ -312,34 +91,6 @@
   "nombre": "Almacenaje en consola",
   "intro": "Para que cables, gafas y monedas dejen de bailar en el hueco de la consola central.",
   "productos": [
-   {
-    "slug": "organizador-de-reposabrazos-para-model-3-highland-jowua",
-    "alternativas": [
-     "center-console-organizer-set-with-power-hub-tesla-model-3-2024-2026-jo",
-     "set-de-organizador-de-almacenamiento-para-reposabrazos-tesla-model-3-y"
-    ],
-    "pros": [
-     "Aprovecha el fondo del reposabrazos",
-     "Acceso fácil a lo pequeño"
-    ],
-    "contras": [
-     "Menos económico que las cajas genéricas"
-    ]
-   },
-   {
-    "slug": "model-y-juniper-model-3-highland-center-console-organizer-armrest-stor",
-    "alternativas": [
-     "model-3-highland-armrest-box-cover-rear-display-frame-interior-accesso",
-     "tesla-model-3-highland-real-carbon-fiber-armrest-box-cover-center-cons"
-    ],
-    "pros": [
-     "Vale para Model 3 y Model Y",
-     "Incluye base de conexión"
-    ],
-    "contras": [
-     "Ocupa parte del hueco original"
-    ]
-   },
    {
     "slug": "organizador-de-consola-central-con-flocado",
     "alternativas": [
@@ -353,35 +104,6 @@
     "contras": [
      "Algún comprador nota que se desliza al frenar"
     ]
-   },
-   {
-    "slug": "caja-de-almacenamiento-para-el-panel-de-la-consola-central-para-model",
-    "alternativas": [
-     "organizador-de-almacenamiento-de-silicona-para-la-consola-central-del",
-     "bandeja-de-doble-capa-para-almacenamiento-debajo-de-la-pantalla-con-lu"
-    ],
-    "pros": [
-     "Barato",
-     "Vale para Model 3 y Model Y"
-    ],
-    "contras": [
-     "Capacidad pequeña"
-    ]
-   },
-   {
-    "slug": "organizador-de-consola-de-silicona-estandar-tesla-model-y-2026-bandeja",
-    "alternativas": [
-     "caja-de-almacenamiento-de-consola-central-oculta-para-tesla-model-y-ju",
-     "caja-de-panuelos-magnetica-de-dos-piezas-y-cubierta-de-reposabrazos-pa"
-    ],
-    "pros": [
-     "Silicona antideslizante",
-     "Bandeja extraíble"
-    ],
-    "contras": [
-     "Más caro que la media",
-     "Pensado para Model Y Standard"
-    ]
    }
   ]
  },
@@ -392,20 +114,6 @@
   "nombre": "Almacenaje en maletero y frunk",
   "intro": "Separadores y cajas para que la compra no ruede.",
   "productos": [
-   {
-    "slug": "cajas-de-almacenamiento-para-maletero-para-tesla-model-3-highland-2024",
-    "alternativas": [
-     "juego-de-contenedores-de-almacenamiento-para-maletero-model-y-juniper",
-     "juego-de-contenedores-de-almacenamiento-para-maletero-model-y-juniper-2"
-    ],
-    "pros": [
-     "Encaje a medida",
-     "Aprovecha huecos laterales"
-    ],
-    "contras": [
-     "Solo Model 3 Highland"
-    ]
-   },
    {
     "slug": "organizador-de-frunk-con-divisores-spigen-pack-de-2",
     "alternativas": [
@@ -419,47 +127,6 @@
     "contras": [
      "Solo Model Y Juniper"
     ]
-   },
-   {
-    "slug": "model-y-juniper-rear-trunk-storage-box-side-organizer-for-tesla",
-    "alternativas": [
-     "foldable-trunk-organizer-for-tesla-model-y-juniper-3-y-s-x-cybertruck",
-     "model-y-juniper-foldable-expandable-trunk-organizer-storage-box-with-d"
-    ],
-    "pros": [
-     "Aprovecha el lateral del maletero",
-     "Diseño a medida"
-    ],
-    "contras": [
-     "Solo Model Y Juniper"
-    ]
-   },
-   {
-    "slug": "compartimento-de-almacenamiento-izquierdo-y-derecho-para-el-maletero-d",
-    "alternativas": [
-     "divisor-lateral-para-organizador-del-maletero-trasero-de-tesla-model-3"
-    ],
-    "pros": [
-     "Pareja izquierda y derecha",
-     "Precio contenido"
-    ],
-    "contras": [
-     "Solo Model 3 Highland"
-    ]
-   },
-   {
-    "slug": "organizador-de-maletero-de-4-compartimentos-para-tesla-model-y-juniper",
-    "alternativas": [
-     "bloques-organizadores-de-carga-de-maletero-en-forma-de-l-para-tesla-mo",
-     "gancho-para-bolsa-de-comestibles-organizador-de-maletero-para-tesla-mo"
-    ],
-    "pros": [
-     "4 compartimentos grandes"
-    ],
-    "contras": [
-     "Mucho más caro que el resto",
-     "Solo Model Y Juniper"
-    ]
    }
   ]
  },
@@ -470,35 +137,6 @@
   "nombre": "Parasoles",
   "intro": "El techo de cristal calienta mucho en verano. Hay desde cortinas plegables hasta persianas eléctricas.",
   "productos": [
-   {
-    "slug": "model-y-juniper-power-sunshade-retractable-glass-roof-sun-shade-voice",
-    "alternativas": [
-     "tesla-model-3-highland-sunshade-set-of-2-uv-rays-protection-heat-insul",
-     "model-y-juniper-glass-roof-sunshade-foldable-ice-crystal-coating-heat"
-    ],
-    "pros": [
-     "Eléctrico y retráctil",
-     "Control por voz"
-    ],
-    "contras": [
-     "Muy caro",
-     "Instalación más compleja"
-    ]
-   },
-   {
-    "slug": "parasoles-para-ventanillas-laterales-y-luneta-trasera-model-y-juniper",
-    "alternativas": [
-     "pack-completo-de-parasoles-para-model-y-juniper-jowua",
-     "parasol-para-el-techo-de-cristal-del-model-y-juniper-jowua"
-    ],
-    "pros": [
-     "Cubre ventanillas y luneta",
-     "Más intimidad detrás"
-    ],
-    "contras": [
-     "No cubre el techo"
-    ]
-   },
    {
     "slug": "parasol-de-techo-vion",
     "alternativas": [
@@ -512,34 +150,6 @@
     "contras": [
      "Opiniones divididas sobre el precio"
     ]
-   },
-   {
-    "slug": "juego-de-parasoles-de-privacidad-completo-novapads-8-piezas-para-model",
-    "alternativas": [
-     "parasol-de-parabrisas-de-ajuste-universal-para-sedanes-suv-y-camioneta",
-     "parasol-retractil-de-ventana-tesery-para-model-y-juniper-instalacion-a"
-    ],
-    "pros": [
-     "8 piezas: privacidad total, útil para acampar"
-    ],
-    "contras": [
-     "Montar y desmontar lleva un rato"
-    ]
-   },
-   {
-    "slug": "tesla-model-y-juniper-2026-parasol-de-techo-electrostatico-de-silicona",
-    "alternativas": [
-     "techo-de-cristal-parasol-retractil-electrico-con-control-por-voz-para",
-     "parasol-magnetico-para-ventana-lateral-para-el-model-y-juniper"
-    ],
-    "pros": [
-     "Se adhiere sin herrajes",
-     "Lámina de silicona"
-    ],
-    "contras": [
-     "Solo versiones 2026 en adelante",
-     "Caro para una lámina"
-    ]
    }
   ]
  },
@@ -550,43 +160,6 @@
   "nombre": "Protectores de pantalla",
   "intro": "Evitan rayas y, en versión mate, reducen reflejos y huellas.",
   "productos": [
-   {
-    "slug": "2024-2026-model-3-2025-03-model-y-protector-de-pantalla-de-vidrio-temp",
-    "alternativas": [
-     "marco-protector-de-pantalla-central-de-silicona-de-16-pulgadas-para-te",
-     "tesla-model-3-highland-model-y-juniper-pantalla-del-asiento-trasero-y"
-    ],
-    "pros": [
-     "Cristal templado",
-     "Vale para Model 3 y Model Y"
-    ],
-    "contras": [
-     "Sin opiniones detalladas todavía"
-    ]
-   },
-   {
-    "slug": "model-3-highland-model-y-juniper-tempered-glass-screen-protector-set-f",
-    "alternativas": [
-     "model-y-juniper-y-l-screen-upgrade-kit-front-rear-screen-protectors-sw"
-    ],
-    "pros": [
-     "Incluye pantalla delantera y trasera",
-     "Cristal templado"
-    ],
-    "contras": [
-     "Confirma el tamaño de tu pantalla"
-    ]
-   },
-   {
-    "slug": "protector-de-pantalla-de-vidrio-templado-16-para-tesla-model-y-2026-jo",
-    "alternativas": [],
-    "pros": [
-     "Dureza 9H con marco de montaje"
-    ],
-    "contras": [
-     "Solo para la pantalla de 16\""
-    ]
-   },
    {
     "slug": "protector-de-pantalla-mate-spigen-ez-fit-15-4",
     "alternativas": [
@@ -601,19 +174,6 @@
      "Opiniones divididas sobre el brillo",
      "Solo pantalla de 15,4\""
     ]
-   },
-   {
-    "slug": "protector-de-pantalla-de-vidrio-templado-para-pantalla-frontal-y-trase",
-    "alternativas": [
-     "marco-protector-de-pantalla-central-para-tesla-model-3-highland-y-new",
-     "protector-de-pantalla-de-navegacion-a-cuadros-para-tesla-model-3-y"
-    ],
-    "pros": [
-     "Pantalla delantera y trasera"
-    ],
-    "contras": [
-     "Confirma tu versión antes de pedir"
-    ]
    }
   ]
  },
@@ -624,48 +184,6 @@
   "nombre": "Soportes de móvil",
   "intro": "Magnéticos o con carga inalámbrica, sin tapar la pantalla.",
   "productos": [
-   {
-    "slug": "model-y-juniper-3-highland-phone-holder-mount-adjustable-magnetic-left",
-    "alternativas": [
-     "wireless-charger-phone-holder-with-rgb-ambient-lighting-for-tesla-mode",
-     "model-y-juniper-phone-holder-magsafe-adjustable-magnetic-door-phone-mo"
-    ],
-    "pros": [
-     "Magnético y ajustable",
-     "Junto a la pantalla, a la izquierda"
-    ],
-    "contras": [
-     "No carga el móvil"
-    ]
-   },
-   {
-    "slug": "soporte-magsafe-con-refrigeracion-activa-para-la-rejilla-de-ventilacio",
-    "alternativas": [
-     "funda-para-iphone-compatible-con-soporte-de-coche-tesla-y-magsafe-seri",
-     "active-cooling-magsafe-car-mount-for-air-vents-model-3-y-2018-2024-jow"
-    ],
-    "pros": [
-     "MagSafe con refrigeración activa",
-     "Evita que el móvil se caliente"
-    ],
-    "contras": [
-     "Ocupa una salida de aire"
-    ]
-   },
-   {
-    "slug": "soporte-de-carga-inalambrica-para-telefono-tesla-para-el-model-3-y-ins",
-    "alternativas": [
-     "soporte-magnetico-para-telefono-tesla-2026-para-montaje-en-tablero-del",
-     "bandeja-multifuncional-para-soporte-de-telefono-para-tesla-model-3-hig"
-    ],
-    "pros": [
-     "Carga inalámbrica integrada",
-     "Instalación sencilla"
-    ],
-    "contras": [
-     "Solo Model Y Juniper según la tienda"
-    ]
-   },
    {
     "slug": "soporte-de-movil-magsafe-spigen",
     "alternativas": [
@@ -679,20 +197,6 @@
     "contras": [
      "Alguno oye crujir la rejilla"
     ]
-   },
-   {
-    "slug": "soporte-magnetico-tita-ultra-para-telefono-con-carga-inalambrica-para",
-    "alternativas": [
-     "soporte-magnetico-para-telefono-de-salpicadero-izquierdo-para-model-y",
-     "soporte-magnetico-para-telefono-en-la-puerta-para-tesla-model-3-highla"
-    ],
-    "pros": [
-     "Magnético con carga inalámbrica",
-     "Precio contenido"
-    ],
-    "contras": [
-     "Necesita móvil MagSafe o anilla"
-    ]
    }
   ]
  },
@@ -703,43 +207,6 @@
   "nombre": "Hubs USB y carga del móvil",
   "intro": "Más puertos en la guantera y la consola para Centinela, dashcam y móviles.",
   "productos": [
-   {
-    "slug": "model-y-juniper-3-highland-usb-hub-adapter-with-interior-led-light-ret",
-    "alternativas": [
-     "model-3-highland-gear-shift-dock-with-usb-hub-adapter-docking-station",
-     "glove-box-usb-hub-model-3-highland-model-y-juniper-4-in-1-glovebox-doc"
-    ],
-    "pros": [
-     "Cables retráctiles y luz LED"
-    ],
-    "contras": [
-     "Ocupa los puertos originales"
-    ]
-   },
-   {
-    "slug": "hub-de-almacenamiento-con-lector-microsd-y-usb-para-tesla-jowua",
-    "alternativas": [],
-    "pros": [
-     "Lector microSD para la dashcam",
-     "Compacto"
-    ],
-    "contras": [
-     "No es un cargador rápido"
-    ]
-   },
-   {
-    "slug": "hub-usb-tesla-model-3-y-model-y-glove-box-expansion-multipuerto-de-alt",
-    "alternativas": [
-     "hub-usb-para-consola-central-premium-tesla-model-3-2024-con-carga-rapi",
-     "hub-usb-tesla-glove-box-transferencia-de-datos-de-alta-velocidad-con-m"
-    ],
-    "pros": [
-     "Multipuerto para guantera"
-    ],
-    "contras": [
-     "Sin datos de potencia en la ficha: compruébalo"
-    ]
-   },
    {
     "slug": "hub-usb-4-en-1-para-la-guantera",
     "alternativas": [
@@ -752,20 +219,6 @@
     "contras": [
      "Solo para la guantera"
     ]
-   },
-   {
-    "slug": "cargador-inalambrico-tita-magsafe-para-model-3-highland-y-y-juniper-aj",
-    "alternativas": [
-     "embellecedor-de-la-cubierta-del-cargador-inalambrico-de-la-consola-cen",
-     "hub-usb-de-4-puertos-para-model-3-highland-model-y-juniper-consola-cen"
-    ],
-    "pros": [
-     "MagSafe ajustable",
-     "Barato"
-    ],
-    "contras": [
-     "Solo carga móviles compatibles"
-    ]
    }
   ]
  },
@@ -776,34 +229,6 @@
   "nombre": "Fundas de asiento",
   "intro": "Protegen la tapicería original de manchas, perros y niños.",
   "productos": [
-   {
-    "slug": "fundas-de-asiento-tesla-premium-personalizadas-para-model-3-y-model-y",
-    "alternativas": [
-     "funda-para-cojin-de-asiento-tesla-model-3-y-con-soporte-para-piernas-d",
-     "fundas-traseras-de-asiento-de-fibra-de-carbono-real-para-2024-tesla-mo"
-    ],
-    "pros": [
-     "Personalizables",
-     "Model 3 y Model Y"
-    ],
-    "contras": [
-     "Precio alto"
-    ]
-   },
-   {
-    "slug": "model-3-y-juniper-seat-covers-embossed-nappa-leather-white-seat-protec",
-    "alternativas": [
-     "alcantara-seat-cushion-for-model-3-highland-half-coverage-seat-cover-w",
-     "model-y-juniper-standard-seat-covers-full-coverage-nappa-leather-strea"
-    ],
-    "pros": [
-     "Cuero napa repujado en blanco"
-    ],
-    "contras": [
-     "El blanco se ensucia antes",
-     "Montaje laborioso"
-    ]
-   },
    {
     "slug": "fundas-para-los-asientos-delanteros-topabyte",
     "alternativas": [
@@ -817,20 +242,6 @@
     "contras": [
      "Solo asientos delanteros"
     ]
-   },
-   {
-    "slug": "fundas-de-asiento-para-model-3-highland-edicion-performance-tesery",
-    "alternativas": [
-     "oferta-relampago-fundas-de-asiento-de-cuero-nappa-tesery-para-model-3",
-     "fundas-de-asiento-de-cuero-napa-tesery-para-tesla-model-3-y-model-y"
-    ],
-    "pros": [
-     "Específicas para Highland Performance"
-    ],
-    "contras": [
-     "Solo esa versión",
-     "Precio alto"
-    ]
    }
   ]
  },
@@ -840,45 +251,7 @@
   "icono": "💡",
   "nombre": "Iluminación ambiental",
   "intro": "Luz ambiente para el interior. Revisa si la instalación pasa por desmontar embellecedores.",
-  "productos": [
-   {
-    "slug": "hansshow-tesla-ambient-light-air-vent-rgb-light-strips-for-tesla-model",
-    "alternativas": [],
-    "pros": [
-     "Tiras RGB para salpicadero y rejillas"
-    ],
-    "contras": [
-     "Hay que pasar cables"
-    ]
-   },
-   {
-    "slug": "kit-de-mejora-de-iluminacion-ambiental-interior-para-tesla-model-3-pre",
-    "alternativas": [
-     "kit-de-mejora-de-iluminacion-ambiental-interior-para-tesla-model-y-pre",
-     "base-de-carga-de-cristal-bajo-pantalla-model-3-highland-model-y-junipe"
-    ],
-    "pros": [
-     "Kit completo de aspecto de serie"
-    ],
-    "contras": [
-     "El más caro",
-     "Instalación de taller recomendable"
-    ]
-   },
-   {
-    "slug": "luz-led-ambiental-para-ventana-de-coche-solar-demon-eyes-para-tesla-mo",
-    "alternativas": [
-     "concentrador-usb-de-65-w-con-cables-retractiles-y-luz-ambiental-para-t",
-     "kit-de-iluminacion-led-ambiental-starlight-para-marco-de-carga-inalamb"
-    ],
-    "pros": [
-     "Barato y fácil de poner"
-    ],
-    "contras": [
-     "Efecto decorativo limitado a las ventanillas"
-    ]
-   }
-  ]
+  "productos": []
  },
  {
   "id": "tapacubos",
@@ -886,47 +259,7 @@
   "icono": "⭕",
   "nombre": "Tapacubos",
   "intro": "Cambian la imagen de las llantas y protegen de bordillazos. Mide la pulgada exacta.",
-  "productos": [
-   {
-    "slug": "tapacubos-para-tesla-2024-2026-nuevo-model-3-highland-ruedas-photon-de",
-    "alternativas": [
-     "1-uds-tapacubos-para-tesla-2024-nuevo-model-3-highland-ruedas-de-foton",
-     "tapacubos-centrales-para-ruedas-photon-de-18-pulgadas-tesla-model-3-20"
-    ],
-    "pros": [
-     "Para llantas Photon de 18\""
-    ],
-    "contras": [
-     "Solo Model 3 Highland 18\""
-    ]
-   },
-   {
-    "slug": "hubcaps-for-model-y-juniper-19-inch-crossflow-wheels-oem-style-wheel-c",
-    "alternativas": [
-     "wheel-covers-for-tesla-model-y-juniper-20-inch-helix-2-0-wheels-matte",
-     "model-y-juniper-wheel-covers-19-inch-crossflow-wheels-hubcaps-inspired"
-    ],
-    "pros": [
-     "Estilo original para 19\""
-    ],
-    "contras": [
-     "Solo llantas Crossflow de 19\""
-    ]
-   },
-   {
-    "slug": "tapacubos-cyclone-de-18-para-tesla-model-y-standard-2026-4pcs",
-    "alternativas": [
-     "tapacubos-tesery-de-19-pulgadas-cyclone-para-model-y-juniper-2025",
-     "tapacubos-cyclone-de-19-tesery-para-el-modelo-y-juniper-4-unidades"
-    ],
-    "pros": [
-     "Juego de 4 estilo Cyclone"
-    ],
-    "contras": [
-     "Solo Model Y Standard con 18\""
-    ]
-   }
-  ]
+  "productos": []
  },
  {
   "id": "guardabarros",
@@ -935,19 +268,6 @@
   "nombre": "Guardabarros",
   "intro": "Frenan el barro y la gravilla que castigan los bajos y las puertas.",
   "productos": [
-   {
-    "slug": "guardabarros-de-ajuste-personalizado-para-tesla-model-y-juniper-2025-p",
-    "alternativas": [
-     "juego-de-guardabarros-para-tesla-2024-2026-model-3",
-     "embellecedor-deportivo-de-arco-de-rueda-de-abs-de-4-piezas-para-tesla"
-    ],
-    "pros": [
-     "A medida del Model Y Juniper"
-    ],
-    "contras": [
-     "Solo Juniper"
-    ]
-   },
    {
     "slug": "guardabarros-wigoo",
     "alternativas": [
@@ -960,32 +280,6 @@
     ],
     "contras": [
      "Solo Model Y Juniper"
-    ]
-   },
-   {
-    "slug": "model-y-juniper-fender-mud-flaps-splash-guards-no-drilling",
-    "alternativas": [
-     "model-y-juniper-mud-flaps-hidden-splash-guard-no-drilling-fender-mudgu"
-    ],
-    "pros": [
-     "Sin taladrar"
-    ],
-    "contras": [
-     "Solo Model Y Juniper"
-    ]
-   },
-   {
-    "slug": "guardabarros-sin-perforacion-que-protegen-la-pintura-para-te-760881",
-    "alternativas": [
-     "protector-de-pintura-para-tesla-model-3-y-yl-accesorios-2025-368450",
-     "para-tesla-model-y-model-3-y-model-yl-2025-2027-accesorios-g-865356"
-    ],
-    "pros": [
-     "El más barato",
-     "Sin taladrar"
-    ],
-    "contras": [
-     "Envío más lento desde AliExpress"
     ]
    }
   ]
@@ -1008,59 +302,6 @@
     "contras": [
      "Solo Highland"
     ]
-   },
-   {
-    "slug": "model-3-highland-steering-wheel-cover-in-real-carbon-fiber-non-slip-br",
-    "alternativas": [
-     "model-3-highland-real-carbon-fiber-steering-wheel-airbag-cover-frame-f"
-    ],
-    "pros": [
-     "Carbono real"
-    ],
-    "contras": [
-     "Caro",
-     "Solo Model 3 Highland"
-    ]
-   },
-   {
-    "slug": "funda-antideslizante-para-volante-de-alcantara-de-primera-calidad-para",
-    "alternativas": [
-     "cubierta-del-embellecedor-del-volante-y-moldura-en-forma-de-v-de-abs-p",
-     "cubiertas-de-moldura-para-volante-para-model-y-juniper-model-3-highlan"
-    ],
-    "pros": [
-     "Alcantara antideslizante",
-     "Barata"
-    ],
-    "contras": [
-     "La alcantara pide cuidado"
-    ]
-   },
-   {
-    "slug": "cubierta-embellecedora-superior-del-volante-tesla-alcantara-para-model",
-    "alternativas": [
-     "cubierta-de-ajuste-inferior-del-volante-de-alcantara-premium-para-tesl"
-    ],
-    "pros": [
-     "Alcantara, se pone en minutos"
-    ],
-    "contras": [
-     "Solo cubre la parte superior"
-    ]
-   },
-   {
-    "slug": "funda-para-volante-de-tesla-model-y-juniper-2025-universal-p-232429",
-    "alternativas": [
-     "funda-para-volante-de-tesla-model-y-juniper-2025-universal-p-093043"
-    ],
-    "pros": [
-     "La más barata",
-     "Universal para todas las estaciones"
-    ],
-    "contras": [
-     "Ajuste menos preciso",
-     "Envío más lento"
-    ]
    }
   ]
  },
@@ -1071,19 +312,6 @@
   "nombre": "Pedales",
   "intro": "Fundas de aluminio o acero para pisar con más agarre.",
   "productos": [
-   {
-    "slug": "actualizado-cubierta-de-pedal-de-rendimiento-de-acero-inoxidable-para",
-    "alternativas": [
-     "pedales-de-alto-rendimiento-para-el-model-3-y-el-model-y-2017-2026",
-     "protector-de-alfeizar-de-puerta-con-pedal-de-bienvenida-iluminado-por"
-    ],
-    "pros": [
-     "Acero inoxidable"
-    ],
-    "contras": [
-     "Más caro que las de aluminio"
-    ]
-   },
    {
     "slug": "pedales-de-aluminio-tparts",
     "alternativas": [
@@ -1097,19 +325,6 @@
     "contras": [
      "Confirma tu versión"
     ]
-   },
-   {
-    "slug": "tesy-cubierta-antideslizante-para-pedal-de-acelerador-y-fren-088133",
-    "alternativas": [
-     "alfombrillas-de-coche-yz-para-tesla-model-y-juniper-2025-202-727340",
-     "cubiertas-de-pedales-yz-para-tesla-model-3-y-yl-highland-jun-377032"
-    ],
-    "pros": [
-     "El más barato"
-    ],
-    "contras": [
-     "Envío más lento desde AliExpress"
-    ]
    }
   ]
  },
@@ -1119,48 +334,7 @@
   "icono": "🚪",
   "nombre": "Protectores de umbral",
   "intro": "El umbral de las puertas es donde más se raya al subir y bajar.",
-  "productos": [
-   {
-    "slug": "tesla-model-3-highland-led-illuminated-door-sills-with-model-3-welcome",
-    "alternativas": [
-     "model-y-juniper-led-illuminated-welcome-pedal-door-sill-protector-hans",
-     "model-y-juniper-led-welcome-pedal-door-sill-protector-with-launch-lett"
-    ],
-    "pros": [
-     "Iluminados con logo de bienvenida"
-    ],
-    "contras": [
-     "Solo Model 3 Highland",
-     "Hay que conectarlos"
-    ]
-   },
-   {
-    "slug": "2025-tesla-model-y-juniper-premium-tpe-protectores-de-umbral-de-puerta",
-    "alternativas": [
-     "protector-de-umbral-de-maletero-de-alta-resistencia-para-tesla-model-y",
-     "paquete-2025-tesla-model-y-juniper-premium-tpe-protectores-de-umbral-d"
-    ],
-    "pros": [
-     "Juego de 5 piezas de TPE"
-    ],
-    "contras": [
-     "Caro para ser TPE"
-    ]
-   },
-   {
-    "slug": "protector-de-umbral-de-puerta-para-tesla-model-yl-y-l-2026-a-936761",
-    "alternativas": [
-     "protector-de-umbral-de-puerta-delantera-y-trasera-de-tpe-par-832470",
-     "protector-de-umbral-de-puerta-delantera-y-trasera-de-abs-par-574361"
-    ],
-    "pros": [
-     "Antipatadas y barato"
-    ],
-    "contras": [
-     "Pensado para Model Y L: confirma el tuyo"
-    ]
-   }
-  ]
+  "productos": []
  },
  {
   "id": "fundas-llave",
@@ -1178,19 +352,6 @@
     ],
     "contras": [
      "Es para la tarjeta, no para el mando"
-    ]
-   },
-   {
-    "slug": "funda-de-metal-premium-para-llaves-tesla-model-3-y-s-x-funda-de-alumin",
-    "alternativas": [
-     "funda-de-alcantara-para-llave-tesla-model-3-y-s-x-proteccion-total",
-     "funda-de-aleacion-para-llave-para-tesla-model-3-y-s-x-proteccion-total"
-    ],
-    "pros": [
-     "Aluminio CNC con interior de TPU"
-    ],
-    "contras": [
-     "Es para el mando, que se compra aparte"
     ]
    }
   ]

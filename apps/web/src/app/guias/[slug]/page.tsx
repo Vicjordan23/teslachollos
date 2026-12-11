@@ -126,7 +126,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         {g.bloques.length > 0 && (
           <p>
             En el catálogo hay ahora <strong>{r.total.toLocaleString("es-ES")}</strong> productos relacionados, desde{" "}
-            <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong>, en {r.tiendas.length} tiendas. Precios revisados el{" "}
+            <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong> en Amazon.es. Precios revisados el{" "}
             {formatoFecha(ULTIMA_REVISION)}.
           </p>
         )}
@@ -192,9 +192,6 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
             </li>
           )}
           <li>
-            <Link href="/codigos-descuento" className="font-medium text-verde-boton hover:underline">
-              Códigos de descuento de cada tienda
-            </Link>
           </li>
           <li>
             <Link href="/chollos-tesla-esta-semana" className="font-medium text-verde-boton hover:underline">

@@ -241,7 +241,7 @@ export function PanelAfiliados() {
         <h2 className="text-xl font-semibold">Resultados de los programas (a mano)</h2>
         <form onSubmit={guardar} className="flex flex-wrap items-end gap-2">
           <input name="fecha" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} className={campo} />
-          <input name="tienda" required placeholder="tienda (amazon, aliexpress…)" className={campo} />
+          <input name="tienda" required placeholder="tienda (amazon)" className={campo} />
           <input name="clics_tienda" type="number" min="0" placeholder="clics" className={`${campo} w-20`} />
           <input name="pedidos" type="number" min="0" placeholder="pedidos" className={`${campo} w-24`} />
           <input name="ventas" type="number" step="0.01" min="0" placeholder="ventas €" className={`${campo} w-28`} />

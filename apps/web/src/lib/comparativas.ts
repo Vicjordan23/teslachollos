@@ -1,11 +1,9 @@
-import { aplicarAfiliado, precioFinal, TIENDAS } from "@chollesla/core";
-import { cholloPorSlug } from "@/datos/chollos";
+import { aplicarAfiliado, precioFinal } from "@chollesla/core";
+import { CHOLLOS, cholloPorSlug } from "@/datos/chollos";
 import type { CholloOficial } from "@/datos/chollos";
 import bajadas from "@/datos/bajadas.json";
 import datos from "@/datos/comparativas.json";
 import opinionesAmazon from "@/datos/opiniones.json";
-import valoraciones from "@/datos/valoraciones.json";
-import variantes from "@/datos/variantes.json";
 import { urlCestaAmazon } from "@/lib/amazon";
 import { enlaceSalida } from "@/lib/salida";
 
@@ -22,21 +20,14 @@ export const COMPARATIVAS = datos as Comparativa[];
 
 export const GRUPOS = [...new Set(COMPARATIVAS.map((c) => c.grupo))];
 
-const VALORACIONES = valoraciones as Record<string, { nota: number; opiniones: number }>;
-const VARIANTES = variantes as Record<string, string>;
 const OPINIONES = opinionesAmazon as Record<string, string>;
 const CAMBIOS = bajadas as Record<string, { antes: number; fecha: string }>;
-
-/** Con menos opiniones que estas no se enseñan estrellas: no dicen nada. */
-export const MINIMO_OPINIONES = 3;
 
 export interface Comparado {
   chollo: CholloOficial;
   pros: string[];
   contras: string[];
   final: number;
-  /** Nota media publicada en la propia tienda; null si no la hay o son muy pocas opiniones. */
-  nota: { media: number; opiniones: number } | null;
   /** Resumen de lo que cuentan los compradores (Amazon, que no permite copiar su nota). */
   resumen: string | null;
   /** Cambio de precio reciente: céntimos respecto al precio anterior (negativo = ha bajado). */
@@ -44,21 +35,6 @@ export interface Comparado {
   comprar: string | null;
   cesta: string | null;
   etiquetas: string[];
-}
-
-/** Enlace que deja el producto en la cesta de la tienda, con el afiliado. Solo si no hay que elegir variante. */
-function enlaceCesta(c: CholloOficial): string | null {
-  if (c.tienda === "amazon") return urlCestaAmazon([c.id]);
-  const variante = VARIANTES[c.slug];
-  const enlace = aplicarAfiliado(c.enlace);
-  if (!variante || enlace.estado !== "ok") return null;
-  const url = new URL(enlace.url);
-  url.pathname = `/cart/${variante}:1`;
-  url.searchParams.set("storefront", "true");
-  // Shopify aplica el código al abrir el enlace: la persona ya lo ve descontado en la cesta.
-  const codigo = TIENDAS[c.tienda].codigo;
-  if (codigo) url.searchParams.set("discount", codigo);
-  return url.toString();
 }
 
 function cambioDe(c: CholloOficial): Comparado["cambio"] {
@@ -69,41 +45,47 @@ function cambioDe(c: CholloOficial): Comparado["cambio"] {
   return { diferencia, porcentaje: Math.round((Math.abs(diferencia) / antes) * 100) };
 }
 
-function resumenDe(c: CholloOficial): string | null {
-  if (c.tienda === "amazon") return OPINIONES[c.id] ?? null;
-  const positivas = (c as { positivas?: number }).positivas;
-  return positivas ? `${Math.round(positivas)} % de opiniones positivas en AliExpress.` : null;
+const POR_COMPARATIVA = 4;
+
+/** Rellena hasta 4 con productos de Amazon del mismo tipo, repartidos del más barato al más caro. */
+function relleno(id: string, usados: Set<string>, huecos: number) {
+  if (huecos <= 0) return [];
+  const pool = CHOLLOS.filter((c) => c.tipo === id && c.puntos?.length && !usados.has(c.slug)).sort(
+    (a, b) => a.precioTienda - b.precioTienda || a.slug.localeCompare(b.slug),
+  );
+  const n = Math.min(huecos, pool.length);
+  // Se evita el extremo más caro (suele ser un pack o una pieza rara).
+  const tope = Math.max(0, Math.floor((pool.length - 1) * 0.9));
+  const elegidos = Array.from({ length: n }, (_, i) => pool[n === 1 ? Math.floor(tope / 2) : Math.round((i * tope) / (n - 1))]!);
+  return [...new Set(elegidos)].map((c) => ({
+    chollo: c,
+    pros: c.puntos!.slice(0, 3),
+    contras: /Highland.*Juniper|Juniper.*Highland|Model 3 y Model Y/.test(c.modelos) || !c.modelos ? [] : [`Solo para ${c.modelos}`],
+  }));
 }
 
 /** Productos de una comparativa que siguen a la venta: si el elegido ya no está, entra su alternativa de la misma tienda. */
 export function comparados(c: Comparativa): Comparado[] {
-  const lista = c.productos.flatMap((p) => {
+  const aMano = c.productos.flatMap((p) => {
     const principal = cholloPorSlug(p.slug);
     const chollo = principal ?? p.alternativas.map(cholloPorSlug).find(Boolean);
-    if (!chollo) return [];
-    const v = VALORACIONES[chollo.slug];
-    return [
-      {
-        chollo,
-        pros: principal ? p.pros : [],
-        contras: principal ? p.contras : [],
-        final: precioFinal(chollo.precioTienda, chollo.tienda),
-        nota: v && v.opiniones >= MINIMO_OPINIONES ? { media: v.nota, opiniones: v.opiniones } : null,
-        resumen: resumenDe(chollo),
-        cambio: cambioDe(chollo),
-        comprar: enlaceSalida(chollo.slug, aplicarAfiliado(chollo.enlace), chollo.enlaceAfiliado),
-        cesta: enlaceCesta(chollo),
-        etiquetas: [] as string[],
-      },
-    ];
+    return chollo ? [{ chollo, pros: principal ? p.pros : [], contras: principal ? p.contras : [] }] : [];
   });
+  const todos = [...aMano, ...relleno(c.id, new Set(aMano.map((x) => x.chollo.slug)), POR_COMPARATIVA - aMano.length)];
+  const lista: Comparado[] = todos.map(({ chollo, pros, contras }) => ({
+    chollo,
+    pros,
+    contras,
+    final: precioFinal(chollo.precioTienda, chollo.tienda),
+    resumen: OPINIONES[chollo.id] ?? null,
+    cambio: cambioDe(chollo),
+    comprar: enlaceSalida(chollo.slug, aplicarAfiliado(chollo.enlace), chollo.enlaceAfiliado),
+    cesta: urlCestaAmazon([chollo.id]),
+    etiquetas: [] as string[],
+  }));
   if (lista.length > 1) {
     const barato = lista.reduce((a, b) => (b.final < a.final ? b : a));
     barato.etiquetas.push("El más barato");
-    // Media ajustada: pocas opiniones pesan menos que muchas.
-    const ajustada = (n: NonNullable<Comparado["nota"]>) => (n.media * n.opiniones + 4.5 * 5) / (n.opiniones + 5);
-    const mejor = lista.filter((x) => x.nota).sort((a, b) => ajustada(b.nota!) - ajustada(a.nota!))[0];
-    mejor?.etiquetas.push("Mejor valorado");
   }
   return lista;
 }

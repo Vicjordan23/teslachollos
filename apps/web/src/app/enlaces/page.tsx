@@ -30,17 +30,14 @@ const ULTIMOS = [
 ];
 
 const ANTERIORES = [
-  "pack-completo-de-parasoles-para-model-y-juniper-jowua",
   "streamer-ambient-light-for-model-y-y-juniper-model-3-3-highland-led-st",
   "model-y-juniper-power-frunk-kit-remote-control-tesla-electric-frunk-ki",
   "swiveling-mount-kit-2-0-for-model-y-y-juniper-model-3-3-highland-cente",
   "model-3-highland-backseat-ambient-light-seat-back-ambient-lighting-int",
-  "protector-de-maletero-de-todo-tiempo-para-model-3-highland-jowua",
 ];
 
 const GUIAS_DESTACADAS = [
   { slug: "tesla-sin-bateria-como-salir", texto: "Sin batería contigo dentro: cómo salir" },
-  { slug: "black-friday-tesla-2026-hansshow-codigo-victor", texto: "Black Friday: 20 % en Hansshow con VICTOR" },
   { slug: "primera-semana-con-tu-tesla-checklist", texto: "Tu primera semana con un Tesla" },
   { slug: "accesorios-imprescindibles-model-y-juniper", texto: "Imprescindibles para el Model Y Juniper" },
   { slug: "accesorios-imprescindibles-model-3-highland", texto: "Imprescindibles para el Model 3 Highland" },

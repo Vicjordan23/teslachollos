@@ -3,7 +3,7 @@ import { metaPagina } from "@/lib/seo";
 
 export const metadata = metaPagina({
   titulo: "Comparativas de accesorios para Tesla",
-  descripcion: "Comparativas de accesorios para Tesla Model 3 y Model Y: un producto por tienda, con precio actualizado, pros, contras y descuento.",
+  descripcion: "Comparativas de accesorios para Tesla Model 3 y Model Y: varias opciones de Amazon.es con precio actualizado, pros y contras.",
   ruta: "/comparativas", ingles: "/en",
 });
 

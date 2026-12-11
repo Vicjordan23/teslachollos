@@ -110,8 +110,6 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
       : {}),
     category: nombreCategoria(c.categoria),
     sku: c.id,
-    // Marca solo si la tienda vende producto propio; en Amazon/AliExpress no se conoce y no se inventa.
-    ...(["hansshow", "jowua", "tesery", "yeslak"].includes(c.tienda) ? { brand: { "@type": "Brand", name: t.nombre } } : {}),
     image: [c.foto],
     offers: {
       "@type": "Offer",
@@ -195,9 +193,6 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           )}
           <p className="text-sm text-texto-suave">Precio revisado el {formatoFecha(c.fecha)}; puede variar.</p>
           <AvisoPrecio fecha={c.fecha} className="w-fit" />
-          {c.tienda === "temu" && (
-            <p className="text-sm text-texto-suave">Ojo: en Temu elige la variante correcta para tu Tesla y revisa el envío en la ficha antes de pagar.</p>
-          )}
 
           {salida && (
             <a
@@ -252,17 +247,6 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           <dd>{t.nombre}</dd>
           <dt className="font-medium text-texto">Precio en la tienda</dt>
           <dd>{formatoEuros(c.precioTienda)}</dd>
-          {t.codigo && (
-            <>
-              <dt className="font-medium text-texto">Código de descuento</dt>
-              <dd>
-                {t.codigo} ({Math.round(t.descuento * 100)} %){" "}
-                <Link href={`/codigos-descuento/${c.tienda}`} className="text-verde-boton hover:underline">
-                  cómo usarlo
-                </Link>
-              </dd>
-            </>
-          )}
           <dt className="font-medium text-texto">Precio final</dt>
           <dd>
             {c.desde ? "Desde " : ""}
@@ -295,7 +279,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           <dd>{formatoFecha(c.fecha)}</dd>
         </dl>
         <p className="text-texto-suave">
-          El precio final es el de la tienda con el código de descuento ya aplicado. Antes de pagar, confirma en la tienda el año y la versión de tu coche: los
+          El precio es el de Amazon.es en la última revisión. Antes de pagar, confirma en Amazon el año y la versión de tu coche: los
           accesorios a medida cambian entre generaciones.
         </p>
       </section>

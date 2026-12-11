@@ -25,7 +25,7 @@ const MAX_DTO = MAS_DESCUENTO[0] ? ahorroDe(MAS_DESCUENTO[0]) : 0;
 
 export const metadata: Metadata = metaPagina({
   titulo: `Chollos Tesla esta semana: accesorios con más descuento (${formatoFecha(ULTIMA_REVISION)})`,
-  descripcion: `Los accesorios para Tesla Model 3 y Model Y con más descuento esta semana y los de menos de 20 €, con el precio final tras el código. Precios revisados el ${formatoFecha(ULTIMA_REVISION)}.`,
+  descripcion: `Los accesorios para Tesla Model 3 y Model Y con más descuento esta semana y los de menos de 20 €, con el precio de Amazon.es. Precios revisados el ${formatoFecha(ULTIMA_REVISION)}.`,
   ruta: "/chollos-tesla-esta-semana",
 });
 
@@ -37,7 +37,7 @@ const PREGUNTAS = [
   {
     pregunta: "¿Qué descuento es el que se muestra?",
     respuesta:
-      "Es la diferencia entre el precio de la tienda y el precio final tras el código de descuento (por ejemplo Hansshow 20 % o Jowua 5 %). Amazon, AliExpress y Temu no tienen código, por eso no aparecen entre los mayores descuentos.",
+      "Es lo que ha bajado el precio en Amazon.es respecto a la revisión anterior.",
   },
   {
     pregunta: "¿Cada cuánto se actualiza esta página?",
@@ -60,8 +60,7 @@ export default function ChollosSemana() {
       <section className="flex max-w-3xl flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Chollos Tesla de esta semana</h1>
         <p className="text-texto-suave">
-          Aquí tienes los accesorios para Tesla Model 3 y Model Y con más descuento esta semana. El descuento que ves es real: la diferencia entre el precio
-          de la tienda y el precio final tras el código de descuento (Hansshow da un 20 %, Yeslak un 15 %, Jowua y Tesery un 5 %). Hoy el mayor llega al {MAX_DTO} %.
+          Aquí tienes los accesorios para Tesla Model 3 y Model Y con más descuento esta semana. El descuento que ves es real: la diferencia entre el precio anterior y el actual en Amazon.es. Hoy el mayor llega al {MAX_DTO} %.
         </p>
         <p className="text-texto-suave">
           Solo aparecen productos con el precio revisado en los últimos {DIAS} días ({recientes.length.toLocaleString("es-ES")} de{" "}
@@ -69,15 +68,10 @@ export default function ChollosSemana() {
           <Link href="/modelo/model-y-juniper" className="font-medium text-verde-boton hover:underline">
             Model Y Juniper
           </Link>
-          ,{" "}
+          {" o "}
           <Link href="/modelo/model-3-highland" className="font-medium text-verde-boton hover:underline">
             Model 3 Highland
-          </Link>{" "}
-          o los{" "}
-          <Link href="/codigos-descuento" className="font-medium text-verde-boton hover:underline">
-            códigos de descuento
-          </Link>{" "}
-          de cada tienda.
+          </Link>.
         </p>
       </section>
       <h2 className="text-2xl font-semibold">Los {MAS_DESCUENTO.length} con más descuento</h2>

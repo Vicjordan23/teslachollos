@@ -31,7 +31,7 @@ const PREGUNTAS_ALFOMBRILLAS = [
   },
   {
     pregunta: "¿Por qué el precio es menor que en la tienda?",
-    respuesta: "Mostramos el precio final con el código de descuento de cada tienda ya aplicado. Confirma el importe en el carrito antes de pagar.",
+    respuesta: "Es el de Amazon.es en la última revisión; se actualiza cada día. Confirma el importe en Amazon antes de pagar.",
   },
 ];
 
@@ -89,12 +89,12 @@ export async function generateMetadata({ params }: PageProps<"/categoria/[catego
   if (id === "alfombrillas") {
     return metaPagina({
       titulo: "Alfombrillas Tesla Model 3 y Model Y: maletero, TPE y 3D en oferta",
-      descripcion: `${n.toLocaleString("es-ES")} alfombrillas para Tesla Model 3 y Model Y (maletero, frunk, TPE y 3D) con el precio final tras el código de descuento. Compara tiendas.`,
+      descripcion: `${n.toLocaleString("es-ES")} alfombrillas para Tesla Model 3 y Model Y (maletero, frunk, TPE y 3D) en Amazon.es, con el precio revisado cada día.`,
       ruta: `/categoria/${id}`,
     });
   }
   const titulo = TITULOS[id] ?? `${nombreCategoria(id)} para Tesla Model 3 y Model Y en oferta`;
-  const descripcion = `${n.toLocaleString("es-ES")} chollos de ${nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y con el precio final tras el código de descuento. Compara Amazon, AliExpress y tiendas oficiales.`;
+  const descripcion = `${n.toLocaleString("es-ES")} chollos de ${nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y en Amazon.es, con el precio revisado cada día.`;
   return metaPagina({ titulo, descripcion, ruta: `/categoria/${id}` });
 }
 
@@ -118,7 +118,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
       {/* En el móvil el texto va debajo de los productos (max-sm:order), sin cambiar el orden del HTML. */}
       <section className="flex flex-col gap-3 max-sm:order-1">
         <p className="text-texto-suave">
-          {lista.length.toLocaleString("es-ES")} chollos de {nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y, ordenados con el precio final ya calculado tras el código de descuento.
+          {lista.length.toLocaleString("es-ES")} chollos de {nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y, con el precio de Amazon.es revisado cada día.
         </p>
         <p className="max-w-3xl text-texto-suave">{CONSEJOS_CATEGORIA[id]}</p>
         {id === "alfombrillas" && (
