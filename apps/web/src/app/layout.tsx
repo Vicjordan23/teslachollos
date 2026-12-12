@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
+import { Barlow, Inter, Rajdhani } from "next/font/google";
 import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
 import { AVISO_AMAZON, MODELOS_WEB } from "@chollesla/core";
 import { BuscadorInstantaneo } from "@/components/BuscadorInstantaneo";
@@ -19,9 +19,11 @@ import { MenuLateral } from "@/components/MenuLateral";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { LoMasBuscado } from "@/components/LoMasBuscado";
 
-// Estilo minimalista oscuro (24/11/2026): Montserrat, alternativa libre a la tipografía de Tesla.
-const cuerpo = Montserrat({ variable: "--font-cuerpo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const display = Montserrat({ variable: "--font-display-next", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
+// Tipografías (12/12/2026, pedido de Vic): tres papeles distintos y de aire técnico, cercanos a la rotulación de Tesla.
+// Títulos y logo: Rajdhani (cuadrada, de instrumentos). Menús: Barlow (de rótulo, algo condensada). Texto y enlaces: Inter.
+const cuerpo = Inter({ variable: "--font-cuerpo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const display = Rajdhani({ variable: "--font-display-next", subsets: ["latin"], weight: ["500", "600", "700"] });
+const menu = Barlow({ variable: "--font-menu-next", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
@@ -55,7 +57,7 @@ const ENLACE_MENU = "flex items-center gap-2 rounded px-3 py-2 text-texto hover:
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-ES" className={`${cuerpo.variable} ${display.variable} h-full antialiased`} data-tema="claro" suppressHydrationWarning>
+    <html lang="es-ES" className={`${cuerpo.variable} ${display.variable} ${menu.variable} h-full antialiased`} data-tema="claro" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
         <script
@@ -116,7 +118,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto max-w-[1250px] px-4 pb-3 sm:hidden">
             <BuscadorInstantaneo />
           </div>
-          <nav aria-label="Menú principal" className="mx-auto flex max-w-[1250px] gap-5 overflow-x-auto px-4 pb-2 text-sm font-medium text-texto-suave max-sm:hidden">
+          <nav aria-label="Menú principal" className="font-menu mx-auto flex max-w-[1250px] gap-5 overflow-x-auto px-4 pb-2 text-sm font-medium text-texto-suave max-sm:hidden">
             <LoMasBuscado />
             {MENU.slice(0, 6).map((m) => (
               <Link key={m.href} href={m.href} className="shrink-0 hover:text-texto">

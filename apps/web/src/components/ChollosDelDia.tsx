@@ -28,7 +28,7 @@ export function ChollosDelDia() {
               <Link href={`/chollo/${chollo.slug}`} className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fotoConAncho(chollo.foto, 440)} alt={chollo.titulo} loading={i < 2 ? "eager" : "lazy"} className="aspect-square w-full rounded-xl bg-white object-contain p-2" />
-                <span className="absolute left-2 top-2 rounded-md bg-verde-boton px-2 py-1 text-sm font-bold text-white">−{oferta.pct} %</span>
+                <span className="absolute left-2 top-2 rounded-md bg-ficha-descuento px-2 py-1 text-sm font-bold text-ficha-descuento-texto">−{oferta.pct} %</span>
                 {oferta.flash && <span className="absolute right-2 top-2 rounded-md bg-[#FFA41C] px-2 py-1 text-xs font-bold text-black">Oferta flash</span>}
               </Link>
               <Link href={`/chollo/${chollo.slug}`} className="line-clamp-2 text-sm font-medium hover:underline">{chollo.titulo}</Link>
@@ -37,7 +37,7 @@ export function ChollosDelDia() {
                 <span className="text-xs text-texto-suave">{oferta.ref === "pvpr" ? "PVPR" : "Antes"} <s>{formatoEuros(oferta.antes)}</s></span>
               </p>
               {comprar && (
-                <a href={comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(chollo.slug, chollo.titulo, chollo.tienda)} className="rounded-full bg-verde-boton px-3 py-2 text-center text-sm font-bold text-white hover:bg-verde-boton-hover">
+                <a href={comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(chollo.slug, chollo.titulo, chollo.tienda)} className="rounded-full bg-oferta px-3 py-2 text-center text-sm font-bold text-white hover:bg-oferta-hover">
                   Ver en Amazon
                 </a>
               )}

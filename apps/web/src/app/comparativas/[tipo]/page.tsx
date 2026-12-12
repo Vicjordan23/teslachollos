@@ -230,7 +230,7 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
                   <td className="whitespace-nowrap p-3 text-right font-bold">{formatoEuros(x.final)}</td>
                   <td className="p-3 text-right">
                     {x.comprar && (
-                      <a href={x.comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.chollo.slug, x.chollo.titulo, x.chollo.tienda)} className="inline-block whitespace-nowrap rounded-full bg-verde-boton px-3 py-1.5 font-bold text-white hover:bg-verde-boton-hover">
+                      <a href={x.comprar} rel="sponsored nofollow noopener" target="_blank" {...atributosSalida(x.chollo.slug, x.chollo.titulo, x.chollo.tienda)} className="inline-block whitespace-nowrap rounded-full bg-oferta px-3 py-1.5 font-bold text-white hover:bg-oferta-hover">
                         Ver en Amazon
                       </a>
                     )}

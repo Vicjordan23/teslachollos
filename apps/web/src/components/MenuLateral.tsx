@@ -31,10 +31,10 @@ export function MenuLateral({ entradas }: { entradas: EntradaMenu[] }) {
   };
   return (
     <>
-      <nav aria-label="Tipos de producto" className="flex gap-1 overflow-x-auto border-b border-borde px-3 py-2 lg:hidden">
+      <nav aria-label="Tipos de producto" className="font-menu flex gap-1 overflow-x-auto border-b border-borde px-3 py-2 lg:hidden">
         {entradas.map(enlace)}
       </nav>
-      <nav aria-label="Tipos de producto" className="hidden w-60 shrink-0 flex-col gap-3 border-r border-borde p-3 lg:flex">
+      <nav aria-label="Tipos de producto" className="font-menu hidden w-60 shrink-0 flex-col gap-3 border-r border-borde p-3 lg:flex">
         {grupos.map((g) => (
           <div key={g} className="flex flex-col gap-0.5">
             <p className="px-3 text-xs font-bold uppercase tracking-widest text-texto-suave">{g}</p>
