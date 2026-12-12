@@ -46,6 +46,11 @@ export default function Privacidad() {
           <strong>Emails de alertas</strong>: solo si creas alertas. Puedes borrarlas cuando quieras en la página de
           alertas.
         </li>
+        <li>
+          <strong>Email semanal de chollos</strong>: si te apuntas, guardamos tu email, la página desde la que te apuntaste
+          y la fecha, solo para enviarte ese email. Base legal: tu consentimiento (art. 6.1.a del RGPD). Cada email lleva un
+          enlace para darte de baja con un clic; al darte de baja dejamos de enviarte nada.
+        </li>
       </ul>
       <p>No usamos cookies publicitarias, analítica con cookies ni perfiles. No vendemos ni cedemos datos.</p>
 

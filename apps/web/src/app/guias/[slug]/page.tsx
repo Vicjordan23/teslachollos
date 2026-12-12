@@ -7,6 +7,7 @@ import { Comparativa } from "@/components/Comparativa";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Volver } from "@/components/Volver";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS_CATEGORIA } from "@/lib/guias-categoria";
@@ -19,6 +20,19 @@ import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
 export const dynamicParams = false;
+
+/** Guías de quien espera o acaba de recibir el coche: enlazan al checklist de entrega. */
+const GUIAS_ENTREGA = new Set([
+  "chuches-para-tesla-antes-de-la-entrega",
+  "chuches-tesla-model-y-juniper",
+  "chuches-tesla-model-3-highland",
+  "errores-al-comprar-accesorios-antes-de-tener-el-tesla",
+  "que-llevar-el-dia-de-la-entrega-del-tesla",
+  "regalo-para-quien-espera-su-tesla",
+  "primera-semana-con-tu-tesla-checklist",
+  "accesorios-imprescindibles-model-y-juniper",
+  "accesorios-imprescindibles-model-3-highland",
+]);
 
 export function generateStaticParams() {
   return GUIAS.map((g) => ({ slug: g.slug }));
@@ -123,6 +137,11 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
             {g.destacada.texto} →
           </Link>
         )}
+        {GUIAS_ENTREGA.has(g.slug) && (
+          <Link href="/checklist-entrega-tesla" className="w-fit font-medium text-verde-boton hover:underline">
+            📋 Checklist imprimible: qué revisar el día de la entrega →
+          </Link>
+        )}
         {g.bloques.length > 0 && (
           <p>
             En el catálogo hay ahora <strong>{r.total.toLocaleString("es-ES")}</strong> productos relacionados, desde{" "}
@@ -209,6 +228,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
       </section>
 
       <AvisoTelegram texto="Te avisamos de los mejores accesorios para tu Tesla, con precio final y enlace directo a la tienda." />
+      <SuscripcionEmail origen={`guia-${g.slug}`.slice(0, 60)} />
 
       <Faq preguntas={g.preguntas} />
       <Volver />

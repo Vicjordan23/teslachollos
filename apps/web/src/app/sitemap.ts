@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITIO}/en`, lastModified: revision, changeFrequency: "weekly", priority: 0.7 },
     ...Object.values(GUIDES_EN).map((g) => ({ url: `${SITIO}/en/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITIO}/checklist-entrega-tesla`, changeFrequency: "monthly", priority: 0.8 },
     ...GUIAS.map((g) => ({ url: `${SITIO}/guias/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...hubsVersion.map((h) => ({ url: `${SITIO}/modelo/${h.version}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
     ...hubsVersion.flatMap((h) =>

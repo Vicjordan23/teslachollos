@@ -1,0 +1,44 @@
+name: Email semanal
+
+# Email semanal con las bajadas de precio: viernes a las 18:00 de Madrid en invierno. También a mano desde Actions.
+on:
+  schedule:
+    - cron: "0 17 * * 5"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Email de prueba (vacío = enviar a toda la lista)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency: email-semanal
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Comprobar si hay secretos
+        id: secretos
+        env:
+          CLAVE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: echo "hay=$([ -n "$CLAVE" ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.secretos.outputs.hay == 'no'
+        run: echo "::warning::Faltan los secretos de Supabase; no se envía el email semanal."
+      - name: Enviar
+        if: steps.secretos.outputs.hay == 'si'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTAS_REMITENTE: ${{ secrets.ALERTAS_REMITENTE }}
+          SITIO: https://chollesla.es
+          PRUEBA: ${{ inputs.prueba }}
+        run: |
+          if [ -n "$PRUEBA" ]; then node scripts/enviar-semanal.mjs --prueba "$PRUEBA"; else node scripts/enviar-semanal.mjs; fi

@@ -333,3 +333,10 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 08/12 (2): precios cada 3 h (tesla-telegram) e importacion cada 3 h (cron de GitHub ademas de cron-job.org); `datos/stock.json` con pocas unidades y ofertas flash de la API de Amazon (`AvisoUrgencia`); franja de Telegram fija arriba; /admin sin Redes ni Moderacion; 2 packs con cesta de Amazon. Arreglado el salto de linea roto del importador de bajadas.
 
 - 12/12/2026: panel sin robots (ASN de centros de datos, revisiones de Meta EE. UU./Suecia anteriores al filtro, clics en ráfaga) y detalle por país. Publicado (88caea6, 7eae81c).
+
+## 12/12/2026 — Rebajas de enero, checklist de entrega y email semanal (hilo «Aumentar visitas y ventas», proyecto agente Tesla Accesorios)
+- Guía nueva `/guias/rebajas-de-enero-accesorios-tesla` (en `lib/guias-navidad.ts`): bloques por descuento, se recalcula con el catálogo.
+- Página `/checklist-entrega-tesla`: 37 puntos imprimibles (botón «Imprimir o guardar en PDF», `BotonImprimir`), en sitemap y `llms.txt`. Las guías de entrega y chuches enlazan a ella (`GUIAS_ENTREGA` en `app/guias/[slug]/page.tsx`).
+- Email semanal: `SuscripcionEmail` (en guías y checklist), `/api/suscribir`, `/api/baja?t=<token>` (también List-Unsubscribe one-click), `scripts/enviar-semanal.mjs` + workflow «Email semanal» (viernes 18:00, sin enlaces de Amazon en el email; prueba con la entrada `prueba`). Privacidad actualizada.
+- **PENDIENTE:** ejecutar `supabase/migrations/20261212000000_suscriptores_email.sql` en el editor SQL de Supabase y luego poner `EMAIL_ACTIVO = true` en `components/SuscripcionEmail.tsx`. Hasta entonces el formulario no se ve. Usa los secretos de alertas (RESEND_API_KEY, ALERTAS_REMITENTE).
+- typecheck y build OK.

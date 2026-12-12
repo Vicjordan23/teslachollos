@@ -466,4 +466,39 @@ export const GUIAS_NAVIDAD: Guia[] = [
       { pregunta: "¿Garantizáis que llegue a tiempo?", respuesta: "No. Los plazos los pone Amazon según el producto y tu dirección, y se ven antes de pagar." },
     ],
   },
+  {
+    slug: "rebajas-de-enero-accesorios-tesla",
+    titulo: "Rebajas de enero en accesorios Tesla: descuentos reales en Amazon",
+    h1: "Rebajas de enero para tu Tesla: lo que de verdad ha bajado",
+    descripcion:
+      "Accesorios para Tesla Model 3 y Model Y rebajados en Amazon.es, ordenados por descuento y con el precio revisado cada día. Cómo distinguir una rebaja real.",
+    resumen: "Después de Reyes: accesorios con descuento real, por tipo y por precio.",
+    destacada: { slug: "regalo-de-ultima-hora-para-tesla", texto: "¿Aún te falta un regalo de Reyes? Ideas rápidas" },
+    intro: [
+      "Las rebajas de invierno suelen arrancar justo después de Reyes y es buen momento para lo que se quedó fuera de la carta. Esta página se recalcula cada día con el catálogo: los bloques muestran los accesorios con más descuento sobre el precio anterior que hemos visto, no sobre un precio inflado de un día.",
+      "Si buscas algo concreto, mira primero si ya tiene un precio bajo en su historial. Una «rebaja» del 40 % sobre un precio que nunca se cobró no es un chollo.",
+    ],
+    tituloLista: "Cómo saber si una rebaja es de verdad",
+    comoElegir: [
+      "Compara con el precio de las últimas semanas, no con el PVPR: en las fichas marcamos las bajadas de precio que hemos visto nosotros.",
+      "Desconfía de los descuentos enormes en marcas desconocidas: a veces el precio «antes» solo se mostró unos días.",
+      "En piezas a medida, comprueba tu versión (Highland, Juniper o anterior) antes de dejarte llevar por el precio.",
+      HIGHLAND_JUNIPER,
+      "Las ofertas flash duran horas: si una te encaja, no esperes al último día.",
+      "Si no corre prisa, únete al canal de Telegram: avisamos cuando un accesorio baja de precio.",
+    ],
+    bloques: [
+      { titulo: "Los mayores descuentos de hoy", orden: "descuento" },
+      { titulo: "Rebajas por menos de 20 €", maxEuros: 20, orden: "descuento" },
+      { titulo: "Alfombrillas rebajadas", categoria: "alfombrillas", orden: "descuento" },
+      { titulo: "Protectores de pantalla rebajados", categoria: "pantalla", orden: "descuento" },
+      { titulo: "Carga rebajada", categoria: "carga", orden: "descuento" },
+      { titulo: "Orden en consola y maletero", categoria: "organizacion", orden: "descuento" },
+    ],
+    preguntas: [
+      { pregunta: "¿Cuándo empiezan las rebajas de enero?", respuesta: "Cada tienda decide sus fechas. Lo habitual es que empiecen justo después de Reyes y duren varias semanas, con más descuento al principio y al final." },
+      { pregunta: "¿Cada cuánto se actualizan estos precios?", respuesta: "Revisamos el precio de Amazon.es varias veces al día. Aun así, el precio final es el que ves en Amazon al pagar." },
+      { pregunta: "¿Qué conviene comprar en rebajas?", respuesta: "Lo que ya sabías que querías y que encaja en tu versión: alfombrillas, protectores y carga suelen tener buenas bajadas. Comprar algo solo porque está rebajado rara vez sale bien." },
+    ],
+  },
 ];
