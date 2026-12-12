@@ -44,3 +44,18 @@ export function rafagas<T extends { creado: string; slug: string }>(clics: T[]):
   cerrar();
   return malas;
 }
+
+/**
+ * Antes del filtro por red (12/12/2026) se colaron las revisiones de enlaces de Meta: llegaban «desde Facebook»
+ * solo desde Estados Unidos y Suecia, donde Meta tiene sus centros de datos, y veían una sola página.
+ */
+const DESDE_FILTRO_RED = Date.parse("2026-12-12T20:00:00Z");
+
+export const esRevisionDeMeta = (f: { creado: string; titulo: string | null }) =>
+  Date.parse(f.creado) < DESDE_FILTRO_RED && /^entrada:(facebook|fb|instagram|ig)[^|]*\|[mo]\|(US|SE)$/.test(f.titulo ?? "");
+
+/** Quita de una lista de clics los que llegaron en ráfaga. */
+export function sinRafagas<T extends { creado: string; slug: string }>(clics: T[]): T[] {
+  const malas = rafagas(clics);
+  return clics.filter((c) => !malas.has(c));
+}

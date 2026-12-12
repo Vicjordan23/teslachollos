@@ -160,7 +160,7 @@ export function PestanaTrafico({ d }: { d: DatosTrafico }) {
       <section className="ctl-card ctl-ancha">
         <h2>Robots</h2>
         <p className="ctl-nota">
-          Descartados por venir de un centro de datos (desde el 12/12): <b>{num(d.robots)}</b>. Clics del periodo que llegaron en ráfaga (6 o más productos seguidos): <b>{num(d.clicsEnRafaga)}</b> de {num(d.total.clics)}.
+          No cuentan en ninguna cifra: <b>{num(d.robots)}</b> páginas o clics de centros de datos y revisiones de Meta, y <b>{num(d.clicsEnRafaga)}</b> clics en ráfaga (6 o más productos en pocos segundos).
         </p>
       </section>
     </>

@@ -1,4 +1,4 @@
-import { TIENDA_ROBOT } from "@/lib/robots";
+import { sinRafagas, TIENDA_ROBOT } from "@/lib/robots";
 import { CHOLLOS, ULTIMA_REVISION } from "@/datos/chollos";
 import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
@@ -42,7 +42,7 @@ export async function GET(req: Request) {
   const per = periodo(new URL(req.url).searchParams.get("periodo") ?? "");
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
   const semana = periodo("7");
-  const [clics, ri, paginas, entradas, primero, clicsSemana] = await Promise.all([
+  const [leidos, ri, paginas, entradas, primero, semanaLeida] = await Promise.all([
     leerClics(`${fechas}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
     // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
     servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
@@ -51,6 +51,8 @@ export async function GET(req: Request) {
     servicio("clics_ir?select=creado&order=creado.asc&limit=1"),
     leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
   ]);
+  const clics = leidos && sinRafagas(leidos);
+  const clicsSemana = semanaLeida && sinRafagas(semanaLeida);
   if (!clics || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
   const inicio = primero?.ok ? ((await primero.json()) as { creado: string }[])[0]?.creado : undefined;
   const todos = (await ri.json()) as Ingreso[];

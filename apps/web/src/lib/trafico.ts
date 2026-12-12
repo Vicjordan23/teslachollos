@@ -1,6 +1,6 @@
 /** Cálculos del panel de tráfico a partir de las filas de `clics_ir` (visitas y clics). Funciones puras. */
 import { diaMadrid, esCesta, leerMarca, MARCA_CESTA, sumarDias } from "@/lib/panel";
-import { rafagas, TIENDA_ROBOT } from "@/lib/robots";
+import { esRevisionDeMeta, rafagas, TIENDA_ROBOT } from "@/lib/robots";
 
 export interface Fila {
   creado: string;
@@ -57,11 +57,17 @@ const sumar = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 
 
 const horaMadrid = (iso: string) => Number(new Date(iso).toLocaleString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" }));
 
+/** Separa lo que no es de personas: redes de servidores, revisiones de Meta y clics en ráfaga. */
+function limpias(filas: Fila[], tiendaVisita: string) {
+  const enRafaga = rafagas(filas.filter((f) => f.tienda !== tiendaVisita && f.tienda !== TIENDA_ROBOT));
+  const buenas = filas.filter((f) => f.tienda !== TIENDA_ROBOT && !esRevisionDeMeta(f) && !enRafaga.has(f));
+  return { buenas, robots: filas.length - buenas.length - enRafaga.size, rafaga: enRafaga.size };
+}
+
 /** Totales de un tramo: sirve para comparar con el periodo anterior. */
 export function totales(filas: Fila[], tiendaVisita: string) {
   const t = { paginas: 0, entradas: 0, clics: 0, cestas: 0 };
-  for (const f of filas) {
-    if (f.tienda === TIENDA_ROBOT) continue;
+  for (const f of limpias(filas, tiendaVisita).buenas) {
     if (f.tienda === tiendaVisita) {
       if (f.slug.startsWith("/buscar/")) continue;
       t.paginas++;
@@ -86,18 +92,13 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   const horas = Array.from({ length: 24 }, () => 0);
   const semana = Array.from({ length: 7 }, () => 0);
   const horasClics = Array.from({ length: 24 }, () => 0);
-  const enRafaga = rafagas(filas.filter((f) => f.tienda !== tiendaVisita && f.tienda !== TIENDA_ROBOT));
+  const { buenas, robots, rafaga } = limpias(filas, tiendaVisita);
   const detalle = new Map<string, { movil: number; origenes: Map<string, number>; entradas: Map<string, number>; paginas: number; clics: number }>();
   const dePais = (p: string) => {
     if (!detalle.has(p)) detalle.set(p, { movil: 0, origenes: mapa(), entradas: mapa(), paginas: 0, clics: 0 });
     return detalle.get(p)!;
   };
-  let robots = 0;
-  for (const f of filas) {
-    if (f.tienda === TIENDA_ROBOT) {
-      robots++;
-      continue;
-    }
+  for (const f of buenas) {
     const diaTexto = diaMadrid(Date.parse(f.creado));
     const dia = dias.get(diaTexto);
     if (f.tienda === tiendaVisita) {
@@ -176,6 +177,6 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
       return { pais: x.nombre, entradas: x.n, movil: d.movil, paginas: d.paginas, clics: d.clics, origenes: ordenar(d.origenes, 3), entra: ordenar(d.entradas, 3) };
     }),
     robots,
-    clicsEnRafaga: enRafaga.size,
+    clicsEnRafaga: rafaga,
   };
 }
