@@ -1,4 +1,5 @@
 import { BotonCesta } from "@/components/BotonCesta";
+import { CuentaAtrasChollos } from "@/components/CuentaAtrasChollos";
 import Link from "next/link";
 import { aplicarAfiliado, fotoConAncho, formatoEuros } from "@chollesla/core";
 import { formatoFecha } from "@/datos/chollos";
@@ -13,11 +14,12 @@ export function ChollosDelDia() {
   return (
     <section id="chollos-hoy" className="flex scroll-mt-28 flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-2xl font-semibold">🔥 Chollos Tesla de hoy</h2>
+        <h2 className="text-2xl font-semibold">🔥 Chollos Tesla del {formatoFecha(FECHA_OFERTAS).slice(0, 5)}</h2>
         <a href="https://t.me/teslaaccesorios" target="_blank" rel="noopener" className="font-semibold text-verde-boton hover:underline">
           Recíbelos en Telegram →
         </a>
       </div>
+      <CuentaAtrasChollos fecha={FECHA_OFERTAS} />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {OFERTAS_HOY.slice(0, CUANTOS).map(({ oferta, chollo }, i) => {
           const comprar = enlaceSalida(chollo.slug, aplicarAfiliado(chollo.enlace), chollo.enlaceAfiliado);
@@ -45,7 +47,7 @@ export function ChollosDelDia() {
         })}
       </ul>
       <p className="text-xs text-texto-suave">
-        Precios y descuentos de Amazon.es consultados el {formatoFecha(FECHA_OFERTAS)} a las 9:00; pueden cambiar. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.
+        Precios y descuentos de Amazon.es del {formatoFecha(FECHA_OFERTAS)}, consultados a las 9:00; pueden cambiar. Mañana habrá chollos nuevos. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.
       </p>
     </section>
   );
