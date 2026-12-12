@@ -331,3 +331,5 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - Cesta de Amazon (`lib/amazon.ts`): boton en fichas de Amazon y «Anadir los N a la cesta» en comparativas.
 - Pendiente: el indice pesa ~210 KB comprimido (fotos de otras tiendas); medir clics de la cesta en GA4.
 - 08/12 (2): precios cada 3 h (tesla-telegram) e importacion cada 3 h (cron de GitHub ademas de cron-job.org); `datos/stock.json` con pocas unidades y ofertas flash de la API de Amazon (`AvisoUrgencia`); franja de Telegram fija arriba; /admin sin Redes ni Moderacion; 2 packs con cesta de Amazon. Arreglado el salto de linea roto del importador de bajadas.
+
+- 12/12/2026: panel sin robots (ASN de centros de datos, revisiones de Meta EE. UU./Suecia anteriores al filtro, clics en ráfaga) y detalle por país. Publicado (88caea6, 7eae81c).
