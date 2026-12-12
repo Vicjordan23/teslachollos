@@ -91,10 +91,6 @@
   "antes": 5699,
   "fecha": "2026-12-02"
  },
- "B0DJTYBY2W": {
-  "antes": 27495,
-  "fecha": "2026-12-09"
- },
  "B0DTHYC2RD": {
   "antes": 16995,
   "fecha": "2026-12-02"
@@ -114,6 +110,10 @@
  "B0DZBRY2V5": {
   "antes": 6442,
   "fecha": "2026-12-02"
+ },
+ "B0F8QNXLM7": {
+  "antes": 9865,
+  "fecha": "2026-12-12"
  },
  "B0FRMQP81S": {
   "antes": 1424,
@@ -206,10 +206,6 @@
  "B0BNBR336V": {
   "antes": 16196,
   "fecha": "2026-12-03"
- },
- "B0CF8MGM17": {
-  "antes": 999,
-  "fecha": "2026-12-09"
  },
  "B0BXXBPSK1": {
   "antes": 1599,
@@ -356,8 +352,8 @@
   "fecha": "2026-12-07"
  },
  "B0CNGS7GNG": {
-  "antes": 3514,
-  "fecha": "2026-12-09"
+  "antes": 3393,
+  "fecha": "2026-12-11"
  },
  "B0FQHLWBGW": {
   "antes": 2754,
@@ -428,16 +424,16 @@
   "fecha": "2026-12-09"
  },
  "B0DS666HFL": {
-  "antes": 1979,
-  "fecha": "2026-12-02"
+  "antes": 2699,
+  "fecha": "2026-12-11"
  },
  "B0HF458PQH": {
   "antes": 1899,
   "fecha": "2026-12-02"
  },
  "B0GHLSVRDL": {
-  "antes": 9130,
-  "fecha": "2026-12-10"
+  "antes": 5386,
+  "fecha": "2026-12-12"
  },
  "B0BWL7M1B5": {
   "antes": 4299,
@@ -481,7 +477,7 @@
  },
  "B0F7JXXSZS": {
   "antes": 8999,
-  "fecha": "2026-12-07"
+  "fecha": "2026-12-12"
  },
  "B0DXTRNYKW": {
   "antes": 1950,
@@ -504,8 +500,8 @@
   "fecha": "2026-12-03"
  },
  "B0FBM2LFDL": {
-  "antes": 5250,
-  "fecha": "2026-12-02"
+  "antes": 5451,
+  "fecha": "2026-12-12"
  },
  "B0F2FVK669": {
   "antes": 1295,
@@ -574,5 +570,65 @@
  "B0FPPXCZ7Y": {
   "antes": 2799,
   "fecha": "2026-12-07"
+ },
+ "B0F7LHP9GH": {
+  "antes": 8549,
+  "fecha": "2026-12-12"
+ },
+ "B0F622MJJ2": {
+  "antes": 6464,
+  "fecha": "2026-12-12"
+ },
+ "B0HR4KBR7D": {
+  "antes": 5693,
+  "fecha": "2026-12-12"
+ },
+ "B0HBBFGWBQ": {
+  "antes": 5824,
+  "fecha": "2026-12-12"
+ },
+ "B0GVM7PRCQ": {
+  "antes": 10035,
+  "fecha": "2026-12-12"
+ },
+ "B0FRMQPFPV": {
+  "antes": 7088,
+  "fecha": "2026-12-12"
+ },
+ "B0FJ2C5GNM": {
+  "antes": 5551,
+  "fecha": "2026-12-12"
+ },
+ "B0DMNS1MF8": {
+  "antes": 5391,
+  "fecha": "2026-12-12"
+ },
+ "B0FTXZZLPQ": {
+  "antes": 3369,
+  "fecha": "2026-12-11"
+ },
+ "B0DK7RMD7V": {
+  "antes": 5216,
+  "fecha": "2026-12-12"
+ },
+ "B0F4KH638H": {
+  "antes": 26494,
+  "fecha": "2026-12-12"
+ },
+ "B0GTQ1SBBK": {
+  "antes": 7222,
+  "fecha": "2026-12-12"
+ },
+ "B0FCLXLDR6": {
+  "antes": 8964,
+  "fecha": "2026-12-12"
+ },
+ "B0GG6V51Z1": {
+  "antes": 6178,
+  "fecha": "2026-12-12"
+ },
+ "B0HJGLRDXS": {
+  "antes": 5793,
+  "fecha": "2026-12-12"
  }
 }
