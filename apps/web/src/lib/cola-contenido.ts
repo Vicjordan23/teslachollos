@@ -9,7 +9,7 @@ export interface TocaCrear {
 }
 
 /** Productos que se pueden comparar entre sí: mismo tipo de pieza, no solo la misma categoría. */
-const TIPOS = ["salpicadero", "pedal", "parasol|sombrilla", "alfombrilla", "maletero.*organizador|organizador.*maletero", "consola|reposabrazos", "asiento", "volante", "umbral", "pantalla", "cargador|wall connector|wallbox", "usb", "llavero|tarjeta llave", "aler[oó]n|spoiler", "amortiguador", "inflador", "faldilla", "tapacubos|llanta"];
+const TIPOS = ["salpicadero", "pedal", "(parasol|sombrilla).*techo|techo.*(parasol|sombrilla)", "parasol|sombrilla", "alfombrilla", "maletero.*organizador|organizador.*maletero", "consola|reposabrazos", "asiento", "volante", "umbral", "protector(es)? de pantalla", "wall connector|wallbox|cargador port|cargador de pared", "llavero|tarjeta llave", "aler[oó]n|spoiler", "amortiguador", "inflador", "faldilla", "tapacubos|llanta"];
 
 /** Qué contenido toca crear según los clics a Amazon de 7 días: 3 en un producto = guía o review; 2 productos del mismo tipo = comparativa. Lo ya escrito no sale. */
 export function colaContenido(clics: { slug: string }[]): TocaCrear[] {

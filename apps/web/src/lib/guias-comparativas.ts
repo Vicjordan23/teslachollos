@@ -314,4 +314,918 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       { pregunta: "¿Huele al sacarla?", respuesta: "El vendedor dice que el material se ha elegido para que el olor a nuevo sea mínimo. No lo hemos comprobado." },
     ],
   },
+  {
+    "slug": "review-cubrepedales-aluminio-tesla-model-3-model-y",
+    "titulo": "Cubrepedales de aluminio para Tesla Model 3 y Model Y",
+    "h1": "Cubrepedales de aluminio para Tesla Model 3 y Model Y",
+    "descripcion": "Análisis de los cubrepedales de aluminio para Tesla Model 3 y Model Y: compatibilidad, montaje, agarre y qué revisar antes de conducir.",
+    "resumen": "Aluminio con tiras de goma: cómo se montan y qué comprobar.",
+    "intro": [
+      "Los pedales de serie son de goma negra y discretos. Este juego cambia la tapa del acelerador y la del freno por unas de aluminio con tiras de goma.",
+      "Es un cambio sobre todo estético. Como afecta a los pedales, lo importante es montarlo bien."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "cubrepedales-antideslizantes-de-aluminio"
+      ],
+      "nombres": [
+        "Cubrepedales de aluminio"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model 3 y Model Y desde 2020, incluidos Highland y Juniper"
+        ],
+        [
+          "Piezas",
+          "Acelerador y freno, color plata"
+        ],
+        [
+          "Material",
+          "Aluminio con tiras de goma negras"
+        ],
+        [
+          "Montaje",
+          "Se quita la goma original del freno y se coloca el cubrepedal a presión"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: las tiras de goma buscan que el pie no resbale, según el vendedor.",
+      "A favor: no hay que taladrar.",
+      "A tener en cuenta: hay que retirar la goma original del freno para montarlo.",
+      "A tener en cuenta: antes de arrancar comprueba a mano que ninguna pieza se mueve ni roza, y repítelo de vez en cuando."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen para Highland y Juniper?",
+        "respuesta": "Sí, según el vendedor. Comprueba tu modelo antes de comprar."
+      },
+      {
+        "pregunta": "¿Hace falta herramienta?",
+        "respuesta": "La ficha describe un montaje a presión, sin taladrar."
+      }
+    ]
+  },
+  {
+    "slug": "review-parasoles-laterales-zatooto-tesla-model-y",
+    "titulo": "Parasoles laterales ZATOOTO para Tesla Model Y: análisis",
+    "h1": "Parasoles laterales ZATOOTO para Tesla Model Y: análisis",
+    "descripcion": "Parasoles laterales traseros ZATOOTO para Tesla Model Y: adhesión electrostática, semitransparentes, compatibilidad y qué mirar antes.",
+    "resumen": "Dos láminas sin pegamento para las ventanillas traseras.",
+    "intro": [
+      "El sol entra de lleno por las ventanillas traseras, justo donde van los niños o la mascota. Estos parasoles son dos piezas de malla que se adhieren al cristal por electricidad estática.",
+      "No oscurecen del todo: son semitransparentes para que se siga viendo fuera."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "zatooto-parasols-lateral-para-tesla-model-y-2020-2024-juniper-camping"
+      ],
+      "nombres": [
+        "ZATOOTO laterales (2 piezas)"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y 2020-2024; el vendedor indica también Juniper"
+        ],
+        [
+          "Ventanillas",
+          "Laterales traseras"
+        ],
+        [
+          "Sujeción",
+          "Adhesión electrostática, sin pegamento ni ventosas"
+        ],
+        [
+          "Material",
+          "Malla de PVC semitransparente"
+        ],
+        [
+          "Incluye",
+          "Bolsa de almacenamiento"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: se ponen y se quitan en segundos y no dejan residuos, según el vendedor.",
+      "A favor: dejan ver el exterior.",
+      "A tener en cuenta: la ficha habla del Model Y 2020-2024 para el ajuste: si tienes Juniper, confírmalo antes de pedirlo.",
+      "A tener en cuenta: la adherencia estática necesita el cristal limpio."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Oscurecen mucho?",
+        "respuesta": "No son opacos: reducen la luz y la radiación UV sin tapar la vista."
+      },
+      {
+        "pregunta": "¿Se pueden reutilizar?",
+        "respuesta": "Sí, según el vendedor se despegan y se vuelven a colocar."
+      }
+    ]
+  },
+  {
+    "slug": "review-bandeja-reposabrazos-spigen-tesla",
+    "titulo": "Bandeja Spigen para consola y reposabrazos Tesla: análisis",
+    "h1": "Bandeja Spigen para consola y reposabrazos Tesla: análisis",
+    "descripcion": "Bandeja organizadora Spigen para la consola central de Tesla Model 3 Highland y Model Y Juniper: compatibilidad, materiales y uso.",
+    "resumen": "Orden dentro del reposabrazos para Highland y Juniper.",
+    "intro": [
+      "El hueco bajo el reposabrazos es profundo y todo acaba en el fondo. La bandeja de Spigen añade un nivel superior para lo pequeño.",
+      "Está pensada solo para las generaciones nuevas."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "bandeja-organizadora-con-reposabrazos-spigen"
+      ],
+      "nombres": [
+        "Bandeja Spigen"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model 3 Highland y Model Y Juniper"
+        ],
+        [
+          "Material",
+          "Policarbonato rígido con detalles de fibra de carbono"
+        ],
+        [
+          "Interior",
+          "Acolchado de silicona contra ruidos"
+        ],
+        [
+          "Cables",
+          "Dos orificios para pasarlos por debajo"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: el acolchado de silicona busca que las cosas no suenen.",
+      "A favor: deja pasar cables de carga.",
+      "A tener en cuenta: no vale para Model 3 o Model Y anteriores a las actualizaciones.",
+      "A tener en cuenta: quita algo de altura libre en el hueco: mira qué objetos altos sueles guardar."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "asientos"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Hay que atornillar algo?",
+        "respuesta": "No: se coloca en su sitio a medida."
+      },
+      {
+        "pregunta": "¿Se puede lavar?",
+        "respuesta": "El vendedor indica que usa materiales lavables."
+      }
+    ]
+  },
+  {
+    "slug": "review-funda-volante-tsldrv-tesla-juniper-highland",
+    "titulo": "Funda de volante TSLDRV para Tesla Juniper y Highland",
+    "h1": "Funda de volante TSLDRV para Tesla Juniper y Highland",
+    "descripcion": "Análisis de la funda de volante TSLDRV de microfibra para Tesla Model Y Juniper y Model 3 Highland: ajuste, material y colocación.",
+    "resumen": "Funda de tacto napa para proteger el volante nuevo.",
+    "intro": [
+      "El volante es lo que más se toca y lo que antes se marca. Esta funda de microfibra tipo napa lo cubre sin modificar nada.",
+      "Es específica de la forma del volante nuevo."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "tsldrv-funda-para-volante-de-piel-de-napa-para-tesla-model-y-juniper-a"
+      ],
+      "nombres": [
+        "Funda TSLDRV"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper y Model 3 Highland"
+        ],
+        [
+          "Material",
+          "Microfibra con tacto de piel napa, antideslizante"
+        ],
+        [
+          "Protege de",
+          "Arañazos, rayos UV y desgaste"
+        ],
+        [
+          "Montaje",
+          "Se coloca y se ajusta a mano"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: el vendedor destaca el agarre incluso con las manos húmedas.",
+      "A favor: se puede quitar sin dejar marcas en condiciones normales de uso.",
+      "A tener en cuenta: no vale para las versiones anteriores del Model 3 y Model Y.",
+      "A tener en cuenta: comprueba que queda tensa y no gira sobre el aro antes de conducir."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "volante"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Tapa los botones?",
+        "respuesta": "La ficha la describe como hecha a medida del volante nuevo; revisa al colocarla que todos los mandos quedan libres."
+      },
+      {
+        "pregunta": "¿Sirve en verano?",
+        "respuesta": "El vendedor afirma que se mantiene fresca en verano y cálida en invierno. No lo hemos comprobado."
+      }
+    ]
+  },
+  {
+    "slug": "review-protectores-umbral-3w-tesla-model-y-juniper",
+    "titulo": "Protectores de umbral 3W para Model Y Juniper: análisis",
+    "h1": "Protectores de umbral 3W para Model Y Juniper: análisis",
+    "descripcion": "Juego de 9 protectores de umbral 3W de TPE para Tesla Model Y Juniper: qué cubren, cómo se fijan y cómo se limpian.",
+    "resumen": "Nueve piezas de TPE para las zonas que más se rozan.",
+    "intro": [
+      "Al subir y bajar, los zapatos acaban marcando los umbrales. Este juego de 3W cubre esas zonas con piezas de TPE cortadas a medida.",
+      "Si lo tuyo es solo el borde del maletero, hay piezas sueltas más sencillas."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "3w-protectores-de-umbral-para-tesla-model-y-juniper-2025-2027"
+      ],
+      "nombres": [
+        "3W umbrales (9 piezas)"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper 2025-2027"
+        ],
+        [
+          "Piezas",
+          "9"
+        ],
+        [
+          "Material",
+          "TPE resistente a arañazos"
+        ],
+        [
+          "Fijación",
+          "Velcro adhesivo; las interiores se encajan en los bordes"
+        ],
+        [
+          "Limpieza",
+          "Paño húmedo"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: se montan sin herramientas ni taladros.",
+      "A favor: se pueden retirar.",
+      "A tener en cuenta: es solo para Juniper.",
+      "A tener en cuenta: limpia bien la superficie antes de pegar el velcro para que agarre."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Dañan el coche al quitarlos?",
+        "respuesta": "El vendedor indica que la fijación por velcro no causa daños."
+      },
+      {
+        "pregunta": "¿Valen para el Model Y anterior?",
+        "respuesta": "No, están medidos para el Juniper."
+      }
+    ]
+  },
+  {
+    "slug": "review-alfombrillas-lantu-model-y-juniper-premium",
+    "titulo": "Alfombrillas LANTU para Model Y Juniper con maletero",
+    "h1": "Alfombrillas LANTU para Model Y Juniper con maletero",
+    "descripcion": "Juego LANTU de 6 alfombrillas TPE y maletero para Tesla Model Y Juniper Premium y Performance: capas, bordes y compatibilidad.",
+    "resumen": "Seis piezas con borde alto para habitáculo y maletero.",
+    "intro": [
+      "Las alfombrillas de serie son de moqueta. Este juego de LANTU las cubre con TPE y borde elevado para agua y barro, maletero incluido.",
+      "Antes de pedirlo hay que mirar la versión exacta del coche."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "juego-de-6-alfombrillas-y-alfombrilla-de-maletero"
+      ],
+      "nombres": [
+        "LANTU (6 piezas)"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper Premium y Performance (2025-2026)"
+        ],
+        [
+          "No vale para",
+          "Model Y Standard de tracción trasera"
+        ],
+        [
+          "Piezas",
+          "6, maletero incluido"
+        ],
+        [
+          "Material",
+          "Tres capas: TPE, XPE y base con agarre"
+        ],
+        [
+          "Limpieza",
+          "Con agua"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los bordes altos retienen líquidos.",
+      "A favor: la capa intermedia busca reducir ruido y vibración.",
+      "A tener en cuenta: no es compatible con el Standard: comprueba tu acabado.",
+      "A tener en cuenta: revisa que la del conductor queda fija y no alcanza los pedales."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Huelen?",
+        "respuesta": "El vendedor indica que el TPE es reciclable y seguro; del olor no damos fe porque no las hemos probado."
+      },
+      {
+        "pregunta": "¿Incluye el maletero delantero?",
+        "respuesta": "Revisa las fotos de la ficha: el vendedor habla de habitáculo y maletero, 6 piezas en total."
+      }
+    ]
+  },
+  {
+    "slug": "review-alfombrillas-3w-model-y-juniper",
+    "titulo": "Alfombrillas 3W para Tesla Model Y Juniper: análisis",
+    "h1": "Alfombrillas 3W para Tesla Model Y Juniper: análisis",
+    "descripcion": "Alfombrillas 3W de TPE para Tesla Model Y Juniper Premium, Performance y Standard 2026: material, ajuste y limpieza.",
+    "resumen": "TPE para todo el año, también para el Standard 2026.",
+    "intro": [
+      "3W hace alfombrillas a medida de TPE para el Juniper. Su punto a favor sobre otros juegos es que también cubre el Standard de 2026.",
+      "Si buscas cubrir además todos los huecos del maletero, mira el número de piezas antes."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "3w-alfombrillas-para-tesla-model-y-juniper-2025-2026-standard-2026"
+      ],
+      "nombres": [
+        "Alfombrillas 3W"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper Premium y Performance 2025-2027 y Standard 2026-2027"
+        ],
+        [
+          "Material",
+          "TPE (Thorex), antideslizante"
+        ],
+        [
+          "Clima",
+          "Lluvia, nieve, barro y sal"
+        ],
+        [
+          "Limpieza",
+          "Manguera o paño húmedo"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: se lavan en minutos.",
+      "A favor: compatibles con varias versiones del Juniper.",
+      "A tener en cuenta: confirma en la ficha qué piezas trae la variante que eliges.",
+      "A tener en cuenta: no valen para el Model Y anterior."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Sirven para el Standard?",
+        "respuesta": "Sí, para el Standard 2026-2027 según el vendedor."
+      },
+      {
+        "pregunta": "¿Se mueven?",
+        "respuesta": "La ficha las describe como antideslizantes. Comprueba la del conductor cada cierto tiempo."
+      }
+    ]
+  },
+  {
+    "slug": "alfombrillas-tesla-model-y-juniper-comparativa",
+    "titulo": "Alfombrillas para Model Y Juniper: comparativa de tres juegos",
+    "h1": "Alfombrillas para Model Y Juniper: comparativa de tres juegos",
+    "descripcion": "Comparamos tres juegos de alfombrillas para Tesla Model Y Juniper: LANTU, 3W y CYBERBEANS. Versiones compatibles, piezas y material.",
+    "resumen": "LANTU, 3W y CYBERBEANS, frente a frente con sus fichas.",
+    "intro": [
+      "Los tres juegos son de TPE y hechos a medida. La diferencia está en las versiones que admiten y en las piezas que traen.",
+      "Regla rápida: mira primero si tu coche es Premium, Performance o Standard."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "juego-de-6-alfombrillas-y-alfombrilla-de-maletero",
+        "3w-alfombrillas-para-tesla-model-y-juniper-2025-2026-standard-2026",
+        "set-de-6-alfombrillas-para-model-y-juniper"
+      ],
+      "nombres": [
+        "LANTU",
+        "3W",
+        "CYBERBEANS"
+      ],
+      "filas": [
+        [
+          "Versiones",
+          "Premium y Performance",
+          "Premium, Performance y Standard 2026",
+          "Juniper 2025-2026"
+        ],
+        [
+          "Piezas",
+          "6 con maletero",
+          "Según variante",
+          "6: habitáculo, frunk, maletero y hueco inferior"
+        ],
+        [
+          "Material",
+          "TPE, XPE y base",
+          "TPE",
+          "TPE inyectado"
+        ],
+        [
+          "Detalle propio",
+          "Tres capas",
+          "Admite Standard",
+          "Reposapiés de aluminio en la del conductor"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los tres tienen borde para retener agua y suciedad.",
+      "A favor: CYBERBEANS incluye el maletero delantero; 3W es la opción para el Standard.",
+      "A tener en cuenta: LANTU no vale para el Standard de tracción trasera.",
+      "A tener en cuenta: en los tres, revisa que la alfombrilla del conductor no se desplace."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál cubre más?",
+        "respuesta": "Por las piezas declaradas, CYBERBEANS incluye además maletero delantero y hueco inferior."
+      },
+      {
+        "pregunta": "¿Cuál para un Standard?",
+        "respuesta": "De estos tres, 3W lo indica de forma expresa."
+      }
+    ]
+  },
+  {
+    "slug": "parasol-de-techo-tesla-model-y-juniper-comparativa",
+    "titulo": "Parasol de techo para Model Y Juniper: Ywooon o VION",
+    "h1": "Parasol de techo para Model Y Juniper: Ywooon o VION",
+    "descripcion": "Comparativa de parasoles de techo para Tesla Model Y Juniper: Ywooon y VION. Capas, fijación, plegado y qué cubre cada uno.",
+    "resumen": "Dos opciones para que el techo de cristal caliente menos.",
+    "intro": [
+      "El techo de cristal da luz, y en verano también calor. Estos dos parasoles se fijan por dentro y se guardan en una bolsa.",
+      "Uno prioriza reflejar el sol; el otro, no dejar pasar luz."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "ywooon-parasol-techo-para-tesla-model-y-2025-2026-juniper-accesorios-n",
+        "parasol-de-techo-vion"
+      ],
+      "nombres": [
+        "Ywooon",
+        "VION"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper (no el 2020-2024)",
+          "Model Y Juniper"
+        ],
+        [
+          "Enfoque",
+          "Capa plateada reflectante",
+          "Doble capa, oscurecimiento total"
+        ],
+        [
+          "Estructura",
+          "Aro de acero con memoria",
+          "Acero con memoria e imanes entre paneles"
+        ],
+        [
+          "Incluye",
+          "Bolsa de almacenamiento",
+          "Parasol delantero y trasero, bolsa y clips"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los dos se pliegan y se guardan.",
+      "A favor: VION busca no dejar huecos gracias a los imanes.",
+      "A tener en cuenta: las cifras de protección y temperatura son del vendedor, no las hemos medido.",
+      "A tener en cuenta: ninguno vale para el Model Y anterior al Juniper."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál oscurece más?",
+        "respuesta": "VION declara que no deja pasar luz."
+      },
+      {
+        "pregunta": "¿Hay que taladrar?",
+        "respuesta": "No."
+      }
+    ]
+  },
+  {
+    "slug": "protectores-de-umbral-tesla-model-y-juniper-puertas-o-maletero",
+    "titulo": "Protectores de umbral Model Y Juniper: puertas o maletero",
+    "h1": "Protectores de umbral Model Y Juniper: puertas o maletero",
+    "descripcion": "Qué protector de umbral elegir en el Tesla Model Y Juniper: el juego 3W para las puertas o el de Spigen para el borde del maletero.",
+    "resumen": "No protegen lo mismo: elige según dónde se te raya el coche.",
+    "intro": [
+      "Aquí no hay un ganador: el juego de 3W se centra en los umbrales del habitáculo y el de Spigen en el borde de carga del maletero.",
+      "Si cargas maletas, bici o carrito, mira el maletero; si suben niños, las puertas."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "3w-protectores-de-umbral-para-tesla-model-y-juniper-2025-2027",
+        "protector-de-umbral-del-maletero-spigen"
+      ],
+      "nombres": [
+        "3W (juego de 9)",
+        "Spigen (maletero)"
+      ],
+      "filas": [
+        [
+          "Zona",
+          "Umbrales de puertas y bordes",
+          "Umbral de gamuza del maletero"
+        ],
+        [
+          "Versiones",
+          "Juniper 2025-2027",
+          "Premium y Performance 2025-2026"
+        ],
+        [
+          "Material",
+          "TPE",
+          "TPE"
+        ],
+        [
+          "Fijación",
+          "Velcro y encaje",
+          "Velcro y bajo la goma del maletero"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los dos se montan sin herramientas.",
+      "A favor: se pueden combinar si revisas que no se solapen.",
+      "A tener en cuenta: Spigen indica solo Premium y Performance.",
+      "A tener en cuenta: limpia la zona antes de fijar el velcro."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Puedo poner los dos?",
+        "respuesta": "Cubren zonas distintas; mira en las fotos del juego 3W si ya incluye pieza para el maletero."
+      },
+      {
+        "pregunta": "¿Valen para Model 3?",
+        "respuesta": "No, son para Model Y Juniper."
+      }
+    ]
+  },
+  {
+    "slug": "organizador-consola-tesla-comparativa-spigen-lantu",
+    "titulo": "Organizador de consola Tesla: Spigen o LANTU",
+    "h1": "Organizador de consola Tesla: Spigen o LANTU",
+    "descripcion": "Comparativa de organizadores de consola central para Tesla: bandeja Spigen frente a organizador LANTU. Modelos, material y uso.",
+    "resumen": "Dos formas de ordenar la consola central.",
+    "intro": [
+      "Los dos sirven para que cables, gafas y monedas no anden sueltos. Cambian el material y los coches que admiten.",
+      "Antes de elegir, mira el año de tu coche."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "bandeja-organizadora-con-reposabrazos-spigen",
+        "organizador-de-consola-central-para-model-3"
+      ],
+      "nombres": [
+        "Spigen",
+        "LANTU"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model 3 Highland y Model Y Juniper",
+          "Model 3 2024-2026 y Model Y 2025-2026"
+        ],
+        [
+          "Material",
+          "Policarbonato y silicona",
+          "ABS y silicona, con flocado"
+        ],
+        [
+          "Montaje",
+          "Sin herramientas",
+          "Sin herramientas"
+        ],
+        [
+          "Detalle propio",
+          "Pasacables",
+          "Garantía de 24 meses declarada"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los dos se colocan en un minuto y se pueden sacar para limpiar.",
+      "A tener en cuenta: ninguno está pensado para modelos anteriores.",
+      "A tener en cuenta: comprueba en las fotos qué hueco ocupa cada uno para no comprar el que no necesitas."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "asientos"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál es más silencioso?",
+        "respuesta": "Los dos declaran silicona para evitar ruidos; no lo hemos comparado."
+      },
+      {
+        "pregunta": "¿Sirven para un Model 3 de 2021?",
+        "respuesta": "No."
+      }
+    ]
+  },
+  {
+    "slug": "aleron-tesla-model-y-juniper-o-model-3-highland",
+    "titulo": "Alerón para Tesla: Model Y Juniper o Model 3 Highland",
+    "h1": "Alerón para Tesla: Model Y Juniper o Model 3 Highland",
+    "descripcion": "Dos alerones adhesivos para Tesla: TOPABYTE para Model Y Juniper y uno con acabado fibra de carbono para Model 3. Cómo elegir y montar.",
+    "resumen": "Cada alerón es para un coche: esto es lo que hay que mirar.",
+    "intro": [
+      "Un alerón es el cambio exterior más visible que se puede hacer sin taladrar. Lo primero es que sea el de tu carrocería.",
+      "Los dos van pegados con cinta adhesiva."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "topabyte-aleron-spoiler-para-tesla-model-y-juniper-2025-2026",
+        "aleron-trasero-para-tesla-para-model-3-y-2020-2025-para-model3-highlan"
+      ],
+      "nombres": [
+        "TOPABYTE",
+        "Acabado carbono"
+      ],
+      "filas": [
+        [
+          "Coche",
+          "Model Y Juniper 2025-2026",
+          "Model 3 (incluido Highland 2024)"
+        ],
+        [
+          "Material",
+          "ABS",
+          "ABS con aspecto de fibra de carbono"
+        ],
+        [
+          "Montaje",
+          "Cinta adhesiva",
+          "Cinta adhesiva, sin taladrar"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: se montan sin agujeros.",
+      "A tener en cuenta: pega con el coche limpio y seco; con menos de 10 °C el vendedor de TOPABYTE recomienda calentar el adhesivo y no mojarlo en 48 horas.",
+      "A tener en cuenta: las mejoras de aerodinámica o consumo que anuncian las fichas no están verificadas: cómpralo por estética.",
+      "A tener en cuenta: la ficha del acabado carbono mezcla modelos y años: confirma la variante antes de pagar."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿El carbono es real?",
+        "respuesta": "No: es plástico ABS con aspecto de fibra de carbono."
+      },
+      {
+        "pregunta": "¿Se puede quitar?",
+        "respuesta": "Va con adhesivo; retirarlo con calor y paciencia reduce el riesgo de marcas."
+      }
+    ]
+  },
+  {
+    "slug": "cargador-tesla-wall-connector-o-cable-schuko",
+    "titulo": "Cargar el Tesla en casa: Wall Connector o cable Schuko",
+    "h1": "Cargar el Tesla en casa: Wall Connector o cable Schuko",
+    "descripcion": "Wall Connector de Tesla frente a dos cargadores portátiles con enchufe Schuko: potencia, cable, instalación y cuándo conviene cada uno.",
+    "resumen": "Punto de pared o enchufe normal: en qué se diferencian.",
+    "intro": [
+      "La diferencia principal es la velocidad. Un cable con enchufe doméstico ronda los 3,6 kW; un punto de pared puede dar bastante más si la instalación y el coche lo admiten.",
+      "El portátil vale para pocos kilómetros al día o como reserva; para cargar a diario, lo razonable es el punto de pared."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "tesla-wall-connector-cargador-de-pared-tipo-2-de-hasta-22-kw",
+        "cargador-portatil-tipo-2-con-enchufe-schuko-y-pantalla-5-m",
+        "cargador-portatil-tipo-2-schuko-con-bolsa-de-transporte-6-m"
+      ],
+      "nombres": [
+        "Wall Connector",
+        "VDL portátil",
+        "EVSEdesigner portátil"
+      ],
+      "filas": [
+        [
+          "Potencia máxima",
+          "Hasta 22 kW",
+          "3,68 kW (6-16 A)",
+          "3,6 kW (10, 13 o 16 A)"
+        ],
+        [
+          "Cable",
+          "7,3 m",
+          "5 m",
+          "6 m"
+        ],
+        [
+          "Instalación",
+          "Fija, por un instalador",
+          "Enchufe Schuko",
+          "Enchufe Schuko"
+        ],
+        [
+          "Protección declarada",
+          "Interior y exterior",
+          "IP65",
+          "IP66"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: el Wall Connector se gestiona desde la aplicación de Tesla.",
+      "A favor: los portátiles no requieren obra y caben en el maletero.",
+      "A tener en cuenta: tu coche limita la potencia en alterna: comprueba el máximo antes de pagar por 22 kW.",
+      "A tener en cuenta: cargar muchas horas en un Schuko exige un enchufe e instalación en buen estado; ante la duda, que lo revise un electricista."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "carga"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Necesito instalador para el Wall Connector?",
+        "respuesta": "Sí, es una instalación fija y debe hacerla un profesional autorizado."
+      },
+      {
+        "pregunta": "¿Sirven para otras marcas?",
+        "respuesta": "Los tres declaran conector Tipo 2."
+      }
+    ]
+  },
+  {
+    "slug": "organizador-maletero-tesla-model-y-juniper-comparativa",
+    "titulo": "Organizador de maletero Tesla: Spigen o bandeja GAFAT",
+    "h1": "Organizador de maletero Tesla: Spigen o bandeja GAFAT",
+    "descripcion": "Comparativa de organizadores para el maletero del Tesla Model Y Juniper: caja plegable de Spigen o bandeja lateral de GAFAT.",
+    "resumen": "Caja plegable o bandeja lateral a medida.",
+    "intro": [
+      "Son dos ideas distintas: una caja que se monta y se pliega, y una bandeja que encaja en el lateral del maletero.",
+      "La caja sirve para la compra; la bandeja, para lo que va siempre en el coche."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "spigen-tesla-model-y-2025-juniper-y-model-3-2024-highland-2025-organiz",
+        "gafat-tesla-model-y-juniper-standard-2025-2026-2027-organizador-de-mal"
+      ],
+      "nombres": [
+        "Spigen plegable",
+        "GAFAT lateral"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper y Model 3 Highland",
+          "Model Y Juniper (Standard, Premium y Performance)"
+        ],
+        [
+          "Formato",
+          "Caja plegable con dos divisores y asas",
+          "Bandeja de lateral con tapa"
+        ],
+        [
+          "Material",
+          "Acabado fibra de carbono",
+          "TPE impermeable"
+        ],
+        [
+          "Sujeción",
+          "Velcro",
+          "Encaje a medida"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: la de Spigen se aplana cuando no se usa.",
+      "A favor: la de GAFAT aprovecha un hueco que suele quedar vacío.",
+      "A tener en cuenta: GAFAT no está indicada para Model 3.",
+      "A tener en cuenta: las dos ocupan sitio: piensa qué vas a guardar."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "organizacion"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Se pueden usar a la vez?",
+        "respuesta": "Sí, van en zonas distintas."
+      },
+      {
+        "pregunta": "¿Aguantan líquidos?",
+        "respuesta": "GAFAT declara TPE impermeable; Spigen no lo indica."
+      }
+    ]
+  },
 ];
