@@ -278,4 +278,40 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
     preguntas: [{ pregunta: "¿El botón compra algo?", respuesta: "No: solo añade los productos a tu cesta de Amazon. Ahí puedes quitar lo que no quieras antes de pagar." }],
     destacada: { slug: "accesorios-tesla-para-invierno-frio-y-hielo", texto: "Guía de accesorios para el invierno" },
   },
+  {
+    slug: "review-cubierta-salpicadero-cyberbeans-tesla",
+    titulo: "Cubierta de salpicadero CYBERBEANS para Tesla: análisis",
+    h1: "Cubierta de salpicadero CYBERBEANS para Model 3 Highland y Model Y Juniper",
+    descripcion: "Análisis de la cubierta de salpicadero CYBERBEANS para Tesla Model 3 Highland y Model Y Juniper: material, sujeción, qué versión te vale y precio actual.",
+    resumen: "Funda de tacto ante contra los reflejos del salpicadero: cuál es la tuya y qué mirar antes de pedirla.",
+    intro: [
+      "Los reflejos en el parabrisas y el salpicadero ardiendo después de horas al sol son dos quejas de cualquiera que aparque en la calle. Esta cubierta de CYBERBEANS intenta resolver las dos cosas: es una funda negra de microfibra tipo ante que se apoya encima, sin pegamento.",
+      "Merece la pena mirarla si conduces mucho de día o dejas el coche al sol. Si aparcas en garaje y no te molestan los reflejos, es un accesorio más estético que necesario.",
+    ],
+    aviso: "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    comparativa: {
+      slugs: ["cyberbeans-cubierta-de-salpicadero-para-tesla-model-3-highland-2024-20", "cyberbeans-cubierta-de-salpicadero-para-tesla-model-y-juniper-2025-202"],
+      nombres: ["Para Model 3 Highland", "Para Model Y Juniper"],
+      filas: [
+        ["Coche", "Model 3 Highland (2024-2026)", "Model Y Juniper (2025-2026)"],
+        ["Material", "Microfibra tipo ante, negra", "Microfibra tipo ante, negra"],
+        ["Sujeción", "Base antideslizante, sin adhesivos", "Base antideslizante, sin pegamento ni cinta"],
+        ["Rejillas y sensores", "Sigue las curvas y deja libres sensores y ventilación", "Con los recortes para rejillas y sensores"],
+        ["Limpieza", "Paño seco o ligeramente húmedo", "Paño seco o ligeramente húmedo"],
+      ],
+    },
+    tituloLista: "A favor y a tener en cuenta",
+    comoElegir: [
+      "A favor: según el vendedor reduce los reflejos, frena los rayos UV sobre el salpicadero original y ayuda a que acumule menos calor.",
+      "A favor: se quita cuando quieras, porque no va pegada.",
+      "A tener en cuenta: son dos piezas distintas. La de Model 3 no vale para Model Y, ni ninguna de las dos para los modelos anteriores a Highland o Juniper.",
+      "A tener en cuenta: cambia el aspecto del salpicadero; si te gusta el acabado de serie, piénsalo.",
+      "Al colocarla, comprueba que quede plana, sin tapar sensores y sin nada añadido encima de la zona del airbag del acompañante.",
+    ],
+    bloques: [{ titulo: "Más accesorios de interior", categoria: "interior" }],
+    preguntas: [
+      { pregunta: "¿Hay que pegarla?", respuesta: "No. Según el vendedor la base antideslizante la mantiene en su sitio sin adhesivos." },
+      { pregunta: "¿Huele al sacarla?", respuesta: "El vendedor dice que el material se ha elegido para que el olor a nuevo sea mínimo. No lo hemos comprobado." },
+    ],
+  },
 ];
