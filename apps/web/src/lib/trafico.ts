@@ -1,5 +1,6 @@
 /** Cálculos del panel de tráfico a partir de las filas de `clics_ir` (visitas y clics). Funciones puras. */
-import { diaMadrid, esCesta, MARCA_CESTA, sumarDias } from "@/lib/panel";
+import { diaMadrid, esCesta, leerMarca, MARCA_CESTA, sumarDias } from "@/lib/panel";
+import { rafagas, TIENDA_ROBOT } from "@/lib/robots";
 
 export interface Fila {
   creado: string;
@@ -60,6 +61,7 @@ const horaMadrid = (iso: string) => Number(new Date(iso).toLocaleString("en-GB",
 export function totales(filas: Fila[], tiendaVisita: string) {
   const t = { paginas: 0, entradas: 0, clics: 0, cestas: 0 };
   for (const f of filas) {
+    if (f.tienda === TIENDA_ROBOT) continue;
     if (f.tienda === tiendaVisita) {
       if (f.slug.startsWith("/buscar/")) continue;
       t.paginas++;
@@ -84,7 +86,18 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   const horas = Array.from({ length: 24 }, () => 0);
   const semana = Array.from({ length: 7 }, () => 0);
   const horasClics = Array.from({ length: 24 }, () => 0);
+  const enRafaga = rafagas(filas.filter((f) => f.tienda !== tiendaVisita && f.tienda !== TIENDA_ROBOT));
+  const detalle = new Map<string, { movil: number; origenes: Map<string, number>; entradas: Map<string, number>; paginas: number; clics: number }>();
+  const dePais = (p: string) => {
+    if (!detalle.has(p)) detalle.set(p, { movil: 0, origenes: mapa(), entradas: mapa(), paginas: 0, clics: 0 });
+    return detalle.get(p)!;
+  };
+  let robots = 0;
   for (const f of filas) {
+    if (f.tienda === TIENDA_ROBOT) {
+      robots++;
+      continue;
+    }
     const diaTexto = diaMadrid(Date.parse(f.creado));
     const dia = dias.get(diaTexto);
     if (f.tienda === tiendaVisita) {
@@ -116,12 +129,24 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
           if (nombre === "Telegram") sumar(m.telegram, e.campana === "pie" ? "enlace al final del mensaje" : e.campana || "sin canal");
         }
         if (APARATOS[e.aparato]) sumar(m.aparatos, APARATOS[e.aparato]!);
-        if (e.pais) sumar(m.paises, e.pais);
+        if (e.pais) {
+          sumar(m.paises, e.pais);
+          const d = dePais(e.pais);
+          if (e.aparato === "m") d.movil++;
+          if (e.origen) sumar(d.origenes, nombreOrigen(e.origen));
+          sumar(d.entradas, f.slug);
+          d.paginas++;
+        }
+      } else if (f.titulo?.startsWith("pagina|")) {
+        const pais = f.titulo.split("|")[2];
+        if (pais) dePais(pais).paginas++;
       }
     } else {
+      const marca = leerMarca(f.titulo);
+      if (marca.pais) dePais(marca.pais).clics++;
       if (dia) dia.clics++;
       horasClics[horaMadrid(f.creado)]!++;
-      const titulo = esCesta(f) ? f.titulo!.slice(MARCA_CESTA.length) : f.titulo;
+      const titulo = esCesta(f) ? marca.titulo.slice(MARCA_CESTA.length) : marca.titulo;
       sumar(m.productos, titulo || f.slug);
       sumar(m.tiendas, f.tienda ?? "sin tienda");
     }
@@ -146,5 +171,11 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
     secciones: ordenar(m.secciones),
     aparatos: ordenar(m.aparatos),
     paises: ordenar(m.paises),
+    detallePaises: ordenar(m.paises, 6).map((x) => {
+      const d = detalle.get(x.nombre)!;
+      return { pais: x.nombre, entradas: x.n, movil: d.movil, paginas: d.paginas, clics: d.clics, origenes: ordenar(d.origenes, 3), entra: ordenar(d.entradas, 3) };
+    }),
+    robots,
+    clicsEnRafaga: enRafaga.size,
   };
 }

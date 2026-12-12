@@ -8,6 +8,11 @@ export interface Clic {
 
 /** Inicio del título guardado cuando el clic es en «Añadir a la cesta de Amazon» (no hace falta otra columna). */
 export const MARCA_CESTA = "[cesta] ";
+/** Al final del título de un clic se guarda el dispositivo y el país: « ⟨m|ES⟩». */
+export const leerMarca = (titulo: string | null | undefined) => {
+  const m = / ⟨([mo]?)\|([A-Z]{0,2})⟩$/.exec(titulo ?? "");
+  return { titulo: m ? titulo!.slice(0, m.index) : (titulo ?? ""), aparato: m?.[1] ?? "", pais: m?.[2] ?? "" };
+};
 export const esCesta = (c: { titulo?: string | null }) => !!c.titulo?.startsWith(MARCA_CESTA);
 
 export interface Ingreso {

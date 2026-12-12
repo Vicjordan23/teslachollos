@@ -1,9 +1,7 @@
 import { cookieNoMedir } from "@/lib/no-medir";
 import { MARCA_CESTA } from "@/lib/panel";
+import { redDeServidores, ROBOTS, TIENDA_ROBOT } from "@/lib/robots";
 import { servicio } from "@/lib/supabase-servidor";
-
-/** Robots y vistas previas: no son personas pulsando «Ir al chollo». */
-const ROBOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|headless|curl|wget|python|go-http|monitor/i;
 
 export function esRobot(userAgent: string | null): boolean {
   return !userAgent || ROBOTS.test(userAgent);
@@ -26,11 +24,15 @@ export function desdeLaWeb(request: Request): boolean {
  */
 export async function registrarClic(clic: { slug: string; tienda: string | null; titulo: string | null; cesta?: boolean }, cabeceras: Headers) {
   if (esRobot(cabeceras.get("user-agent")) || cookieNoMedir(cabeceras.get("cookie"))) return;
+  const visita = clic.tienda === TIENDA_VISITA;
+  let titulo = clic.cesta ? `${MARCA_CESTA}${clic.titulo ?? ""}` : clic.titulo;
+  // Las visitas ya traen dispositivo y país; a los clics se les añaden aquí (sin identificar a nadie).
+  if (!visita) titulo = `${(titulo ?? "").slice(0, 190)} ⟨${aparatoDe(cabeceras)}|${paisDe(cabeceras)}⟩`;
   try {
     await servicio("clics_ir", {
       method: "POST",
       headers: { Prefer: "return=minimal" },
-      body: JSON.stringify({ slug: clic.slug, tienda: clic.tienda, titulo: clic.cesta ? `${MARCA_CESTA}${clic.titulo ?? ""}`.slice(0, 200) : (clic.titulo?.slice(0, 200) ?? null) }),
+      body: JSON.stringify({ slug: clic.slug, tienda: redDeServidores(cabeceras) ? TIENDA_ROBOT : clic.tienda, titulo: titulo?.slice(0, 200) ?? null }),
       signal: AbortSignal.timeout(1500),
     });
   } catch {
@@ -38,13 +40,15 @@ export async function registrarClic(clic: { slug: string; tienda: string | null;
   }
 }
 
+const aparatoDe = (cabeceras: Headers) => (/mobi|android|iphone|ipad/i.test(cabeceras.get("user-agent") ?? "") ? "m" : "o");
+const paisDe = (cabeceras: Headers) => cabeceras.get("cf-ipcountry")?.match(/^[A-Z]{2}$/)?.[0] ?? "";
+
 /** Marca de las filas que son páginas vistas (se guardan en la misma tabla que los clics). */
 export const TIENDA_VISITA = "_visita";
 
 /** Anota una página vista: solo la ruta y si es la entrada a la web. Sin IP, cookies ni identificadores. */
 export async function registrarVisita(ruta: string, origen: string | null, cabeceras: Headers) {
-  // En la entrada se añade si es móvil u ordenador y el país (lo pone Cloudflare): sirve para el recuento, no identifica a nadie.
-  const aparato = /mobi|android|iphone|ipad/i.test(cabeceras.get("user-agent") ?? "") ? "m" : "o";
-  const pais = cabeceras.get("cf-ipcountry")?.match(/^[A-Z]{2}$/)?.[0] ?? "";
-  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: origen ? `entrada:${origen}|${aparato}|${pais}` : null }, cabeceras);
+  // Dispositivo y país (lo pone Cloudflare): sirven para el recuento, no identifican a nadie.
+  const datos = `${aparatoDe(cabeceras)}|${paisDe(cabeceras)}`;
+  await registrarClic({ slug: ruta.slice(0, 200), tienda: TIENDA_VISITA, titulo: origen ? `entrada:${origen}|${datos}` : `pagina|${datos}` }, cabeceras);
 }

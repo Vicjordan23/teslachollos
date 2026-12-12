@@ -147,6 +147,22 @@ export function PestanaTrafico({ d }: { d: DatosTrafico }) {
       )}
       <Lista titulo="Móvil u ordenador" filas={d.aparatos} vacio="Se anota desde el 10/12 por la noche." />
       <Lista titulo="Países" filas={d.paises.map((p) => ({ nombre: pais(p.nombre), n: p.n }))} vacio="Se anota desde el 10/12 por la noche." nota="Sirve para decidir si merece la pena la versión en inglés o para Latinoamérica." />
+      <Lista
+        ancha
+        titulo="Qué hace la gente de cada país"
+        filas={d.detallePaises.map((p) => ({
+          nombre: pais(p.pais),
+          n: p.entradas,
+          extra: `${p.movil} desde móvil · ${p.paginas} páginas · ${p.clics} clics a Amazon · llegan de ${p.origenes.map((o) => `${o.nombre} ${o.n}`).join(", ")} · entran por ${p.entra.map((o) => `${o.nombre} ${o.n}`).join(", ")}`,
+        }))}
+        nota="Clics y páginas por país se anotan desde el 12/12."
+      />
+      <section className="ctl-card ctl-ancha">
+        <h2>Robots</h2>
+        <p className="ctl-nota">
+          Descartados por venir de un centro de datos (desde el 12/12): <b>{num(d.robots)}</b>. Clics del periodo que llegaron en ráfaga (6 o más productos seguidos): <b>{num(d.clicsEnRafaga)}</b> de {num(d.total.clics)}.
+        </p>
+      </section>
     </>
   );
 }

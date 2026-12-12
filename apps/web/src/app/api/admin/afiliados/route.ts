@@ -1,10 +1,11 @@
+import { TIENDA_ROBOT } from "@/lib/robots";
 import { CHOLLOS, ULTIMA_REVISION } from "@/datos/chollos";
 import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
 import { colaContenido } from "@/lib/cola-contenido";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { TIENDA_VISITA } from "@/lib/clics";
-import { diaMadrid, esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
+import { diaMadrid, esCesta, esResumen, leerMarca, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
 interface ClicChollo extends Clic {
@@ -42,13 +43,13 @@ export async function GET(req: Request) {
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
   const semana = periodo("7");
   const [clics, ri, paginas, entradas, primero, clicsSemana] = await Promise.all([
-    leerClics(`${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})`),
+    leerClics(`${fechas}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
     // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
     servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
     servicio("clics_ir?select=creado&order=creado.asc&limit=1"),
-    leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})`),
+    leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
   ]);
   if (!clics || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
   const inicio = primero?.ok ? ((await primero.json()) as { creado: string }[])[0]?.creado : undefined;
@@ -56,7 +57,8 @@ export async function GET(req: Request) {
 
   const porChollo = new Map<string, { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }>();
   for (const c of clics) {
-    const titulo = esCesta(c) ? c.titulo!.slice(MARCA_CESTA.length) || null : c.titulo;
+    const limpio = leerMarca(c.titulo).titulo;
+    const titulo = (esCesta(c) ? limpio.slice(MARCA_CESTA.length) : limpio) || null;
     const f = porChollo.get(c.slug) ?? { slug: c.slug, titulo, tienda: c.tienda, clics: 0, cestas: 0 };
     f.clics++;
     if (esCesta(c)) f.cestas++;
