@@ -1228,4 +1228,137 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       }
     ]
   },
+  {
+    "slug": "protector-de-pantalla-tesla-model-y-sktu-o-cyberbeans",
+    "titulo": "Protector de pantalla Tesla 16 + 8: SKTU o CYBERBEANS",
+    "h1": "Protector de pantalla Tesla 16 + 8: SKTU o CYBERBEANS",
+    "descripcion": "Comparativa de protectores de pantalla de 16 y 8 pulgadas para Tesla: SKTU y CYBERBEANS. Compatibilidad, cristal templado y qué medir.",
+    "resumen": "Dos juegos de cristal templado para la pantalla central y la trasera.",
+    "intro": [
+      "Los dos juegos traen dos cristales: el de la pantalla central de 16 pulgadas y el de la trasera de 8. La clave es que el tamaño coincida con tu coche.",
+      "Hay Tesla con pantalla de 15,4 pulgadas: para ellos estos juegos no valen."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "protectores-de-pantalla-sktu-2-unidades",
+        "cyberbeans-protector-de-pantalla-de-16-8-pulgadas-para-tesla-model-y-2"
+      ],
+      "nombres": [
+        "SKTU",
+        "CYBERBEANS"
+      ],
+      "filas": [
+        [
+          "Coches según el vendedor",
+          "Model Y Performance y Long Wheelbase 2025-2026",
+          "Model Y 2026 (catálogo: Model 3 y Y 2025-2026)"
+        ],
+        [
+          "Medidas",
+          "16 + 8 pulgadas",
+          "16 + 8 pulgadas"
+        ],
+        [
+          "Cristal",
+          "Templado 9H, 0,23 mm",
+          "Templado 9H"
+        ],
+        [
+          "Detalle propio",
+          "Antirreflejos",
+          "Alta definición"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: los dos protegen de arañazos las dos pantallas.",
+      "A favor: SKTU declara acabado antirreflejos.",
+      "A tener en cuenta: mide la diagonal de tu pantalla antes de pedir: con 15,4 pulgadas no sirven.",
+      "A tener en cuenta: coloca el cristal con el coche limpio y sin polvo."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "pantalla"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cambia el tacto?",
+        "respuesta": "Los vendedores dicen que no afecta a la sensibilidad; no lo hemos comprobado."
+      },
+      {
+        "pregunta": "¿Valen para Highland?",
+        "respuesta": "Si tu pantalla es de 15,4 pulgadas, no."
+      }
+    ]
+  },
+  {
+    "slug": "parasol-tesla-ventanillas-traseras-o-parabrisas",
+    "titulo": "Parasol para Tesla: ventanillas traseras o parabrisas",
+    "h1": "Parasol para Tesla: ventanillas traseras o parabrisas",
+    "descripcion": "Qué parasol necesitas en tu Tesla: láminas laterales traseras ZATOOTO o parasol de parabrisas tipo paraguas con protector de volante.",
+    "resumen": "No cubren lo mismo: elige según por dónde entra el sol.",
+    "intro": [
+      "Uno va en las ventanillas traseras y se usa también en marcha. El otro tapa el parabrisas y solo sirve con el coche aparcado.",
+      "Si el problema son los niños al sol, los laterales; si es el volante ardiendo, el del parabrisas."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "zatooto-parasols-lateral-para-tesla-model-y-2020-2024-juniper-camping",
+        "parasol-plegable-tipo-paraguas-protector-de-volante-anticalor-pack-2-e"
+      ],
+      "nombres": [
+        "ZATOOTO laterales",
+        "Paraguas + volante"
+      ],
+      "filas": [
+        [
+          "Zona",
+          "Ventanillas laterales traseras",
+          "Parabrisas y volante"
+        ],
+        [
+          "Cuándo se usa",
+          "En marcha y aparcado",
+          "Solo aparcado"
+        ],
+        [
+          "Coches",
+          "Model Y (confirma si es Juniper)",
+          "Universal"
+        ],
+        [
+          "Sujeción",
+          "Adhesión electrostática",
+          "Se abre como un paraguas"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: se pueden combinar porque van en sitios distintos.",
+      "A tener en cuenta: mide tu parabrisas antes de pedir el de tipo paraguas (140 x 80 cm según su ficha).",
+      "A tener en cuenta: no lleves nunca el parasol del parabrisas puesto al conducir."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál reduce más el calor?",
+        "respuesta": "El parabrisas es la superficie grande por la que entra el sol al aparcar; no hemos medido temperaturas."
+      },
+      {
+        "pregunta": "¿Valen para Model 3?",
+        "respuesta": "El de paraguas es universal; los laterales son de Model Y."
+      }
+    ]
+  },
 ];
