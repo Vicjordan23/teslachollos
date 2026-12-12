@@ -1,6 +1,7 @@
 import { CHOLLOS, ULTIMA_REVISION } from "@/datos/chollos";
 import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
+import { colaContenido } from "@/lib/cola-contenido";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { TIENDA_VISITA } from "@/lib/clics";
 import { diaMadrid, esCesta, esResumen, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
@@ -39,13 +40,15 @@ export async function GET(req: Request) {
   if ("error" in a) return respuesta({ error: a.error }, a.status);
   const per = periodo(new URL(req.url).searchParams.get("periodo") ?? "");
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
-  const [clics, ri, paginas, entradas, primero] = await Promise.all([
+  const semana = periodo("7");
+  const [clics, ri, paginas, entradas, primero, clicsSemana] = await Promise.all([
     leerClics(`${fechas}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})`),
     // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
     servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
     servicio("clics_ir?select=creado&order=creado.asc&limit=1"),
+    leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.neq.${TIENDA_VISITA})`),
   ]);
   if (!clics || !ri?.ok) return respuesta({ error: "Falta crear las tablas (migración 20261123000000)." }, 503);
   const inicio = primero?.ok ? ((await primero.json()) as { creado: string }[])[0]?.creado : undefined;
@@ -76,6 +79,7 @@ export async function GET(req: Request) {
       sinStock: estados.filter((e) => e.t && e.t !== "IN_STOCK").length,
       flash: estados.filter((e) => e.deal).length,
     },
+    cola: colaContenido(clicsSemana ?? []),
     periodo: per.etiqueta,
     primerDia: inicio ? diaMadrid(Date.parse(inicio)) : null,
     visitas: { entradas, paginas },

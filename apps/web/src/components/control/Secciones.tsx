@@ -66,6 +66,7 @@ interface DatosAfiliados {
   horas: number[];
   ofertas: { slug: string; titulo: string; ahora: number; antes: number; pct: number; flash: boolean; clics: number }[];
   catalogo: { productos: number; revisado: string; fechaOfertas: string; sinStock: number; flash: number };
+  cola: { que: string; nombre: string; clics: number }[];
 }
 
 const cuenta = (n: number | null | undefined) => (n == null ? "—" : num(n));
@@ -180,6 +181,20 @@ export function SeccionAfiliados({ token, primera, extra, refresco = 0, periodo,
       <Ingresos datos={listos} token={token} guardado={() => void cargar()} />
 
       {extra}
+
+      <section className="ctl-card ctl-ancha" style={n(2)}>
+        <h2>Qué crear ahora</h2>
+        <div className="ctl-lista">
+          {(listos?.cola ?? []).map((c) => (
+            <div className="ctl-fila ctl-top10" key={c.que + c.nombre}>
+              <span><span className="ctl-fase">{c.que}</span> {c.nombre}</span>
+              <b>{c.clics}</b>
+            </div>
+          ))}
+          {listos && !listos.cola.length && <div className="ctl-vacio">Todavía nada: hace falta un producto con 3 clics en 7 días, o 2 de la misma categoría.</div>}
+        </div>
+        <div className="ctl-upd">Según los clics a Amazon de los últimos 7 días.</div>
+      </section>
 
       <section className="ctl-card" style={n(2)}>
         <h2>Chollos de hoy {listos && <span className="ctl-fase">{listos.ofertas.length}</span>}</h2>
