@@ -73,8 +73,9 @@ if (prueba) {
 }
 console.log(`${destinos.length} destinatarios, ${lista.length} bajadas. Asunto: ${asunto}`);
 if (!resend || !remitente) {
-  console.log("Sin RESEND_API_KEY o ALERTAS_REMITENTE: no se envía nada.");
-  process.exit(0);
+  // Fallar con ruido: un «verde» sin enviar nada engaña (pasó el 13/12/2026 con los secretos sin crear).
+  console.error("::error::Faltan los secretos RESEND_API_KEY y/o ALERTAS_REMITENTE en Settings > Secrets and variables > Actions. No se ha enviado nada.");
+  process.exit(1);
 }
 
 let enviados = 0;

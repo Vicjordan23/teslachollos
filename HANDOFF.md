@@ -343,3 +343,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 
 ## 13/12/2026 — Calculadora de coste de carga
 - `/calculadora-coste-carga-tesla` (`components/CalculadoraCarga.tsx`, cliente): km al mes, consumo, precio del kWh y comparación con gasolina; valores de partida de ejemplo, avisados en pantalla. Tira de cables y cargadores de Amazon, FAQ, formulario de email. En sitemap y `llms.txt`; enlazada desde 5 guías de carga (`GUIAS_CARGA`).
+- 13/12/2026 (2): el workflow «Email semanal» salió en verde sin enviar porque faltan en GitHub los secretos `RESEND_API_KEY` y `ALERTAS_REMITENTE` (los de Supabase SMTP no cuentan). Ahora el script falla con error claro si faltan. Hay que crearlos en Settings > Secrets > Actions (remitente: `Chollesla <alertas@chollesla.es>`, dominio verificado en Resend) y repetir la prueba.
