@@ -393,3 +393,39 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visib
 @media (prefers-reduced-motion: reduce) {
   .btn-reclamo::before { animation: none; }
 }
+
+/* Menús diferenciados (Vic, 13/12/2026): cabecera carbón y menú izquierdo gris azulado, con hover rojo muy visible. */
+.zona-cabecera {
+  --fondo: #2b2f39;
+  --superficie: #171a21;
+  --tarjeta: #171a21;
+  --texto: #ffffff;
+  --texto-suave: #cdd2da;
+  --borde: #3b414d;
+  color: var(--texto);
+}
+.zona-cabecera form input { background: #ffffff; color: #14171b; }
+.zona-cabecera form input::placeholder { color: #5b616a; }
+.zona-cabecera form > svg { color: #5b616a; }
+.zona-cabecera #resultados-busqueda {
+  --superficie: #ffffff;
+  --texto: #14171b;
+  --texto-suave: #5b616a;
+  --borde: #d9dde3;
+}
+.zona-cabecera > nav { gap: 0.25rem; }
+.zona-cabecera > nav a { padding: 0.2rem 0.65rem; border-radius: 999px; transition: background-color 0.15s, color 0.15s; }
+.zona-cabecera > nav a:hover,
+.zona-cabecera details a:hover { background: #ffffff; color: #b5141a; }
+.zona-cabecera summary:hover { background: var(--verde-boton); border-color: var(--verde-boton); color: #ffffff; }
+
+.menu-lateral { --borde: #c3ccd9; background: #e6ebf2; }
+:root:not([data-tema="claro"]) .menu-lateral { --borde: #39414f; background: #222834; }
+.menu-lateral a { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+.menu-lateral a:not([aria-current]):hover { background: var(--verde-boton); color: #ffffff; font-weight: 700; }
+@media (min-width: 1024px) {
+  .menu-lateral a:not([aria-current]):hover { transform: translateX(6px); box-shadow: 0 3px 10px rgb(0 0 0 / 25%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-lateral a:not([aria-current]):hover { transform: none; }
+}

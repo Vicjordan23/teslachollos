@@ -87,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <span>📢 Chollos Tesla cada día en nuestro canal de Telegram</span>
           <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[#1b6f99]">Unirme gratis</span>
         </a>
-        <header className="relative z-30 border-b-2 border-b-verde-boton bg-superficie">
+        <header className="zona-cabecera relative z-30 border-b-2 border-b-verde-boton bg-superficie">
           <div className="mx-auto flex max-w-[1250px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Chollesla, inicio">
               <Image src="/icon.svg" alt="" width={36} height={36} priority />
