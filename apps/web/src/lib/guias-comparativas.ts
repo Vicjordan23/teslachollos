@@ -1361,4 +1361,72 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       }
     ]
   },
+  {
+    "slug": "review-alfombrillas-3d-lantu-tesla-model-3-highland",
+    "titulo": "Alfombrillas 3D LANTU para Tesla Model 3 Highland: análisis",
+    "h1": "Alfombrillas 3D LANTU de 3 piezas para Tesla Model 3 Highland",
+    "descripcion": "Análisis de las alfombrillas LANTU de 3 piezas para Tesla Model 3 Highland (2024-2026): capas, bordes altos, limpieza y qué revisar antes de pedirlas.",
+    "resumen": "Tres piezas con bordes altos para el Highland: qué prometen y qué confirmar antes.",
+    "intro": [
+      "La moqueta de serie recoge todo lo que entra en los zapatos: agua, barro, arena. Este juego de LANTU son tres alfombrillas cortadas para el Model 3 Highland, con el borde levantado para que la suciedad se quede dentro.",
+      "Tienen sentido si usas el coche a diario, si llueve mucho donde vives o si suben niños o mascotas. Si buscas el juego completo con maletero y frunk, este no es el anuncio: habla de tres piezas."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 13 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "alfombrillas-3d-de-3-piezas-todo-clima"
+      ],
+      "nombres": [
+        "LANTU (3 piezas)"
+      ],
+      "filas": [
+        [
+          "Coche",
+          "Model 3 Highland (2024-2026); el vendedor dice que no vale para otros modelos"
+        ],
+        [
+          "Piezas",
+          "Tres"
+        ],
+        [
+          "Capas",
+          "TPE arriba, XPE en medio y base con puntos de agarre"
+        ],
+        [
+          "Bordes",
+          "Elevados"
+        ],
+        [
+          "Limpieza",
+          "Se enjuagan con agua"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: el borde alto busca retener lluvia, barro, nieve y arena antes de que lleguen a la moqueta.",
+      "A favor: según el vendedor la capa intermedia de XPE reduce vibraciones y ruido, y la base ayuda a que no se muevan.",
+      "A favor: el fabricante indica que el TPE es reciclable.",
+      "A tener en cuenta: la ficha no detalla en el texto cuáles son las tres piezas. Míralo en las fotos del anuncio antes de comprar.",
+      "A tener en cuenta: tampoco distingue entre las versiones del Highland. Confírmalo con el vendedor si el tuyo es Standard.",
+      "Antes de arrancar, comprueba que la del conductor quede bien asentada y no estorbe a los pedales."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios para el Highland",
+        "version": "model-3-highland",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen para el Model Y?",
+        "respuesta": "No. El vendedor las indica solo para el Model 3 Highland de 2024 a 2026."
+      },
+      {
+        "pregunta": "¿Cómo se limpian?",
+        "respuesta": "Según el vendedor basta con sacarlas y enjuagarlas. Deja que se sequen antes de volver a colocarlas."
+      }
+    ]
+  },
 ];
