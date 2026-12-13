@@ -40,23 +40,41 @@ if (lista.length < 3) {
 const euros = (c) => (c / 100).toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 const escapar = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const utm = "utm_source=email&utm_medium=email&utm_campaign=semanal";
-const filas = lista
-  .map(
-    (c) =>
-      `<tr><td style="padding:8px 0;border-bottom:1px solid #e5e7eb"><a href="${sitio}/chollo/${c.slug}?${utm}" style="color:#111827;font-weight:600;text-decoration:none">${escapar(c.titulo)}</a><br>` +
-      `<span style="color:#16a34a;font-weight:700">${euros(c.precioTienda)}</span> <span style="color:#6b7280;text-decoration:line-through">${euros(c.antes)}</span> <span style="color:#dc2626">−${c.pct} %</span></td></tr>`,
-  )
+const lista8 = lista.slice(0, 8);
+const fotoDe = (c) => (c.foto ? String(c.foto).replace(/\._[A-Z0-9,_]+_\./, "._AC_SL300_.") : "");
+const filas = lista8
+  .map((c) => {
+    const url = `${sitio}/chollo/${c.slug}?${utm}`;
+    const foto = fotoDe(c);
+    return (
+      `<tr><td style="padding:14px 0;border-bottom:1px solid #e5e7eb"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>` +
+      `<td width="104" valign="top" style="padding-right:14px">${
+        foto ? `<a href="${url}"><img src="${escapar(foto)}" width="104" height="104" alt="" style="display:block;width:104px;height:104px;object-fit:contain;background:#ffffff;border-radius:8px;border:1px solid #e5e7eb"></a>` : ""
+      }</td>` +
+      `<td valign="top"><a href="${url}" style="color:#111827;font-size:15px;line-height:20px;font-weight:600;text-decoration:none">${escapar(c.titulo.length > 80 ? c.titulo.slice(0, 77) + "…" : c.titulo)}</a>` +
+      `<div style="margin:6px 0 10px"><span style="color:#15803d;font-size:20px;font-weight:800">${euros(c.precioTienda)}</span> ` +
+      `<span style="color:#6b7280;font-size:13px;text-decoration:line-through">${euros(c.antes)}</span> ` +
+      `<span style="background:#dc2626;color:#ffffff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 6px">−${c.pct} %</span></div>` +
+      `<a href="${url}" style="display:inline-block;background:#ff3d1f;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:6px;padding:9px 16px">Ver el chollo</a>` +
+      `</td></tr></table></td></tr>`
+    );
+  })
   .join("");
 
 function html(token) {
   const baja = `${sitio}/api/baja?t=${token}`;
-  return `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;color:#111827">
-<h1 style="font-size:20px">Las bajadas de precio de la semana para tu Tesla</h1>
-<p>Estos accesorios para Model 3 y Model Y cuestan hoy menos que la semana pasada en Amazon.es. Los precios cambian rápido: confírmalo en la tienda antes de comprar.</p>
-<table style="width:100%;border-collapse:collapse">${filas}</table>
-<p><a href="${sitio}/bajadas-de-precio?${utm}">Ver todas las bajadas</a> · <a href="${sitio}/chollos-tesla-esta-semana?${utm}">Chollos de esta semana</a></p>
-<p style="color:#6b7280;font-size:12px">Recibes este email porque te apuntaste en chollesla.es. En calidad de Afiliado de Amazon, Chollesla obtiene ingresos por las compras adscritas que cumplen los requisitos. <a href="${baja}">Darme de baja</a>.</p>
-</div>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>
+<body style="margin:0;padding:0;background:#f3f4f6">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6"><tr><td align="center" style="padding:16px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#111827">
+<tr><td style="background:#111827;padding:18px 24px"><a href="${sitio}/?${utm}" style="color:#ffffff;font-size:22px;font-weight:800;letter-spacing:2px;text-decoration:none">CHOLLESLA</a></td></tr>
+<tr><td style="padding:24px 24px 8px"><h1 style="margin:0 0 8px;font-size:22px;line-height:28px">Las bajadas de precio de la semana para tu Tesla</h1>
+<p style="margin:0;font-size:15px;line-height:22px;color:#374151">${lista8.length} accesorios para Model 3 y Model Y que cuestan hoy menos que la semana pasada en Amazon.es. Los precios cambian rápido: confírmalo en la tienda antes de comprar.</p></td></tr>
+<tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${filas}</table></td></tr>
+<tr><td align="center" style="padding:24px"><a href="${sitio}/bajadas-de-precio?${utm}" style="display:inline-block;border:2px solid #111827;color:#111827;font-size:14px;font-weight:700;text-decoration:none;border-radius:6px;padding:10px 18px">Ver todas las bajadas</a>
+<div style="margin-top:12px;font-size:14px"><a href="${sitio}/chollos-tesla-esta-semana?${utm}" style="color:#374151">Chollos de esta semana</a> · <a href="${sitio}/calculadora-coste-carga-tesla?${utm}" style="color:#374151">Calculadora de carga</a></div></td></tr>
+<tr><td style="background:#f9fafb;padding:16px 24px;font-size:12px;line-height:18px;color:#6b7280">Recibes este email porque te apuntaste en chollesla.es. En calidad de Afiliado de Amazon, Chollesla obtiene ingresos por las compras adscritas que cumplen los requisitos. <a href="${baja}" style="color:#6b7280">Darme de baja</a>.</td></tr>
+</table></td></tr></table></body></html>`;
 }
 
 const asunto = `Chollos Tesla de la semana: hasta −${lista[0].pct} % en ${lista[0].titulo.slice(0, 40)}`;
