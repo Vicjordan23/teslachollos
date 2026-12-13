@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { fotoConAncho, formatoEuros, TIENDAS } from "@chollesla/core";
 import { Faq } from "@/components/Faq";
 import { Migas } from "@/components/Migas";
+import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Volver } from "@/components/Volver";
 import { JsonLd } from "@/components/JsonLd";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
@@ -267,6 +268,7 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
             </ul>
           </Parrafos>
           <div id="preguntas" className="max-w-3xl scroll-mt-4">
+            <SuscripcionEmail origen={`comparativa-${c.id}`.slice(0, 60)} />
             <Faq preguntas={g.preguntas} titulo={`Preguntas sobre ${c.nombre.toLowerCase()}`} />
           </div>
           {g.fuentes && (

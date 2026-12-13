@@ -4,6 +4,7 @@ import { jsonLdColeccion } from "@chollesla/core";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Rejilla } from "@/components/Rejilla";
 import { ahorroDe, CHOLLOS, finalDe, formatoFecha, primeros, ULTIMA_REVISION } from "@/datos/chollos";
 import { metaPagina } from "@/lib/seo";
@@ -82,6 +83,7 @@ export default function ChollosSemana() {
       )}
       <h2 className="text-2xl font-semibold">Por 20 € o menos</h2>
       <Rejilla chollos={BARATOS} />
+      <SuscripcionEmail origen="chollos-semana" />
       <Faq preguntas={PREGUNTAS} />
     </main>
   );

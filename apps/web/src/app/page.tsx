@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
 import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
+import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { ChollosDelDia } from "@/components/ChollosDelDia";
 import { CHOLLOS } from "@/datos/chollos";
 import { MODELOS_WEB, VERSIONES } from "@chollesla/core";
@@ -73,6 +74,7 @@ export default function Inicio() {
         </Link>
       </p>
       <AvisoTelegram />
+      <SuscripcionEmail origen="portada" />
       <section className="flex max-w-3xl flex-col gap-3 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Accesorios para tu Tesla, con el precio final</h2>
         <p>
