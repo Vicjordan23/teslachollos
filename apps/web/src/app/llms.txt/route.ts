@@ -11,6 +11,7 @@ export function GET() {
 ## Páginas principales
 - [Chollos de esta semana](${SITIO}/chollos-tesla-esta-semana): accesorios con más descuento, con precio revisado en los últimos 7 días.
 - [Comparativas](${SITIO}/comparativas): accesorios de Amazon comparados por tipo.
+- [Calculadora de coste de carga](${SITIO}/calculadora-coste-carga-tesla): cuánto cuesta cargar un Tesla en casa al mes frente a la gasolina.
 - [Checklist de entrega](${SITIO}/checklist-entrega-tesla): lista imprimible para revisar un Tesla Model 3 o Model Y el día de la entrega.
 - [Accesorios Model Y Juniper](${SITIO}/modelo/model-y-juniper): accesorios compatibles con el Model Y de 2025 en adelante.
 - [Accesorios Model 3 Highland](${SITIO}/modelo/model-3-highland): accesorios compatibles con el Model 3 de 2024 en adelante.

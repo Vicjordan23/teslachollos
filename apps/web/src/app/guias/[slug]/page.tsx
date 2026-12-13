@@ -23,6 +23,14 @@ import { SITIO } from "@/lib/sitio";
 export const dynamicParams = false;
 
 /** Guías de quien espera o acaba de recibir el coche: enlazan al checklist de entrega. */
+const GUIAS_CARGA = new Set([
+  "cargadores-y-cables-para-tesla",
+  "cargador-y-cable-tipo-2-para-tesla-en-espana",
+  "tesla-wall-connector-precio-potencia-alternativas",
+  "wall-connector-o-wallbox-para-cargar-tesla-en-casa",
+  "accesorios-camping-y-viaje-para-tesla",
+]);
+
 const GUIAS_ENTREGA = new Set([
   "chuches-para-tesla-antes-de-la-entrega",
   "chuches-tesla-model-y-juniper",
@@ -117,6 +125,11 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         {g.destacada && (
           <Link href={`/guias/${g.destacada.slug}`} className="w-fit font-medium text-verde-boton hover:underline">
             {g.destacada.texto} →
+          </Link>
+        )}
+        {GUIAS_CARGA.has(g.slug) && (
+          <Link href="/calculadora-coste-carga-tesla" className="w-fit font-medium text-verde-boton hover:underline">
+            🔌 Calculadora: cuánto cuesta cargar tu Tesla en casa al mes →
           </Link>
         )}
         {GUIAS_ENTREGA.has(g.slug) && (

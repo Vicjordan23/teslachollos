@@ -340,3 +340,6 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - Email semanal: `SuscripcionEmail` (en guías y checklist), `/api/suscribir`, `/api/baja?t=<token>` (también List-Unsubscribe one-click), `scripts/enviar-semanal.mjs` + workflow «Email semanal» (viernes 18:00, sin enlaces de Amazon en el email; prueba con la entrada `prueba`). Privacidad actualizada.
 - 13/12/2026: tabla `suscriptores_email` creada en Supabase (SQL editor, RLS activo sin políticas) y `EMAIL_ACTIVO = true`: el formulario ya se ve.
 - typecheck y build OK.
+
+## 13/12/2026 — Calculadora de coste de carga
+- `/calculadora-coste-carga-tesla` (`components/CalculadoraCarga.tsx`, cliente): km al mes, consumo, precio del kWh y comparación con gasolina; valores de partida de ejemplo, avisados en pantalla. Tira de cables y cargadores de Amazon, FAQ, formulario de email. En sitemap y `llms.txt`; enlazada desde 5 guías de carga (`GUIAS_CARGA`).
