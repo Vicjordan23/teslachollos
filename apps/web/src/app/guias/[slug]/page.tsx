@@ -77,9 +77,12 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   const g = GUIA_POR_SLUG.get(slug);
   if (!g) notFound();
 
-  const bloques = g.bloques
+  const candidatos = g.bloques
     .map((b) => ({ b, total: listaDelBloque(b).length, lista: seleccion(b) }))
-    .filter((x) => x.lista.length >= MIN_BLOQUE);
+    .filter((x) => x.lista.length > 0);
+  // Se piden al menos MIN_BLOQUE por bloque; si ninguno llega, se enseña lo que haya (mejor uno que la guía vacía).
+  const completos = candidatos.filter((x) => x.lista.length >= MIN_BLOQUE);
+  const bloques = completos.length > 0 ? completos : candidatos;
   const base = g.version ? chollosDeVersion(g.version) : bloques[0] ? listaDelBloque(bloques[0].b) : CHOLLOS;
   const r = resumen(base);
   const hub = g.version ? HUBS_VERSION[g.version] : undefined;
