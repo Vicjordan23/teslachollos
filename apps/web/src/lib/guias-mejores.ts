@@ -715,7 +715,7 @@ export const GUIAS_MEJORES: Guia[] = [
       "Mira si se pega o se encaja: una pieza pegada con mal adhesivo puede despegarse con el calor.",
       "Revisa que tape solo lo previsto, sin cubrir botones ni sensores.",
     ],
-    bloques: [{ titulo: "Molduras de fibra de carbono", categoria: "interior", buscar: "fibra de carbono|carbon" }],
+    bloques: [{ titulo: "Molduras de fibra de carbono", buscar: "fibra de carbono|carbon" }],
     preguntas: [
       { pregunta: "¿Es carbono de verdad?", respuesta: "Solo si la ficha lo indica expresamente (carbono real o seco). Muchas piezas usan ABS con acabado de carbono." },
       { pregunta: "¿Se pueden quitar?", respuesta: "Las que se encajan, sí; las pegadas se pueden retirar pero pueden dejar adhesivo y exigen cuidado." },
