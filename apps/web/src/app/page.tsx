@@ -4,6 +4,10 @@ import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { ChollosDelDia } from "@/components/ChollosDelDia";
 import { CHOLLOS } from "@/datos/chollos";
+import { MODELOS_WEB, VERSIONES } from "@chollesla/core";
+import { FiltroModelo } from "@/components/FiltroModelo";
+import { HUBS_VERSION } from "@/lib/contenido";
+import { urlFiltro } from "@/lib/explorar";
 import { MasClicados } from "@/components/MasClicados";
 import { Comparativas } from "@/components/RejillaComparativas";
 import { COMPARATIVAS, comparados } from "@/lib/comparativas";
@@ -40,15 +44,24 @@ const PREGUNTAS = [
 /** Mientras no haya clics suficientes: el primer producto de las primeras comparativas. */
 const destacados = () => COMPARATIVAS.slice(0, 8).flatMap((c) => comparados(c).slice(0, 1).map((x) => popular(x.chollo)));
 
+/** Destino de cada botón del filtro: la página propia si existe; si no, el buscador filtrado. */
+const ENLACES_MODELO: Record<string, string> = Object.fromEntries([
+  ...MODELOS_WEB.map((m) => [m.id, `/modelo/${m.id}`]),
+  ...VERSIONES.map((v) => [v.id, HUBS_VERSION[v.id] ? `/modelo/${v.id}` : urlFiltro({ modelo: v.modelo, version: v.id })]),
+]);
+
 export default function Inicio() {
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
-      <section className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold">Accesorios para tu Tesla, comparados</h1>
-        <p className="text-texto-suave">
-          Elige el tipo de accesorio: varias opciones de Amazon.es, con su precio, pros y contras.
-        </p>
-      </section>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <section className="flex flex-col gap-1">
+          <h1 className="text-3xl font-semibold">Accesorios para tu Tesla, comparados</h1>
+          <p className="text-texto-suave">
+            Elige el tipo de accesorio: varias opciones de Amazon.es, con su precio, pros y contras.
+          </p>
+        </section>
+        <FiltroModelo enlaces={ENLACES_MODELO} />
+      </div>
       <ChollosDelDia />
       <LoMasBuscado grande />
       <MasClicados inicial={destacados()} />

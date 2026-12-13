@@ -9,6 +9,9 @@ export interface Fila {
   titulo: string | null;
 }
 
+/** Mismo valor que TIENDA_MODELO de lib/clics (aquí repetido: este archivo es de funciones puras). */
+const FILTRO_MODELO = "_modelo";
+
 const NOMBRES: [RegExp, string][] = [
   [/google/, "Google"],
   [/bing|duckduckgo|ecosia|yahoo/, "Otros buscadores"],
@@ -59,7 +62,7 @@ const horaMadrid = (iso: string) => Number(new Date(iso).toLocaleString("en-GB",
 
 /** Separa lo que no es de personas: redes de servidores, revisiones de Meta y clics en ráfaga. */
 function limpias(filas: Fila[], tiendaVisita: string) {
-  const enRafaga = rafagas(filas.filter((f) => f.tienda !== tiendaVisita && f.tienda !== TIENDA_ROBOT));
+  const enRafaga = rafagas(filas.filter((f) => f.tienda !== tiendaVisita && f.tienda !== TIENDA_ROBOT && f.tienda !== FILTRO_MODELO));
   const buenas = filas.filter((f) => f.tienda !== TIENDA_ROBOT && !esRevisionDeMeta(f) && !enRafaga.has(f));
   return { buenas, robots: filas.length - buenas.length - enRafaga.size, rafaga: enRafaga.size };
 }
@@ -72,7 +75,7 @@ export function totales(filas: Fila[], tiendaVisita: string) {
       if (f.slug.startsWith("/buscar/")) continue;
       t.paginas++;
       if (f.titulo?.startsWith("entrada")) t.entradas++;
-    } else {
+    } else if (f.tienda !== FILTRO_MODELO) {
       t.clics++;
       if (esCesta(f)) t.cestas++;
     }
@@ -86,7 +89,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   const mapa = () => new Map<string, number>();
   const m = {
     origenes: mapa(), campanas: mapa(), paginas: mapa(), entradas: mapa(), busquedas: mapa(), productos: mapa(), tiendas: mapa(),
-    categorias: mapa(), guias: mapa(), secciones: mapa(), aparatos: mapa(), paises: mapa(), telegram: mapa(),
+    categorias: mapa(), guias: mapa(), secciones: mapa(), aparatos: mapa(), paises: mapa(), telegram: mapa(), modelos: mapa(),
   };
   const porOrigen = new Map<string, Map<string, number>>();
   const horas = Array.from({ length: 24 }, () => 0);
@@ -142,6 +145,8 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
         const pais = f.titulo.split("|")[2];
         if (pais) dePais(pais).paginas++;
       }
+    } else if (f.tienda === FILTRO_MODELO) {
+      sumar(m.modelos, leerMarca(f.titulo).titulo || f.slug);
     } else {
       const marca = leerMarca(f.titulo);
       if (marca.pais) dePais(marca.pais).clics++;
@@ -170,6 +175,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
     categorias: ordenar(m.categorias, 19),
     guias: ordenar(m.guias),
     secciones: ordenar(m.secciones),
+    modelos: ordenar(m.modelos),
     aparatos: ordenar(m.aparatos),
     paises: ordenar(m.paises),
     detallePaises: ordenar(m.paises, 6).map((x) => {

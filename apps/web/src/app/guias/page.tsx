@@ -3,6 +3,7 @@ import Link from "next/link";
 import { jsonLdColeccion } from "@chollesla/core";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { PortadaGuia } from "@/components/PortadaGuia";
 import { GUIAS } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
@@ -34,9 +35,10 @@ export default function IndiceGuias() {
         </p>
       </section>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GUIAS.map((g) => (
+        {GUIAS.map((g, i) => (
           <li key={g.slug}>
             <Link href={`/guias/${g.slug}`} className="flex h-full flex-col gap-2 rounded-xl border border-tarjeta-borde bg-tarjeta p-4 hover:border-verde-boton">
+              <PortadaGuia slug={g.slug} prioridad={i < 3} />
               <span className="text-lg font-semibold">{g.h1}</span>
               <span className="text-sm text-texto-suave">{g.resumen}</span>
               <span className="mt-auto text-sm font-medium text-verde-boton">Leer la guía →</span>

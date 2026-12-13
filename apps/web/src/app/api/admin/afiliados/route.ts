@@ -4,7 +4,7 @@ import stock from "@/datos/stock.json";
 import { comprobarAdmin } from "@/lib/admin";
 import { colaContenido } from "@/lib/cola-contenido";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
-import { TIENDA_VISITA } from "@/lib/clics";
+import { TIENDA_MODELO, TIENDA_VISITA } from "@/lib/clics";
 import { diaMadrid, esCesta, esResumen, leerMarca, MARCA_CESTA, periodo, tablas, type Clic, type Ingreso } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 
@@ -43,13 +43,13 @@ export async function GET(req: Request) {
   const fechas = `creado=gte.${per.desde}&creado=lt.${per.hasta}`;
   const semana = periodo("7");
   const [leidos, ri, paginas, entradas, primero, semanaLeida] = await Promise.all([
-    leerClics(`${fechas}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
+    leerClics(`${fechas}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT},${TIENDA_MODELO}))`),
     // Solo los totales diarios de la cuenta de Amazon: las importaciones antiguas (solo Tesla u otras tiendas) duplicarían cifras.
     servicio("ingresos_afiliados?select=*&tienda=eq.amazon&origen=eq.manual&order=fecha.desc&limit=5000"),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}`),
     contar(`${fechas}&tienda=eq.${TIENDA_VISITA}&titulo=like.entrada*`),
     servicio("clics_ir?select=creado&order=creado.asc&limit=1"),
-    leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT}))`),
+    leerClics(`creado=gte.${semana.desde}&creado=lt.${semana.hasta}&or=(tienda.is.null,tienda.not.in.(${TIENDA_VISITA},${TIENDA_ROBOT},${TIENDA_MODELO}))`),
   ]);
   const clics = leidos && sinRafagas(leidos);
   const clicsSemana = semanaLeida && sinRafagas(semanaLeida);

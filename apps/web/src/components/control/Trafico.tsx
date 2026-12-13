@@ -136,6 +136,7 @@ export function Columnas({ titulo, datos, ancha }: { titulo: string; datos: { et
 export function PestanaTrafico({ d }: { d: DatosTrafico }) {
   return (
     <>
+      <Lista ancha titulo="Clics por modelo de Tesla" filas={d.modelos} vacio="Nadie ha pulsado el filtro en este periodo." nota="Pulsaciones en «¿Qué Tesla tienes?» de la portada. Son clics, no personas distintas." />
       <Columnas titulo="Páginas vistas hora a hora" datos={d.horas.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
       <Columnas titulo="Clics a Amazon hora a hora" datos={d.horasClics.map((v, h) => ({ etiqueta: `${h} h`, v }))} />
       {d.dias.length > 1 && (

@@ -45,6 +45,8 @@ const paisDe = (cabeceras: Headers) => cabeceras.get("cf-ipcountry")?.match(/^[A
 
 /** Marca de las filas que son páginas vistas (se guardan en la misma tabla que los clics). */
 export const TIENDA_VISITA = "_visita";
+/** Filas del filtro de modelo de la portada: se cuentan aparte, no son clics a la tienda. */
+export const TIENDA_MODELO = "_modelo";
 
 /** Anota una página vista: solo la ruta y si es la entrada a la web. Sin IP, cookies ni identificadores. */
 export async function registrarVisita(ruta: string, origen: string | null, cabeceras: Headers) {

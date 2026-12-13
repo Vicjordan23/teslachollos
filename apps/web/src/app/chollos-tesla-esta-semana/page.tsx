@@ -32,12 +32,12 @@ export const metadata: Metadata = metaPagina({
 const PREGUNTAS = [
   {
     pregunta: "¿Cómo se eligen los chollos de la semana?",
-    respuesta: `Solo entran productos cuyo precio se ha revisado en los últimos ${DIAS} días. Los ordenamos por el descuento real que da el código de la tienda y, aparte, enseñamos los de menos de 20 € con más descuento. No inventamos ofertas relámpago ni cuentas atrás.`,
+    respuesta: `Solo entran productos cuyo precio se ha revisado en los últimos ${DIAS} días. Los ordenamos por el descuento real en Amazon.es y, aparte, enseñamos los de menos de 20 € con más descuento. No inventamos ofertas relámpago ni cuentas atrás.`,
   },
   {
     pregunta: "¿Qué descuento es el que se muestra?",
     respuesta:
-      "Es lo que ha bajado el precio en Amazon.es respecto a la revisión anterior.",
+      "La diferencia entre el precio actual y el precio anterior (o el PVPR) de Amazon.es, o la bajada que hemos visto en la última semana.",
   },
   {
     pregunta: "¿Cada cuánto se actualiza esta página?",
@@ -60,7 +60,7 @@ export default function ChollosSemana() {
       <section className="flex max-w-3xl flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Chollos Tesla de esta semana</h1>
         <p className="text-texto-suave">
-          Aquí tienes los accesorios para Tesla Model 3 y Model Y con más descuento esta semana. El descuento que ves es real: la diferencia entre el precio anterior y el actual en Amazon.es. Hoy el mayor llega al {MAX_DTO} %.
+          Aquí tienes los accesorios para Tesla Model 3 y Model Y con más descuento esta semana. El descuento que ves es real: sale del precio anterior o del PVPR que indica Amazon.es.{MAX_DTO > 0 && ` Hoy el mayor llega al ${MAX_DTO} %.`}
         </p>
         <p className="text-texto-suave">
           Solo aparecen productos con el precio revisado en los últimos {DIAS} días ({recientes.length.toLocaleString("es-ES")} de{" "}
@@ -74,8 +74,12 @@ export default function ChollosSemana() {
           </Link>.
         </p>
       </section>
-      <h2 className="text-2xl font-semibold">Los {MAS_DESCUENTO.length} con más descuento</h2>
-      <Rejilla chollos={MAS_DESCUENTO} prioridad={3} />
+      {MAS_DESCUENTO.length > 0 && (
+        <>
+          <h2 className="text-2xl font-semibold">Los {MAS_DESCUENTO.length} con más descuento</h2>
+          <Rejilla chollos={MAS_DESCUENTO} prioridad={3} />
+        </>
+      )}
       <h2 className="text-2xl font-semibold">Por 20 € o menos</h2>
       <Rejilla chollos={BARATOS} />
       <Faq preguntas={PREGUNTAS} />

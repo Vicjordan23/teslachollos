@@ -1,6 +1,7 @@
 import { modelosDe, versionesDe, precioFinal, porcentajeAhorro, type IdCategoria, type IdModelo, type IdTienda, type IdVersion } from "@chollesla/core";
 import bajadas from "./bajadas.json";
 import stockAmazon from "./stock.json";
+import ofertasAmazon from "./ofertas.json";
 import datos from "./oficiales.json";
 
 /** Chollo oficial importado del catálogo de Vic (scripts/importar-catalogo.mjs). */
@@ -139,7 +140,25 @@ export function urgenciaDe(c: CholloOficial): Urgencia | undefined {
 }
 
 export const finalDe = (c: CholloOficial) => precioFinal(c.precioTienda, c.tienda);
-export const ahorroDe = (c: CholloOficial) => porcentajeAhorro(finalDe(c), c.precioTienda);
+const OFERTAS = ofertasAmazon as { f: string; items: { asin: string; ahora: number; antes: number; pct: number }[] };
+const OFERTA_DE = new Map(OFERTAS.items.map((o) => [o.asin, o]));
+/** Una bajada de precio cuenta como descuento durante una semana. */
+const DIAS_REBAJA = 7;
+
+/**
+ * Descuento real en Amazon: la oferta de hoy (precio anterior o PVPR) o, si no hay, la bajada de la última semana.
+ * Con el código de tienda ya no hay descuento (Amazon no tiene), así que sin esto todo salía a 0 %.
+ */
+export function rebajaDe(c: CholloOficial): { antes: number; pct: number } | undefined {
+  const o = OFERTA_DE.get(c.id);
+  if (o && OFERTAS.f >= ULTIMA_REVISION && o.ahora === c.precioTienda && o.antes > o.ahora) return { antes: o.antes, pct: o.pct };
+  const b = bajadaDe(c);
+  if (!b || Date.parse(ULTIMA_REVISION) - Date.parse(b.fecha) > DIAS_REBAJA * 86_400_000) return undefined;
+  const pct = porcentajeAhorro(c.precioTienda, b.antes);
+  return pct > 0 ? { antes: b.antes, pct } : undefined;
+}
+
+export const ahorroDe = (c: CholloOficial) => porcentajeAhorro(finalDe(c), c.precioTienda) || (rebajaDe(c)?.pct ?? 0);
 
 /** Ordena sin mutar; «destacados» es el orden mezclado de la portada. Empates: orden de la portada. */
 export function ordenar(lista: CholloOficial[], orden: IdOrden): CholloOficial[] {

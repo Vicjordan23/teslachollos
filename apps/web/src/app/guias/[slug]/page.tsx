@@ -7,13 +7,14 @@ import { Comparativa } from "@/components/Comparativa";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { PortadaGuia } from "@/components/PortadaGuia";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Volver } from "@/components/Volver";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS_CATEGORIA } from "@/lib/guias-categoria";
 import { TiraChollos } from "@/components/TiraChollos";
-import { CHOLLOS, chollosDeVersion, finalDe, formatoFecha, ordenar, primeros, resumen, ULTIMA_REVISION, type CholloOficial } from "@/datos/chollos";
-import { fichaIndexable } from "@/datos/textos";
+import { CHOLLOS, chollosDeVersion, formatoFecha, primeros, resumen, ULTIMA_REVISION } from "@/datos/chollos";
+import { listaDelBloque, MIN_BLOQUE, portadaDe, seleccion } from "@/lib/guias-fotos";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
 import { GUIA_POR_SLUG, GUIAS, guiasRelacionadas, type BloqueGuia, type Guia } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
@@ -38,29 +39,6 @@ export function generateStaticParams() {
   return GUIAS.map((g) => ({ slug: g.slug }));
 }
 
-/** Mínimo de productos para pintar un bloque: una fila de 1 o 2 productos no aporta. */
-const MIN_BLOQUE = 3;
-const POR_BLOQUE = 6;
-
-function listaDelBloque(b: BloqueGuia): CholloOficial[] {
-  let lista = b.version ? chollosDeVersion(b.version) : CHOLLOS;
-  if (b.categoria) lista = lista.filter((c) => c.categoria === b.categoria);
-  if (b.maxEuros) lista = lista.filter((c) => finalDe(c) <= b.maxEuros! * 100);
-  if (b.tienda) lista = lista.filter((c) => c.tienda === b.tienda);
-  if (b.buscar) {
-    const re = new RegExp(b.buscar, "i");
-    lista = lista.filter((c) => re.test(c.titulo));
-  }
-  return lista;
-}
-
-/** Prefiere fichas indexables (con texto propio); si hay pocas, usa todas. */
-function seleccion(b: BloqueGuia): CholloOficial[] {
-  const lista = listaDelBloque(b);
-  const preferidas = lista.filter(fichaIndexable);
-  return primeros(ordenar(preferidas.length >= MIN_BLOQUE ? preferidas : lista, b.orden ?? "destacados"), POR_BLOQUE);
-}
-
 function enlaceDelBloque(b: BloqueGuia, total: number): { href: string; texto: string } | null {
   const nombre = CATEGORIAS.find((c) => c.id === b.categoria)?.nombre.toLowerCase();
   if (b.version && b.categoria && total >= 8) return { href: `/modelo/${b.version}/${b.categoria}`, texto: `Ver las ${total} opciones de ${nombre}` };
@@ -73,7 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/guias/[slug]">): 
   const { slug } = await params;
   const g = GUIA_POR_SLUG.get(slug);
   if (!g) return {};
-  return metaPagina({ titulo: g.titulo, descripcion: g.descripcion, ruta: `/guias/${g.slug}` });
+  return metaPagina({ titulo: g.titulo, descripcion: g.descripcion, ruta: `/guias/${g.slug}`, imagen: portadaDe(g.slug)[0]?.foto });
 }
 
 function JsonLdArticulo({ g }: { g: Guia }) {
@@ -126,6 +104,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
 
       <section className="flex max-w-3xl flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">{g.h1}</h1>
+        <PortadaGuia slug={g.slug} className="h-44 sm:h-64" prioridad />
         {g.intro.map((p) => (
           <p key={p.slice(0, 30)} className="text-texto-suave">
             {p}
@@ -142,7 +121,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
             📋 Checklist imprimible: qué revisar el día de la entrega →
           </Link>
         )}
-        {g.bloques.length > 0 && (
+        {bloques.length > 0 && (
           <p>
             En el catálogo hay ahora <strong>{r.total.toLocaleString("es-ES")}</strong> productos relacionados, desde{" "}
             <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong> en Amazon.es. Precios revisados el{" "}

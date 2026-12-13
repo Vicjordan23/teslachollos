@@ -40,6 +40,8 @@ export interface DatosChollo {
   ruta?: string;
   /** Bajada de precio reciente: precio de tienda anterior (céntimos) y fecha. */
   bajada?: { antes: number; fecha: string };
+  /** Descuento real de Amazon: precio anterior (céntimos) y porcentaje. */
+  rebaja?: { antes: number; pct: number };
   /** Aviso real de Amazon: pocas unidades u oferta flash. */
   urgencia?: { pocas: boolean; mensaje?: string; flash: boolean; fin?: string };
 }
@@ -64,7 +66,8 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
   const salida = enlaceSalida(chollo.slug, enlace, chollo.enlaceAfiliado);
   const tienda = enlace.estado === "ok" && enlace.tienda ? TIENDAS[enlace.tienda] : null;
   const final = precioFinal(chollo.precioTienda, tienda?.id ?? null);
-  const ahorro = porcentajeAhorro(final, chollo.precioTienda);
+  const ahorro = porcentajeAhorro(final, chollo.precioTienda) || (chollo.rebaja?.pct ?? 0);
+  const antes = final < chollo.precioTienda ? chollo.precioTienda : chollo.rebaja?.antes;
   const foto = urlFoto(chollo.foto);
   const ficha = chollo.ruta ?? `/chollo/${chollo.slug}`;
   const asin = tienda?.id === "amazon" ? /\/dp\/([A-Z0-9]{10})/.exec(chollo.enlace)?.[1] : undefined;
@@ -100,7 +103,7 @@ export function TarjetaChollo({ chollo, prioridad = false }: { chollo: DatosChol
               {chollo.desde && <span className="text-sm font-medium">Desde </span>}
               {formatoEuros(final)}
             </span>
-            {final < chollo.precioTienda && <span className="text-sm line-through sm:text-base">{formatoEuros(chollo.precioTienda)}</span>}
+            {antes && <span className="text-sm line-through sm:text-base">{formatoEuros(antes)}</span>}
           </span>
           {ahorro > 0 && <span className="rounded-md bg-ficha-descuento px-1.5 py-0.5 text-sm font-bold text-ficha-descuento-texto sm:text-base">-{ahorro}%</span>}
           {chollo.bajada && (
