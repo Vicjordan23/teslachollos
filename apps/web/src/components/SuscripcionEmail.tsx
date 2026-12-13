@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 /** Se enciende cuando exista la tabla `suscriptores_email` (migración 20261212000000). Mientras, el formulario no se pinta. */
-export const EMAIL_ACTIVO = false;
+export const EMAIL_ACTIVO = true;
 
 /** Alta en el email semanal de chollos (sin cuenta). Los emails enlazan a Chollesla, nunca directo a la tienda. */
 export function SuscripcionEmail({ origen, titulo, texto }: { origen: string; titulo?: string; texto?: string }) {

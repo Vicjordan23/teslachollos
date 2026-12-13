@@ -338,5 +338,5 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - Guía nueva `/guias/rebajas-de-enero-accesorios-tesla` (en `lib/guias-navidad.ts`): bloques por descuento, se recalcula con el catálogo.
 - Página `/checklist-entrega-tesla`: 37 puntos imprimibles (botón «Imprimir o guardar en PDF», `BotonImprimir`), en sitemap y `llms.txt`. Las guías de entrega y chuches enlazan a ella (`GUIAS_ENTREGA` en `app/guias/[slug]/page.tsx`).
 - Email semanal: `SuscripcionEmail` (en guías y checklist), `/api/suscribir`, `/api/baja?t=<token>` (también List-Unsubscribe one-click), `scripts/enviar-semanal.mjs` + workflow «Email semanal» (viernes 18:00, sin enlaces de Amazon en el email; prueba con la entrada `prueba`). Privacidad actualizada.
-- **PENDIENTE:** ejecutar `supabase/migrations/20261212000000_suscriptores_email.sql` en el editor SQL de Supabase y luego poner `EMAIL_ACTIVO = true` en `components/SuscripcionEmail.tsx`. Hasta entonces el formulario no se ve. Usa los secretos de alertas (RESEND_API_KEY, ALERTAS_REMITENTE).
+- 13/12/2026: tabla `suscriptores_email` creada en Supabase (SQL editor, RLS activo sin políticas) y `EMAIL_ACTIVO = true`: el formulario ya se ve.
 - typecheck y build OK.
