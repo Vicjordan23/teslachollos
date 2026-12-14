@@ -6,7 +6,7 @@ import { formatoFecha } from "@/datos/chollos";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 
-const CUANTOS = 8;
+const CUANTOS = 54;
 
 /** Los descuentos más altos de hoy, arriba de la portada. Si hoy no hay ninguno real, no se pinta nada. */
 export function ChollosDelDia() {
