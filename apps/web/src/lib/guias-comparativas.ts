@@ -421,7 +421,8 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       "A favor: se ponen y se quitan en segundos y no dejan residuos, según el vendedor.",
       "A favor: dejan ver el exterior.",
       "A tener en cuenta: la ficha habla del Model Y 2020-2024 para el ajuste: si tienes Juniper, confírmalo antes de pedirlo.",
-      "A tener en cuenta: la adherencia estática necesita el cristal limpio."
+      "A tener en cuenta: la adherencia estática necesita el cristal limpio.",
+      "A tener en cuenta: el vendedor indica usarlos solo con el coche aparcado y no abrir ni cerrar la ventanilla mientras están puestos."
     ],
     "bloques": [
       {
@@ -430,6 +431,10 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       }
     ],
     "preguntas": [
+      {
+        "pregunta": "¿Se pueden llevar puestos en marcha?",
+        "respuesta": "No. El vendedor indica usarlos solo con el vehículo estacionado y sin abrir ni cerrar la ventanilla."
+      },
       {
         "pregunta": "¿Oscurecen mucho?",
         "respuesta": "No son opacos: reducen la luz y la radiación UV sin tapar la vista."
@@ -1302,8 +1307,8 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
     "descripcion": "Qué parasol necesitas en tu Tesla: láminas laterales traseras ZATOOTO o parasol de parabrisas tipo paraguas con protector de volante.",
     "resumen": "No cubren lo mismo: elige según por dónde entra el sol.",
     "intro": [
-      "Uno va en las ventanillas traseras y se usa también en marcha. El otro tapa el parabrisas y solo sirve con el coche aparcado.",
-      "Si el problema son los niños al sol, los laterales; si es el volante ardiendo, el del parabrisas."
+      "Uno va en las ventanillas traseras y el otro tapa el parabrisas. Los dos son para usar con el coche aparcado: el vendedor de ZATOOTO lo indica así para sus láminas.",
+      "Si quieres proteger las plazas traseras mientras el coche está parado, los laterales; si el problema es el volante ardiendo, el del parabrisas."
     ],
     "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 12 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
     "comparativa": {
@@ -1323,7 +1328,7 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
         ],
         [
           "Cuándo se usa",
-          "En marcha y aparcado",
+          "Solo aparcado",
           "Solo aparcado"
         ],
         [
@@ -1342,7 +1347,8 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
     "comoElegir": [
       "A favor: se pueden combinar porque van en sitios distintos.",
       "A tener en cuenta: mide tu parabrisas antes de pedir el de tipo paraguas (140 x 80 cm según su ficha).",
-      "A tener en cuenta: no lleves nunca el parasol del parabrisas puesto al conducir."
+      "A tener en cuenta: no conduzcas con ninguno de los dos puesto.",
+      "A tener en cuenta: según el vendedor, no abras ni cierres la ventanilla con los laterales puestos, para que no queden atrapados en la ranura."
     ],
     "bloques": [
       {
