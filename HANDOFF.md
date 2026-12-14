@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 14/12/2026 - Correo de alertas con el diseño del semanal
+
+- Vic probó el correo de prueba: enlaces ya a chollesla.es, pero salía sin fotos y todo junto. `componerCorreo` usa ahora la plantilla del email semanal (cabecera CHOLLESLA, foto de 104 px, título, precio en verde y botón «Ver el producto», pie con aviso de Amazon). Sin precio anterior ni %, porque la alerta no lo comprueba.
+- `enviar-alertas.mjs` pide también `foto` a `chollos_publicos`. Enlaces con `utm_campaign=alertas`. Test: 5/5.
+
 ## 14/12/2026 - Correo de alertas: fuera el fallback a workers.dev
 
 - Problema: el correo de alertas del 14/12 enlazaba los 12 productos y `/alertas` a `chollesla.victor-martin-juanas.workers.dev` porque `enviar-alertas.yml` caía a ese dominio si faltaba la variable `SITIO`.

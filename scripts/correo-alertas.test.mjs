@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { SITIO_OFICIAL, componerCorreo, validarSitio } from "./lib/correo-alertas.mjs";
 
 const ejemplo = [
-  { slug: "alfombrillas-model-y-juniper", tipo: "oficial", titulo: "Alfombrillas Model Y Juniper", precio_final: 84.99, desde: false },
+  { slug: "alfombrillas-model-y-juniper", tipo: "oficial", titulo: "Alfombrillas Model Y Juniper", foto: "https://m.media-amazon.com/images/I/abc._AC_SL1500_.jpg", precio_final: 84.99, desde: false },
   { slug: "juego-completo-model-y", tipo: "oficial", titulo: "Juego completo <Model Y> & maletero", precio_final: 334.4, desde: true },
   { slug: "organizador-consola", tipo: "comunidad", titulo: "Organizador de consola", precio_final: 19.9, desde: false },
 ];
@@ -15,15 +15,21 @@ const enlaces = (html) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])
 test("todos los enlaces del correo van a https://chollesla.es/ y ninguno a workers.dev", () => {
   const { html } = componerCorreo(validarSitio(SITIO_OFICIAL), ejemplo);
   const lista = enlaces(html);
-  assert.equal(lista.length, ejemplo.length + 1, "un enlace por producto más el de /alertas");
+  // Por producto: foto (si hay), título y botón; más la cabecera y /alertas.
+  assert.equal(lista.length, 3 * ejemplo.length - 2 + 2);
   for (const e of lista) {
     assert.ok(!e.includes("workers.dev"), `enlace a workers.dev: ${e}`);
     assert.ok(e.startsWith("https://chollesla.es/"), `enlace fuera de chollesla.es: ${e}`);
   }
   assert.ok(!html.includes("workers.dev"));
   assert.ok(lista.includes("https://chollesla.es/alertas"));
-  assert.ok(lista.includes("https://chollesla.es/chollo/alfombrillas-model-y-juniper"));
-  assert.ok(lista.includes("https://chollesla.es/c/organizador-consola"));
+  assert.ok(lista.some((e) => e.startsWith("https://chollesla.es/chollo/alfombrillas-model-y-juniper?")));
+  assert.ok(lista.some((e) => e.startsWith("https://chollesla.es/c/organizador-consola?")));
+});
+
+test("el correo lleva la foto del producto", () => {
+  const { html } = componerCorreo(SITIO_OFICIAL, ejemplo);
+  assert.ok(html.includes('src="https://m.media-amazon.com/images/I/abc._AC_SL300_.jpg"'));
 });
 
 test("el asunto habla de novedades, no de chollos", () => {
