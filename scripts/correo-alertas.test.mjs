@@ -26,6 +26,12 @@ test("todos los enlaces del correo van a https://chollesla.es/ y ninguno a worke
   assert.ok(lista.includes("https://chollesla.es/c/organizador-consola"));
 });
 
+test("el asunto habla de novedades, no de chollos", () => {
+  assert.equal(componerCorreo(SITIO_OFICIAL, ejemplo).asunto, "Chollesla: 3 novedades que encajan con tus alertas");
+  assert.equal(componerCorreo(SITIO_OFICIAL, ejemplo.slice(0, 1)).asunto, "Chollesla: 1 novedad que encaja con tus alertas");
+  assert.ok(!/chollos? nuevos?/.test(componerCorreo(SITIO_OFICIAL, ejemplo).html));
+});
+
 test("SITIO con barra final se normaliza", () => {
   assert.equal(validarSitio("https://chollesla.es/"), "https://chollesla.es");
 });

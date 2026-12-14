@@ -26,7 +26,8 @@ export function componerCorreo(sitio, lista) {
   const filas = lista
     .map((c) => `<li style="margin:0 0 10px"><a href="${enlaceChollo(sitio, c)}">${escapar(c.titulo)}</a><br><strong>${c.desde ? "Desde " : ""}${escapar(formatoEuros(c.precio_final))}</strong></li>`)
     .join("");
-  const html = `<p>Hola: hay ${lista.length === 1 ? "un chollo nuevo" : `${lista.length} chollos nuevos`} que encajan con tus alertas.</p><ul style="padding-left:18px">${filas}</ul><p style="color:#5b6676;font-size:13px">Recibes este email porque creaste alertas en Chollesla. Puedes borrarlas en <a href="${sitio}/alertas">${sitio}/alertas</a>.</p>`;
-  const asunto = `Chollesla: ${lista.length} ${lista.length === 1 ? "chollo nuevo" : "chollos nuevos"} para tus alertas`;
+  const html = `<p>Hola: hay ${lista.length === 1 ? "una novedad que encaja" : `${lista.length} novedades que encajan`} con tus alertas.</p><ul style="padding-left:18px">${filas}</ul><p style="color:#5b6676;font-size:13px">Recibes este email porque creaste alertas en Chollesla. Puedes borrarlas en <a href="${sitio}/alertas">${sitio}/alertas</a>.</p>`;
+  // «Novedades», no «chollos»: la alerta no comprueba que haya descuento real (decidido por Vic el 14/12/2026).
+  const asunto = `Chollesla: ${lista.length === 1 ? "1 novedad que encaja" : `${lista.length} novedades que encajan`} con tus alertas`;
   return { asunto, html };
 }
