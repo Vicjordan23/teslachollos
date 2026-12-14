@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
 import { guiasDeCategoria } from "@/lib/guias";
+import { ordenarCarga } from "@/lib/carga";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
@@ -101,7 +102,7 @@ export async function generateMetadata({ params }: PageProps<"/categoria/[catego
 export default async function PaginaCategoria({ params }: PageProps<"/categoria/[categoria]">) {
   const id = valida((await params).categoria);
   if (!id) notFound();
-  const lista = chollosDeCategoria(id);
+  const lista = id === "carga" ? ordenarCarga(chollosDeCategoria(id)) : chollosDeCategoria(id);
   const guias = guiasDeCategoria(id);
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
@@ -130,6 +131,20 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
             o, si lo que quieres proteger es la zona de carga, la{" "}
             <Link href="/guias/alfombrillas-de-maletero-tesla" className="font-medium text-verde-boton hover:underline">
               guía de alfombrillas de maletero
+            </Link>
+            .
+          </p>
+        )}
+        {id === "carga" && (
+          <p className="max-w-3xl text-texto-suave">
+            Primero verás lo de cargar el coche (cables Tipo 2, cargadores portátiles y Wall Connector) y después lo de
+            cargar el móvil (hubs USB y carga inalámbrica de consola). Si dudas entre formatos, lee la{" "}
+            <Link href="/guias/cargadores-y-cables-para-tesla" className="font-medium text-verde-boton hover:underline">
+              guía de cargadores y cables para Tesla
+            </Link>{" "}
+            o la{" "}
+            <Link href="/guias/tesla-wall-connector-precio-potencia-alternativas" className="font-medium text-verde-boton hover:underline">
+              guía del Tesla Wall Connector
             </Link>
             .
           </p>
