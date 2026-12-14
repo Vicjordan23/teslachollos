@@ -1,5 +1,9 @@
 # HANDOFF
 
+## 14/12/2026 - Chollos del día: hasta 54 y 6 por fila
+
+- Vic quiere en la portada tantos chollos como Recetas (54) y 6 por fila, como allí. `ChollosDelDia.tsx`: `CUANTOS = 54` (antes 8) y rejilla 2/3/4/6 columnas (móvil, sm, md, lg) con tarjetas más compactas (foto 300 px, textos y botones más pequeños). En tesla-telegram `ofertas_dia.py` pasa `MAXIMO` de 24 a 54 con los mismos umbrales (≥10 % y ≥2 €): el 14/12 salen 35.
+
 ## 14/12/2026 - Correo de alertas con el diseño del semanal
 
 - Vic probó el correo de prueba: enlaces ya a chollesla.es, pero salía sin fotos y todo junto. `componerCorreo` usa ahora la plantilla del email semanal (cabecera CHOLLESLA, foto de 104 px, título, precio en verde y botón «Ver el producto», pie con aviso de Amazon). Sin precio anterior ni %, porque la alerta no lo comprueba.
