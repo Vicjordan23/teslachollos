@@ -1429,4 +1429,91 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       }
     ]
   },
+  {
+    "slug": "parasol-tesla-parabrisas-gafat-o-lantu-y-laterales-zatooto",
+    "titulo": "Parasoles para Tesla: GAFAT, LANTU o ZATOOTO",
+    "h1": "Parasoles para Tesla: GAFAT y LANTU de parabrisas y ZATOOTO laterales",
+    "descripcion": "Comparamos según sus fichas los parasoles de parabrisas GAFAT y LANTU para Tesla y los laterales traseros ZATOOTO: compatibilidad, colocación y uso.",
+    "resumen": "Dos tapan el parabrisas y uno las ventanillas traseras: cuál pedir según tu coche.",
+    "intro": [
+      "Los tres son parasoles, pero no tapan lo mismo. GAFAT y LANTU cubren el parabrisas; ZATOOTO son dos láminas para las ventanillas laterales traseras.",
+      "La duda real está entre los dos de parabrisas. El de laterales se suma a cualquiera de ellos si el sol da en las plazas de atrás."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 14 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "upgrade-gafat-2017-2026-2027-tesla-model-y-juniper-model-3-highland-pa",
+        "lantu-parasol-para-parabrisas-delantero-tesla-model-3-y-pantalla-solar",
+        "zatooto-parasols-lateral-para-tesla-model-y-2020-2024-juniper-camping"
+      ],
+      "nombres": [
+        "GAFAT",
+        "LANTU",
+        "ZATOOTO"
+      ],
+      "filas": [
+        [
+          "Qué tapa",
+          "Parabrisas",
+          "Parabrisas",
+          "Ventanillas laterales traseras (2 piezas)"
+        ],
+        [
+          "Coches según el vendedor",
+          "Model Y Juniper, Model 3 Highland y Model 3 2017-2023",
+          "Model 3 y Model Y 2018-2026",
+          "Model Y 2020-2024 (el título incluye Juniper)"
+        ],
+        [
+          "Colocación",
+          "Con las dos viseras, sin ventosas",
+          "Con el clip de la visera",
+          "Adhesión electrostática"
+        ],
+        [
+          "Material",
+          "4 capas, nailon y aro de acero",
+          "4 capas, nailon y aro de acero",
+          "Malla de PVC semitransparente"
+        ],
+        [
+          "Guardado",
+          "Se dobla dos veces",
+          "Con bolsa incluida",
+          "Con bolsa incluida"
+        ],
+        [
+          "Cuándo se usa",
+          "Solo aparcado",
+          "Solo aparcado",
+          "Solo aparcado"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "Si tienes un Model Y anterior al Juniper (2020-2024): para el parabrisas, el LANTU; la ficha de GAFAT no nombra ese modelo.",
+      "Si tienes un Juniper, un Highland o un Model 3 anterior: los dos de parabrisas declaran compatibilidad, así que mira cuál te cuadra por colocación y precio.",
+      "A favor de los de parabrisas: según sus fichas se ponen sin herramientas y se doblan para guardarlos.",
+      "A favor de los laterales: son semitransparentes, sin pegamento ni ventosas, y se pueden reutilizar.",
+      "A tener en cuenta: el vendedor de ZATOOTO indica usarlos solo con el coche aparcado y no abrir ni cerrar la ventanilla mientras están puestos.",
+      "A tener en cuenta: ningún parasol de parabrisas debe quedarse puesto al conducir."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen los tres para un Juniper?",
+        "respuesta": "GAFAT y LANTU lo declaran. ZATOOTO lo pone en el título, pero su ficha habla de Model Y 2020-2024: confírmalo con el vendedor antes de pedir."
+      },
+      {
+        "pregunta": "¿Se pueden combinar?",
+        "respuesta": "Sí: uno de parabrisas y los laterales van en cristales distintos."
+      }
+    ]
+  },
 ];
