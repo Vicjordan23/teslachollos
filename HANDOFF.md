@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 14/12/2026 - Correo de alertas: fuera el fallback a workers.dev
+
+- Problema: el correo de alertas del 14/12 enlazaba los 12 productos y `/alertas` a `chollesla.victor-martin-juanas.workers.dev` porque `enviar-alertas.yml` caía a ese dominio si faltaba la variable `SITIO`.
+- `enviar-alertas.yml`: `SITIO: ${{ vars.SITIO }}` sin fallback; primer paso «Comprobar SITIO» falla si no es `https://chollesla.es`; paso «Test de enlaces del correo» antes de enviar. Nueva entrada manual `prueba_email`: manda un solo correo `[PRUEBA]` con los 12 últimos chollos y no toca alertas ni caduca nada.
+- `scripts/lib/correo-alertas.mjs` (`validarSitio`, `componerCorreo`): misma composición y textos que antes, sacada para poder probarla. `scripts/correo-alertas.test.mjs` (`npm run test:scripts`): ningún enlace con `workers.dev` y todos empiezan por `https://chollesla.es/`.
+- Pendiente (Vic): crear la variable de Actions `SITIO` = `https://chollesla.es` y lanzar una prueba con `prueba_email`.
+- Quedan menciones a workers.dev solo en README (estado antiguo), HANDOFF (historia) y `docs/ALTAS_AFILIADOS.md` (texto de antes del dominio); ninguna en código ni plantillas de correo o Telegram.
+
 ## 23/11/2026 (39) - Guías de compra (SEO + tráfico)
 
 - Nuevas páginas editoriales: `/guias` (índice) y `/guias/<slug>` (7 guías) definidas en `apps/web/src/lib/guias.ts`; la plantilla es `app/guias/[slug]/page.tsx`. Guías: accesorios imprescindibles Model Y Juniper y Model 3 Highland, accesorios baratos (< 20 €), cargadores y cables, alfombrillas, organizadores y protectores de pantalla.
