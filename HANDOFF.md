@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 14/12/2026 - Sprint de consolidación SEO 1 (rama muse/consolidacion-sprint-1, sin desplegar)
+
+- Host único: `apps/web/host-canonico.mjs` + Worker redirigen `www.chollesla.es/*` 301 a sin www conservando ruta/query; `SITIO` se normaliza sin www. Pendiente al desplegar: comprobar en Cloudflare que www enruta a este Worker.
+- Paginación ya era `noindex,follow` con canonical propio y fuera del sitemap; queda test de regresión (`scripts/host-canonico.test.mjs`).
+- Sitemap: `lastModified` por URL según la fecha de precio más reciente de sus productos, no la global; 651 URL, 0 www/paginación/legales en el build.
+- Carga: fuera aspiradores (→interior) y cubierta de maletero (→exterior) con regla en `categoriaDe`; la categoría ordena carga del coche antes que carga móvil/USB.
+- Guía de Navidad por presupuestos (<20/20-50/50-100/>100) y versión; el resumen de guía cuenta la unión de bloques (antes solo el primero: anunciaba 22 productos hasta 19,99 €; ahora 151 hasta 535 €).
+- Mapa de intenciones y huérfanas en `docs/MAPA_INTENCIONES.md`; ninguna guía fusionada ni redirigida.
+- Tests, typecheck y build en verde; lint con 2 warnings previos ajenos.
+
 ## 14/12/2026 - Correo de alertas con el diseño del semanal
 
 - Vic probó el correo de prueba: enlaces ya a chollesla.es, pero salía sin fotos y todo junto. `componerCorreo` usa ahora la plantilla del email semanal (cabecera CHOLLESLA, foto de 104 px, título, precio en verde y botón «Ver el producto», pie con aviso de Amazon). Sin precio anterior ni %, porque la alerta no lo comprueba.

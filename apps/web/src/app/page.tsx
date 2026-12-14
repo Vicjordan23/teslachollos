@@ -89,7 +89,8 @@ export default function Inicio() {
           <Link href="/comparativas" className="font-medium text-verde-boton hover:underline">comparativas</Link> por tipo de accesorio. También
           puedes ir directo a <Link href="/categoria/alfombrillas" className="font-medium text-verde-boton hover:underline">alfombrillas</Link>,{" "}
           <Link href="/categoria/pantalla" className="font-medium text-verde-boton hover:underline">protectores de pantalla</Link> o{" "}
-          <Link href="/categoria/carga" className="font-medium text-verde-boton hover:underline">carga</Link>.
+          <Link href="/categoria/carga" className="font-medium text-verde-boton hover:underline">carga</Link>. Si es para regalar,
+          empieza por la <Link href="/guias/regalos-para-quien-tiene-un-tesla" className="font-medium text-verde-boton hover:underline">guía de regalos para quien tiene un Tesla</Link>.
         </p>
       </section>
       <Faq preguntas={PREGUNTAS} />

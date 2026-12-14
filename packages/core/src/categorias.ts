@@ -34,6 +34,10 @@ export const CATEGORIAS: Categoria[] = [
 ];
 
 const REGLAS: [IdCategoria, RegExp][] = [
+  // Antes que «carga»: un aspirador «sin cable» y una cubierta de maletero («cubierta de carga»)
+  // no cargan nada; la regla de carga los metía en la categoría por la palabra cable/carga.
+  ["interior", /aspirador|aspiradora|vacuum/],
+  ["exterior", /cubierta (de carga )?(retractil )?(para )?(el )?maletero|pantalla retractil.*maletero|cubierta de maletero/],
   ["pantalla", /protector(a|es)? (de |para )?(la |el )?(pantalla|camara)|screen protector|cristal templado|tempered glass|pelicula .*pantalla|matte screen/],
   ["carga", /\bcarga\b|cargador|charg|wallbox|\bcable|adaptador|adapter|\bnacs\b|\bccs|tipo ?2|type ?2|j1772|enchufe|\bevse\b/],
   ["iluminacion", /\bluz\b|\bluces\b|\bled\b|\bleds\b|light|lamp|ilumina|ambient/],

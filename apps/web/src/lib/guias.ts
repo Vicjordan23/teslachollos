@@ -18,6 +18,8 @@ export interface BloqueGuia {
   categoria?: IdCategoria;
   /** Precio final máximo en euros. */
   maxEuros?: number;
+  /** Precio final mínimo en euros (excluido): para bandas de presupuesto sin solapar bloques. */
+  minEuros?: number;
   orden?: IdOrden;
   /** Expresión regular (sin barras, insensible a mayúsculas) que debe cumplir el título del producto. */
   buscar?: string;
@@ -64,10 +66,10 @@ const GUIAS_BASE: Guia[] = [
     h1: "Qué regalar a alguien que tiene un Tesla",
     descripcion:
       "Ideas de regalo de Navidad para dueños de un Tesla Model 3 o Model Y: llaveros, inflador, soporte de móvil, parasoles y cargador, con su precio.",
-    resumen: "Ideas de regalo para un Tesla, desde menos de 20 €, y qué preguntar antes de comprar.",
+    resumen: "Ideas de regalo para un Tesla por presupuesto, desde menos de 20 € hasta más de 100 €, y qué preguntar antes de comprar.",
     intro: [
       "Acertar con un regalo de Navidad para un Tesla es más fácil si empiezas por lo que menos depende del modelo: un inflador, una bolsa para el cable o un llavero. Lo que va a medida (parasoles, alfombrillas, organizadores) pide saber el modelo y el año.",
-      "Aquí tienes ideas de Amazon ordenadas por tipo de regalo. Antes de pedirlo, mira en la ficha la fecha de entrega y las condiciones de devolución, sobre todo si es para una fecha concreta.",
+      "Aquí tienes ideas de Amazon ordenadas por presupuesto y, al final, separadas para Model 3 Highland y Model Y Juniper. Antes de pedirlo, mira en la ficha la fecha de entrega y las condiciones de devolución, sobre todo si es para una fecha concreta: no podemos asegurar plazos de envío.",
     ],
     comoElegir: [
       "Averigua con disimulo si es un Model 3 o un Model Y y de qué año: Highland (Model 3 desde 2024) y Juniper (Model Y desde 2025) usan piezas distintas.",
@@ -75,11 +77,16 @@ const GUIAS_BASE: Guia[] = [
       "Los cargadores y cables en Europa son Tipo 2. Antes de regalar uno, intenta saber si ya tiene uno y qué enchufe tiene en casa.",
       "Compra con margen y comprueba el plazo de devolución por si la pieza no encaja o ya la tenía.",
     ],
+    // Por presupuesto y, al final, por versión: antes los bloques llevaban solo maxEuros y el
+    // resumen de la guía se calculaba con el primer bloque, así que la página anunciaba
+    // «22 productos de 9,59 a 19,99 €» aunque hubiera regalos de más de 100 €.
     bloques: [
-      { titulo: "Detalles por menos de 20 €", tienda: "amazon", maxEuros: 20, buscar: "llavero|pedales|bolsa para el cable|soporte de pared|gancho|organizador de consola central con flocado" },
-      { titulo: "Regalos útiles para el día a día", tienda: "amazon", maxEuros: 45, buscar: "inflador|hub usb 4 en 1|soporte de móvil|tapones de válvula" },
-      { titulo: "Contra el sol y el frío", tienda: "amazon", maxEuros: 75, buscar: "parasol (de parabrisas|de techo|coche delantero)|cryoshade|funda para el volante" },
-      { titulo: "Un regalo grande", tienda: "amazon", maxEuros: 130, buscar: "cargador portátil|^cable de carga tipo 2|alfombrilla de maletero" },
+      { titulo: "Sin saber el modelo: detalles por menos de 20 €", tienda: "amazon", maxEuros: 20, buscar: "llavero|pedales|bolsa para el cable|soporte de pared|gancho|tapones de válvula" },
+      { titulo: "De 20 a 50 €: útiles para el día a día", tienda: "amazon", minEuros: 20, maxEuros: 50, buscar: "inflador|hub usb|soporte de móvil|protector de pantalla|organizador" },
+      { titulo: "De 50 a 100 €: sol, maletero y cable", tienda: "amazon", minEuros: 50, maxEuros: 100, buscar: "parasol|cryoshade|alfombrilla de maletero|cable de carga tipo 2" },
+      { titulo: "Más de 100 €: el regalo grande", tienda: "amazon", minEuros: 100, buscar: "cargador portátil|wall connector|alfombrillas completas|juego completo de.*alfombrillas" },
+      { titulo: "Si es un Model 3 Highland", version: "model-3-highland", buscar: "alfombrilla|protector de pantalla|organizador" },
+      { titulo: "Si es un Model Y Juniper", version: "model-y-juniper", buscar: "alfombrilla|protector de pantalla|organizador" },
     ],
     preguntas: [
       {

@@ -91,7 +91,13 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   // Se piden al menos MIN_BLOQUE por bloque; si ninguno llega, se enseña lo que haya (mejor uno que la guía vacía).
   const completos = candidatos.filter((x) => x.lista.length >= MIN_BLOQUE);
   const bloques = completos.length > 0 ? completos : candidatos;
-  const base = g.version ? chollosDeVersion(g.version) : bloques[0] ? listaDelBloque(bloques[0].b) : CHOLLOS;
+  // El resumen cuenta la unión de los bloques enseñados: con el primer bloque solo, una guía
+  // por presupuestos anunciaba el rango del bloque barato como si fuera el de toda la guía.
+  const base = g.version
+    ? chollosDeVersion(g.version)
+    : bloques.length > 0
+      ? [...new Map(bloques.flatMap((x) => listaDelBloque(x.b)).map((c) => [c.slug, c])).values()]
+      : CHOLLOS;
   const r = resumen(base);
   const hub = g.version ? HUBS_VERSION[g.version] : undefined;
   const otras = guiasRelacionadas(g);
@@ -205,8 +211,6 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
               </Link>
             </li>
           )}
-          <li>
-          </li>
           <li>
             <Link href="/chollos-tesla-esta-semana" className="font-medium text-verde-boton hover:underline">
               Chollos Tesla de esta semana
