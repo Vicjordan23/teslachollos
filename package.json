@@ -11,7 +11,7 @@
     "build": "npm run build -w packages/core && npm run build -w apps/web",
     "lint": "npm run lint -w apps/web",
     "test": "npm test --workspaces --if-present && npm run test:scripts",
-    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "test:scripts": "npm run build -w packages/core && node --test \"scripts/*.test.mjs\"",
     "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w apps/web"
   },
   "engines": {

@@ -1,5 +1,5 @@
 // Test de regresión: el correo de alertas solo enlaza a https://chollesla.es (14/12/2026 salió con workers.dev).
-// Ejecutar: npm run build -w packages/core && npm run test:scripts
+// Ejecutar: npm run test:scripts (compila packages/core antes)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SITIO_OFICIAL, componerCorreo, validarSitio } from "./lib/correo-alertas.mjs";
