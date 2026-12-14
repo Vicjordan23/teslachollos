@@ -40,7 +40,7 @@ if (prueba) {
     console.error("El modo prueba necesita RESEND_API_KEY y ALERTAS_REMITENTE.");
     process.exit(1);
   }
-  const ultimos = await pedir("/rest/v1/chollos_publicos?select=slug,tipo,titulo,precio_final,desde&estado=eq.publicado&order=creado.desc&limit=12");
+  const ultimos = await pedir("/rest/v1/chollos_publicos?select=slug,tipo,titulo,foto,precio_final,desde&estado=eq.publicado&order=creado.desc&limit=12");
   const { asunto, html } = componerCorreo(sitio, ultimos);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -63,7 +63,7 @@ if (alertas.length === 0) {
 }
 const desde = alertas.map((a) => a.ultimo_aviso).sort()[0];
 const nuevos = await pedir(
-  `/rest/v1/chollos_publicos?select=slug,tipo,titulo,descripcion,modelos,precio_final,desde,tienda,creado,categoria&estado=eq.publicado&creado=gt.${encodeURIComponent(desde)}&order=creado.desc&limit=2000`,
+  `/rest/v1/chollos_publicos?select=slug,tipo,titulo,descripcion,modelos,foto,precio_final,desde,tienda,creado,categoria&estado=eq.publicado&creado=gt.${encodeURIComponent(desde)}&order=creado.desc&limit=2000`,
 );
 
 /** Chollos nuevos que encajan con una alerta. */
