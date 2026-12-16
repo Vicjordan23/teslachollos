@@ -2,7 +2,7 @@
 
 ## 16/12/2026 - Widget: ayer y comparación a la misma hora
 
-- Vic quiere elegir «Ayer» en el widget y ver si lo de hoy va mejor o peor que ayer a esta misma hora (visitas, páginas, clics). `/api/resumen` añade `ayer` (día completo) y `ayer_h` (ayer desde las 00:00 hasta la misma hora de ahora, en tiempo de Madrid). Sigue siendo solo tres cifras, sin datos de personas.
+- Vic quiere elegir «Ayer» en el widget y ver si lo de hoy va mejor o peor que ayer a esta misma hora (visitas, páginas, clics). `/api/resumen` añade `ayer` (día completo) y `hoy_h` y `ayer_h` (ambos de las 00:00 hasta la última hora completa, `hasta_hora`, en tiempo de Madrid, para comparar igual con igual). Sigue siendo solo tres cifras, sin datos de personas.
 - Estado: PR abierta, sin probar en producción.
 
 ## 16/12/2026 - «Qué crear ahora»: 2 comparativas nuevas
