@@ -16,6 +16,10 @@ on:
         description: "Solo enseñar la guía en el registro, sin publicar"
         type: boolean
         default: false
+      comprobar:
+        description: "Solo comprobar que las claves de Gemini funcionan"
+        type: boolean
+        default: false
   schedule:
     - cron: "17 9 * * *"
 
@@ -39,19 +43,31 @@ jobs:
       - name: Falta el secreto
         if: steps.secreto.outputs.hay != 'si'
         run: echo "::warning::Falta el secreto GEMINI_API_KEY en Settings > Secrets > Actions; no se escribe nada."
+      - name: Comprobar las claves de Gemini
+        if: steps.secreto.outputs.hay == 'si' && inputs.comprobar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          n=0
+          for clave in $GEMINI_API_KEY; do
+            n=$((n+1))
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' -H "x-goog-api-key: $clave" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1")
+            [ "$codigo" = 200 ] && echo "Gemini: clave $n OK" || echo "::warning::Gemini: clave $n rechazada (HTTP $codigo)"
+          done
+          [ $n -gt 0 ] || { echo "::error::GEMINI_API_KEY vacía"; exit 1; }
       - uses: actions/checkout@v4
-        if: steps.secreto.outputs.hay == 'si'
+        if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
           ref: main
       - uses: actions/setup-node@v4
-        if: steps.secreto.outputs.hay == 'si'
+        if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
           node-version: 24
           cache: npm
-      - if: steps.secreto.outputs.hay == 'si'
+      - if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         run: npm ci && npm run build -w packages/core
       - name: PR abiertos (lo que ya se está escribiendo a mano no se repite)
-        if: steps.secreto.outputs.hay == 'si'
+        if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -61,7 +77,7 @@ jobs:
           done
       - name: Redactar la propuesta del día
         id: guia
-        if: steps.secreto.outputs.hay == 'si'
+        if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -71,7 +87,7 @@ jobs:
         if: steps.guia.outputs.slug != ''
         run: npm test && npm run typecheck && npm run build
       - name: Publicar
-        if: steps.secreto.outputs.hay == 'si' && !inputs.prueba
+        if: steps.secreto.outputs.hay == 'si' && !inputs.prueba && !inputs.comprobar
         env:
           SLUG: ${{ steps.guia.outputs.slug }}
           TITULO: ${{ steps.guia.outputs.titulo }}
