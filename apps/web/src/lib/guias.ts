@@ -1,5 +1,6 @@
 import type { IdCategoria, IdTienda, IdVersion, PreguntaFrecuente } from "@chollesla/core";
 import type { IdOrden } from "@/datos/chollos";
+import guiasAuto from "@/datos/guias-auto.json";
 import { GUIAS_COMPARATIVAS } from "./guias-comparativas";
 import { GUIAS_MEJORES } from "./guias-mejores";
 import { GUIAS_NAVIDAD } from "./guias-navidad";
@@ -1411,7 +1412,13 @@ const GUIAS_BASE: Guia[] = [
   },
 ];
 
-export const GUIAS: Guia[] = [...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
+/**
+ * Comparativas y análisis que escribe solo el workflow «Artículos automáticos» (scripts/articulos-auto.mjs) a partir de
+ * «Qué crear ahora». Pasan las comprobaciones de scripts/lib/articulos-auto.mjs (datos de ficha, sin precios ni puntuaciones).
+ */
+const GUIAS_AUTO = guiasAuto as unknown as Guia[];
+
+export const GUIAS: Guia[] = [...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_AUTO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 
