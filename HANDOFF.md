@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 16/12/2026 - Resumen público para el widget del móvil
+
+- Vic quiere ver visitas, páginas vistas y clics a Amazon de sus 3 webs en un widget del móvil. El panel /admin pide sesión, así que se añade `GET /api/resumen`: solo tres cifras (visitas, páginas vistas, clics a Amazon) para hoy, 7 y 30 días, con las mismas cuentas del panel (`totales` de `lib/trafico`). Sin páginas, productos, países ni datos de personas. Caché pública de 5 minutos.
+- Estado: PR abierta, sin probar en producción.
+
 ## 14/12/2026 - Chollos del día: hasta 54 y 6 por fila
 
 - Vic quiere en la portada tantos chollos como Recetas (54) y 6 por fila, como allí. `ChollosDelDia.tsx`: `CUANTOS = 54` (antes 8) y rejilla 2/3/4/6 columnas (móvil, sm, md, lg) con tarjetas más compactas (foto 300 px, textos y botones más pequeños). En tesla-telegram `ofertas_dia.py` pasa `MAXIMO` de 24 a 54 con los mismos umbrales (≥10 % y ≥2 €): el 14/12 salen 35.
