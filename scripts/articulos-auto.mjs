@@ -109,18 +109,27 @@ async function conClaude(texto) {
   return JSON.parse(r.content.find((b) => b.type === "text").text);
 }
 
+/** Prueba cada clave de GEMINI_API_KEY (una por línea) y cada modelo hasta que uno responda (cuota agotada = siguiente). */
 async function conGemini(texto) {
-  const clave = process.env.GEMINI_API_KEY.split(/\s+/).find(Boolean);
-  for (const modelo of ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"]) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
-      body: JSON.stringify({ contents: [{ parts: [{ text: `${texto}\n\nDevuelve solo JSON con las claves: ${ESQUEMA.required.join(", ")}.` }] }], generationConfig: { responseMimeType: "application/json" } }),
-    });
-    if (!r.ok) { console.log(`Gemini ${modelo}: HTTP ${r.status}`); continue; }
-    return JSON.parse((await r.json()).candidates[0].content.parts[0].text);
+  const claves = process.env.GEMINI_API_KEY.split(/\s+/).filter(Boolean);
+  const cuerpo = JSON.stringify({ contents: [{ parts: [{ text: `${texto}\n\nDevuelve solo JSON con las claves: ${ESQUEMA.required.join(", ")}.` }] }], generationConfig: { responseMimeType: "application/json" } });
+  for (const [i, clave] of claves.entries()) {
+    for (const modelo of ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"]) {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
+          body: cuerpo,
+        });
+        if (!r.ok) { console.log(`Gemini clave ${i + 1} ${modelo}: HTTP ${r.status}`); continue; }
+        console.log(`Gemini: clave ${i + 1}, ${modelo}`);
+        return JSON.parse((await r.json()).candidates[0].content.parts[0].text);
+      } catch (e) {
+        console.log(`Gemini clave ${i + 1} ${modelo}: ${e.name}`);
+      }
+    }
   }
-  throw new Error("Gemini no ha respondido");
+  throw new Error("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)");
 }
 
 /** Gemini (gratis, la clave de los vídeos) por defecto; Claude solo si existe ANTHROPIC_API_KEY. */
