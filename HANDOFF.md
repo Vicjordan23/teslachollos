@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 16/12/2026 - «Qué crear ahora»: 2 comparativas nuevas
+
+- Vic veía «11» en el panel de Chollesla y «19» en el de Recetas y pensaba que eran artículos pendientes: son la suma de clics a Amazon (7 días) de las propuestas de «Qué crear ahora». Chollesla tenía 3 propuestas (alfombrilla 6 clics, consola 3, asiento 2). Nadie las escribe solas: `/api/cola` lo leía una tarea del PC que ya no existe.
+- Nuevas en `guias-comparativas.ts`: `organizador-consola-tesla-flocado-abs-o-extension-spigen` (bandeja flocada LANTU, bandeja ABS LANTU, extensión Spigen) y `alfombrillas-model-3-highland-suelo-maletero-y-consola` (pack con suma: 3D todo clima, maletero LANTU, consola frani). Datos solo de las fichas (consultadas el 16/12), sin precios a mano.
+- `cola-contenido.ts`: el tipo «asiento» juntaba rejillas de ventilación bajo el asiento con una funda; ahora solo agrupa fundas, cubiertas, cojines y protectores de asiento.
+
 ## 16/12/2026 - Resumen público para el widget del móvil
 
 - Vic quiere ver visitas, páginas vistas y clics a Amazon de sus 3 webs en un widget del móvil. El panel /admin pide sesión, así que se añade `GET /api/resumen`: solo tres cifras (visitas, páginas vistas, clics a Amazon) para hoy, 7 y 30 días, con las mismas cuentas del panel (`totales` de `lib/trafico`). Sin páginas, productos, países ni datos de personas. Caché pública de 5 minutos.
