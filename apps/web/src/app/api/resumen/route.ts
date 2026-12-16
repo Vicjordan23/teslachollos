@@ -17,6 +17,9 @@ const respuesta = (cuerpo: object, status = 200) =>
 export async function GET() {
   const hoy = periodo("hoy");
   const treinta = periodo("30");
+  const ayer = periodo("ayer");
+  const ahora = Date.now();
+  const transcurrido = ahora - Date.parse(hoy.desde); // lo que llevamos de hoy, para comparar con ayer a la misma hora
   const filas: Fila[] = [];
   for (let i = 0; i < MAXIMO; i++) {
     const r = await servicio(`clics_ir?select=creado,slug,tienda,titulo&creado=gte.${treinta.desde}&creado=lt.${treinta.hasta}&order=creado.desc&limit=${PAGINA}&offset=${i * PAGINA}`);
@@ -25,11 +28,11 @@ export async function GET() {
     filas.push(...lote);
     if (lote.length < PAGINA) break;
   }
-  const desdeMs = (p: { desde: string }) => Date.parse(p.desde);
-  const cifras = (p: { desde: string }) => {
+  const cifrasEntre = (desde: number, hasta: number) => {
     // Solo visitas de la web y clics a Amazon; los de otras tiendas no cuentan aquí.
-    const t = totales(filas.filter((f) => Date.parse(f.creado) >= desdeMs(p) && (f.tienda === TIENDA_VISITA || f.tienda === TIENDA_AMAZON)), TIENDA_VISITA);
+    const t = totales(filas.filter((f) => { const ms = Date.parse(f.creado); return ms >= desde && ms < hasta && (f.tienda === TIENDA_VISITA || f.tienda === TIENDA_AMAZON); }), TIENDA_VISITA);
     return { visitas: t.entradas, paginas: t.paginas, clics: t.clics };
   };
-  return respuesta({ web: "chollesla", generado: new Date().toISOString(), hoy: cifras(hoy), d7: cifras(periodo("7")), d30: cifras(treinta) });
+  const cifras = (p: { desde: string }) => cifrasEntre(Date.parse(p.desde), Infinity);
+  return respuesta({ web: "chollesla", generado: new Date().toISOString(), hoy: cifras(hoy), d7: cifras(periodo("7")), d30: cifras(treinta), ayer: cifrasEntre(Date.parse(ayer.desde), Date.parse(ayer.hasta)), ayer_h: cifrasEntre(Date.parse(ayer.desde), Date.parse(ayer.desde) + transcurrido) });
 }
