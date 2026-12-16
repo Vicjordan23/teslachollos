@@ -66,7 +66,7 @@ export function fichaTexto(p, ficha) {
 const NUMERO = /\d+(?:[.,]\d+)?/g;
 const PROHIBIDO = [
   [/€|\beuros?\b/i, "no pongas precios (los pinta la página con el catálogo)"],
-  [/(?<!no )\b(hemos probado|lo hemos usado|probamos|nuestra prueba|en nuestras pruebas)\b/i, "no hemos probado nada"],
+  [/(?<!no (?:l[oa]s? )?)\b(hemos probado|hemos usado|probamos|nuestra prueba|en nuestras pruebas)\b/i, "no hemos probado nada"],
   [/\/\s*10\b|\bestrellas\b|\bpuntuaci[oó]n\b|\bnota de\b/i, "sin puntuaciones"],
   [/\b(el mejor del mercado|imprescindible absoluto|garantizad[oa])\b/i, "sin superlativos que no salen de la ficha"],
   [/https?:\/\//i, "sin enlaces en el texto"],

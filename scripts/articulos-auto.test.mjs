@@ -47,7 +47,7 @@ test("rechaza precios, números inventados, pruebas y puntuaciones", () => {
   assert.match(errores, /no hemos probado/);
   assert.match(errores, /puntuaciones/);
   assert.match(errores, /el número 20 no sale/);
-  assert.ok(validarGuia({ ...buena, intro: ["No hemos probado ninguno."] }, contexto).length === 0);
+  assert.ok(validarGuia({ ...buena, intro: ["No hemos probado ninguno.", "No lo hemos probado."] }, contexto).length === 0);
 });
 
 test("rechaza slugs repetidos, productos de fuera y tablas mal formadas", () => {
