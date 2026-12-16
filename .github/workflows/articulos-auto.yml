@@ -1,0 +1,91 @@
+name: Artículos automáticos
+
+# 16/12/2026 (Vic): las propuestas de «Qué crear ahora» (/api/cola) se convierten solas en comparativas o análisis,
+# sin tareas en el PC. Una al día como mucho: scripts/articulos-auto.mjs la redacta con datos de las fichas,
+# la comprueba (sin precios, sin números inventados, sin «lo hemos probado», solo productos comparables) y,
+# si la web compila y pasan los tests, la sube a main (Cloudflare la publica). Lo que no tiene sentido se apunta en
+# scripts/articulos-descartados.json y no se vuelve a intentar.
+#
+# Secretos: ANTHROPIC_API_KEY (redacta Claude) o, si no está, GEMINI_API_KEY. Sin ninguno avisa y no hace nada.
+# Disparo: el horario de abajo y, si se quiere a una hora fija, cron-job.org con POST a /dispatches.
+on:
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo enseñar la guía en el registro, sin publicar"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 9 * * *"
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency: articulos-auto
+
+jobs:
+  escribir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Comprobar los secretos
+        id: secreto
+        env:
+          A: ${{ secrets.ANTHROPIC_API_KEY }}
+          G: ${{ secrets.GEMINI_API_KEY }}
+        run: echo "hay=$([ -n "$A$G" ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Falta el secreto
+        if: steps.secreto.outputs.hay != 'si'
+        run: echo "::warning::Falta el secreto ANTHROPIC_API_KEY (o GEMINI_API_KEY) en Settings > Secrets > Actions; no se escribe nada."
+      - uses: actions/checkout@v4
+        if: steps.secreto.outputs.hay == 'si'
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        if: steps.secreto.outputs.hay == 'si'
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.secreto.outputs.hay == 'si'
+        run: npm ci && npm run build -w packages/core
+      - name: PR abiertos (lo que ya se está escribiendo a mano no se repite)
+        if: steps.secreto.outputs.hay == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > "$RUNNER_TEMP/en-curso.diff"
+          for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number'); do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$n" -H "Accept: application/vnd.github.diff" >> "$RUNNER_TEMP/en-curso.diff" || true
+          done
+      - name: Redactar la propuesta del día
+        id: guia
+        if: steps.secreto.outputs.hay == 'si'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EN_CURSO: ${{ runner.temp }}/en-curso.diff
+        run: node scripts/articulos-auto.mjs ${{ inputs.prueba && '--prueba' || '' }}
+      - name: Comprobar que la web compila con la guía nueva
+        if: steps.guia.outputs.slug != ''
+        run: npm test && npm run typecheck && npm run build
+      - name: Publicar
+        if: steps.secreto.outputs.hay == 'si' && !inputs.prueba
+        env:
+          SLUG: ${{ steps.guia.outputs.slug }}
+          TITULO: ${{ steps.guia.outputs.titulo }}
+        run: |
+          if git diff --quiet -- apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json; then echo "Sin cambios."; exit 0; fi
+          if [ -n "$SLUG" ]; then
+            printf -- '- %s: artículo automático «%s» (/guias/%s), desde «Qué crear ahora». Workflow «Artículos automáticos».\n' "$(TZ=Europe/Madrid date +%d/%m/%Y)" "$TITULO" "$SLUG" >> HANDOFF.md
+            MENSAJE="guías: $TITULO (automática)"
+          else
+            MENSAJE="guías: propuestas descartadas de «Qué crear ahora»"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json HANDOFF.md
+          git commit -m "$MENSAJE"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          [ -n "$SLUG" ] && echo "::notice::Publicada: https://chollesla.es/guias/$SLUG" || true
