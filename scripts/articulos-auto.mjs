@@ -2,7 +2,7 @@
 // Lo lanza el workflow «Artículos automáticos» una vez al día. Escribe apps/web/src/datos/guias-auto.json y, si una
 // propuesta no tiene sentido, la apunta en scripts/articulos-descartados.json para no volver a intentarla.
 //
-// Redacta Claude (secreto ANTHROPIC_API_KEY) o, si no está, Gemini (GEMINI_API_KEY). Solo con datos de las fichas:
+// Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Solo con datos de las fichas:
 // el texto pasa por validarGuia (sin precios, sin números que no salgan de la ficha, sin «lo hemos probado»...).
 //
 // Uso: node scripts/articulos-auto.mjs [--prueba]   (--prueba: no escribe nada, enseña la guía)
@@ -123,10 +123,18 @@ async function conGemini(texto) {
   throw new Error("Gemini no ha respondido");
 }
 
+/** Gemini (gratis, la clave de los vídeos) por defecto; Claude solo si existe ANTHROPIC_API_KEY. */
 async function redactar(texto) {
-  if (process.env.ANTHROPIC_API_KEY) return conClaude(texto);
-  if (process.env.GEMINI_API_KEY) return conGemini(texto);
-  throw new Error("Falta el secreto ANTHROPIC_API_KEY (o GEMINI_API_KEY) en el repositorio.");
+  let g;
+  if (process.env.ANTHROPIC_API_KEY) g = await conClaude(texto);
+  else if (process.env.GEMINI_API_KEY) g = await conGemini(texto);
+  else throw new Error("Falta el secreto GEMINI_API_KEY en el repositorio.");
+  // Gemini no garantiza el esquema: lo que falte, vacío (y validarGuia lo rechaza si hace falta)
+  const vacio = { boolean: false, string: "", array: [] };
+  const limpio = Object.fromEntries(ESQUEMA.required.map((k) => [k, g?.[k] ?? vacio[ESQUEMA.properties[k].type]]));
+  limpio.preguntas = limpio.preguntas.filter((q) => q?.pregunta && q?.respuesta);
+  limpio.filas = limpio.filas.filter(Array.isArray).map((f) => f.map(String));
+  return limpio;
 }
 
 async function main() {

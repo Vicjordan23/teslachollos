@@ -6,7 +6,8 @@ name: Artículos automáticos
 # si la web compila y pasan los tests, la sube a main (Cloudflare la publica). Lo que no tiene sentido se apunta en
 # scripts/articulos-descartados.json y no se vuelve a intentar.
 #
-# Secretos: ANTHROPIC_API_KEY (redacta Claude) o, si no está, GEMINI_API_KEY. Sin ninguno avisa y no hace nada.
+# Secreto: GEMINI_API_KEY (gratis, la misma clave de los vídeos de tesla-telegram). Si algún día se añade
+# ANTHROPIC_API_KEY, redacta Claude. Sin ninguno avisa y no hace nada.
 # Disparo: el horario de abajo y, si se quiere a una hora fija, cron-job.org con POST a /dispatches.
 on:
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
         run: echo "hay=$([ -n "$A$G" ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
       - name: Falta el secreto
         if: steps.secreto.outputs.hay != 'si'
-        run: echo "::warning::Falta el secreto ANTHROPIC_API_KEY (o GEMINI_API_KEY) en Settings > Secrets > Actions; no se escribe nada."
+        run: echo "::warning::Falta el secreto GEMINI_API_KEY en Settings > Secrets > Actions; no se escribe nada."
       - uses: actions/checkout@v4
         if: steps.secreto.outputs.hay == 'si'
         with:
