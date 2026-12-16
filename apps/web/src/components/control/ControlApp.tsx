@@ -1,5 +1,6 @@
 "use client";
 
+import { TodasWebs } from "./TodasWebs";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
@@ -18,7 +19,7 @@ interface Avisos {
 }
 
 const META = 200;
-const PESTANAS = [["resumen", "Resumen"], ["trafico", "Tráfico"], ["origen", "De dónde vienen"], ["contenido", "Contenido"], ["productos", "Productos"], ["telegram", "Telegram y redes"], ["moderacion", "Moderación"]] as const;
+const PESTANAS = [["resumen", "Resumen"], ["todas", "Todas las webs"], ["trafico", "Tráfico"], ["origen", "De dónde vienen"], ["contenido", "Contenido"], ["productos", "Productos"], ["telegram", "Telegram y redes"], ["moderacion", "Moderación"]] as const;
 type Pestana = (typeof PESTANAS)[number][0];
 const DE_TRAFICO: Pestana[] = ["trafico", "origen", "contenido", "productos"];
 const pestanaDe = (hash: string): Pestana => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? "resumen";
@@ -284,6 +285,7 @@ function Panel({ sesion }: { sesion: Session }) {
             )}
           </div>
         )}
+        {pestana === "todas" && <TodasWebs token={sesion.access_token} refresco={version} />}
         {pestana === "telegram" && (
           <>
             <div className="ctl-grid dos" style={{ marginBottom: 12 }}>{telegram}</div>

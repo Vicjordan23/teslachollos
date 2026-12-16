@@ -1,9 +1,16 @@
 # HANDOFF
 
+## 16/12/2026 - Panel: pestaña «Todas las webs»
+
+- Vic quiere ver en una sola pantalla las 3 webs (Recetas Airfryer, Chollesla y Chollo Voltio). Nivel 1: nueva pestaña «Todas las webs» en /admin (`components/control/TodasWebs.tsx`) con selector Hoy/Ayer/7 d/30 d, total y una tarjeta por web (visitas, páginas, clics a Amazon) y % frente a ayer a la misma hora en «Hoy». Sale de `GET /api/admin/todas` (solo admin, `comprobarAdmin`), que lee en el servidor los resúmenes públicos de las 3 webs (solo cifras, sin secretos). Si una web no responde se avisa y el total no la incluye.
+- Nivel 2 (páginas, productos, países de las otras webs) queda pendiente: exigiría un endpoint con clave secreta en cada web (en los secretos de Cloudflare o Hostinger, nunca en el chat ni el código).
+- En Recetas el resumen es el mu-plugin `raf-resumen.php` (v2); la versión anterior quedó como `raf-resumen-old.txt` (inerte).
+- Estado: PR abierta, sin probar en producción.
+
 ## 16/12/2026 - Widget: ayer y comparación a la misma hora
 
 - Vic quiere elegir «Ayer» en el widget y ver si lo de hoy va mejor o peor que ayer a esta misma hora (visitas, páginas, clics). `/api/resumen` añade `ayer` (día completo) y `hoy_h` y `ayer_h` (ambos de las 00:00 hasta la última hora completa, `hasta_hora`, en tiempo de Madrid, para comparar igual con igual). Sigue siendo solo tres cifras, sin datos de personas.
-- Estado: PR abierta, sin probar en producción.
+- Estado: en producción (Chollesla, Chollo Voltio y Recetas), widget actualizado.
 
 ## 16/12/2026 - «Qué crear ahora»: 2 comparativas nuevas
 
