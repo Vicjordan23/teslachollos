@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 17/12/2026 - Panel: seguidores y vistas de Facebook e Instagram
+
+- Sin token nuevo: cada repo de reels (tesla-telegram, recetas-telegram, chollovoltio) tiene `metricas_meta.py` y el flujo «Métricas de Facebook e Instagram» (05:40 y 17:40 UTC y a mano), que con su propio `FB_PAGE_TOKEN` guarda en `reels/metricas.json` seguidores de la página y de Instagram y vistas de los reels de 7 días. Si Meta falla guarda el error (sin token).
+- `lib/marcas.ts` lee ese archivo; la ficha y la tabla de «Todas las webs» muestran Facebook, Instagram y vistas de reels, o «token caído».
+- Estado: PR abierta (y una PR en cada repo de reels).
+
 ## 17/12/2026 - «Todas las webs» como panel principal (todos los datos de las 3 marcas)
 
 - Vic quiere que la pestaña «Todas las webs» de /admin sea el panel principal con todos los datos de Chollesla, Recetas Airfryer y Chollo Voltio, no solo visitas, páginas y clics.
@@ -8,7 +14,7 @@
 - Arriba, tabla «Las 3 marcas de un vistazo». Cada marca lista «Datos que aún no llegan» y qué acceso hace falta.
 - Chollo Voltio: si se crea el secreto `VOLTIO_ADMIN_CLAVE` (la misma ADMIN_CLAVE de chollovoltio-web) en el Worker de Chollesla, salen también sus más clicados, páginas y origen.
 - Falta (accesos de Vic): Meta (vistas/seguidores FB e IG), YouTube (clave API), Recetas detalle (endpoint con clave en RAF Chollo) y newsletter Jetpack; comisiones de Amazon siguen a mano (no hay API).
-- Estado: PR abierta.
+- Estado: PR #10 fusionada el 17/12; Vic creó VOLTIO_ADMIN_CLAVE en Runtime variables del Worker chollesla.
 
 ## 16/12/2026 - Panel: pestaña «Todas las webs»
 

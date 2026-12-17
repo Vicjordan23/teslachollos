@@ -37,8 +37,18 @@ export interface Detalle {
   origenes: Cuenta;
 }
 
+/** reels/metricas.json que escribe cada repo con su FB_PAGE_TOKEN (metricas_meta.py). */
+export interface MetricasMeta {
+  generado: string;
+  dias: number;
+  facebook: { pagina: string | null; seguidores: number | null; me_gusta: number | null; reels: number; reels_leidos: number; vistas: number } | null;
+  instagram: { usuario: string | null; seguidores: number | null; publicaciones: number | null; reels: number; reels_leidos: number; vistas: number } | null;
+  error: string | null;
+}
+
 export interface DatosMarca {
   id: IdMarca;
+  meta: MetricasMeta | null;
   telegram: DatosCanal | null;
   tiktok: { usuario: string; seguidores: number; videos: number; meGusta: number | null } | null;
   reels: EstadoReels | null;
@@ -64,6 +74,8 @@ async function traer(url: string, init: RequestInit = {}): Promise<Response | nu
 }
 const json = async <T>(url: string, init?: RequestInit): Promise<T | null> => ((await traer(url, init))?.json().catch(() => null) as Promise<T | null>) ?? null;
 const texto = async (url: string, init?: RequestInit) => (await traer(url, init))?.text().catch(() => null) ?? null;
+
+const metricasMeta = (m: Marca) => json<MetricasMeta>(`https://raw.githubusercontent.com/Vicjordan23/${m.repo}/main/reels/metricas.json`);
 
 async function reels(m: Marca): Promise<EstadoReels | null> {
   const base = `https://raw.githubusercontent.com/Vicjordan23/${m.repo}/main/reels`;
@@ -152,8 +164,12 @@ async function comisiones(): Promise<DatosMarca["comisiones"]> {
 }
 
 /** Lo que no se puede leer sin un acceso nuevo de Vic. */
-function faltan(id: IdMarca, detalle: Detalle | null): string[] {
-  const comunes = ["Vistas y seguidores de Facebook e Instagram: hace falta un token de página de Meta guardado como secreto en Cloudflare."];
+function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null): string[] {
+  const comunes = !meta
+    ? ["Facebook e Instagram: aún no hay reels/metricas.json en el repo (lo crea el flujo «Métricas de Facebook e Instagram» dos veces al día)."]
+    : meta.error
+      ? [`Facebook e Instagram: el token de Meta del repo falla (${meta.error}). Hay que renovarlo marcando las 3 páginas a la vez.`]
+      : [];
   if (id === "recetas") return ["Productos y páginas más clicados: el plugin RAF Chollo necesita un endpoint con clave.", "Suscriptores de la newsletter (Jetpack): hace falta acceso a WordPress.com.", "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
   if (id === "voltio") return [...(detalle ? [] : ["Productos y páginas más clicados: pon la clave del panel de Chollo Voltio como secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla."]), "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
   return ["Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", "Vistas de YouTube: hace falta una clave de la API de YouTube.", ...comunes];
@@ -162,7 +178,7 @@ function faltan(id: IdMarca, detalle: Detalle | null): string[] {
 export async function datosMarca(id: IdMarca): Promise<DatosMarca | null> {
   const m = MARCAS.find((x) => x.id === id);
   if (!m) return null;
-  const [telegram, tt, rl, cont, detalle, email, com] = await Promise.all([
+  const [telegram, tt, rl, cont, detalle, email, com, meta] = await Promise.all([
     datosCanal(m.telegram, true).catch(() => null),
     tiktok(m.tiktok),
     reels(m),
@@ -170,6 +186,7 @@ export async function datosMarca(id: IdMarca): Promise<DatosMarca | null> {
     id === "chollesla" ? detalleChollesla() : id === "voltio" ? detalleVoltio() : null,
     id === "chollesla" ? suscriptoresEmail() : null,
     id === "chollesla" ? comisiones() : null,
+    metricasMeta(m),
   ]);
-  return { id, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, comisiones: com, faltan: faltan(id, detalle) };
+  return { id, meta, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, comisiones: com, faltan: faltan(id, detalle, meta) };
 }

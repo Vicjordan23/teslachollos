@@ -48,7 +48,10 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
     ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
     ["Clics a Amazon", (w) => nn(w.datos?.[periodo]?.clics)],
     ["Telegram", (_, m) => nn(m?.telegram?.suscriptores)],
+    ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores))],
+    ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores))],
     ["TikTok (seguidores)", (_, m) => nn(m?.tiktok?.seguidores)],
+    ["Vistas reels FB+IG (7 d)", (_, m) => (m?.meta && !m.meta.error ? nn((m.meta.facebook?.vistas ?? 0) + (m.meta.instagram?.vistas ?? 0)) : "—")],
     ["Reels en 7 días", (_, m) => nn(reels7De(m))],
     ["Reels sin salir", (_, m) => {
       const a = atrasadosDe(m);

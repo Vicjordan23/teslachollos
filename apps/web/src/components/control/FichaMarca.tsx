@@ -4,8 +4,10 @@
 
 type Cuenta = { nombre: string; n: number }[];
 export interface EstadoRed { red: string; hoy: number; d7: number; ultimo: string | null; atrasados: number }
+interface RedMeta { seguidores: number | null; reels: number; reels_leidos: number; vistas: number }
 export interface DatosMarca {
   id: string;
+  meta: { generado: string; dias: number; facebook: (RedMeta & { pagina: string | null }) | null; instagram: (RedMeta & { usuario: string | null }) | null; error: string | null } | null;
   telegram: { usuario: string; suscriptores: number | null; vistas: number | null; posts: number } | null;
   tiktok: { usuario: string; seguidores: number; videos: number; meGusta: number | null } | null;
   reels: { redes: EstadoRed[]; porSalir: number; total: number } | null;
@@ -59,6 +61,16 @@ export function FichaMarca({ datos, error }: { datos: DatosMarca | null; error?:
             {telegram?.vistas != null && <div className="ctl-fila"><span className="ctl-sub">Vistas de los últimos {telegram.posts} mensajes</span><b>{num(telegram.vistas)}</b></div>}
             <div className="ctl-fila"><span>TikTok{tiktok ? ` @${tiktok.usuario}` : ""}</span><b>{tiktok ? `${num(tiktok.seguidores)} seg.` : "—"}</b></div>
             {tiktok && <div className="ctl-fila"><span className="ctl-sub">Vídeos · me gusta</span><b>{num(tiktok.videos)} · {num(tiktok.meGusta)}</b></div>}
+            {datos.meta && !datos.meta.error && (
+              <>
+                <div className="ctl-fila"><span>Facebook</span><b>{datos.meta.facebook ? `${num(datos.meta.facebook.seguidores)} seg.` : "—"}</b></div>
+                {datos.meta.facebook && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.facebook.reels} reels ({datos.meta.dias} d)</span><b>{num(datos.meta.facebook.vistas)}</b></div>}
+                <div className="ctl-fila"><span>Instagram{datos.meta.instagram?.usuario ? ` @${datos.meta.instagram.usuario}` : ""}</span><b>{datos.meta.instagram ? `${num(datos.meta.instagram.seguidores)} seg.` : "—"}</b></div>
+                {datos.meta.instagram && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.instagram.reels} reels ({datos.meta.dias} d)</span><b>{num(datos.meta.instagram.vistas)}</b></div>}
+                <div className="ctl-sub">Facebook e Instagram leídos el {cuando(datos.meta.generado)}</div>
+              </>
+            )}
+            {datos.meta?.error && <div className="ctl-fila"><span>Facebook e Instagram</span><b style={mal}>token caído</b></div>}
             {datos.email !== null && <div className="ctl-fila"><span>Correo semanal</span><b>{num(datos.email)}</b></div>}
             {datos.comisiones && <div className="ctl-fila"><span>Comisión anotada este mes</span><b>{euros(datos.comisiones.mes)}</b></div>}
             {datos.comisiones && <div className="ctl-sub">Último dato de afiliados: {datos.comisiones.ultima ?? "ninguno"}</div>}
