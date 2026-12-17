@@ -122,3 +122,76 @@ export function construirGuia(guia, { productos, nombreCategoria, fecha }) {
     creada: fecha,
   };
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// 17/12/2026 (Vic): «los que sean necesarios, máximo 5 al día». La cola de «Qué crear ahora» sale de los clics y suele
+// estar vacía, así que cuando se acaba se proponen temas propios con el catálogo: primero una comparativa por tipo de
+// accesorio y modelo que aún no tenga ninguna, después análisis de productos con ficha completa que no salen en
+// ninguna guía. Nunca se mezclan tipos ni modelos y nada se repite (se mira el texto de todas las guías).
+
+/** Tipos del catálogo demasiado genéricos para comparar (mezclan cosas distintas). */
+const TIPOS_MEZCLA = new Set(["otros", "exterior", "interior"]);
+
+/** Listas `slugs` de las comparativas ya escritas, sacadas del texto de las guías (los .ts y guias-auto.json). */
+export function comparativasEscritas(texto) {
+  return [...texto.matchAll(/"?slugs"?\s*:\s*\[([^\]]*)\]/g)].map((m) => [...m[1].matchAll(/"([a-z0-9-]+)"/g)].map((x) => x[1]));
+}
+
+const nombraModelo = (p, m) => new RegExp(`Model\\s*${m}\\b`, "i").test(`${p.modelos ?? ""} ${p.titulo ?? ""}`);
+
+/** Los `n` productos de precio más parecido (no se compara uno de 15 € con uno de 150 €). */
+export function precioParecido(lista, n = 3) {
+  const orden = [...lista].sort((a, b) => (a.precioTienda ?? 0) - (b.precioTienda ?? 0));
+  if (orden.length <= n) return orden;
+  let mejor = 0;
+  const salto = (i) => (orden[i + n - 1].precioTienda || 1) / (orden[i].precioTienda || 1);
+  for (let i = 1; i + n <= orden.length; i++) if (salto(i) < salto(mejor)) mejor = i;
+  return orden.slice(mejor, mejor + n);
+}
+
+/** Mismo producto en otro color o tamaño (títulos casi iguales): no se compara consigo mismo. */
+export function clon(a, b) {
+  const palabras = (p) => new Set(p.titulo.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2));
+  const x = palabras(a), y = palabras(b);
+  const comunes = [...x].filter((w) => y.has(w)).length;
+  return comunes / (x.size + y.size - comunes || 1) >= 0.6;
+}
+/** Piezas que parecen del mismo tipo pero no hacen lo mismo (delanteras con traseras...). */
+const OPUESTOS = [[/delanter/i, /traser/i], [/\bsuelo\b|interior/i, /maletero|frunk/i]];
+const opuestos = (lista) => OPUESTOS.some(([a, b]) => lista.some((p) => a.test(p.titulo)) && lista.some((p) => b.test(p.titulo)));
+
+/**
+ * Propuestas propias para cuando la cola de clics se queda corta. `texto`: todo el texto de las guías (a mano y automáticas).
+ * Comparativas: una por tipo + modelo (Y o 3), sin variantes del mismo producto ni piezas opuestas, y solo si ninguna
+ * comparativa escrita tiene ya 2 de sus productos. Análisis: productos que no salen en ninguna guía y de los que hay ficha
+ * completa (`fichasCompletas`: ids con 5 o más características oficiales); los que aún no la tienen se devuelven en
+ * `quiero` para pedirla (tesla-telegram la baja con la API de Amazon y al día siguiente ya está).
+ */
+export function propuestasPropias(catalogo, texto, fichasCompletas = new Set()) {
+  const escritas = comparativasEscritas(texto);
+  const usados = [];
+  const conFicha = catalogo.filter((p) => p.tipo && (p.puntos?.length ?? 0) >= 3);
+  const comparativas = [];
+  const porTipo = new Map();
+  for (const p of conFicha) if (!TIPOS_MEZCLA.has(p.tipo)) porTipo.set(p.tipo, [...(porTipo.get(p.tipo) ?? []), p]);
+  const grupos = [];
+  for (const [tipo, lista] of porTipo) for (const m of ["Y", "3"]) grupos.push({ tipo, m, lista: lista.filter((p) => nombraModelo(p, m)) });
+  grupos.sort((a, b) => b.lista.length - a.lista.length);
+  for (const { tipo, m, lista } of grupos) {
+    const distintos = lista.filter((p, i) => !lista.slice(0, i).some((q) => clon(p, q)));
+    if (distintos.length < 2) continue;
+    const slugsGrupo = new Set(distintos.map((p) => p.slug));
+    if ([...escritas, ...usados].some((s) => s.filter((x) => slugsGrupo.has(x)).length >= 2)) continue;
+    let elegidos = precioParecido(distintos, 3);
+    if (opuestos(elegidos)) elegidos = elegidos.slice(0, 2);
+    if (opuestos(elegidos)) continue;
+    usados.push(elegidos.map((p) => p.slug));
+    comparativas.push({ que: "Comparativa", nombre: `${tipo} Model ${m}: ${elegidos.map((p) => p.titulo).join(" · ")}`, slugs: elegidos.map((p) => p.slug), propia: true });
+  }
+  const sinGuia = conFicha
+    .filter((p) => !texto.includes(`"${p.slug}"`) && !texto.includes(`/chollo/${p.slug}`))
+    .sort((a, b) => (b.precioTienda ?? 0) - (a.precioTienda ?? 0));
+  const analisis = sinGuia.filter((p) => fichasCompletas.has(p.id)).map((p) => ({ que: "Guía o review", nombre: p.titulo, slugs: [p.slug], propia: true }));
+  const quiero = sinGuia.filter((p) => !fichasCompletas.has(p.id) && /^B0[A-Z0-9]{8}$/.test(p.id)).slice(0, 15).map((p) => p.id);
+  return { propuestas: [...comparativas, ...analisis], quiero };
+}

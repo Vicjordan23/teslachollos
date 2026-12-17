@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { construirGuia, elegirPropuesta, grupoComparable, validarGuia } from "./lib/articulos-auto.mjs";
+import { clon, comparativasEscritas, construirGuia, elegirPropuesta, grupoComparable, propuestasPropias, validarGuia } from "./lib/articulos-auto.mjs";
 
 const p = (slug, tipo, extra = {}) => ({ slug, tipo, id: slug.toUpperCase(), titulo: slug, descripcion: "", modelos: "Model Y 2025-2026", categoria: "organizacion", puntos: [], ...extra });
 
@@ -72,4 +72,37 @@ test("las guías automáticas publicadas son válidas y tienen la tabla bien for
     assert.ok(g.aviso.startsWith("No hemos probado"));
     for (const f of g.comparativa.filas) assert.equal(f.length, g.comparativa.slugs.length + 1);
   }
+});
+
+const cat = (slug, tipo, titulo, precioTienda, extra = {}) => p(slug, tipo, { titulo, precioTienda, puntos: ["a", "b", "c", "d"], ...extra });
+
+test("propuestas propias: una comparativa por tipo y modelo que aún no existe, sin repetir productos", () => {
+  const catalogo = [
+    cat("a", "alfombrillas", "Alfombrillas TPE Acme para Tesla Model Y Juniper impermeables", 5000),
+    cat("b", "alfombrillas", "Goma Zeta juego delantero completo Model Y", 6000),
+    cat("c", "alfombrillas", "Moqueta premium bordada Gamma Model Y", 30000),
+    cat("d", "otros", "Cosa rara Model Y", 1000),
+    cat("e", "otros", "Otra cosa Model Y", 1000),
+  ];
+  const { propuestas } = propuestasPropias(catalogo, "");
+  assert.equal(propuestas.length, 1); // «otros» mezcla cosas distintas: no se compara
+  assert.deepEqual(propuestas[0].slugs.sort(), ["a", "b", "c"]);
+  // ya hay una comparativa con 2 de esos productos: nada que proponer
+  assert.equal(propuestasPropias(catalogo, 'slugs: ["a", "c"]').propuestas.length, 0);
+  assert.deepEqual(comparativasEscritas('{"slugs": ["x", "y"]} slugs: ["z"]'), [["x", "y"], ["z"]]);
+});
+
+test("propuestas propias: sin variantes del mismo producto ni piezas delanteras con traseras", () => {
+  assert.ok(clon({ titulo: "Ywooon Alerón para Tesla Model Y 2025 2026 Juniper (Fibra de Carbono Mate)" }, { titulo: "Ywooon Alerón para Tesla Model Y Juniper 2025 2026 (Fibra Carbon Brillante)" }));
+  const variantes = [cat("m", "alerones", "Ywooon Alerón Tesla Model Y Juniper carbono mate", 9000), cat("n", "alerones", "Ywooon Alerón Tesla Model Y Juniper carbono brillante", 9000)];
+  assert.equal(propuestasPropias(variantes, "").propuestas.length, 0);
+  const fundas = [cat("f", "fundas-asiento", "Fundas asientos delanteros Model Y", 9000), cat("t", "fundas-asiento", "Funda asiento trasero Model Y", 9000)];
+  assert.equal(propuestasPropias(fundas, "").propuestas.length, 0);
+});
+
+test("propuestas propias: análisis solo con ficha completa; las demás se piden", () => {
+  const catalogo = [cat("solo", "volantes", "Volante deportivo Model Y", 20000, { id: "B0AAAAAAAA" }), cat("otro", "pedales", "Funda", 100, { id: "B0BBBBBBBB" })];
+  const r = propuestasPropias(catalogo, '"otro"', new Set(["B0AAAAAAAA"]));
+  assert.deepEqual(r.propuestas.map((x) => x.slugs), [["solo"]]);
+  assert.deepEqual(propuestasPropias(catalogo, '"otro"').quiero, ["B0AAAAAAAA"]);
 });

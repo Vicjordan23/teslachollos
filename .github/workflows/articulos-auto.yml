@@ -1,7 +1,8 @@
 name: Artículos automáticos
 
 # 16/12/2026 (Vic): las propuestas de «Qué crear ahora» (/api/cola) se convierten solas en comparativas o análisis,
-# sin tareas en el PC. Una al día como mucho: scripts/articulos-auto.mjs la redacta con datos de las fichas,
+# sin tareas en el PC. 17/12 (Vic): hasta 5 al día; si la cola se acaba, temas propios del catálogo (comparativas por
+# tipo y modelo que no existen, análisis de productos sin guía). scripts/articulos-auto.mjs las redacta con datos de las fichas,
 # la comprueba (sin precios, sin números inventados, sin «lo hemos probado», solo productos comparables) y,
 # si la web compila y pasan los tests, la sube a main (Cloudflare la publica). Lo que no tiene sentido se apunta en
 # scripts/articulos-descartados.json y no se vuelve a intentar.
@@ -32,7 +33,7 @@ concurrency: articulos-auto
 jobs:
   escribir:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Comprobar los secretos
         id: secreto
@@ -75,7 +76,7 @@ jobs:
           for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number'); do
             gh api "repos/$GITHUB_REPOSITORY/pulls/$n" -H "Accept: application/vnd.github.diff" >> "$RUNNER_TEMP/en-curso.diff" || true
           done
-      - name: Redactar la propuesta del día
+      - name: Redactar los artículos del día (hasta 5)
         id: guia
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         env:
@@ -92,16 +93,15 @@ jobs:
           SLUG: ${{ steps.guia.outputs.slug }}
           TITULO: ${{ steps.guia.outputs.titulo }}
         run: |
-          if git diff --quiet -- apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json; then echo "Sin cambios."; exit 0; fi
+          if git diff --quiet -- apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/fichas-quiero.txt; then echo "Sin cambios."; exit 0; fi
           if [ -n "$SLUG" ]; then
-            printf -- '- %s: artículo automático «%s» (/guias/%s), desde «Qué crear ahora». Workflow «Artículos automáticos».\n' "$(TZ=Europe/Madrid date +%d/%m/%Y)" "$TITULO" "$SLUG" >> HANDOFF.md
             MENSAJE="guías: $TITULO (automática)"
           else
-            MENSAJE="guías: propuestas descartadas de «Qué crear ahora»"
+            MENSAJE="guías: propuestas descartadas y fichas pedidas"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json HANDOFF.md
+          git add apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/fichas-quiero.txt HANDOFF.md
           git commit -m "$MENSAJE"
           git pull --rebase -q origin main
           git push origin HEAD:main
