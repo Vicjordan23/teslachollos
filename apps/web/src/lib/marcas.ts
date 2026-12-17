@@ -44,6 +44,8 @@ export interface MetricasMeta {
   facebook: { pagina: string | null; seguidores: number | null; me_gusta: number | null; reels: number; reels_leidos: number; vistas: number } | null;
   instagram: { usuario: string | null; seguidores: number | null; publicaciones: number | null; reels: number; reels_leidos: number; vistas: number } | null;
   error: string | null;
+  /** Primer fallo de Meta al leer las vistas, por red. */
+  avisos?: Record<string, string> | null;
 }
 
 export interface DatosMarca {
@@ -169,7 +171,9 @@ function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null)
     ? ["Facebook e Instagram: aún no hay reels/metricas.json en el repo (lo crea el flujo «Métricas de Facebook e Instagram» dos veces al día)."]
     : meta.error
       ? [`Facebook e Instagram: el token de Meta del repo falla (${meta.error}). Hay que renovarlo marcando las 3 páginas a la vez.`]
-      : [];
+      : meta.avisos && Object.keys(meta.avisos).length
+        ? ["Vistas de reels de Facebook e Instagram: al generar el token de Meta faltan los permisos read_insights e instagram_manage_insights."]
+        : [];
   if (id === "recetas") return ["Productos y páginas más clicados: el plugin RAF Chollo necesita un endpoint con clave.", "Suscriptores de la newsletter (Jetpack): hace falta acceso a WordPress.com.", "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
   if (id === "voltio") return [...(detalle ? [] : ["Productos y páginas más clicados: pon la clave del panel de Chollo Voltio como secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla."]), "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
   return ["Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", "Vistas de YouTube: hace falta una clave de la API de YouTube.", ...comunes];

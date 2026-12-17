@@ -1,5 +1,9 @@
 # HANDOFF
 
+## 17/12/2026 - Panel: vistas de reels sin permiso
+
+- Primera ejecución de las métricas (17/12): seguidores OK en las 3 marcas; vistas de reels sin leer: Meta devuelve «read_insights permission missing» (FB) y «Application does not have permission» (IG). El token necesita read_insights e instagram_manage_insights. Cada repo guarda el motivo en `avisos` de `reels/metricas.json`; el panel muestra «falta permiso» en vez de 0.
+
 ## 17/12/2026 - Panel: seguidores y vistas de Facebook e Instagram
 
 - Sin token nuevo: cada repo de reels (tesla-telegram, recetas-telegram, chollovoltio) tiene `metricas_meta.py` y el flujo «Métricas de Facebook e Instagram» (05:40 y 17:40 UTC y a mano), que con su propio `FB_PAGE_TOKEN` guarda en `reels/metricas.json` seguidores de la página y de Instagram y vistas de los reels de 7 días. Si Meta falla guarda el error (sin token).

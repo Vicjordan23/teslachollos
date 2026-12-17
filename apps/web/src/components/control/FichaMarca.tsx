@@ -7,7 +7,7 @@ export interface EstadoRed { red: string; hoy: number; d7: number; ultimo: strin
 interface RedMeta { seguidores: number | null; reels: number; reels_leidos: number; vistas: number }
 export interface DatosMarca {
   id: string;
-  meta: { generado: string; dias: number; facebook: (RedMeta & { pagina: string | null }) | null; instagram: (RedMeta & { usuario: string | null }) | null; error: string | null } | null;
+  meta: { generado: string; dias: number; facebook: (RedMeta & { pagina: string | null }) | null; instagram: (RedMeta & { usuario: string | null }) | null; error: string | null; avisos?: Record<string, string> | null } | null;
   telegram: { usuario: string; suscriptores: number | null; vistas: number | null; posts: number } | null;
   tiktok: { usuario: string; seguidores: number; videos: number; meGusta: number | null } | null;
   reels: { redes: EstadoRed[]; porSalir: number; total: number } | null;
@@ -25,6 +25,9 @@ const cuando = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }) : "—";
 const ok = { color: "var(--c-ok)" };
 const mal = { color: "var(--c-bad)" };
+
+/** Sin ningún reel leído, Meta no ha dado las vistas (casi siempre falta un permiso del token): no es un cero. */
+const vistas = (r: RedMeta) => (r.reels > 0 && r.reels_leidos === 0 ? <span style={mal}>falta permiso</span> : num(r.vistas));
 
 export const atrasadosDe = (d: DatosMarca | null) => d?.reels?.redes.reduce((s, r) => s + r.atrasados, 0) ?? null;
 export const reels7De = (d: DatosMarca | null) => (d?.reels ? Math.max(0, ...d.reels.redes.map((r) => r.d7)) : null);
@@ -64,9 +67,9 @@ export function FichaMarca({ datos, error }: { datos: DatosMarca | null; error?:
             {datos.meta && !datos.meta.error && (
               <>
                 <div className="ctl-fila"><span>Facebook</span><b>{datos.meta.facebook ? `${num(datos.meta.facebook.seguidores)} seg.` : "—"}</b></div>
-                {datos.meta.facebook && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.facebook.reels} reels ({datos.meta.dias} d)</span><b>{num(datos.meta.facebook.vistas)}</b></div>}
+                {datos.meta.facebook && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.facebook.reels} reels ({datos.meta.dias} d)</span><b>{vistas(datos.meta.facebook)}</b></div>}
                 <div className="ctl-fila"><span>Instagram{datos.meta.instagram?.usuario ? ` @${datos.meta.instagram.usuario}` : ""}</span><b>{datos.meta.instagram ? `${num(datos.meta.instagram.seguidores)} seg.` : "—"}</b></div>
-                {datos.meta.instagram && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.instagram.reels} reels ({datos.meta.dias} d)</span><b>{num(datos.meta.instagram.vistas)}</b></div>}
+                {datos.meta.instagram && <div className="ctl-fila"><span className="ctl-sub">Vistas de {datos.meta.instagram.reels} reels ({datos.meta.dias} d)</span><b>{vistas(datos.meta.instagram)}</b></div>}
                 <div className="ctl-sub">Facebook e Instagram leídos el {cuando(datos.meta.generado)}</div>
               </>
             )}
