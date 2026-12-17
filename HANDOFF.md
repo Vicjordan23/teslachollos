@@ -412,3 +412,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 17/12/2026: artículo automático «Hub USB para Tesla: MPFO 65 W, cargador 65 W o 197 W» (/guias/hubs-usb-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
 - 17/12/2026: artículo automático «Protector de pantalla Tesla Model 3 e Y: BSTW, ASZSK o Spigen» (/guias/protectores-pantalla-tesla-model-3-model-y-comparativa). Workflow «Artículos automáticos».
 - 17/12/2026: artículo automático «Fundas de volante para Tesla: Carbono, Bling o Gran Agarre» (/guias/fundas-volante-tesla-comparativa). Workflow «Artículos automáticos».
+- 17/12/2026: artículo automático «Fundas de reposabrazos para Tesla: frani, LANGBEAN y Spigen» (/guias/fundas-reposabrazos-tesla-comparativa). Workflow «Artículos automáticos».
+- 17/12/2026: artículo automático «Rejillas de ventilación bajo asiento para Tesla: comparativa» (/guias/rejillas-ventilacion-asiento-tesla-comparativa). Workflow «Artículos automáticos».
+- 17/12/2026: artículo automático «Soportes magnéticos de teléfono para Tesla: comparativa» (/guias/soportes-telefono-magnetico-tesla-comparativa). Workflow «Artículos automáticos».
+- 17/12/2026: artículo automático «Fundas para tarjeta de llave en Tesla: comparativa» (/guias/fundas-tarjeta-llave-tesla-comparativa). Workflow «Artículos automáticos».
+- 17/12/2026: artículo automático «Alfombrillas de carga para Tesla Model Y Juniper: comparativa» (/guias/alfombrillas-carga-inalambrica-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
