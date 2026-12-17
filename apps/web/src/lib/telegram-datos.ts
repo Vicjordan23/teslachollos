@@ -22,18 +22,19 @@ async function pagina(url: string): Promise<string | null> {
   }
 }
 
+/** Suscriptores y vistas de los últimos posts de un canal público cualquiera (por su @usuario). */
+export async function datosCanal(usuario: string, conVistas = false, id = usuario): Promise<DatosCanal> {
+  const [ficha, muro] = await Promise.all([pagina(`https://t.me/${usuario}`), conVistas ? pagina(`https://t.me/s/${usuario}`) : null]);
+  const v = muro ? leerVistas(muro) : [];
+  return {
+    id,
+    usuario,
+    suscriptores: ficha ? leerSuscriptores(ficha) : null,
+    vistas: muro ? v.reduce((a, b) => a + b, 0) : null,
+    posts: v.length,
+  };
+}
+
 export async function datosCanales(conVistas = false): Promise<DatosCanal[]> {
-  return Promise.all(
-    CANALES.map(async ({ id, usuario }) => {
-      const [ficha, muro] = await Promise.all([pagina(`https://t.me/${usuario}`), conVistas ? pagina(`https://t.me/s/${usuario}`) : null]);
-      const v = muro ? leerVistas(muro) : [];
-      return {
-        id,
-        usuario,
-        suscriptores: ficha ? leerSuscriptores(ficha) : null,
-        vistas: muro ? v.reduce((a, b) => a + b, 0) : null,
-        posts: v.length,
-      };
-    }),
-  );
+  return Promise.all(CANALES.map(({ id, usuario }) => datosCanal(usuario, conVistas, id)));
 }

@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 17/12/2026 - «Todas las webs» como panel principal (todos los datos de las 3 marcas)
+
+- Vic quiere que la pestaña «Todas las webs» de /admin sea el panel principal con todos los datos de Chollesla, Recetas Airfryer y Chollo Voltio, no solo visitas, páginas y clics.
+- Nuevo `GET /api/admin/marcas?web=recetas|chollesla|voltio` (solo admin; una marca por petición para no pasar del límite de subpeticiones del Worker). Lógica en `lib/marcas.ts`; lectores puros en `packages/core/src/marcas.ts` (+ tests): `estadoReels`, `leerTikTok`, `contarSitemap`, `madridAMs`.
+- Qué sale por marca, sin secretos nuevos: Telegram (suscriptores y vistas de los últimos mensajes, `datosCanal` en `telegram-datos.ts`), TikTok (seguidores, vídeos y me gusta del perfil público), reels por red (hoy, 7 d, último y «sin salir» = tocaba hace >90 min en las últimas 48 h, leído de `reels/cola.json`, `publicados.json` y `tiktok.json` de tesla-telegram, recetas-telegram y chollovoltio), contenido (Recetas: artículos totales, nuevos en 7 d y últimos 3 por la API de WordPress; Chollesla y Voltio: páginas del sitemap; propuestas de «Qué crear ahora»). Solo Chollesla: más clicados, páginas y origen en 7 d, suscriptores del correo semanal y comisión anotada este mes.
+- Arriba, tabla «Las 3 marcas de un vistazo». Cada marca lista «Datos que aún no llegan» y qué acceso hace falta.
+- Chollo Voltio: si se crea el secreto `VOLTIO_ADMIN_CLAVE` (la misma ADMIN_CLAVE de chollovoltio-web) en el Worker de Chollesla, salen también sus más clicados, páginas y origen.
+- Falta (accesos de Vic): Meta (vistas/seguidores FB e IG), YouTube (clave API), Recetas detalle (endpoint con clave en RAF Chollo) y newsletter Jetpack; comisiones de Amazon siguen a mano (no hay API).
+- Estado: PR abierta.
+
 ## 16/12/2026 - Panel: pestaña «Todas las webs»
 
 - Vic quiere ver en una sola pantalla las 3 webs (Recetas Airfryer, Chollesla y Chollo Voltio). Nivel 1: nueva pestaña «Todas las webs» en /admin (`components/control/TodasWebs.tsx`) con selector Hoy/Ayer/7 d/30 d, total y una tarjeta por web (visitas, páginas, clics a Amazon) y % frente a ayer a la misma hora en «Hoy». Sale de `GET /api/admin/todas` (solo admin, `comprobarAdmin`), que lee en el servidor los resúmenes públicos de las 3 webs (solo cifras, sin secretos). Si una web no responde se avisa y el total no la incluye.

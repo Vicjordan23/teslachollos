@@ -10,3 +10,4 @@ export * from "./insignias.js";
 export * from "./seo.js";
 export * from "./texto-ficha.js";
 export * from "./telegram-publico.js";
+export * from "./marcas.js";
