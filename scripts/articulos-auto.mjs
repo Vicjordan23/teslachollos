@@ -1,5 +1,7 @@
-// Convierte la primera propuesta de «Qué crear ahora» (https://chollesla.es/api/cola) en una comparativa o un análisis.
-// Lo lanza el workflow «Artículos automáticos» una vez al día. Escribe apps/web/src/datos/guias-auto.json y, si una
+// Convierte las propuestas de «Qué crear ahora» (https://chollesla.es/api/cola) en comparativas o análisis.
+// Lo lanza el workflow «Artículos automáticos» una vez al día: hasta MAXIMO (5) por ejecución (17/12/2026, Vic: «los que
+// sean necesarios, máximo 5»). Cuando la cola de clics se acaba sigue con propuestas propias del catálogo
+// (propuestasPropias: comparativas por tipo y modelo que aún no existen y análisis de productos sin guía). Escribe apps/web/src/datos/guias-auto.json y, si una
 // propuesta no tiene sentido, la apunta en scripts/articulos-descartados.json para no volver a intentarla.
 //
 // Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Solo con datos de las fichas:
@@ -9,7 +11,7 @@
 // EN_CURSO=archivo: diffs de los PR abiertos; las propuestas que ya se están escribiendo ahí se saltan.
 import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { CATEGORIAS } from "@chollesla/core";
-import { construirGuia, elegirPropuesta, fichaTexto, validarGuia } from "./lib/articulos-auto.mjs";
+import { construirGuia, elegirPropuesta, fichaTexto, propuestasPropias, validarGuia } from "./lib/articulos-auto.mjs";
 
 const SITIO = process.env.SITIO || "https://chollesla.es";
 const FICHAS = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/fichas_video.json";
@@ -17,6 +19,9 @@ const WEB = new URL("../apps/web/src/", import.meta.url);
 const AUTO = new URL("datos/guias-auto.json", WEB);
 const DESCARTES = new URL("./articulos-descartados.json", import.meta.url);
 const PRUEBA = process.argv.includes("--prueba");
+const MAXIMO = PRUEBA ? 1 : Number(process.env.MAXIMO || 5);
+/** Productos de los que se quiere la ficha completa para analizarlos (la lee fichas_video.py de tesla-telegram). */
+const QUIERO = new URL("./fichas-quiero.txt", import.meta.url);
 const hoy = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());
 
 /** Guía escrita a mano que sirve de ejemplo de estilo hasta que haya automáticas. */
@@ -35,6 +40,13 @@ const EJEMPLO = {
 
 const leer = (url) => JSON.parse(readFileSync(url, "utf8"));
 const nombreCategoria = (id) => CATEGORIAS.find((c) => c.id === id)?.nombre ?? "Accesorios";
+
+/** Todo el texto de las guías (a mano y automáticas): lo que ya sale en una guía no se vuelve a proponer. */
+function textoGuias(auto) {
+  let texto = JSON.stringify(auto, null, 1);
+  for (const f of readdirSync(new URL("lib/", WEB))) if (/^guias.*\.ts$/.test(f)) texto += readFileSync(new URL(`lib/${f}`, WEB), "utf8");
+  return texto;
+}
 
 /** Slugs de todas las guías que ya existen (las escritas a mano y las automáticas). */
 function slugsUsados(auto) {
@@ -81,7 +93,7 @@ Reglas que no se pueden saltar:
 - Sin precios, sin «€» y sin enlaces: el precio y el botón de compra los pone la página.
 - No escribas ningún número que no aparezca tal cual en las fichas (ni años, ni litros, ni piezas).
 - Si los productos no resuelven la misma necesidad y compararlos no ayuda al lector, devuelve publicar=false con el motivo y deja el resto vacío.
-- ${tipo === "comparativa" ? "En slugs pon los productos que de verdad se comparan (2 a 4, de la lista)." : "En slugs pon solo el slug del producto."}
+- ${tipo === "comparativa" ? "En slugs pon los productos que de verdad se comparan (2 a 4, de la lista): deja fuera el que no sea el mismo tipo de pieza que los demás o no valga para el mismo coche." : "En slugs pon solo el slug del producto."}
 - slug: en minúsculas con guiones, describe el contenido y termina en ${tipo === "comparativa" ? "«-comparativa»" : "empieza por «review-»"}.
 - titulo (máx. 70 caracteres, con «Tesla» si cabe), h1, descripcion (100-160 caracteres, para Google), resumen (una frase para la tarjeta).
 - intro: 2 párrafos; el segundo da la respuesta corta («En corto: ...»).
@@ -111,9 +123,12 @@ async function conClaude(texto) {
 
 /** Prueba cada clave de GEMINI_API_KEY (una por línea) y cada modelo hasta que uno responda (cuota agotada = siguiente). */
 async function conGemini(texto) {
-  const claves = process.env.GEMINI_API_KEY.split(/\s+/).filter(Boolean);
+  // 17/12: los vídeos van primero. Los artículos empiezan por la última clave y no tocan la primera si hay más de una
+  // (la voz y los guiones de los reels empiezan por la primera).
+  const todas = process.env.GEMINI_API_KEY.split(/\s+/).filter(Boolean);
+  const claves = (todas.length > 1 ? todas.slice(1) : todas).reverse();
   const cuerpo = JSON.stringify({ contents: [{ parts: [{ text: `${texto}\n\nDevuelve solo JSON con las claves: ${ESQUEMA.required.join(", ")}.` }] }], generationConfig: { responseMimeType: "application/json" } });
-  for (const [i, clave] of claves.entries()) {
+  for (const clave of claves) {
     for (const modelo of ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"]) {
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
@@ -121,15 +136,15 @@ async function conGemini(texto) {
           headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
           body: cuerpo,
         });
-        if (!r.ok) { console.log(`Gemini clave ${i + 1} ${modelo}: HTTP ${r.status}`); continue; }
-        console.log(`Gemini: clave ${i + 1}, ${modelo}`);
+        if (!r.ok) { console.log(`Gemini clave ${todas.indexOf(clave) + 1} ${modelo}: HTTP ${r.status}`); continue; }
+        console.log(`Gemini: clave ${todas.indexOf(clave) + 1}, ${modelo}`);
         return JSON.parse((await r.json()).candidates[0].content.parts[0].text);
       } catch (e) {
-        console.log(`Gemini clave ${i + 1} ${modelo}: ${e.name}`);
+        console.log(`Gemini clave ${todas.indexOf(clave) + 1} ${modelo}: ${e.name}`);
       }
     }
   }
-  throw new Error("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)");
+  throw Object.assign(new Error("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)"), { sinCuota: true });
 }
 
 /** Gemini (gratis, la clave de los vídeos) por defecto; Claude solo si existe ANTHROPIC_API_KEY. */
@@ -146,6 +161,24 @@ async function redactar(texto) {
   return limpio;
 }
 
+/** Redacta y comprueba una propuesta. Devuelve la guía lista, o { descartar: motivo } o { fallo: errores }. */
+async function escribir(tipo, productos, fichas, auto) {
+  const fuente = productos.map((p) => fichaTexto(p, fichas[p.id])).join("\n\n");
+  const ejemplo = auto.at(-1) ?? EJEMPLO;
+  const usados = slugsUsados(auto);
+  let texto = pedido(tipo, fuente, ejemplo);
+  let errores = [];
+  for (let intento = 1; intento <= 2; intento++) {
+    const guia = await redactar(texto);
+    if (!guia.publicar) return { descartar: guia.motivo || "El redactor no lo ve útil." };
+    errores = validarGuia(guia, { productos, fuente, slugsUsados: usados });
+    if (!errores.length) return { nueva: construirGuia(guia, { productos, nombreCategoria, fecha: hoy }) };
+    console.log(`Intento ${intento} no pasa las comprobaciones:\n- ${errores.join("\n- ")}`);
+    texto = `${pedido(tipo, fuente, ejemplo)}\n\nTu versión anterior tenía estos fallos; corrígelos todos:\n- ${errores.join("\n- ")}\n\nVersión anterior:\n${JSON.stringify(guia)}`;
+  }
+  return { fallo: errores };
+}
+
 async function main() {
   const r = await fetch(`${SITIO}/api/cola`, { headers: { "Cache-Control": "no-cache" } });
   if (!r.ok) throw new Error(`/api/cola respondió ${r.status}`);
@@ -155,40 +188,48 @@ async function main() {
   const descartes = leer(DESCARTES);
   const catalogo = leer(new URL("datos/oficiales.json", WEB));
   const enCurso = process.env.EN_CURSO && existsSync(process.env.EN_CURSO) ? readFileSync(process.env.EN_CURSO, "utf8") : "";
-  const { propuesta, clave, tipo, productos, saltadas } = elegirPropuesta(cola, catalogo, descartes, enCurso);
-  for (const s of saltadas) { descartes[s.clave] = { fecha: hoy, motivo: s.motivo }; console.log(`Descartada ${s.clave}: ${s.motivo}`); }
-  const guardarDescartes = () => PRUEBA || writeFileSync(DESCARTES, `${JSON.stringify(descartes, null, 2)}\n`);
-  if (!propuesta) { guardarDescartes(); console.log("Nada que escribir hoy."); return; }
-  console.log(`Toca ${tipo}: ${propuesta.nombre}`);
-
-  const fichas = await fetch(FICHAS).then((x) => (x.ok ? x.json() : { fichas: {} })).catch(() => ({ fichas: {} }));
-  const fuente = productos.map((p) => fichaTexto(p, fichas.fichas?.[p.id])).join("\n\n");
-  const ejemplo = auto.at(-1) ?? EJEMPLO;
-  const usados = slugsUsados(auto);
-  let texto = pedido(tipo, fuente, ejemplo);
-  for (let intento = 1; intento <= 2; intento++) {
-    const guia = await redactar(texto);
-    if (!guia.publicar) {
-      descartes[clave] = { fecha: hoy, motivo: guia.motivo || "El redactor no lo ve útil." };
-      guardarDescartes();
-      console.log(`El redactor no la escribe: ${guia.motivo}`);
-      return;
+  const fichas = (await fetch(FICHAS).then((x) => (x.ok ? x.json() : { fichas: {} })).catch(() => ({ fichas: {} }))).fichas ?? {};
+  const completas = new Set(Object.entries(fichas).filter(([, f]) => (f.puntos?.length ?? 0) >= 5).map(([id]) => id));
+  const nuevas = [];
+  const intentadas = new Set();
+  let quiero = [];
+  while (nuevas.length < MAXIMO) {
+    const propias = propuestasPropias(catalogo, textoGuias(auto), completas);
+    quiero = propias.quiero;
+    const lista = [...cola, ...propias.propuestas].filter((p) => !intentadas.has([...p.slugs].sort().join("|")));
+    const { propuesta, clave, tipo, productos, saltadas } = elegirPropuesta(lista, catalogo, descartes, enCurso);
+    for (const s of saltadas) { descartes[s.clave] = { fecha: hoy, motivo: s.motivo }; console.log(`Descartada ${s.clave}: ${s.motivo}`); }
+    if (!propuesta) break;
+    intentadas.add(clave);
+    console.log(`\nToca ${tipo}${propuesta.propia ? " (propuesta propia)" : ""}: ${propuesta.nombre}`);
+    let r;
+    try {
+      r = await escribir(tipo, productos, fichas, auto);
+    } catch (e) {
+      if (e.sinCuota) { console.log(`::warning::${e.message} Se para aquí con ${nuevas.length} escritas.`); break; }
+      throw e;
     }
-    const errores = validarGuia(guia, { productos, fuente, slugsUsados: usados });
-    if (!errores.length) {
-      const nueva = construirGuia(guia, { productos, nombreCategoria, fecha: hoy });
-      if (PRUEBA) { console.log(JSON.stringify(nueva, null, 2)); return; }
-      writeFileSync(AUTO, `${JSON.stringify([...auto, nueva], null, 2)}\n`);
-      guardarDescartes();
-      writeFileSync(process.env.GITHUB_OUTPUT || "/dev/null", `slug=${nueva.slug}\ntitulo=${nueva.titulo}\n`, { flag: "a" });
-      console.log(`::notice::Nueva guía: ${SITIO}/guias/${nueva.slug}`);
-      return;
+    if (r.descartar) { descartes[clave] = { fecha: hoy, motivo: r.descartar }; console.log(`El redactor no la escribe: ${r.descartar}`); continue; }
+    if (r.fallo) {
+      // las de la cola se reintentan otro día; las propias no se vuelven a intentar
+      if (propuesta.propia) descartes[clave] = { fecha: hoy, motivo: "No pasó las comprobaciones de datos." };
+      continue;
     }
-    console.log(`Intento ${intento} no pasa las comprobaciones:\n- ${errores.join("\n- ")}`);
-    texto = `${pedido(tipo, fuente, ejemplo)}\n\nTu versión anterior tenía estos fallos; corrígelos todos:\n- ${errores.join("\n- ")}\n\nVersión anterior:\n${JSON.stringify(guia)}`;
+    if (PRUEBA) { console.log(JSON.stringify(r.nueva, null, 2)); return; }
+    auto.push(r.nueva);
+    nuevas.push(r.nueva);
+    console.log(`::notice::Nueva guía: ${SITIO}/guias/${r.nueva.slug}`);
   }
-  guardarDescartes();
-  throw new Error("La guía no pasa las comprobaciones; no se publica nada (se reintenta mañana).");
+  if (PRUEBA) { console.log("Nada que escribir hoy."); return; }
+  writeFileSync(DESCARTES, `${JSON.stringify(descartes, null, 2)}\n`);
+  writeFileSync(QUIERO, `${quiero.join("\n")}\n`);
+  if (!nuevas.length) { console.log("Nada que escribir hoy."); return; }
+  writeFileSync(AUTO, `${JSON.stringify(auto, null, 2)}\n`);
+  const dia = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date());
+  writeFileSync(new URL("../HANDOFF.md", import.meta.url), nuevas.map((g) => `- ${dia}: artículo automático «${g.titulo}» (/guias/${g.slug}). Workflow «Artículos automáticos».\n`).join(""), { flag: "a" });
+  const titulo = nuevas.length === 1 ? nuevas[0].titulo : `${nuevas.length} artículos nuevos`;
+  writeFileSync(process.env.GITHUB_OUTPUT || "/dev/null", `slug=${nuevas[0].slug}\ntitulo=${titulo}\nn=${nuevas.length}\n`, { flag: "a" });
+  console.log(`Escritas hoy: ${nuevas.length} de ${MAXIMO} como máximo.`);
 }
 
 main().catch((e) => { console.error(`::error::${e.message}`); process.exit(1); });
