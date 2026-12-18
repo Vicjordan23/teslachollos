@@ -89,7 +89,7 @@ function Tabla({ primera, filas, total }: { primera: string; filas: ({ clave: st
 
 /** Calendario de carga de Amazon: verde = día con datos metidos, rojo = falta. Pulsar un día lo pone en el formulario. */
 function Calendario({ cargados, elegir }: { cargados: Resumen["cargados"]; elegir: (dia: string) => void }) {
-  const hoy = diaMadrid(Date.now());
+  const [hoy] = useState(() => diaMadrid(Date.now()));
   const [mes, setMes] = useState(hoy.slice(0, 7));
   const porDia = new Map(cargados.map((c) => [c.fecha, c]));
   const [a, m] = mes.split("-").map(Number) as [number, number];
