@@ -285,7 +285,7 @@ function Panel({ sesion }: { sesion: Session }) {
             )}
           </div>
         )}
-        {pestana === "todas" && <TodasWebs token={sesion.access_token} refresco={version} />}
+        {pestana === "todas" && <TodasWebs token={sesion.access_token} refresco={version} ir={(p) => ir(pestanaDe(`#${p}`))} />}
         {pestana === "telegram" && (
           <>
             <div className="ctl-grid dos" style={{ marginBottom: 12 }}>{telegram}</div>

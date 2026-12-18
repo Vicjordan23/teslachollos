@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
-
-type Cifras = { visitas: number; paginas: number; clics: number };
-type Resumen = { hoy: Cifras; ayer?: Cifras; d7: Cifras; d30: Cifras; hasta_hora?: number; hoy_h?: Cifras; ayer_h?: Cifras };
-type Web = { id: string; nombre: string; url: string; datos: Resumen | null };
+import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, PANEL, Reparto, type Cifras, type Evolucion, type Resumen, type Web } from "./Tablero";
 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
 type Per = (typeof PERIODOS)[number][0];
@@ -22,10 +19,18 @@ function Cambio({ a, b }: { a: number; b: number }) {
   return <span className="ctl-sub" style={c ? { color: c > 0 ? "var(--c-ok)" : "var(--c-bad)" } : undefined}>{c > 0 ? "▲ +" : c < 0 ? "▼ " : "= "}{num(c)} %</span>;
 }
 
-function Bloque({ titulo, cifras, comp, enlace, children, ancha }: { titulo: string; cifras: Cifras; comp?: { cur: Cifras; prev: Cifras } | null; enlace?: string; children?: React.ReactNode; ancha?: boolean }) {
+function Bloque({ titulo, cifras, comp, enlace, panel, color, children, ancha }: { titulo: string; cifras: Cifras; comp?: { cur: Cifras; prev: Cifras } | null; enlace?: string; panel?: React.ReactNode; color?: string; children?: React.ReactNode; ancha?: boolean }) {
   return (
     <section className={ancha ? "ctl-card ctl-ancha" : "ctl-card"}>
-      <h2>{enlace ? <a href={enlace} target="_blank" rel="noreferrer">{titulo} ↗</a> : titulo}</h2>
+      <h2>
+        <span>{color && <i className="ctl-marca" style={{ background: color }} />}{titulo}</span>
+        {(enlace || panel) && (
+          <span className="ctl-botones">
+            {enlace && <a className="ctl-boton" href={enlace} target="_blank" rel="noreferrer">Web ↗</a>}
+            {panel}
+          </span>
+        )}
+      </h2>
       <div className="ctl-kpis">
         {SIGNOS.map(([k, t]) => (
           <div key={k}>
@@ -47,6 +52,8 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
   const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode][] = [
     ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
     ["Clics a Amazon", (w) => nn(w.datos?.[periodo]?.clics)],
+    ["Clics por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? `${(Math.round((c.clics / c.visitas) * 1000) / 10).toLocaleString("es-ES")} %` : "—"; }],
+    ["Páginas por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? (Math.round((c.paginas / c.visitas) * 10) / 10).toLocaleString("es-ES") : "—"; }],
     ["Telegram", (_, m) => nn(m?.telegram?.suscriptores)],
     ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores))],
     ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores))],
@@ -83,7 +90,20 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
 }
 
 /** Pestaña «Todas las webs»: Recetas Airfryer, Chollesla y Chollo Voltio en una sola pantalla. */
-export function TodasWebs({ token, refresco }: { token: string; refresco: number }) {
+export function TodasWebs({ token, refresco, ir }: { token: string; refresco: number; ir: (pestana: string) => void }) {
+  const [evolucion, setEvolucion] = useState<Evolucion | null>(null);
+  const [errorEvolucion, setErrorEvolucion] = useState("");
+  const cargarEvolucion = useCallback(async () => {
+    const r = await fetch("/api/admin/evolucion", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
+    const j = ((await r?.json().catch(() => ({}))) ?? {}) as Evolucion & { error?: string };
+    if (r?.ok && j.series) setEvolucion(j);
+    setErrorEvolucion(r?.ok ? "" : (j.error ?? "No se pudieron leer los gráficos."));
+  }, [token]);
+  useEffect(() => {
+    queueMicrotask(() => void cargarEvolucion());
+    const t = setInterval(() => void cargarEvolucion(), 600000);
+    return () => clearInterval(t);
+  }, [cargarEvolucion, refresco]);
   const [periodo, setPeriodo] = useState<Per>("hoy");
   const [webs, setWebs] = useState<Web[] | null>(null);
   const [error, setError] = useState("");
@@ -136,9 +156,24 @@ export function TodasWebs({ token, refresco }: { token: string; refresco: number
       {caidas.length > 0 && <p className="ctl-error ctl-ancha">Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
       <div className="ctl-ancha"><Bloque titulo="Todas las webs" cifras={total} comp={comp} /></div>
       {comp && <div className="ctl-upd ctl-ancha">Frente a ayer hasta las {h}:00 (horas completas).</div>}
+      <Atencion webs={webs} marcas={marcas} evolucion={evolucion} ir={ir} />
+      <Accesos ir={ir} />
+      {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
+      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} ir={ir} />
+      <EvolucionDiaria webs={webs} evolucion={evolucion} />
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
+      <Reparto webs={webs} periodo={periodo} titulo={PERIODOS.find(([id]) => id === periodo)![1]} />
       {webs.map((w) => (
-        <Bloque key={w.id} ancha titulo={w.nombre} cifras={de(w.datos, periodo)} comp={compDe(w)} enlace={w.url}>
+        <Bloque
+          key={w.id}
+          ancha
+          titulo={w.nombre}
+          color={COLOR[w.id]}
+          cifras={de(w.datos, periodo)}
+          comp={compDe(w)}
+          enlace={w.url}
+          panel={PANEL[w.id]?.startsWith("#") ? <button type="button" className="ctl-boton" onClick={() => ir(PANEL[w.id]!.slice(1))}>Panel admin →</button> : PANEL[w.id] ? <a className="ctl-boton" href={PANEL[w.id]} target="_blank" rel="noreferrer">Panel admin ↗</a> : null}
+        >
           <FichaMarca datos={marcas[w.id] ?? null} error={erroresMarca[w.id]} />
         </Bloque>
       ))}
