@@ -154,15 +154,10 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       </div>
       {error && <p className="ctl-error ctl-ancha">{error}</p>}
       {caidas.length > 0 && <p className="ctl-error ctl-ancha">Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
-      <div className="ctl-ancha"><Bloque titulo="Todas las webs" cifras={total} comp={comp} /></div>
-      {comp && <div className="ctl-upd ctl-ancha">Frente a ayer hasta las {h}:00 (horas completas).</div>}
-      <Atencion webs={webs} marcas={marcas} evolucion={evolucion} ir={ir} />
-      <Accesos ir={ir} />
-      {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
-      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} ir={ir} />
-      <EvolucionDiaria webs={webs} evolucion={evolucion} />
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
       <Reparto webs={webs} periodo={periodo} titulo={PERIODOS.find(([id]) => id === periodo)![1]} />
+      <div className="ctl-ancha"><Bloque titulo="Todas las webs" cifras={total} comp={comp} /></div>
+      {comp && <div className="ctl-upd ctl-ancha">Frente a ayer hasta las {h}:00 (horas completas).</div>}
       {webs.map((w) => (
         <Bloque
           key={w.id}
@@ -177,6 +172,11 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
           <FichaMarca datos={marcas[w.id] ?? null} error={erroresMarca[w.id]} />
         </Bloque>
       ))}
+      <Atencion webs={webs} marcas={marcas} evolucion={evolucion} ir={ir} />
+      <Accesos ir={ir} />
+      {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
+      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} ir={ir} />
+      <EvolucionDiaria webs={webs} evolucion={evolucion} />
       <div className="ctl-upd ctl-ancha">Visitas, páginas y clics de cada web; redes, reels y contenido de fuentes públicas (Telegram, TikTok, GitHub, WordPress). Cifras actualizadas a las {generado?.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" })}; se refrescan cada 2 minutos (redes y reels, cada 10).</div>
     </div>
   );
