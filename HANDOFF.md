@@ -417,3 +417,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 17/12/2026: artículo automático «Soportes magnéticos de teléfono para Tesla: comparativa» (/guias/soportes-telefono-magnetico-tesla-comparativa). Workflow «Artículos automáticos».
 - 17/12/2026: artículo automático «Fundas para tarjeta de llave en Tesla: comparativa» (/guias/fundas-tarjeta-llave-tesla-comparativa). Workflow «Artículos automáticos».
 - 17/12/2026: artículo automático «Alfombrillas de carga para Tesla Model Y Juniper: comparativa» (/guias/alfombrillas-carga-inalambrica-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
+- 18/12/2026: artículo automático «Organizadores de consola para Tesla Model Y Juniper: comparativa» (/guias/organizadores-consola-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
+- 18/12/2026: artículo automático «Pedales de aluminio para Tesla Model 3 y Model Y: comparativa» (/guias/pedales-aluminio-tesla-model-3-model-y-comparativa). Workflow «Artículos automáticos».
+- 18/12/2026: artículo automático «Guardabarros para Tesla Model 3 Highland: comparativa» (/guias/guardabarros-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
+- 18/12/2026: artículo automático «Organizadores de maletero para Tesla Model Y Juniper: comparativa» (/guias/organizadores-maletero-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
+- 18/12/2026: artículo automático «Alfombrillas para Tesla Model 3 Highland: comparativa» (/guias/alfombrillas-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
