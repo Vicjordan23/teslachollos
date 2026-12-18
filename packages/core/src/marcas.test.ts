@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contarSitemap, estadoReels, leerTikTok, madridAMs } from "./marcas";
+import { contarSitemap, estadoReels, ingresosPorMes, leerTikTok, madridAMs, proyectarMes } from "./marcas";
 
 describe("madridAMs", () => {
   it("convierte la hora de Madrid a UTC en invierno y verano", () => {
@@ -52,5 +52,27 @@ describe("estadoReels", () => {
   it("cuenta lo que aún está por salir", () => {
     expect(e.porSalir).toBe(1);
     expect(e.total).toBe(4);
+  });
+});
+
+describe("ingresosPorMes", () => {
+  const f = (fecha: string, comision: number, notas: string | null = null) => ({ fecha, clics_tienda: 10, pedidos: 1, ventas_cents: comision * 30, comision_cents: comision, notas });
+  it("suma los días del mes y rellena los meses vacíos", () => {
+    const r = ingresosPorMes([f("2026-12-01", 100), f("2026-12-02", 50), f("2026-10-05", 7)], "2026-12", 3);
+    expect(r.map((m) => [m.mes, m.comision, m.dias])).toEqual([["2026-10", 7, 1], ["2026-11", 0, 0], ["2026-12", 150, 2]]);
+  });
+  it("usa el resumen solo si el mes no tiene días sueltos", () => {
+    const r = ingresosPorMes([f("2026-11-01", 900, "RESUMEN de 30 días"), f("2026-12-01", 900, "RESUMEN"), f("2026-12-03", 40)], "2026-12", 2);
+    expect(r.map((m) => m.comision)).toEqual([900, 40]);
+  });
+  it("cruza el cambio de año", () => {
+    expect(ingresosPorMes([], "2027-01", 3).map((m) => m.mes)).toEqual(["2026-11", "2026-12", "2027-01"]);
+  });
+});
+
+describe("proyectarMes", () => {
+  it("extiende el ritmo diario al mes entero", () => {
+    expect(proyectarMes(300, 10, 31)).toBe(930);
+    expect(proyectarMes(0, 0, 31)).toBeNull();
   });
 });

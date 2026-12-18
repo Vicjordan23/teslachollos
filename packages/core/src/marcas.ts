@@ -116,3 +116,48 @@ export function estadoReels(cola: EntradaCola[], publicados: Publicados, tiktok:
   }).length;
   return { redes: salida, porSalir, total: cola.length };
 }
+
+/** Una fila de «ingresos_afiliados» (solo los campos que hacen falta para sumar por mes). */
+export interface FilaIngreso {
+  fecha: string;
+  clics_tienda: number;
+  pedidos: number;
+  ventas_cents: number;
+  comision_cents: number;
+  notas: string | null;
+}
+export interface MesIngresos { mes: string; clics: number; pedidos: number; ventas: number; comision: number; dias: number }
+
+const esFilaResumen = (f: FilaIngreso) => /^\s*resumen/i.test(f.notas ?? "");
+const mesAnterior = (mes: string, n: number) => {
+  const [a, m] = mes.split("-").map(Number) as [number, number];
+  const d = new Date(Date.UTC(a, m - 1 - n, 1));
+  return d.toISOString().slice(0, 7);
+};
+
+/**
+ * Suma lo anotado de Amazon por mes (de más antiguo a más nuevo, `meses` meses hasta `mesActual`, formato AAAA-MM).
+ * Si un mes tiene días sueltos se suman esos; si solo tiene un RESUMEN de 30 días, se usa el resumen (no se mezclan para no contar dos veces).
+ */
+export function ingresosPorMes(filas: FilaIngreso[], mesActual: string, meses = 6): MesIngresos[] {
+  const lista = Array.from({ length: meses }, (_, i) => mesAnterior(mesActual, meses - 1 - i));
+  return lista.map((mes) => {
+    const delMes = filas.filter((f) => f.fecha.startsWith(mes));
+    const dias = delMes.filter((f) => !esFilaResumen(f));
+    const usar = dias.length ? dias : delMes;
+    return {
+      mes,
+      clics: usar.reduce((s, f) => s + (f.clics_tienda ?? 0), 0),
+      pedidos: usar.reduce((s, f) => s + (f.pedidos ?? 0), 0),
+      ventas: usar.reduce((s, f) => s + (f.ventas_cents ?? 0), 0),
+      comision: usar.reduce((s, f) => s + (f.comision_cents ?? 0), 0),
+      dias: dias.length,
+    };
+  });
+}
+
+/** Comisión a fin de mes si sigue el mismo ritmo de los días ya anotados (null si aún no hay días). */
+export function proyectarMes(comision: number, diasAnotados: number, diasDelMes: number): number | null {
+  if (diasAnotados <= 0) return null;
+  return Math.round((comision / Math.min(diasAnotados, diasDelMes)) * diasDelMes);
+}

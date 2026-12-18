@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 18/12/2026 - «Todas las webs»: paneles de cada web, Amazon y gráficos
+
+- Vic quiere controlar todo desde «Todas las webs» sin cambiar de página: enlace al panel admin de cada web, a las ganancias de Amazon Afiliados y un dashboard más completo.
+- Cada marca tiene botones «Web» y «Panel admin» (Recetas: recetasdeairfryer.com/panel/; Chollesla: pestaña Tráfico de este panel; Chollo Voltio: chollovoltio.es/admin).
+- Nuevas tarjetas (`components/control/Tablero.tsx`): «Requiere atención» (webs caídas, reels sin salir, token de Meta, bajón de visitas frente a ayer a la misma hora, ganancias sin anotar >3 días, propuestas de «Qué crear ahora»), «Accesos directos» (Amazon Afiliados › Ganancias destacado + Search Console, Analytics, Jetpack, Meta, TikTok Studio, Buffer, WordPress, Cloudflare, Supabase, GitHub), «Ingresos de Amazon» (comisión del mes, proyección a fin de mes, pedidos, conversión, € por clic, objetivo 100 €/mes y barras de 6 meses con tabla), «Evolución 30 días» (líneas por web de visitas, clics o páginas, con tooltip y tabla) y «Reparto entre webs» (barras apiladas de visitas y clics). La tabla «de un vistazo» suma clics por visita y páginas por visita.
+- Datos: nuevo `GET /api/admin/evolucion` (solo admin): serie diaria de Chollesla (Supabase), de Chollo Voltio (su /api/admin/trafico con VOLTIO_ADMIN_CLAVE) y comisiones de Amazon por mes (`ingresosPorMes` y `proyectarMes` en packages/core, con tests). Recetas no tiene serie diaria (el plugin solo da totales).
+- Arreglo: en móvil la rejilla del panel se salía de ancho (`.ctl-grid > * { min-width: 0 }`).
+- Estado: PR abierta.
+
 ## 17/12/2026 - Panel: vistas de reels sin permiso
 
 - Primera ejecución de las métricas (17/12): seguidores OK en las 3 marcas; vistas de reels sin leer: Meta devuelve «read_insights permission missing» (FB) y «Application does not have permission» (IG). El token necesita read_insights e instagram_manage_insights. Cada repo guarda el motivo en `avisos` de `reels/metricas.json`; el panel muestra «falta permiso» en vez de 0.
