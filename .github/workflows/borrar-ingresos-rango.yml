@@ -1,0 +1,40 @@
+name: Borrar ingresos de afiliados (rango de fechas)
+
+# Se lanza a mano desde Actions. Borra de ingresos_afiliados las filas con fecha entre «desde» y «hasta».
+# Con «prueba» solo las lista. Pensado para vaciar un mes y volver a meterlo a mano en /admin/afiliados.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer día (aaaa-mm-dd)"
+        default: "2026-11-01"
+      hasta:
+        description: "Último día (aaaa-mm-dd)"
+        default: "2026-11-30"
+      prueba:
+        description: "Solo mostrar lo que borraría"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: borrar-ingresos-rango
+
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Borrar
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+          PRUEBA: ${{ inputs.prueba && '--prueba' || '' }}
+        run: node scripts/borrar-ingresos-rango.mjs "$DESDE" "$HASTA" $PRUEBA
