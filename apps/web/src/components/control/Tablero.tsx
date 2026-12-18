@@ -253,11 +253,18 @@ export function Ingresos({ amazon, clicsMes, ir }: { amazon: Evolucion["amazon"]
 const METRICAS = [["visitas", "Visitas"], ["clics", "Clics a Amazon"], ["paginas", "Páginas"]] as const;
 type Metrica = (typeof METRICAS)[number][0];
 
+const RANGOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
+type Rango = (typeof RANGOS)[number][0];
+
 export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: Evolucion | null }) {
   const [metrica, setMetrica] = useState<Metrica>("visitas");
+  const [rango, setRango] = useState<Rango>("d30");
   const [sobre, setSobre] = useState<number | null>(null);
-  const series = webs.map((w) => ({ w, dias: evolucion?.series[w.id] ?? null })).filter((s): s is { w: Web; dias: Dia[] } => !!s.dias?.length);
+  const n = rango === "d7" ? 7 : 30;
+  const series = webs.map((w) => ({ w, dias: evolucion?.series[w.id]?.slice(-n) ?? null })).filter((s): s is { w: Web; dias: Dia[] } => !!s.dias?.length);
   const sin = webs.filter((w) => !series.some((s) => s.w.id === w.id));
+  const unDia = rango === "hoy" || rango === "ayer";
+  const maxDia = Math.max(1, ...webs.map((w) => w.datos?.[rango as "hoy" | "ayer"]?.[metrica] ?? 0));
   const dias = series[0]?.dias.map((d) => d.dia) ?? [];
   const W = 600;
   const H = 180;
@@ -272,24 +279,42 @@ export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: E
   const valor = (s: { dias: Dia[] }, i: number) => s.dias[i]?.[metrica] ?? 0;
   return (
     <section className="ctl-card ctl-ancha">
-      <h2>Evolución · últimos 30 días</h2>
+      <h2>Evolución · {rango === "hoy" ? "hoy" : rango === "ayer" ? "ayer" : `últimos ${n} días`}</h2>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
+        <div className="ctl-seg" role="group" aria-label="Periodo de la evolución">
+          {RANGOS.map(([id, t]) => <button key={id} aria-pressed={rango === id} onClick={() => setRango(id)}>{t}</button>)}
+        </div>
         <div className="ctl-seg" role="group" aria-label="Métrica">
           {METRICAS.map(([id, t]) => <button key={id} aria-pressed={metrica === id} onClick={() => setMetrica(id)}>{t}</button>)}
         </div>
-        {series.length > 1 && (
+        {(unDia || series.length > 1) && (
           <div className="ctl-leyenda">
-            {series.map((s) => <span key={s.w.id}><i style={{ background: COLOR[s.w.id] }} />{s.w.nombre}</span>)}
+            {(unDia ? webs : series.map((s) => s.w)).map((w) => <span key={w.id}><i style={{ background: COLOR[w.id] }} />{w.nombre}</span>)}
           </div>
         )}
       </div>
-      {!evolucion ? (
+      {unDia ? (
+        <div style={{ marginTop: 14 }}>
+          {webs.map((w) => {
+            const v = w.datos?.[rango as "hoy" | "ayer"]?.[metrica];
+            return (
+              <div key={w.id} style={{ marginTop: 8 }}>
+                <div className="ctl-fila"><span>{w.nombre}</span><b>{v === undefined ? "—" : num(v)}</b></div>
+                <div className="ctl-pila" role="img" aria-label={`${w.nombre}: ${v === undefined ? "sin dato" : num(v)}`}>
+                  {v ? <span style={{ flexGrow: v, background: COLOR[w.id] }} /> : null}
+                  {v !== undefined && maxDia > v ? <span style={{ flexGrow: maxDia - v, background: "transparent" }} /> : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : !evolucion ? (
         <div className="ctl-vacio" style={{ marginTop: 14 }}>Cargando…</div>
       ) : !series.length ? (
         <div className="ctl-vacio" style={{ marginTop: 14 }}>No hay datos diarios.</div>
       ) : (
         <div className="ctl-grafico" style={{ height: H + 24, marginTop: 14 }} onMouseLeave={() => setSobre(null)}>
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={H} role="img" aria-label={`${METRICAS.find((m) => m[0] === metrica)![1]} por día en 30 días`}>
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={H} role="img" aria-label={`${METRICAS.find((m) => m[0] === metrica)![1]} por día en ${n} días`}>
             {[0.5, 1].map((k) => <line key={k} x1="0" x2={W} y1={y(escala * k)} y2={y(escala * k)} stroke="var(--c-line)" vectorEffect="non-scaling-stroke" />)}
             <line x1="0" x2={W} y1={H} y2={H} stroke="var(--c-line)" vectorEffect="non-scaling-stroke" />
             {sobre !== null && <line x1={x(sobre)} x2={x(sobre)} y1="0" y2={H} stroke="var(--c-muted)" vectorEffect="non-scaling-stroke" />}
@@ -316,7 +341,7 @@ export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: E
           )}
         </div>
       )}
-      {series.length > 0 && (
+      {!unDia && series.length > 0 && (
         <details className="ctl-plegable" style={{ marginTop: 8 }}>
           <summary>Ver tabla</summary>
           <div className="ctl-scroll">
@@ -335,7 +360,7 @@ export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: E
         </details>
       )}
       <div className="ctl-upd">
-        {sin.length ? `Sin serie diaria: ${sin.map((w) => w.nombre).join(", ")}${sin.some((w) => w.id === "recetas") ? " (el plugin de Recetas solo da totales; su panel sí tiene la gráfica)" : ""}${sin.some((w) => w.id === "voltio") ? " (Chollo Voltio necesita el secreto VOLTIO_ADMIN_CLAVE)" : ""}.` : "Las 3 webs, día a día."}
+        {unDia ? `Total ${rango === "hoy" ? "de hoy hasta ahora" : "de ayer"} de cada web; la curva día a día es de 7 y 30 días.` : sin.length ? `Sin serie diaria: ${sin.map((w) => w.nombre).join(", ")}${sin.some((w) => w.id === "recetas") ? " (el plugin de Recetas solo da totales; su panel sí tiene la gráfica)" : ""}${sin.some((w) => w.id === "voltio") ? " (Chollo Voltio necesita el secreto VOLTIO_ADMIN_CLAVE)" : ""}.` : "Las 3 webs, día a día."}
       </div>
     </section>
   );
