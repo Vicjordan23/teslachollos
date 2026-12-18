@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useEstado } from "@/lib/interacciones";
-import { ZONA, type Cifras, type Ingreso } from "@/lib/panel";
+import { diaMadrid, ZONA, type Cifras, type Ingreso } from "@/lib/panel";
 import { supabase } from "@/lib/supabase";
 
 interface Resumen {
@@ -15,6 +15,7 @@ interface Resumen {
   chollos: { slug: string; titulo: string | null; tienda: string | null; clics: number; cestas: number }[];
   ingresos: Ingreso[];
   resumenes: Ingreso[];
+  cargados: { fecha: string; clics: number; pedidos: number; comision_cents: number }[];
   ultimos: Record<string, string>;
 }
 
@@ -85,6 +86,58 @@ function Tabla({ primera, filas, total }: { primera: string; filas: ({ clave: st
   );
 }
 
+
+/** Calendario de carga de Amazon: verde = día con datos metidos, rojo = falta. Pulsar un día lo pone en el formulario. */
+function Calendario({ cargados, elegir }: { cargados: Resumen["cargados"]; elegir: (dia: string) => void }) {
+  const hoy = diaMadrid(Date.now());
+  const [mes, setMes] = useState(hoy.slice(0, 7));
+  const porDia = new Map(cargados.map((c) => [c.fecha, c]));
+  const [a, m] = mes.split("-").map(Number) as [number, number];
+  const dias = new Date(Date.UTC(a, m, 0)).getUTCDate();
+  const hueco = (new Date(Date.UTC(a, m - 1, 1)).getUTCDay() + 6) % 7; // lunes primero
+  const mover = (n: number) => setMes(new Date(Date.UTC(a, m - 1 + n, 1)).toISOString().slice(0, 7));
+  const lista = Array.from({ length: dias }, (_, i) => `${mes}-${String(i + 1).padStart(2, "0")}`);
+  const pasados = lista.filter((d) => d < hoy);
+  const faltan = pasados.filter((d) => !porDia.has(d));
+  const comision = lista.reduce((t, d) => t + (porDia.get(d)?.comision_cents ?? 0), 0);
+  const nombre = new Date(Date.UTC(a, m - 1, 1)).toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
+  return (
+    <div className="flex max-w-md flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <button type="button" onClick={() => mover(-1)} className="rounded border border-borde px-2 py-1 text-sm">←</button>
+        <b className="capitalize">{nombre}</b>
+        <button type="button" onClick={() => mover(1)} disabled={mes >= hoy.slice(0, 7)} className="rounded border border-borde px-2 py-1 text-sm disabled:opacity-40">→</button>
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center text-xs">
+        {["L", "M", "X", "J", "V", "S", "D"].map((d) => (
+          <span key={d} className="text-texto-suave">{d}</span>
+        ))}
+        {Array.from({ length: hueco }, (_, i) => <span key={`h${i}`} />)}
+        {lista.map((d) => {
+          const c = porDia.get(d);
+          const futuro = d >= hoy && !c;
+          return (
+            <button
+              key={d}
+              type="button"
+              disabled={d > hoy}
+              onClick={() => elegir(d)}
+              title={c ? `${d}: ${c.clics} clics · ${c.pedidos} pedidos · ${eur(c.comision_cents)}` : futuro ? d : `${d}: falta cargar`}
+              className={`rounded py-1 tabular-nums ${c ? "bg-green-600/25 text-green-800" : futuro ? "opacity-40" : "bg-red-600/20 text-red-800"}`}
+            >
+              {Number(d.slice(8))}
+            </button>
+          );
+        })}
+      </div>
+      <p className="text-sm text-texto-suave">
+        {faltan.length ? <>Faltan <b>{faltan.length}</b> de {pasados.length} días ya pasados{faltan.length <= 12 ? `: ${faltan.map((d) => Number(d.slice(8))).join(", ")}` : ""}. </> : "Todos los días pasados de este mes están cargados. "}
+        Comisión cargada del mes: <b>{eur(comision)}</b>.
+      </p>
+    </div>
+  );
+}
+
 /** Panel único de afiliados: clics en «Ir al chollo» y resultados (clics, pedidos, ventas, comisión) de todos los programas. */
 export function PanelAfiliados() {
   const { sesion, listo } = useEstado();
@@ -93,6 +146,7 @@ export function PanelAfiliados() {
   const [error, setError] = useState("");
   const [actualizado, setActualizado] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [diaForm, setDiaForm] = useState(() => diaMadrid(Date.now()));
 
   const token = async () => (await supabase()?.auth.getSession())?.data.session?.access_token ?? "";
   const cargar = useCallback(async () => {
@@ -124,7 +178,10 @@ export function PanelAfiliados() {
       body: JSON.stringify(cuerpo),
     });
     const j = (await r.json().catch(() => ({}))) as { error?: string };
-    if (r.ok) f.reset();
+    if (r.ok) {
+      f.reset();
+      setDiaForm(String(cuerpo.fecha));
+    }
     setError(r.ok ? "" : (j.error ?? "Error"));
     await cargar();
   };
@@ -239,9 +296,13 @@ export function PanelAfiliados() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">Resultados de los programas (a mano)</h2>
+        <p className="text-sm text-texto-suave">
+          Amazon Afiliados › Informes › día. Un registro por día: pulsa un día del calendario, escribe lo que dice Amazon (si no hubo nada, déjalo vacío o a 0 y guarda: así queda marcado como revisado) y vuelve a guardar el mismo día para corregirlo sin duplicar. Para noviembre, usa «←» y rellena los días en rojo.
+        </p>
+        <Calendario cargados={datos.cargados ?? []} elegir={setDiaForm} />
         <form onSubmit={guardar} className="flex flex-wrap items-end gap-2">
-          <input name="fecha" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} className={campo} />
-          <input name="tienda" required placeholder="tienda (amazon)" className={campo} />
+          <input name="fecha" type="date" required value={diaForm} onChange={(e) => setDiaForm(e.target.value)} className={campo} />
+          <input name="tienda" required defaultValue="amazon" placeholder="tienda (amazon)" className={campo} />
           <input name="clics_tienda" type="number" min="0" placeholder="clics" className={`${campo} w-20`} />
           <input name="pedidos" type="number" min="0" placeholder="pedidos" className={`${campo} w-24`} />
           <input name="ventas" type="number" step="0.01" min="0" placeholder="ventas €" className={`${campo} w-28`} />
