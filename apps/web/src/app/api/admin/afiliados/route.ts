@@ -93,6 +93,8 @@ export async function GET(req: Request) {
     chollos: [...porChollo.values()].sort((x, y) => y.clics - x.clics).slice(0, 100),
     ingresos: todos.filter((i) => !esResumen(i) && i.fecha >= per.fechaDesde && i.fecha <= per.fechaHasta),
     resumenes: todos.filter(esResumen),
+    // Días de Amazon con datos metidos a mano (aunque sean 0): el calendario de carga marca el resto como pendientes.
+    cargados: todos.filter((i) => !esResumen(i) && i.tienda === "amazon").map((i) => ({ fecha: i.fecha, clics: i.clics_tienda, pedidos: i.pedidos, comision_cents: i.comision_cents })),
     ultimos,
   });
 }

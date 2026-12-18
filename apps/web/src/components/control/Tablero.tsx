@@ -14,8 +14,8 @@ export interface Evolucion {
   amazon: { meses: MesIngresos[]; ultima: string | null; hoy: string } | null;
 }
 
-/** Objetivo de Vic: 100 € al mes en comisiones. */
-export const OBJETIVO_CENTS = 10000;
+/** Objetivo de Vic: 200 € al mes en comisiones (antes 100 €, subido el 18/12/2026). */
+export const OBJETIVO_CENTS = 20000;
 export const AMAZON_GANANCIAS = "https://afiliados.amazon.es/p/reporting/earnings";
 
 /** Color fijo por marca (sigue a la marca, no a su orden). Paleta categórica validada en oscuro sobre la tarjeta. */
