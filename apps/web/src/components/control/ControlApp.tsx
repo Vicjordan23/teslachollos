@@ -25,7 +25,7 @@ const DE_TRAFICO: Pestana[] = ["trafico", "origen", "contenido", "productos"];
 const pestanaDe = (hash: string): Pestana => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? "resumen";
 const diaMadrid = (d: Date | string) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
-const Icono = ({ children }: { children: React.ReactNode }) => (
+export const Icono = ({ children }: { children: React.ReactNode }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {children}
   </svg>
@@ -34,7 +34,7 @@ const Icono = ({ children }: { children: React.ReactNode }) => (
 const hora = (d: Date) => d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
 
 /** Este navegador es de Vic: deja de contar en Analytics y en los clics (lo mismo que ?medir=no). */
-function noMedir() {
+export function noMedir() {
   try {
     localStorage.setItem(NO_MEDIR, "1");
     document.cookie = `${NO_MEDIR}=1; path=/; max-age=63072000; samesite=lax; secure`;
@@ -61,7 +61,7 @@ export function ControlApp() {
 }
 
 /** Entrada con código numérico por correo: sirve también dentro de la app instalada en iPhone. */
-function Entrar() {
+export function Entrar({ volver = "/admin", titulo = "Chollesla Admin" }: { volver?: string; titulo?: string }) {
   const [email, setEmail] = useState("");
   const [codigo, setCodigo] = useState("");
   const [paso, setPaso] = useState<"email" | "codigo">("email");
@@ -75,7 +75,7 @@ function Entrar() {
     setOcupado(true);
     setError("");
     try {
-      localStorage.setItem("chollesla:volver", "/admin"); // el enlace del correo vuelve aquí tras /auth/confirmar
+      localStorage.setItem("chollesla:volver", volver); // el enlace del correo vuelve aquí tras /auth/confirmar
     } catch {
       /* nada */
     }
@@ -102,7 +102,7 @@ function Entrar() {
         <form onSubmit={pedir}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" width={56} height={56} />
-          <h1>Chollesla Admin</h1>
+          <h1>{titulo}</h1>
           <p className="ctl-nota">Acceso privado. Te enviamos al correo de administrador un enlace (y un código numérico si el correo lo incluye).</p>
           <input className="ctl-input" type="email" required autoComplete="email" placeholder="tu@email.com" aria-label="Correo" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!CUENTAS_ACTIVAS} />
           <button className="ctl-btn" disabled={ocupado || !CUENTAS_ACTIVAS}>{ocupado ? "Enviando…" : "Enviar código"}</button>
