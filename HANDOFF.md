@@ -445,3 +445,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 19/12/2026: artículo automático «Análisis del S3XY Dash para Tesla Model 3 y Model Y» (/guias/review-s3xy-dash-pantalla-qled-tesla). Workflow «Artículos automáticos».
 - 19/12/2026: artículo automático «Análisis de las alfombrillas LANTU para Tesla Model Y» (/guias/review-lantu-alfombrillas-9-piezas-tesla-model-y). Workflow «Artículos automáticos».
 - 19/12/2026: artículo automático «Alerón TOPABYTE de fibra para Tesla Model 3 Highland» (/guias/review-topabyte-aleron-fibra-carbono-tesla-model-3-highland). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Alfombrillas GAFAT para Tesla Model Y Standard Juniper» (/guias/review-alfombrillas-tpe-gafat-tesla-model-y-standard-juniper). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Cerradura de succión eléctrica para Tesla Model 3 e Y» (/guias/review-cerradura-succion-electrica-capo-tesla-model-3-y). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Organizador enfriador de frunk para Tesla Model Y» (/guias/review-organizador-enfriador-frunk-tesla-model-y). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Cargador portátil de 7,4 kW para Tesla y EV» (/guias/review-cargador-portatil-de-7-4-kw-con-app-y-cable-de-6-m). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Organizador enfriador frunk para Tesla Model 3» (/guias/review-organizador-enfriador-frunk-model-3). Workflow «Artículos automáticos».
