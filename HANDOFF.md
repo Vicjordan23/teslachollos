@@ -440,3 +440,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 18/12/2026: artículo automático «Alerones para Tesla Model Y Juniper: comparativa» (/guias/alerones-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
 - 18/12/2026: artículo automático «Alerones para Tesla Model 3 Highland: comparativa» (/guias/alerones-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
 - 18/12/2026: artículo automático «Luces LED de frunk para Tesla Model 3: comparativa» (/guias/luces-led-frunk-tesla-model-3-comparativa). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Alfombrillas para Tesla Model 3 Highland: comparativa» (/guias/alfombrillas-interior-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Protectores de umbral para Tesla Model 3 Highland: comparativa» (/guias/protectores-umbral-puerta-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Análisis del S3XY Dash para Tesla Model 3 y Model Y» (/guias/review-s3xy-dash-pantalla-qled-tesla). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Análisis de las alfombrillas LANTU para Tesla Model Y» (/guias/review-lantu-alfombrillas-9-piezas-tesla-model-y). Workflow «Artículos automáticos».
+- 19/12/2026: artículo automático «Alerón TOPABYTE de fibra para Tesla Model 3 Highland» (/guias/review-topabyte-aleron-fibra-carbono-tesla-model-3-highland). Workflow «Artículos automáticos».
