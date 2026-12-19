@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 19/12/2026 - /central: dashboard de las 3 webs en una página aparte
+
+- Vic quiere una página solo para el dashboard de las 3 webs; /admin queda para Chollesla (de momento no se le quita nada).
+- Nueva ruta `/central` (`components/control/CentralApp.tsx`, mismo login y misma tabla `administradores`). Menú: Todas las webs, Tráfico Chollesla, Tráfico Recetas, Tráfico Chollovoltio.
+- Tráfico Chollesla y Chollovoltio = el panel de tráfico de /admin (Tráfico, De dónde vienen, Contenido, Productos). Voltio se lee con `GET /api/admin/trafico?web=voltio`, que pasa la petición a chollovoltio.es con VOLTIO_ADMIN_CLAVE (misma respuesta, mismo código).
+- Tráfico Recetas = lo que da el plugin RAF Chollo en público (`/wp-json/raf2/v1/resumen`: hoy, ayer, 7 y 30 días) + enlaces al panel completo y a Jetpack. El detalle solo está en el plugin (código fuera de GitHub).
+- /central fuera de robots, sin cabecera de la web y sin contar como visita.
+- Estado: PR abierta.
+
 ## 18/12/2026 - «Todas las webs»: paneles de cada web, Amazon y gráficos
 
 - Vic quiere controlar todo desde «Todas las webs» sin cambiar de página: enlace al panel admin de cada web, a las ganancias de Amazon Afiliados y un dashboard más completo.
