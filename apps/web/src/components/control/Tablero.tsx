@@ -260,7 +260,7 @@ type Rango = (typeof RANGOS)[number][0];
 
 export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: Evolucion | null }) {
   const [metrica, setMetrica] = useState<Metrica>("visitas");
-  const [rango, setRango] = useState<Rango>("d30");
+  const [rango, setRango] = useState<Rango>("hoy");
   const [sobre, setSobre] = useState<number | null>(null);
   const n = rango === "d7" ? 7 : 30;
   const series = webs.map((w) => ({ w, dias: evolucion?.series[w.id]?.slice(-n) ?? null })).filter((s): s is { w: Web; dias: Dia[] } => !!s.dias?.length);
