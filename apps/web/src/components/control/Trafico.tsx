@@ -19,12 +19,12 @@ const pais = (c: string) => {
 };
 
 /** Lectura del panel de tráfico para el periodo elegido; la comparten las pestañas. `web` = «voltio» lee el de Chollo Voltio. */
-export function useTrafico(token: string, refresco: number, web: "chollesla" | "voltio" = "chollesla") {
+export function useTrafico(token: string, refresco: number, web: "chollesla" | "voltio" | "brico" = "chollesla") {
   const [periodo, setPeriodo] = useState("hoy");
   const [datos, setDatos] = useState<(DatosTrafico & { periodo: string }) | null>(null);
   const [error, setError] = useState("");
   const cargar = useCallback(async () => {
-    const r = await fetch(`/api/admin/trafico?periodo=${periodo}${web === "voltio" ? "&web=voltio" : ""}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
+    const r = await fetch(`/api/admin/trafico?periodo=${periodo}${web === "chollesla" ? "" : `&web=${web}`}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
     const j = ((await r?.json().catch(() => ({}))) ?? {}) as DatosTrafico & { error?: string };
     if (r?.ok) setDatos({ ...j, periodo });
     setError(r?.ok ? "" : (j.error ?? "No se pudo cargar el tráfico."));

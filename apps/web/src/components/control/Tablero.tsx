@@ -19,13 +19,14 @@ export const OBJETIVO_CENTS = 20000;
 export const AMAZON_GANANCIAS = "https://afiliados.amazon.es/p/reporting/earnings";
 
 /** Color fijo por marca (sigue a la marca, no a su orden). Paleta categórica validada en oscuro sobre la tarjeta. */
-export const COLOR: Record<string, string> = { recetas: "#338ced", chollesla: "#e76624", voltio: "#00a888" };
+export const COLOR: Record<string, string> = { recetas: "#338ced", chollesla: "#e76624", voltio: "#00a888", brico: "#ff8a00" };
 
 /** Panel propio de cada web (Chollesla es este mismo, se abre en la pestaña de tráfico). */
 export const PANEL: Record<string, string> = {
   recetas: "https://recetasdeairfryer.com/panel/",
   chollesla: "#trafico",
   voltio: "https://chollovoltio.es/admin",
+  brico: "https://chollobrico.es/admin",
 };
 
 const num = (v: number) => v.toLocaleString("es-ES");
@@ -43,6 +44,7 @@ const GRUPOS: { titulo: string; enlaces: { t: string; url: string; nota?: string
       { t: "Recetas Airfryer", url: PANEL.recetas!, nota: "RAF Chollo" },
       { t: "Chollesla", url: PANEL.chollesla!, nota: "tráfico completo" },
       { t: "Chollo Voltio", url: PANEL.voltio!, nota: "con su clave" },
+      { t: "Chollobrico", url: PANEL.brico!, nota: "con su clave" },
     ],
   },
   {

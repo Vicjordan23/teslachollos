@@ -8,17 +8,18 @@ const respuesta = (cuerpo: object, status = 200) => Response.json(cuerpo, { stat
 const PAGINA = 1000; // Supabase devuelve como mucho 1.000 filas por petición.
 const MAXIMO = 45;
 
-/** El mismo panel de Chollo Voltio: su web calcula lo mismo y se lee con su clave (secreto VOLTIO_ADMIN_CLAVE del Worker). */
-async function traficoVoltio(per: string) {
-  const clave = process.env.VOLTIO_ADMIN_CLAVE;
-  if (!clave) return respuesta({ error: "Falta el secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla." }, 503);
+/** El mismo panel de Chollo Voltio o de Chollobrico: su web calcula lo mismo y se lee con su clave (secreto VOLTIO_ADMIN_CLAVE / BRICO_ADMIN_CLAVE del Worker). */
+async function traficoOtra(web: "voltio" | "brico", per: string) {
+  const nombre = web === "voltio" ? "Chollo Voltio" : "Chollobrico";
+  const clave = web === "voltio" ? process.env.VOLTIO_ADMIN_CLAVE : process.env.BRICO_ADMIN_CLAVE;
+  if (!clave) return respuesta({ error: `Falta el secreto ${web === "voltio" ? "VOLTIO" : "BRICO"}_ADMIN_CLAVE en el Worker de Chollesla.` }, 503);
   try {
-    const r = await fetch(`https://chollovoltio.es/api/admin/trafico?periodo=${encodeURIComponent(per)}`, { cache: "no-store", headers: { Authorization: `Bearer ${clave}` }, signal: AbortSignal.timeout(15000) });
+    const r = await fetch(`https://${web === "voltio" ? "chollovoltio.es" : "chollobrico.es"}/api/admin/trafico?periodo=${encodeURIComponent(per)}`, { cache: "no-store", headers: { Authorization: `Bearer ${clave}` }, signal: AbortSignal.timeout(15000) });
     const j = (await r.json().catch(() => null)) as object | null;
-    if (!r.ok || !j) return respuesta({ error: (j as { error?: string } | null)?.error ?? "Chollo Voltio no ha respondido." }, 502);
+    if (!r.ok || !j) return respuesta({ error: (j as { error?: string } | null)?.error ?? `${nombre} no ha respondido.` }, 502);
     return respuesta(j);
   } catch {
-    return respuesta({ error: "Chollo Voltio no ha respondido." }, 502);
+    return respuesta({ error: `${nombre} no ha respondido.` }, 502);
   }
 }
 
@@ -27,7 +28,8 @@ export async function GET(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
   const params = new URL(req.url).searchParams;
-  if (params.get("web") === "voltio") return traficoVoltio(params.get("periodo") ?? "");
+  const otra = params.get("web");
+  if (otra === "voltio" || otra === "brico") return traficoOtra(otra, params.get("periodo") ?? "");
   const per = periodo(params.get("periodo") ?? "");
   // El periodo anterior es el mismo tramo desplazado hacia atrás (si hoy aún no ha acabado, se compara hasta la misma hora).
   const desde = Date.parse(per.desde);
