@@ -28,7 +28,7 @@ export const MARCAS: Marca[] = [
   { id: "recetas", nombre: "Recetas Airfryer", url: "https://recetasdeairfryer.com/", repo: "recetas-telegram", redes: ["telegram", "facebook", "instagram", "tiktok"], telegram: "recetasdeairfryer_es", tiktok: "recetasdeairfryer", cola: "https://recetasdeairfryer.com/wp-json/raf2/v1/cola", wp: "https://recetasdeairfryer.com/wp-json/wp/v2/posts" },
   { id: "chollesla", nombre: "Chollesla", url: "https://chollesla.es/", repo: "tesla-telegram", redes: ["telegram", "facebook", "instagram", "tiktok"], telegram: "teslaaccesorios", tiktok: "chollesla", sitemap: "https://chollesla.es/sitemap.xml", cola: "https://chollesla.es/api/cola" },
   { id: "voltio", nombre: "Chollo Voltio", url: "https://chollovoltio.es/", repo: "chollovoltio", redes: ["facebook", "instagram", "tiktok"], telegram: "CholloVoltio", tiktok: "chollovoltio", sitemap: "https://chollovoltio.es/sitemap.xml" },
-  { id: "brico", nombre: "Chollobrico", url: "https://chollobrico.es/", repo: "chollobrico", redes: ["telegram", "facebook", "instagram", "tiktok"], telegram: "ChollobricoES", tiktok: "chollobrico", sitemap: "https://chollobrico.es/sitemap.xml" },
+  { id: "brico", nombre: "Chollobrico", url: "https://chollobrico.es/", repo: "chollobrico", redes: ["telegram", "facebook", "instagram", "tiktok"], telegram: "chollobrico_es", tiktok: "chollobrico", sitemap: "https://chollobrico.es/sitemap.xml" },
 ];
 
 type Cuenta = { nombre: string; n: number }[];
