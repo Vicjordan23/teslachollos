@@ -459,3 +459,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 19/12/2026: artículo automático «Organizador enfriador de frunk para Tesla Model Y» (/guias/review-organizador-enfriador-frunk-tesla-model-y). Workflow «Artículos automáticos».
 - 19/12/2026: artículo automático «Cargador portátil de 7,4 kW para Tesla y EV» (/guias/review-cargador-portatil-de-7-4-kw-con-app-y-cable-de-6-m). Workflow «Artículos automáticos».
 - 19/12/2026: artículo automático «Organizador enfriador frunk para Tesla Model 3» (/guias/review-organizador-enfriador-frunk-model-3). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Soportes de móvil para Tesla: comparativa y guía» (/guias/soportes-movil-tesla-comparativa). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Spoilers para Tesla Model Y Juniper: comparativa» (/guias/spoilers-tesla-model-y-juniper-comparativa). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Soportes de móvil Spigen para Tesla: comparativa» (/guias/soportes-movil-spigen-tesla-comparativa). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Alfombrillas Foronetry para Tesla Model Y Juniper: análisis» (/guias/review-alfombrillas-foronetry-tesla-model-y-juniper). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Análisis de alfombrillas 3W de 10 piezas para Tesla Model Y» (/guias/review-set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero). Workflow «Artículos automáticos».

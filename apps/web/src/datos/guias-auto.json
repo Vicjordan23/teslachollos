@@ -2285,5 +2285,388 @@
       }
     ],
     "creada": "2026-12-19"
+  },
+  {
+    "slug": "soportes-movil-tesla-comparativa",
+    "titulo": "Soportes de móvil para Tesla: comparativa y guía",
+    "h1": "Comparativa de soportes de móvil para Tesla",
+    "descripcion": "Comparamos soportes de móvil para Tesla: fijación en rejilla o pantalla, sujeción MagSafe o por gravedad para elegir según tu vehículo.",
+    "resumen": "Comparativa de soportes para Tesla con anclaje a la rejilla o a la pantalla y fijación MagSafe o mecánica.",
+    "intro": [
+      "Llevar el teléfono a la vista en el habitáculo requiere elegir un punto de anclaje adecuado y un sistema de retención cómodo para el día a día.",
+      "En corto: el Spigen de rejilla encaja si tienes Model Y Juniper o Model 3 Highland y buscas imanes en la ventilación; el Spigen de pantalla se orienta a quien busca un brazo articulado oculto tras el monitor; y el modelo LANTU resuelve la sujeción para quien prefiere agarre por gravedad con botón."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 20 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "soporte-de-movil-magsafe-spigen",
+        "spigen-tesla-model-3-y-x-s-soporte-movil-coche-magsafe-para-pantalla",
+        "lantu-soporte-de-telefono-movil-para-tesla-model-3-y-s-x-gravedad"
+      ],
+      "nombres": [
+        "Spigen MagSafe rejilla",
+        "Spigen MagSafe pantalla",
+        "LANTU soporte pantalla"
+      ],
+      "filas": [
+        [
+          "Ubicación del anclaje",
+          "Rejilla de ventilación",
+          "Detrás de la pantalla",
+          "En las 4 esquinas de la pantalla"
+        ],
+        [
+          "Sistema de agarre",
+          "Sujeción magnética con 20 imanes",
+          "Bloqueo MagSafe con imanes de fuerza industrial",
+          "Sujeción de gravedad con liberación de un botón"
+        ],
+        [
+          "Ajuste y orientación",
+          "Se desliza y gira al ángulo preferido",
+          "Brazo articulado de doble eje y rotación de 360°",
+          "Soporte compacto sin cubrir la pantalla"
+        ],
+        [
+          "Compatibilidad declarada",
+          "Model Y Juniper y Model 3 Highland",
+          "Model 3 2024-2026",
+          "Model 3 2024-2026"
+        ],
+        [
+          "Para quién",
+          "Conductores con Model Y Juniper o Model 3 Highland que buscan montaje rápido en rejilla sin adhesivos",
+          "Propietarios de Model 3 2024-2026 que desean soporte magnético oculto tras la pantalla con brazo articulado",
+          "Usuarios de Model 3 2024-2026 que prefieren sujeción mecánica sin imanes y manejo con una sola mano"
+        ]
+      ]
+    },
+    "comoElegir": [
+      "Elige el anclaje a la rejilla si prefieres una colocación rápida sin adhesivos ni herramientas.",
+      "Opta por el modelo Spigen de pantalla si buscas colocar el teléfono junto al monitor con rotación de 360°.",
+      "Decántate por la opción de LANTU si tu móvil no utiliza imanes y buscas manipulación con una sola mano mediante botón.",
+      "Comprueba que tu coche coincida exactamente con los modelos declarados en cada ficha técnica."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más soportes para Tesla",
+        "categoria": "soportes"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cómo se sujeta el soporte Spigen de rejilla?",
+        "respuesta": "La ficha indica que se alinea con las rejillas de ventilación y se instala sin necesidad de herramientas ni adhesivos, utilizando 20 imanes para sujetar el dispositivo."
+      },
+      {
+        "pregunta": "¿Qué tipo de regulación tiene el Spigen para pantalla?",
+        "respuesta": "Dispone de un brazo articulado de doble eje y permite una rotación libre de 360° para alternar entre posición vertical y horizontal."
+      },
+      {
+        "pregunta": "¿Cómo funciona el agarre del soporte LANTU?",
+        "respuesta": "Funciona por gravedad y cuenta con un sistema de liberación de un botón para manipularlo con una sola mano, adaptándose a las esquinas de la pantalla."
+      }
+    ],
+    "creada": "2026-12-20"
+  },
+  {
+    "slug": "spoilers-tesla-model-y-juniper-comparativa",
+    "titulo": "Spoilers para Tesla Model Y Juniper: comparativa",
+    "h1": "Comparativa de spoilers y alerones para Tesla Model Y Juniper",
+    "descripcion": "Comparamos alerones traseros para Tesla Model Y Juniper 2025 2026 en plástico ABS para elegir el acabado mate o brillante que buscas.",
+    "resumen": "Comparativa de alerones traseros para Tesla Model Y Juniper 2025 2026 con acabado en fibra de carbono mate o brillante.",
+    "intro": [
+      "Instalar un alerón en el portón del maletero permite personalizar el diseño exterior posterior del vehículo y adaptar la estética de la carrocería.",
+      "En corto: el alerón de TOPABYTE encaja si buscas un acabado en fibra de carbono mate montado con cinta autoadhesiva, mientras que la opción de Ywooon se dirige a quien prefiere una terminación en fibra de carbono brillante."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 20 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "topabyte-aleron-spoiler-para-tesla-model-y-juniper-2025-2026",
+        "ywooon-aleron-para-tesla-model-y-juniper-2025-2026-fibra-carbon-brilla"
+      ],
+      "nombres": [
+        "TOPABYTE Alerón Mate",
+        "Ywooon Alerón Brillante"
+      ],
+      "filas": [
+        [
+          "Acabado estético",
+          "Fibra de Carbono Mate",
+          "Fibra Carbon Brillante"
+        ],
+        [
+          "Material declarado",
+          "Plástico ABS resistente de alta calidad",
+          "Plástico ABS ligero y duradero"
+        ],
+        [
+          "Sistema de instalación",
+          "Cinta autoadhesiva",
+          "No consta"
+        ],
+        [
+          "Compatibilidad declarada",
+          "Model Y Juniper 2025 2026",
+          "Model Y 2025 2026 Juniper"
+        ],
+        [
+          "Para quién",
+          "Conductores con Model Y Juniper 2025 2026 que buscan un alerón en mate montado mediante cinta autoadhesiva",
+          "Propietarios de Model Y Juniper 2025 2026 que prefieren una apariencia de fibra de carbono brillante"
+        ]
+      ]
+    },
+    "comoElegir": [
+      "Selecciona la opción de TOPABYTE si buscas un alerón traseros con acabado mate.",
+      "Opta por el modelo de Ywooon si prefieres una superficie con aspecto de fibra de carbono brillante.",
+      "Utiliza un secador de pelo para calentar el adhesivo si realizas la instalación con temperaturas inferiores a 10 °C (50 °F).",
+      "Asegúrate de que tu coche coincida exactamente con las especificaciones del Model Y Juniper 2025 2026."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más exterior para Tesla",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿De qué materiales están fabricados estos alerones?",
+        "respuesta": "Según indican los vendedores en sus fichas, ambos modelos están construidos en plástico ABS."
+      },
+      {
+        "pregunta": "¿Qué precauciones de instalación declara el alerón TOPABYTE?",
+        "respuesta": "Se instala con cinta autoadhesiva. La ficha indica calentar el adhesivo con secador si la temperatura baja de 10 °C (50 °F) y evitar el contacto con agua durante 48 horas tras pegarlo."
+      },
+      {
+        "pregunta": "¿Qué acabado ofrece el alerón Ywooon?",
+        "respuesta": "La ficha del producto especifica que cuenta con un acabado en fibra de carbono brillante."
+      }
+    ],
+    "creada": "2026-12-20"
+  },
+  {
+    "slug": "soportes-movil-spigen-tesla-comparativa",
+    "titulo": "Soportes de móvil Spigen para Tesla: comparativa",
+    "h1": "Comparativa de soportes de móvil Spigen para Tesla",
+    "descripcion": "Comparamos los soportes de móvil Spigen MagFit y MagSafe para Tesla Model Y Juniper y Model 3 Highland.",
+    "resumen": "Comparativa entre soportes de móvil magnéticos Spigen para Tesla Model Y Juniper y Model 3 Highland.",
+    "intro": [
+      "Elegir un soporte de móvil para la rejilla de ventilación permite mantener el teléfono a la vista sin tapar la pantalla principal ni interferir en la conducción.",
+      "En corto: el Spigen MagFit encaja si buscas un brazo de doble bisagra con ajuste de 360°, mientras que el soporte MagSafe Spigen destaca por sus 20 imanes potentes y una instalación directa sin herramientas."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declara cada vendedor en su ficha (consultada el 20 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "spigen-tesla-soporte-movil-magfit-rejilla-de-ventilacion-coche-magsafe",
+        "soporte-de-movil-magsafe-spigen"
+      ],
+      "nombres": [
+        "Spigen MagFit Rejilla",
+        "Spigen Soporte MagSafe"
+      ],
+      "filas": [
+        [
+          "Sistema de sujeción",
+          "Sujeción MagSafe de nivel profesional",
+          "20 imanes potentes"
+        ],
+        [
+          "Ajuste y movilidad",
+          "Ajuste total de 360° con brazo de doble bisagra y rótula",
+          "Se desliza y gira fácilmente"
+        ],
+        [
+          "Instalación",
+          "No consta",
+          "Instalación rápida en segundos sin herramientas ni adhesivos"
+        ],
+        [
+          "Control de ruido",
+          "Silencioso y sin ruidos de vibración",
+          "No consta"
+        ],
+        [
+          "Compatibilidad declarada",
+          "Model Y Juniper y Model 3 Highland",
+          "Model Y Juniper y Model 3 Highland"
+        ],
+        [
+          "Para quién",
+          "Conductores con Tesla Model Y Juniper o Model 3 Highland que prefieren posicionar el móvil mediante un brazo articulado de 360° sin ruidos de vibración",
+          "Propietarios de Tesla Model Y Juniper o Model 3 Highland que buscan un soporte de 20 imanes que se monte en segundos sin adhesivos ni herramientas"
+        ]
+      ]
+    },
+    "comoElegir": [
+      "Selecciona el Spigen MagFit si quieres disponer de un brazo con doble bisagra y rótula para ajustar la posición.",
+      "Elige el soporte MagSafe Spigen si prefieres un sistema con 20 imanes integrados que se instale en segundos.",
+      "Verifica que la versión de tu vehículo corresponda a un Tesla Model Y Juniper o a un Tesla Model 3 Highland."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más soportes para Tesla",
+        "categoria": "soportes"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Qué tipo de ajuste ofrece el soporte Spigen MagFit?",
+        "respuesta": "La ficha del producto indica que dispone de un brazo con doble bisagra y rótula que ofrece un ajuste total de 360°."
+      },
+      {
+        "pregunta": "¿Cuántos imanes incorpora el soporte MagSafe Spigen?",
+        "respuesta": "Según declara el vendedor en su ficha, este modelo está construido con 20 imanes potentes."
+      },
+      {
+        "pregunta": "¿Requiere herramientas la instalación del soporte MagSafe Spigen?",
+        "respuesta": "No, la ficha especifica que se instala en segundos en la rejilla de ventilación sin necesidad de herramientas ni adhesivos."
+      }
+    ],
+    "creada": "2026-12-20"
+  },
+  {
+    "slug": "review-alfombrillas-foronetry-tesla-model-y-juniper",
+    "titulo": "Alfombrillas Foronetry para Tesla Model Y Juniper: análisis",
+    "h1": "Análisis de las alfombrillas Foronetry para Tesla Model Y Juniper",
+    "descripcion": "Analizamos el juego de 8 piezas de alfombrillas TPE Foronetry para Tesla Model Y Juniper Premium y Performance de 5 asientos.",
+    "resumen": "Análisis del juego de alfombrillas de 8 piezas en TPE de Foronetry para Tesla Model Y Juniper.",
+    "intro": [
+      "Proteger el interior del vehículo frente al barro, el agua y el desgaste diario es clave para mantener la moqueta en buen estado.",
+      "En corto: este kit de 8 piezas encaja para propietarios de un Tesla Model Y Juniper Premium o Performance de 5 asientos que buscan protección completa y fácil limpieza."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara cada vendedor en su ficha (consultada el 20 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "foronetry-alfombrillas-para-tesla-model-y-juniper-2025-2026"
+      ],
+      "nombres": [
+        "Foronetry Alfombrillas Juniper"
+      ],
+      "filas": [
+        [
+          "Piezas incluidas",
+          "Juego de 8 piezas (delanteras, traseras, maletero, respaldo, almacenamiento y protector)"
+        ],
+        [
+          "Material y capas",
+          "TPE de 3 capas sin olor, flexible, impermeable y antideslizante"
+        ],
+        [
+          "Protección climática",
+          "Bordes elevados y ranuras profundas para todo tipo de clima"
+        ],
+        [
+          "Compatibilidad declarada",
+          "Tesla Model Y Juniper Premium y Performance de 5 asientos (2025-2027)"
+        ],
+        [
+          "Incompatibilidades",
+          "No compatible con Model Y estándar, Model Y L ni versiones de 7 asientos"
+        ],
+        [
+          "Para quién",
+          "Propietarios de un Tesla Model Y Juniper Premium o Performance de 5 asientos que necesitan cubrir toda la cabina con alfombrillas de TPE resistentes"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: la estructura en TPE de 3 capas ofrece un rendimiento impermeable, antideslizante y amortiguador de sonido.",
+      "A favor: incluye 8 piezas para proteger alfombras delanteras, traseras, maletero, respaldo y almacenamiento.",
+      "A tener en cuenta: no es compatible con configuraciones de Model Y estándar, Model Y L ni de 7 asientos.",
+      "A tener en cuenta: pueden llegar con arrugas temporales por el embalaje, las cuales se pueden eliminar con calor suave de un secador de pelo."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más alfombrillas para Tesla",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Con qué versiones del Tesla Model Y es compatible este juego?",
+        "respuesta": "Según declara el vendedor, es compatible con los modelos Tesla Model Y Juniper Premium y Performance de 5 asientos (2025-2027). No sirve para el modelo Y estándar, modelo Y L ni para 7 asientos."
+      },
+      {
+        "pregunta": "¿Qué componentes vienen en el paquete de 8 piezas?",
+        "respuesta": "El conjunto trae alfombrillas delanteras y traseras, alfombrilla integrada para maletero y respaldo, alfombrilla de almacenamiento trasera y protector de parachoques de maletero."
+      },
+      {
+        "pregunta": "¿Cómo se eliminan los pliegues causados por el envío?",
+        "respuesta": "La ficha indica que se deben desenrollar y colocar en un ambiente cálido. Para arrugas persistentes, se puede aplicar aire con un secador de pelo a baja temperatura sin pegar la fuente de calor al producto."
+      }
+    ],
+    "creada": "2026-12-20"
+  },
+  {
+    "slug": "review-set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero",
+    "titulo": "Análisis de alfombrillas 3W de 10 piezas para Tesla Model Y",
+    "h1": "Análisis de alfombrillas y protectores 3W de 10 piezas para Tesla Model Y",
+    "descripcion": "Analizamos el set de 10 piezas 3W con alfombrillas, protector de maletero y asientos para Tesla Model Y Juniper.",
+    "resumen": "Análisis del set de 10 piezas 3W en Thorex para Tesla Model Y Juniper.",
+    "intro": [
+      "Proteger la moqueta del interior frente al barro, la nieve y la suciedad es clave para mantener el coche impecable.",
+      "En corto: este set de 10 piezas 3W encaja para dueños de un Tesla Model Y Juniper (2025, 2026, 2027) que buscan cobertura en 1-2 filas, maletero y asientos, pero no sirve para la versión Standard 2026."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara cada vendedor en su ficha (consultada el 20 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero"
+      ],
+      "nombres": [
+        "Set de 10 piezas 3W"
+      ],
+      "filas": [
+        [
+          "Piezas incluidas",
+          "Set de 10 piezas (alfombrillas a medida para 1-2 filas, protector de maletero y protector de asiento)"
+        ],
+        [
+          "Material",
+          "Thorex (elastómero termoplástico), resistente, grueso, inodoro, no tóxico y antideslizante"
+        ],
+        [
+          "Compatibilidad declarada",
+          "Tesla Model Y 2025 2026 2027 Juniper (1-2 filas)"
+        ],
+        [
+          "Incompatibilidades",
+          "No compatible con Tesla Model Y Standard 2026 (New Standard)"
+        ],
+        [
+          "Para quién",
+          "Propietarios de Tesla Model Y Juniper 2025-2027 que necesitan protección integral a medida para habitáculo, maletero y respaldos"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: fabricado en material Thorex antideslizante, grueso, inodoro y respetuoso con el medio ambiente.",
+      "A favor: el conjunto de 10 piezas ofrece cobertura de borde a borde para 1-2 filas, maletero y protector de asiento.",
+      "A favor: resiste todo tipo de clima y se limpia en minutos con manguera de agua o toalla húmeda.",
+      "A tener en cuenta: no es compatible con el Tesla Model Y New Standard 2026."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más alfombrillas para Tesla",
+        "categoria": "alfombrillas"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Es compatible este set con el Tesla Model Y Standard 2026?",
+        "respuesta": "No, según indica la ficha, no vale para el modelo Standard 2026 (New Standard). Es para Tesla Model Y Juniper 2025 2026 2027."
+      },
+      {
+        "pregunta": "¿Qué piezas se incluyen en el paquete de 10 piezas?",
+        "respuesta": "Incluye alfombrillas a medida para las filas 1-2, protector de bandeja de maletero y protector de asiento de coche."
+      },
+      {
+        "pregunta": "¿Cómo se realiza la limpieza de estas alfombrillas?",
+        "respuesta": "Solo requiere unos minutos lavando las piezas con una manguera de agua o limpiándolas con una toalla húmeda."
+      }
+    ],
+    "creada": "2026-12-20"
   }
 ]
