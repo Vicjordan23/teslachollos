@@ -7,6 +7,7 @@ const WEBS = [
   { id: "recetas", nombre: "Recetas Airfryer", url: "https://recetasdeairfryer.com/", resumen: "https://recetasdeairfryer.com/wp-json/raf2/v1/resumen" },
   { id: "chollesla", nombre: "Chollesla", url: "https://chollesla.es/", resumen: "https://chollesla.es/api/resumen" },
   { id: "voltio", nombre: "Chollo Voltio", url: "https://chollovoltio.es/", resumen: "https://chollovoltio.es/api/resumen" },
+  { id: "brico", nombre: "Chollobrico", url: "https://chollobrico.es/", resumen: "https://chollobrico.es/api/resumen" },
 ] as const;
 
 /** Reúne el resumen de las tres webs para el panel unificado. Solo administradores. */

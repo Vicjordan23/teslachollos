@@ -15,7 +15,7 @@ import { Cifras as CifrasTrafico, Periodos, PestanaContenido, PestanaOrigen, Pes
  * /admin sigue siendo el panel de Chollesla.
  */
 
-const PESTANAS = [["todas", "Todas las webs"], ["chollesla", "Tráfico Chollesla"], ["recetas", "Tráfico Recetas"], ["voltio", "Tráfico Chollovoltio"]] as const;
+const PESTANAS = [["todas", "Todas las webs"], ["chollesla", "Tráfico Chollesla"], ["recetas", "Tráfico Recetas"], ["voltio", "Tráfico Chollovoltio"], ["brico", "Tráfico Chollobrico"]] as const;
 type Pestana = (typeof PESTANAS)[number][0];
 const pestanaDe = (hash: string): Pestana | null => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? null;
 /** Enlaces de «Todas las webs» que apuntan a pestañas de /admin: el tráfico de Chollesla está aquí; el resto abre /admin. */
@@ -131,6 +131,7 @@ function Panel({ sesion }: { sesion: Session }) {
         {pestana === "todas" && <TodasWebs token={token} refresco={version} ir={irDesdeTodas} />}
         {pestana === "chollesla" && <TraficoWeb token={token} refresco={version} web="chollesla" />}
         {pestana === "voltio" && <TraficoWeb token={token} refresco={version} web="voltio" />}
+        {pestana === "brico" && <TraficoWeb token={token} refresco={version} web="brico" />}
         {pestana === "recetas" && <TraficoRecetas web={webs?.find((w) => w.id === "recetas") ?? null} error={errorWebs} cargando={!webs && !errorWebs} />}
       </main>
     </div>
@@ -138,7 +139,7 @@ function Panel({ sesion }: { sesion: Session }) {
 }
 
 /** El panel de tráfico de /admin (mismo cálculo, mismas pestañas), para Chollesla o para Chollo Voltio. */
-function TraficoWeb({ token, refresco, web }: { token: string; refresco: number; web: "chollesla" | "voltio" }) {
+function TraficoWeb({ token, refresco, web }: { token: string; refresco: number; web: "chollesla" | "voltio" | "brico" }) {
   const trafico = useTrafico(token, refresco, web);
   const [vista, setVista] = useState<Vista>("trafico");
   const d = trafico.datos;
@@ -164,9 +165,9 @@ function TraficoWeb({ token, refresco, web }: { token: string; refresco: number;
           {vista === "productos" && <PestanaProductos d={d} />}
         </>
       )}
-      {web === "voltio" && (
+      {(web === "voltio" || web === "brico") && (
         <p className="ctl-nota ctl-ancha">
-          Datos del panel de chollovoltio.es, leídos con su clave. <a className="ctl-enlace" style={{ margin: 0 }} href={PANEL.voltio} target="_blank" rel="noreferrer">Abrir su panel ↗</a>
+          Datos del panel de {web === "voltio" ? "chollovoltio.es" : "chollobrico.es"}, leídos con su clave. <a className="ctl-enlace" style={{ margin: 0 }} href={PANEL[web]} target="_blank" rel="noreferrer">Abrir su panel ↗</a>
         </p>
       )}
     </div>

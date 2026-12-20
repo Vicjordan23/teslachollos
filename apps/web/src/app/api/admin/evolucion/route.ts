@@ -25,12 +25,11 @@ async function serieChollesla(): Promise<Dia[] | null> {
   return aDias(resumirTrafico(filas, per.fechaDesde, per.fechaHasta, TIENDA_VISITA).dias);
 }
 
-/** Lo mismo de Chollo Voltio con su clave del panel (secreto VOLTIO_ADMIN_CLAVE del Worker). */
-async function serieVoltio(): Promise<Dia[] | null> {
-  const clave = process.env.VOLTIO_ADMIN_CLAVE;
+/** Lo mismo de Chollo Voltio y de Chollobrico con su clave del panel (secretos VOLTIO_ADMIN_CLAVE y BRICO_ADMIN_CLAVE del Worker). */
+async function serieOtra(clave: string | undefined, dominio: string): Promise<Dia[] | null> {
   if (!clave) return null;
   try {
-    const r = await fetch("https://chollovoltio.es/api/admin/trafico?periodo=30", { cache: "no-store", headers: { Authorization: `Bearer ${clave}` }, signal: AbortSignal.timeout(10000) });
+    const r = await fetch(`https://${dominio}/api/admin/trafico?periodo=30`, { cache: "no-store", headers: { Authorization: `Bearer ${clave}` }, signal: AbortSignal.timeout(10000) });
     const j = r.ok ? ((await r.json()) as { dias?: { dia: string; entradas: number; paginas: number; clics: number }[] }) : null;
     return Array.isArray(j?.dias) ? aDias(j.dias) : null;
   } catch {
@@ -54,6 +53,6 @@ async function amazon() {
 export async function GET(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
-  const [chollesla, voltio, ingresos] = await Promise.all([serieChollesla(), serieVoltio(), amazon()]);
-  return respuesta({ generado: new Date().toISOString(), series: { chollesla, voltio, recetas: null }, amazon: ingresos });
+  const [chollesla, voltio, brico, ingresos] = await Promise.all([serieChollesla(), serieOtra(process.env.VOLTIO_ADMIN_CLAVE, "chollovoltio.es"), serieOtra(process.env.BRICO_ADMIN_CLAVE, "chollobrico.es"), amazon()]);
+  return respuesta({ generado: new Date().toISOString(), series: { chollesla, voltio, brico, recetas: null }, amazon: ingresos });
 }

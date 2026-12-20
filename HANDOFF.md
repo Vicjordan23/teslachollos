@@ -464,3 +464,6 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 20/12/2026: artículo automático «Soportes de móvil Spigen para Tesla: comparativa» (/guias/soportes-movil-spigen-tesla-comparativa). Workflow «Artículos automáticos».
 - 20/12/2026: artículo automático «Alfombrillas Foronetry para Tesla Model Y Juniper: análisis» (/guias/review-alfombrillas-foronetry-tesla-model-y-juniper). Workflow «Artículos automáticos».
 - 20/12/2026: artículo automático «Análisis de alfombrillas 3W de 10 piezas para Tesla Model Y» (/guias/review-set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero). Workflow «Artículos automáticos».
+
+## 20/12/2026 · Chollobrico en el panel central
+- Cuarta marca «brico» (chollobrico.es) en /central: pestaña «Tráfico Chollobrico», fila en «Todas las webs», serie de 30 días y acceso directo. Lee https://chollobrico.es/api/admin/trafico con el secreto BRICO_ADMIN_CLAVE del Worker de Chollesla (mismo valor que ADMIN_CLAVE del Worker chollobrico-web). Estado: código listo, falta el secreto.

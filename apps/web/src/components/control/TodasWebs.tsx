@@ -84,12 +84,12 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
           ))}
         </div>
       </div>
-      <div className="ctl-upd">Visitas y clics del periodo elegido. Contenido: artículos en Recetas; páginas del sitemap en Chollesla y Chollo Voltio.</div>
+      <div className="ctl-upd">Visitas y clics del periodo elegido. Contenido: artículos en Recetas; páginas del sitemap en Chollesla, Chollo Voltio y Chollobrico.</div>
     </section>
   );
 }
 
-/** Pestaña «Todas las webs»: Recetas Airfryer, Chollesla y Chollo Voltio en una sola pantalla. */
+/** Pestaña «Todas las webs»: Recetas Airfryer, Chollesla, Chollo Voltio y Chollobrico en una sola pantalla. */
 export function TodasWebs({ token, refresco, ir }: { token: string; refresco: number; ir: (pestana: string) => void }) {
   const [evolucion, setEvolucion] = useState<Evolucion | null>(null);
   const [errorEvolucion, setErrorEvolucion] = useState("");
@@ -112,7 +112,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
   const [erroresMarca, setErroresMarca] = useState<Record<string, string>>({});
   const cargarMarcas = useCallback(async () => {
     await Promise.all(
-      ["recetas", "chollesla", "voltio"].map(async (id) => {
+      ["recetas", "chollesla", "voltio", "brico"].map(async (id) => {
         const r = await fetch(`/api/admin/marcas?web=${id}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
         const j = ((await r?.json().catch(() => ({}))) ?? {}) as { datos?: DatosMarca; error?: string };
         if (r?.ok && j.datos) setMarcas((m) => ({ ...m, [id]: j.datos! }));
