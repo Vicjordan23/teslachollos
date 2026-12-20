@@ -2,7 +2,7 @@ import { comprobarAdmin } from "@/lib/admin";
 
 const respuesta = (cuerpo: object, status = 200) => Response.json(cuerpo, { status, headers: { "Cache-Control": "no-store" } });
 
-/** Las tres webs y su resumen público (solo cifras: visitas, páginas y clics a Amazon). */
+/** Las cuatro webs y su resumen público (solo cifras: visitas, páginas y clics a Amazon). */
 const WEBS = [
   { id: "recetas", nombre: "Recetas Airfryer", url: "https://recetasdeairfryer.com/", resumen: "https://recetasdeairfryer.com/wp-json/raf2/v1/resumen" },
   { id: "chollesla", nombre: "Chollesla", url: "https://chollesla.es/", resumen: "https://chollesla.es/api/resumen" },

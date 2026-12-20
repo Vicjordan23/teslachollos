@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../admin/control.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Central · 3 webs" },
+  title: { absolute: "Central · 4 webs" },
   description: "Panel privado con las estadísticas de Recetas Airfryer, Chollesla y Chollo Voltio.",
   robots: { index: false, follow: false },
   icons: { apple: "/control/apple-touch-icon.png" },

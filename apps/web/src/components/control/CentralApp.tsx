@@ -11,7 +11,7 @@ import { TodasWebs } from "./TodasWebs";
 import { Cifras as CifrasTrafico, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
 
 /**
- * Central de las 3 webs (/central): «Todas las webs» y el tráfico de cada web, copiados de los paneles que ya existen.
+ * Central de las 4 webs (/central): «Todas las webs» y el tráfico de cada web, copiados de los paneles que ya existen.
  * /admin sigue siendo el panel de Chollesla.
  */
 
@@ -36,7 +36,7 @@ export function CentralApp() {
     return () => data.subscription.unsubscribe();
   }, []);
   if (sesion === undefined) return <div className="ctl-entrar" aria-busy="true" />;
-  if (!sesion) return <Entrar volver="/central" titulo="Central · 3 webs" />;
+  if (!sesion) return <Entrar volver="/central" titulo="Central · 4 webs" />;
   return <Panel sesion={sesion} />;
 }
 
@@ -53,7 +53,7 @@ function Panel({ sesion }: { sesion: Session }) {
     queueMicrotask(() => setPestana(pestanaDe(window.location.hash) ?? "todas"));
   }, []);
 
-  /** Resumen público de las 3 webs: sirve para comprobar que la cuenta es de administrador y para la pestaña de Recetas. */
+  /** Resumen público de las 4 webs: sirve para comprobar que la cuenta es de administrador y para la pestaña de Recetas. */
   const cargar = useCallback(async () => {
     setErrorWebs("");
     const r = await fetch("/api/admin/todas", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
@@ -94,10 +94,10 @@ function Panel({ sesion }: { sesion: Session }) {
   }
 
   const marca = (
-    <Link className="ctl-brand" href="/central" aria-label="Central de las 3 webs">
+    <Link className="ctl-brand" href="/central" aria-label="Central de las 4 webs">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" alt="" />
-      <div><b>Central</b><small>3 webs</small></div>
+      <div><b>Central</b><small>4 webs</small></div>
     </Link>
   );
 
