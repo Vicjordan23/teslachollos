@@ -166,3 +166,11 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-leyenda i { width: 10px; height: 10px; }
 .ctl-pila { display: flex; gap: 2px; height: 14px; margin-top: 6px; border-radius: 4px; overflow: hidden; background: var(--c-surface); }
 .ctl-pila span { flex-basis: 0; min-width: 3px; }
+
+/* Comparativa de las 4 marcas: cabe en el ancho del móvil, con letra más pequeña */
+.ctl-comp { overflow: hidden; }
+.ctl-comp .ctl-tabla { font-size: 12px; }
+.ctl-comp .ctl-tr { gap: 4px; padding: 7px 0; overflow-wrap: anywhere; }
+.ctl-comp .ctl-th { font-size: 10.5px; line-height: 1.2; }
+@media (min-width: 700px) { .ctl-comp .ctl-tabla { font-size: 13.5px; } .ctl-comp .ctl-tr { gap: 10px; } .ctl-comp .ctl-th { font-size: 12px; } }
+@media (max-width: 520px) { .ctl-card { padding: 12px; } .ctl-kpis .ctl-big { font-size: clamp(20px, 6vw, 30px); } }

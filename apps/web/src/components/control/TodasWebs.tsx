@@ -47,7 +47,7 @@ function Bloque({ titulo, cifras, comp, enlace, panel, color, children, ancha }:
 
 const nn = (v: number | null | undefined) => (v === null || v === undefined ? "—" : v.toLocaleString("es-ES"));
 
-/** Las cifras clave de las 3 marcas una al lado de otra. */
+/** Las cifras clave de las 4 marcas una al lado de otra. */
 function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; periodo: Per }) {
   const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode][] = [
     ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
@@ -66,12 +66,12 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
     }],
     ["Contenido publicado", (_, m) => nn(m?.contenido.articulos ?? m?.contenido.urls)],
   ];
-  const columnas = `1.4fr repeat(${webs.length}, 1fr)`;
+  const columnas = `minmax(0, 1.3fr) repeat(${webs.length}, minmax(0, 1fr))`;
   return (
     <section className="ctl-card ctl-ancha">
-      <h2>Las 3 marcas de un vistazo</h2>
-      <div className="ctl-scroll">
-        <div className="ctl-tabla" role="table" style={{ minWidth: 420 }}>
+      <h2>Las 4 marcas de un vistazo</h2>
+      <div className="ctl-comp">
+        <div className="ctl-tabla" role="table">
           <div className="ctl-tr ctl-th" role="row" style={{ gridTemplateColumns: columnas }}>
             <span />
             {webs.map((w) => <span key={w.id} style={{ textAlign: "right" }}>{w.nombre}</span>)}

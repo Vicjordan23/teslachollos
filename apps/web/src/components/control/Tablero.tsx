@@ -151,7 +151,7 @@ export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas:
           ))}
         </div>
       ) : (
-        <p className="ctl-nota"><span style={{ color: "var(--c-ok)" }}>✓</span> Todo en orden: las 3 webs responden, los reels salen y los tokens funcionan.</p>
+        <p className="ctl-nota"><span style={{ color: "var(--c-ok)" }}>✓</span> Todo en orden: las 4 webs responden, los reels salen y los tokens funcionan.</p>
       )}
     </section>
   );
@@ -362,7 +362,7 @@ export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: E
         </details>
       )}
       <div className="ctl-upd">
-        {unDia ? `Total ${rango === "hoy" ? "de hoy hasta ahora" : "de ayer"} de cada web; la curva día a día es de 7 y 30 días.` : sin.length ? `Sin serie diaria: ${sin.map((w) => w.nombre).join(", ")}${sin.some((w) => w.id === "recetas") ? " (el plugin de Recetas solo da totales; su panel sí tiene la gráfica)" : ""}${sin.some((w) => w.id === "voltio") ? " (Chollo Voltio necesita el secreto VOLTIO_ADMIN_CLAVE)" : ""}.` : "Las 3 webs, día a día."}
+        {unDia ? `Total ${rango === "hoy" ? "de hoy hasta ahora" : "de ayer"} de cada web; la curva día a día es de 7 y 30 días.` : sin.length ? `Sin serie diaria: ${sin.map((w) => w.nombre).join(", ")}${sin.some((w) => w.id === "recetas") ? " (el plugin de Recetas solo da totales; su panel sí tiene la gráfica)" : ""}${sin.some((w) => w.id === "voltio") ? " (Chollo Voltio necesita el secreto VOLTIO_ADMIN_CLAVE)" : ""}.` : "Las 4 webs, día a día."}
       </div>
     </section>
   );
