@@ -464,3 +464,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 20/12/2026: artículo automático «Soportes de móvil Spigen para Tesla: comparativa» (/guias/soportes-movil-spigen-tesla-comparativa). Workflow «Artículos automáticos».
 - 20/12/2026: artículo automático «Alfombrillas Foronetry para Tesla Model Y Juniper: análisis» (/guias/review-alfombrillas-foronetry-tesla-model-y-juniper). Workflow «Artículos automáticos».
 - 20/12/2026: artículo automático «Análisis de alfombrillas 3W de 10 piezas para Tesla Model Y» (/guias/review-set-de-10-piezas-3w-alfombrillas-y-bandeja-de-maletero). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Barras transversales de techo para Tesla Model Y y 3» (/guias/review-barras-transversales-aluminio-tesla-model-y-model-3). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Protectores de umbral LUCKEASY para Tesla Model Y Juniper» (/guias/review-tiras-umbral-puerta-luckeasy-tesla-model-y-juniper). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Alfombrillas 3W Set de 7 para Tesla Model Y Juniper» (/guias/review-alfombrillas-3w-set-7-tesla-model-y-juniper). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Alfombrillas GAFAT 9 PZS para Tesla Model Y Standard» (/guias/review-gafat-alfombrillas-9-pzs-tesla-model-y-standard-juniper). Workflow «Artículos automáticos».
+- 20/12/2026: artículo automático «Alfombrillas GAFAT 9 PZS para Tesla Model Y Standard» (/guias/review-gafat-alfombrillas-9-pzs-tesla-model-y-standard-2026-2027). Workflow «Artículos automáticos».
