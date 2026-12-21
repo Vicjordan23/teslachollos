@@ -474,3 +474,6 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 20/12/2026: artículo automático «Alfombrillas GAFAT 9 PZS para Tesla Model Y Standard» (/guias/review-gafat-alfombrillas-9-pzs-tesla-model-y-standard-2026-2027). Workflow «Artículos automáticos».
 
 - 21/12/2026: «Todas las webs» (/central y /admin), pedido de vic: en «Las 4 marcas de un vistazo» las páginas vistas pasan a fila propia (ya no van en pequeño bajo Visitas) y se añade la fila «A la cesta de Amazon». Arriba, en el total, cuarta cifra «a la cesta de Amazon». /api/resumen de Chollesla devuelve ahora `cestas` (clics del botón «Añadir a la cesta», ya incluidos en clics). Recetas, Voltio y Brico aún no la dan (salen con —).
+- 21/12/2026: artículo automático «Alfombrillas de consola para Tesla Model 3 Highland: comparativa» (/guias/alfombrillas-consola-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
+- 21/12/2026: artículo automático «Fundas de asiento FREESOO para Tesla Model 3 (2024-2026)» (/guias/review-fundas-asiento-freesoo-tesla-model-3-2024-2026). Workflow «Artículos automáticos».
+- 21/12/2026: artículo automático «Protectores de umbral KUNIST para Tesla Model Y Juniper» (/guias/review-protectores-umbral-kunist-tesla-model-y-juniper). Workflow «Artículos automáticos».
