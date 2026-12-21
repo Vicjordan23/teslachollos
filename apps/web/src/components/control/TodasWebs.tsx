@@ -50,7 +50,7 @@ const nn = (v: number | null | undefined) => (v === null || v === undefined ? "�
 /** Las cifras clave de las 4 marcas una al lado de otra. */
 function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; periodo: Per }) {
   const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode][] = [
-    ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
+    ["Visitas", (w) => <>{nn(w.datos?.[periodo]?.visitas)}<small style={{ display: "block", fontWeight: 400, fontSize: "0.8em", opacity: 0.7 }}>{nn(w.datos?.[periodo]?.paginas)} págs</small></>],
     ["Clics a Amazon", (w) => nn(w.datos?.[periodo]?.clics)],
     ["Clics por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? `${(Math.round((c.clics / c.visitas) * 1000) / 10).toLocaleString("es-ES")} %` : "—"; }],
     ["Páginas por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? (Math.round((c.paginas / c.visitas) * 10) / 10).toLocaleString("es-ES") : "—"; }],
