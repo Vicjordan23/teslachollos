@@ -8,9 +8,15 @@ const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d
 type Per = (typeof PERIODOS)[number][0];
 const CERO: Cifras = { visitas: 0, paginas: 0, clics: 0 };
 const num = (v: number) => v.toLocaleString("es-ES");
-const suma = (a: Cifras, b: Cifras): Cifras => ({ visitas: a.visitas + b.visitas, paginas: a.paginas + b.paginas, clics: a.clics + b.clics });
+const suma = (a: Cifras, b: Cifras): Cifras => ({
+  visitas: a.visitas + b.visitas,
+  paginas: a.paginas + b.paginas,
+  clics: a.clics + b.clics,
+  // Cestas: solo suman las webs que las miden; si ninguna las mide, se queda sin dato.
+  ...(a.cestas === undefined && b.cestas === undefined ? {} : { cestas: (a.cestas ?? 0) + (b.cestas ?? 0) }),
+});
 const de = (d: Resumen | null, p: Per): Cifras => d?.[p] ?? CERO;
-const SIGNOS = [["visitas", "visitas"], ["paginas", "páginas vistas"], ["clics", "clics a Amazon"]] as const;
+const SIGNOS = [["visitas", "visitas"], ["paginas", "páginas vistas"], ["clics", "clics a Amazon"], ["cestas", "a la cesta de Amazon"]] as const;
 
 /** Compara hoy con ayer hasta la misma hora completa. */
 function Cambio({ a, b }: { a: number; b: number }) {
@@ -31,12 +37,12 @@ function Bloque({ titulo, cifras, comp, enlace, panel, color, children, ancha }:
           </span>
         )}
       </h2>
-      <div className="ctl-kpis">
-        {SIGNOS.map(([k, t]) => (
+      <div className={cifras.cestas === undefined ? "ctl-kpis" : "ctl-kpis cuatro"}>
+        {SIGNOS.filter(([k]) => cifras[k] !== undefined).map(([k, t]) => (
           <div key={k}>
-            <div className="ctl-big">{num(cifras[k])}</div>
+            <div className="ctl-big">{num(cifras[k] ?? 0)}</div>
             <small>{t}</small>
-            {comp && <div><Cambio a={comp.cur[k]} b={comp.prev[k]} /></div>}
+            {comp && comp.cur[k] !== undefined && <div><Cambio a={comp.cur[k] ?? 0} b={comp.prev[k] ?? 0} /></div>}
           </div>
         ))}
       </div>
@@ -50,8 +56,10 @@ const nn = (v: number | null | undefined) => (v === null || v === undefined ? "�
 /** Las cifras clave de las 4 marcas una al lado de otra. */
 function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; periodo: Per }) {
   const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode][] = [
-    ["Visitas", (w) => <>{nn(w.datos?.[periodo]?.visitas)}<small style={{ display: "block", fontWeight: 400, fontSize: "0.8em", opacity: 0.7 }}>{nn(w.datos?.[periodo]?.paginas)} págs</small></>],
+    ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
+    ["Páginas vistas", (w) => nn(w.datos?.[periodo]?.paginas)],
     ["Clics a Amazon", (w) => nn(w.datos?.[periodo]?.clics)],
+    ["A la cesta de Amazon", (w) => nn(w.datos?.[periodo]?.cestas)],
     ["Clics por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? `${(Math.round((c.clics / c.visitas) * 1000) / 10).toLocaleString("es-ES")} %` : "—"; }],
     ["Páginas por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? (Math.round((c.paginas / c.visitas) * 10) / 10).toLocaleString("es-ES") : "—"; }],
     ["Telegram", (_, m) => nn(m?.telegram?.suscriptores)],
@@ -84,7 +92,7 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
           ))}
         </div>
       </div>
-      <div className="ctl-upd">Visitas y clics del periodo elegido. Contenido: artículos en Recetas; páginas del sitemap en Chollesla, Chollo Voltio y Chollobrico.</div>
+      <div className="ctl-upd">Visitas, páginas vistas y clics del periodo elegido. «A la cesta»: clics en el botón «Añadir a la cesta de Amazon» (— = esa web no lo mide). Contenido: artículos en Recetas; páginas del sitemap en Chollesla, Chollo Voltio y Chollobrico.</div>
     </section>
   );
 }
@@ -155,7 +163,12 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       {error && <p className="ctl-error ctl-ancha">{error}</p>}
       {caidas.length > 0 && <p className="ctl-error ctl-ancha">Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
       <div className="ctl-ancha"><Bloque titulo="Todas las webs" cifras={total} comp={comp} /></div>
-      {comp && <div className="ctl-upd ctl-ancha">Frente a ayer hasta las {h}:00 (horas completas).</div>}
+      {(comp || total.cestas !== undefined) && (
+        <div className="ctl-upd ctl-ancha">
+          {comp && <>Frente a ayer hasta las {h}:00 (horas completas). </>}
+          {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics a Amazon; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}.</>}
+        </div>
+      )}
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
       {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
       <EvolucionDiaria webs={webs} evolucion={evolucion} />

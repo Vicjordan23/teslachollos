@@ -5,7 +5,8 @@ import { useState } from "react";
 import { proyectarMes, type MesIngresos } from "@chollesla/core";
 import { atrasadosDe, type DatosMarca } from "./FichaMarca";
 
-export type Cifras = { visitas: number; paginas: number; clics: number };
+/** `cestas`: clics en «Añadir a la cesta de Amazon» (solo las webs que lo miden; si falta, no se mide). */
+export type Cifras = { visitas: number; paginas: number; clics: number; cestas?: number };
 export type Resumen = { hoy: Cifras; ayer?: Cifras; d7: Cifras; d30: Cifras; hasta_hora?: number; hoy_h?: Cifras; ayer_h?: Cifras };
 export type Web = { id: string; nombre: string; url: string; datos: Resumen | null };
 export type Dia = { dia: string; visitas: number; paginas: number; clics: number };
