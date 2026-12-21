@@ -1600,4 +1600,277 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
       }
     ]
   },
+  {
+    "slug": "review-rejillas-bajo-asiento-tesla-model-y-juniper",
+    "titulo": "Rejillas bajo asiento para Tesla Model Y Juniper: análisis",
+    "h1": "Rejillas de ventilación bajo asiento para Tesla Model Y Juniper",
+    "descripcion": "Análisis del juego de 2 rejillas bajo asiento para Tesla Model Y Juniper: medidas, montaje a presión y qué comprobar antes de pedirlas.",
+    "resumen": "Dos piezas para que no caigan migas ni monedas en las salidas de aire bajo los asientos.",
+    "intro": [
+      "Debajo de los asientos delanteros del Model Y hay salidas de aire para las plazas traseras. Por ahí pueden colarse monedas, migas, piedrecillas u hojas. Este juego de dos rejillas pone una barrera delante.",
+      "Tiene sentido si viajas con niños, con sillas infantiles o con bolsas en los pies de atrás. Si el coche suele ir limpio y con pocos ocupantes, es prescindible."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 21 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "2-rejillas-de-ventilacion-bajo-asiento-para-tesla-model-y-juniper-2026"
+      ],
+      "nombres": [
+        "Juego de 2 rejillas"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model Y Juniper 2026 y Model Y Standard 2026, si coinciden forma y anclajes"
+        ],
+        [
+          "Contenido",
+          "Pieza izquierda y pieza derecha"
+        ],
+        [
+          "Medidas aproximadas",
+          "195 x 60 x 8 mm cada una"
+        ],
+        [
+          "Material",
+          "Plástico ABS negro"
+        ],
+        [
+          "Montaje",
+          "Clips a presión, sin taladrar ni pegar"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: según el vendedor se ponen y se quitan sin herramientas y no dejan adhesivo en la moqueta.",
+      "A favor: las ranuras dejan pasar el aire hacia las plazas traseras.",
+      "A tener en cuenta: el propio vendedor pide comparar forma, medidas y clips con tu coche antes de comprar.",
+      "A tener en cuenta: conviene quitarles el polvo de vez en cuando para que las ranuras no se tapen."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios de asientos",
+        "categoria": "asientos"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen para un Model Y anterior al Juniper?",
+        "respuesta": "La ficha no los nombra: habla de Model Y Juniper 2026 y Model Y Standard 2026."
+      },
+      {
+        "pregunta": "¿Tapan la calefacción o el aire de atrás?",
+        "respuesta": "Según el vendedor la salida sigue abierta si la pieza está bien colocada. No lo hemos comprobado."
+      }
+    ]
+  },
+  {
+    "slug": "protector-de-pantalla-spigen-ez-fit-mate-o-tesla-pack",
+    "titulo": "Protector de pantalla Tesla: Spigen EZ Fit mate o Tesla Pack",
+    "h1": "Protector de pantalla para Tesla: Spigen EZ Fit mate o Spigen Tesla Pack",
+    "descripcion": "Comparamos el Spigen EZ Fit mate de 15,4 pulgadas y el Spigen Tesla Pack con cepillo: versiones compatibles, qué trae cada uno y cuál pedir.",
+    "resumen": "Dos opciones de Spigen que no valen para las mismas versiones: comprueba la tuya.",
+    "intro": [
+      "Spigen vende más de una forma de proteger la pantalla central del Tesla. Aquí van dos: el protector mate EZ Fit de 15,4 pulgadas y el Tesla Pack, que junta protector y cepillo para pantalla.",
+      "La primera pregunta no es cuál es mejor, sino cuál te vale: las fichas no declaran las mismas versiones."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declaran los vendedores en sus fichas (consultadas el 21 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "protector-de-pantalla-mate-spigen-ez-fit-15-4",
+        "spigen-tesla-pack-protector-de-pantalla-cepillo-para-pantalla-para-tes"
+      ],
+      "nombres": [
+        "EZ Fit mate 15,4\"",
+        "Tesla Pack"
+      ],
+      "filas": [
+        [
+          "Model Y Juniper",
+          "Premium (2024-2025 según la ficha) con pantalla de 15,4\"",
+          "Solo Premium y Performance, 2025-2026"
+        ],
+        [
+          "Model Y Standard",
+          "Sí (2024-2025 según la ficha)",
+          "No figura"
+        ],
+        [
+          "Model 3 Highland",
+          "2024-2026",
+          "Solo Premium y Performance, 2024-2026"
+        ],
+        [
+          "Qué trae",
+          "Cristal templado y kit de alineación",
+          "Protector de pantalla y cepillo"
+        ],
+        [
+          "Acabado",
+          "Mate, antirreflejos y antihuellas",
+          "La ficha no indica el acabado del cristal"
+        ]
+      ]
+    },
+    "tituloLista": "Cuál elegir",
+    "comoElegir": [
+      "Si tienes un Model Y Standard: de estos dos, solo el EZ Fit lo nombra.",
+      "Si quieres acabado mate contra los reflejos: el EZ Fit lo declara. En la ficha del Tesla Pack no consta.",
+      "Si quieres también un cepillo para el polvo de la pantalla: el Tesla Pack lo incluye.",
+      "A tener en cuenta: el EZ Fit es solo para pantallas de 15,4 pulgadas. El vendedor pide comprobar el décimo dígito del número de bastidor (VIN) antes de comprar."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios de pantalla",
+        "categoria": "pantalla"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen para un Performance?",
+        "respuesta": "El Tesla Pack lo nombra. La ficha del EZ Fit habla de Model Y Standard y Premium y de Model 3: confírmalo por el tamaño de pantalla y el VIN."
+      }
+    ],
+    "destacada": {
+      "slug": "review-protector-pantalla-spigen-ez-fit-tesla",
+      "texto": "Análisis del Spigen EZ Fit"
+    }
+  },
+  {
+    "slug": "protector-umbral-maletero-model-3-highland-o-model-y-juniper",
+    "titulo": "Protector de umbral de maletero: Model 3 Highland o Model Y",
+    "h1": "Protector del umbral del maletero: BestEvMod para Model 3 o Spigen para Model Y",
+    "descripcion": "BestEvMod para Tesla Model 3 Highland y Spigen para Model Y Juniper: material, sujeción y cuál corresponde a cada coche.",
+    "resumen": "Dos protectores para el borde del maletero, cada uno para un Tesla distinto.",
+    "intro": [
+      "El borde del maletero es lo que más roza al meter maletas, carritos o cajas. Estos dos protectores lo cubren, pero no compiten entre sí: el de BestEvMod es para Model 3 Highland y el de Spigen para Model Y Juniper.",
+      "Los ponemos juntos para que veas en qué se diferencian y pidas el de tu coche."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declaran los vendedores en sus fichas (consultadas el 21 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "bestevmod-protector-de-parachoques-trasero-y-umbral-de-maletero-2-unid",
+        "protector-de-umbral-del-maletero-spigen"
+      ],
+      "nombres": [
+        "BestEvMod",
+        "Spigen"
+      ],
+      "filas": [
+        [
+          "Coche",
+          "Model 3 Highland",
+          "Model Y Juniper Premium y Performance (no el Standard)"
+        ],
+        [
+          "Material declarado",
+          "Acero inoxidable (el título dice «versión TPE»)",
+          "TPE"
+        ],
+        [
+          "Piezas",
+          "2 unidades",
+          "Protector del umbral"
+        ],
+        [
+          "Sujeción",
+          "La ficha no la explica",
+          "Velcro y borde bajo la goma del maletero"
+        ]
+      ]
+    },
+    "tituloLista": "Cuál elegir",
+    "comoElegir": [
+      "Si tienes un Model 3 Highland: el de BestEvMod. El de Spigen no te vale.",
+      "Si tienes un Model Y Juniper Premium o Performance: el de Spigen. Según el vendedor se instala sin herramientas.",
+      "A tener en cuenta: la ficha de BestEvMod habla de acero inoxidable pero el título dice versión TPE. Confirma con el vendedor qué material llega antes de pedirlo.",
+      "A tener en cuenta: con un Model Y Standard, Spigen dice expresamente que el suyo no es compatible."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios de exterior",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Hay que pegarlos?",
+        "respuesta": "El de Spigen usa velcro, según su ficha. La de BestEvMod no dice cómo se fija."
+      }
+    ],
+    "destacada": {
+      "slug": "protectores-de-umbral-tesla-model-y-juniper-puertas-o-maletero",
+      "texto": "Umbrales del Model Y Juniper: puertas o maletero"
+    }
+  },
+  {
+    "slug": "parasol-de-techo-tesla-model-3-highland-wigoo-o-mrikol",
+    "titulo": "Parasol de techo Tesla Model 3 Highland: Wigoo o MRIKOL",
+    "h1": "Parasol de techo para Tesla Model 3 Highland: Wigoo o MRIKOL",
+    "descripcion": "Comparamos los parasoles de techo Wigoo y MRIKOL para Tesla Model 3: compatibilidad, capas, piezas incluidas y cuál elegir.",
+    "resumen": "Dos parasoles de techo para el Model 3 con parte delantera y trasera.",
+    "intro": [
+      "El techo de cristal del Model 3 da luz, pero en verano también calor. Estos dos parasoles cubren la parte delantera y la trasera y se sujetan con clips.",
+      "Sobre el papel se parecen mucho. La diferencia está sobre todo en qué años dicen cubrir."
+    ],
+    "aviso": "No hemos probado estos productos: las características son las que declaran los vendedores en sus fichas (consultadas el 21 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "wigoo-tesla-model-3-parasol-para-techo-color-negro",
+        "mrikol-tesla-parasol-de-techo-de-vidrio-para-modelo-3-highhland-2024-t"
+      ],
+      "nombres": [
+        "Wigoo",
+        "MRIKOL"
+      ],
+      "filas": [
+        [
+          "Coches",
+          "Model 3 2020-2026, incluido Highland",
+          "Model 3 Highland 2024 (no Model Y)"
+        ],
+        [
+          "Capas",
+          "Dos capas, con revestimiento plateado reflectante",
+          "Capa exterior reflectante e interior de malla blanca"
+        ],
+        [
+          "Piezas",
+          "Delantero y trasero",
+          "Delantero y trasero"
+        ],
+        [
+          "Sujeción",
+          "Marco de acero con memoria y 10 clips",
+          "Marco de acero plegable y 10 clips"
+        ],
+        [
+          "Guardado",
+          "Bolsa incluida",
+          "Bolsa incluida"
+        ]
+      ]
+    },
+    "tituloLista": "Cuál elegir",
+    "comoElegir": [
+      "Si tu Model 3 es anterior al Highland (2020-2023): el de Wigoo lo declara; MRIKOL solo habla del Highland 2024.",
+      "Si tienes un Highland: los dos lo nombran, así que mira precio y color.",
+      "A favor: según las fichas los dos se quitan y se guardan en su bolsa.",
+      "A tener en cuenta: un parasol de techo quita luz al habitáculo mientras está puesto.",
+      "A tener en cuenta: ninguno de los dos vale como dato para el Model Y; MRIKOL dice que no es compatible."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios de interior",
+        "categoria": "interior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cuánto bajan la temperatura?",
+        "respuesta": "Los vendedores hablan de aislamiento térmico, pero no dan una cifra comprobable y nosotros no lo hemos medido."
+      }
+    ]
+  },
 ];
