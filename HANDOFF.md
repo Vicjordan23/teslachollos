@@ -477,3 +477,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 21/12/2026: artículo automático «Alfombrillas de consola para Tesla Model 3 Highland: comparativa» (/guias/alfombrillas-consola-tesla-model-3-highland-comparativa). Workflow «Artículos automáticos».
 - 21/12/2026: artículo automático «Fundas de asiento FREESOO para Tesla Model 3 (2024-2026)» (/guias/review-fundas-asiento-freesoo-tesla-model-3-2024-2026). Workflow «Artículos automáticos».
 - 21/12/2026: artículo automático «Protectores de umbral KUNIST para Tesla Model Y Juniper» (/guias/review-protectores-umbral-kunist-tesla-model-y-juniper). Workflow «Artículos automáticos».
+- 22/12/2026: artículo automático «Comparativa de parasoles para Tesla Model Y Juniper y Model 3» (/guias/parasoles-gafat-vs-spigen-tesla-model-y-juniper-model-3-highland-comparativa). Workflow «Artículos automáticos».
