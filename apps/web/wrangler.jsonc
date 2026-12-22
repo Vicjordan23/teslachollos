@@ -15,13 +15,6 @@
       "service": "chollesla"
     }
   ],
-  // Alertas «avísame si baja» de Chollesla, Chollo Voltio y Chollobrico (src/lib/avisos-precio.ts). La tabla se crea sola.
-  "d1_databases": [
-    {
-      "binding": "AVISOS",
-      "database_name": "chollesla-avisos"
-    }
-  ],
   "observability": {
     "enabled": true
   }

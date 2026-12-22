@@ -1,6 +1,6 @@
 import { comprobarAdmin } from "@/lib/admin";
 import { servicio } from "@/lib/supabase-servidor";
-import { ponerWebhook, avisarAVic, bot, HAY_BOT, URL_WEBHOOK } from "@/lib/telegram-bot";
+import { avisarAVic, bot, claveWebhook, HAY_BOT, URL_WEBHOOK } from "@/lib/telegram-bot";
 
 const respuesta = (cuerpo: object, status = 200) => Response.json(cuerpo, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -25,13 +25,13 @@ export async function GET(req: Request) {
   });
 }
 
-/** «activar»: apunta el webhook del bot a la web (altas de los canales y mensajes al bot) y manda un mensaje de prueba. «probar»: solo el mensaje. */
+/** «activar»: apunta el webhook del bot a la web (solo chat_member) y manda un mensaje de prueba. «probar»: solo el mensaje. */
 export async function POST(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
   const { accion } = (await req.json().catch(() => ({}))) as { accion?: string };
   if (accion === "activar") {
-    const w = await ponerWebhook();
+    const w = await bot("setWebhook", { url: URL_WEBHOOK, allowed_updates: ["chat_member"], secret_token: await claveWebhook() });
     if (!w.ok) return respuesta({ error: w.description ?? "Telegram no aceptó el webhook." }, 502);
   } else if (accion !== "probar") return respuesta({ error: "Acción desconocida." }, 400);
   const m = await avisarAVic(accion === "activar" ? "✅ Avisos de suscriptores activados. Te escribiré aquí con cada alta en t.me/teslaaccesorios." : "🧪 Prueba del aviso de suscriptores de Chollesla Control.");

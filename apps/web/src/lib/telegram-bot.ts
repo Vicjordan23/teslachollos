@@ -31,22 +31,6 @@ export async function claveWebhook(): Promise<string> {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** Lo que el bot recibe: altas de los canales (chat_member) y lo que la gente le escribe (message, para las alertas de precio). */
-const RECIBE = ["chat_member", "message"];
-
-export const ponerWebhook = async () => bot("setWebhook", { url: URL_WEBHOOK, allowed_updates: RECIBE, secret_token: await claveWebhook() });
-
-/** Si el webhook es el nuestro (o no hay ninguno) y no recibe mensajes, lo activa. No toca un webhook ajeno. */
-export async function asegurarWebhook(): Promise<string> {
-  if (!HAY_BOT()) return "sin bot";
-  const r = await bot<{ url: string; allowed_updates?: string[] }>("getWebhookInfo");
-  if (!r.ok || !r.result) return "Telegram no responde";
-  const { url, allowed_updates: recibe = [] } = r.result;
-  if (url === URL_WEBHOOK && RECIBE.every((u) => recibe.includes(u))) return "activo";
-  if (url && url !== URL_WEBHOOK) return "el bot tiene otro webhook";
-  return (await ponerWebhook()).ok ? "activado ahora" : "no se pudo activar";
-}
-
 let creador: number | null = null;
 
 /** Chat privado de Vic = creador del canal principal (sin getUpdates). Solo funciona si Vic pulsó «Iniciar» en el bot. */

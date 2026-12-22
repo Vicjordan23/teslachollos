@@ -1,4 +1,3 @@
-import { atenderMensaje, type Mensaje } from "@/lib/avisos-telegram";
 import { servicio } from "@/lib/supabase-servidor";
 import { avisarAVic, CANALES_CON_AVISO, chatDeVic, claveWebhook, HAY_BOT, suscriptores, tipoCambio } from "@/lib/telegram-bot";
 
@@ -8,18 +7,14 @@ interface Miembro { status: string; is_member?: boolean; user: { id: number; is_
 interface Cambio { chat: { id: number; username?: string }; old_chat_member?: Miembro; new_chat_member?: Miembro }
 
 /**
- * Webhook del bot. Mensajes privados: alertas de precio (lib/avisos-telegram.ts). Cambios de miembros: guarda altas y bajas de los canales (solo canal, tipo y hora:
+ * Webhook del bot (allowed_updates: ["chat_member"]). Guarda altas y bajas de los canales (solo canal, tipo y hora:
  * ningún dato de la persona) y avisa a Vic por privado de cada alta de los canales de CANALES_CON_AVISO. Ignora bots y a Vic.
  */
 export async function POST(req: Request) {
   if (!HAY_BOT() || req.headers.get("x-telegram-bot-api-secret-token") !== (await claveWebhook())) {
     return new Response("no", { status: 401 });
   }
-  const u = (await req.json().catch(() => null)) as { chat_member?: Cambio; message?: Mensaje } | null;
-  if (u?.message) {
-    await atenderMensaje(u.message);
-    return new Response("ok");
-  }
+  const u = (await req.json().catch(() => null)) as { chat_member?: Cambio } | null;
   const c = u?.chat_member;
   const persona = c?.new_chat_member?.user ?? c?.old_chat_member?.user;
   const tipo = c ? tipoCambio(c.old_chat_member, c.new_chat_member) : null;
