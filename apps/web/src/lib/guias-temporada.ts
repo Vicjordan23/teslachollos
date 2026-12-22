@@ -114,7 +114,6 @@ export const GUIAS_TEMPORADA: Guia[] = [
     comoElegir: [
       "Highland es el Model 3 de 2024 en adelante y Juniper el Model Y de 2025 en adelante. Las piezas a medida de las generaciones anteriores suelen no encajar.",
       "Apunta lo que te falta y su precio actual.",
-      "En cada ficha tienes «Avísame si baja»: dejas tu email o usas Telegram y te escribimos una sola vez, cuando baje el precio.",
       "En España, cuando una tienda anuncia una rebaja, el precio «antes» debe ser el más bajo de los 30 días anteriores. El «precio recomendado» es otra cosa: no te dice a cuánto se vendía la semana pasada.",
       "Para carga, decide antes la potencia de tu instalación: una oferta en un equipo que no puedes aprovechar no es una oferta.",
     ],
@@ -148,7 +147,6 @@ export const GUIAS_TEMPORADA: Guia[] = [
       "En España, cuando una tienda anuncia una rebaja, el precio «antes» debe ser el más bajo de los 30 días anteriores. El «precio recomendado» es otra cosa: no te dice a cuánto se vendía la semana pasada.",
       "Empieza por lo caro: en un cargador o unas alfombrillas completas el ahorro se nota de verdad.",
       "Si es un regalo de Navidad, mira hasta cuándo se puede devolver.",
-      "En cada ficha tienes «Avísame si baja»: dejas tu email o usas Telegram y te escribimos una sola vez, cuando baje el precio.",
     ],
     bloques: [
       { titulo: "Lo que más ha bajado hoy", orden: "descuento" },
