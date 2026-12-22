@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 22/12/2026 - «Bajadas de precio» solo con datos de Amazon (decisión de Vic)
+
+- Amazon Afiliados prohíbe el seguimiento de precios (requisitos de participación, 6 y). `/bajadas-de-precio`, las etiquetas, las comparativas, los chollos del día y el email de los viernes usan el precio anterior o recomendado que da la API (`ref` en `stock.json`), no el historial del agente.
+- Fuera `bajadas.json` y el botón «Avísame cuando baje lo que busco». Con los datos de hoy la página pasa de 171 productos a 24.
+- El agente de Telegram (tesla-telegram) sigue guardando `historial_precios.json` y lo usa en sus mensajes: no se ha tocado.
+
 ## 22/12/2026 - Retirado «Avísame si baja» en las tres webs (decisión de Vic)
 
 - Motivo: las políticas de Amazon Afiliados, apartado (y), no permiten seguimiento ni alertas de precio sin acuerdo con Amazon (https://afiliados.amazon.es/help/operating/policies). Vic eligió quitarlo sin pedir permiso. No volver a ponerlo.

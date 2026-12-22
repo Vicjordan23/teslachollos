@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { jsonLdColeccion } from "@chollesla/core";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,14 +14,14 @@ const OTRAS = CHOLLOS_BAJADOS.filter((c) => c.tienda !== "amazon");
 
 export const metadata: Metadata = metaPagina({
   titulo: "Bajadas de precio en accesorios Tesla en Amazon",
-  descripcion: `${CHOLLOS_BAJADOS.length} accesorios para Tesla Model 3 y Model Y que han bajado de precio en los últimos 30 días, con el precio anterior y la fecha. Revisado el ${formatoFecha(ULTIMA_REVISION)}.`,
+  descripcion: `${CHOLLOS_BAJADOS.length} accesorios para Tesla Model 3 y Model Y rebajados hoy en Amazon.es, con el precio anterior o recomendado que muestra la tienda. Revisado el ${formatoFecha(ULTIMA_REVISION)}.`,
   ruta: "/bajadas-de-precio",
 });
 
 const PREGUNTAS = [
   {
     pregunta: "¿De dónde sale el precio anterior?",
-    respuesta: "De nuestra revisión diaria de precios: guardamos el último precio de cada producto y el que tenía antes. Solo aparece aquí si ha bajado en los últimos 30 días y al menos 0,50 €.",
+    respuesta: "De Amazon.es: es el precio anterior o el recomendado que la tienda da junto al actual. No usamos un historial de precios propio.",
   },
   {
     pregunta: "¿Puede volver a subir?",
@@ -38,19 +37,16 @@ export default function BajadasDePrecio() {
         datos={jsonLdColeccion({
           url: `${SITIO}/bajadas-de-precio`,
           nombre: "Bajadas de precio en accesorios Tesla",
-          descripcion: "Accesorios para Tesla que han bajado de precio en los últimos 30 días.",
+          descripcion: "Accesorios para Tesla con rebaja en Amazon.es.",
           elementos: CHOLLOS_BAJADOS.slice(0, 30).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
         })}
       />
       <section className="flex max-w-3xl flex-col gap-3">
-        <h1 className="text-2xl font-semibold sm:text-3xl">Accesorios Tesla que han bajado de precio</h1>
+        <h1 className="text-2xl font-semibold sm:text-3xl">Accesorios Tesla rebajados en Amazon</h1>
         <p className="text-texto-suave">
-          Revisamos los precios cada día. Aquí están los {CHOLLOS_BAJADOS.length} productos que hoy cuestan menos que en la revisión anterior, primero los de Amazon y los que más han bajado. Última
+          Revisamos los precios cada día. Aquí están los {CHOLLOS_BAJADOS.length} productos que Amazon.es vende por debajo del precio anterior o recomendado que muestra, primero los de mayor rebaja. Última
           revisión: {formatoFecha(ULTIMA_REVISION)}.
         </p>
-        <Link href="/alertas" className="w-fit rounded-full border border-verde/40 bg-verde-claro px-4 py-1.5 text-sm font-medium text-verde">
-          Avísame cuando baje lo que busco
-        </Link>
       </section>
       {AMAZON.length > 0 && (
         <>

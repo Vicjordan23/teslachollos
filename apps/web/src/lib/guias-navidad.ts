@@ -475,12 +475,12 @@ export const GUIAS_NAVIDAD: Guia[] = [
     resumen: "Después de Reyes: accesorios con descuento real, por tipo y por precio.",
     destacada: { slug: "regalo-de-ultima-hora-para-tesla", texto: "¿Aún te falta un regalo de Reyes? Ideas rápidas" },
     intro: [
-      "Las rebajas de invierno suelen arrancar justo después de Reyes y es buen momento para lo que se quedó fuera de la carta. Esta página se recalcula cada día con el catálogo: los bloques muestran los accesorios con más descuento sobre el precio anterior que hemos visto, no sobre un precio inflado de un día.",
+      "Las rebajas de invierno suelen arrancar justo después de Reyes y es buen momento para lo que se quedó fuera de la carta. Esta página se recalcula cada día con el catálogo: los bloques muestran los accesorios con más descuento sobre el precio anterior o recomendado que muestra Amazon.",
       "Si buscas algo concreto, mira primero si ya tiene un precio bajo en su historial. Una «rebaja» del 40 % sobre un precio que nunca se cobró no es un chollo.",
     ],
     tituloLista: "Cómo saber si una rebaja es de verdad",
     comoElegir: [
-      "Compara con el precio de las últimas semanas, no con el PVPR: en las fichas marcamos las bajadas de precio que hemos visto nosotros.",
+      "Mira si el descuento es sobre el precio anterior o sobre el PVPR, que puede no haberse cobrado nunca.",
       "Desconfía de los descuentos enormes en marcas desconocidas: a veces el precio «antes» solo se mostró unos días.",
       "En piezas a medida, comprueba tu versión (Highland, Juniper o anterior) antes de dejarte llevar por el precio.",
       HIGHLAND_JUNIPER,
