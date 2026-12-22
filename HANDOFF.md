@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 22/12/2026 - Temporadas: guías con fecha y destacado automático
+
+- `lib/calendario.ts`: una guía con `publicar` no existe hasta ese día (igual que en Voltio y Chollobrico). `GUIAS` solo lleva las ya publicadas; `TODAS_LAS_GUIAS`, todas.
+- `lib/guias-temporada.ts`: San Valentín (18/1), Semana Santa (22/2), verano (10/5), Prime Day (24/5) y Black Friday (18/10). Sin año en la dirección, para reutilizarlas.
+- `lib/temporadas.ts`: qué guía se destaca en cada época (`DESTACADO_POR_DEFECTO`), por mes y día. Semana Santa se revisa cada año; Prime Day se añade cuando Amazon diga la fecha.
+
 ## 22/12/2026 - Alertas «Avísame si baja» en Chollesla, Voltio y Chollobrico
 
 - En cada ficha de Amazon, `AvisameSiBaja.tsx`: alerta de ese producto por email o Telegram, sin cuenta, con precio máximo opcional. Sin él, avisa con una bajada de al menos un 3 % y 0,50 €. Un solo aviso y se cierra.

@@ -1,9 +1,11 @@
 import type { IdCategoria, IdTienda, IdVersion, PreguntaFrecuente } from "@chollesla/core";
 import type { IdOrden } from "@/datos/chollos";
 import guiasAuto from "@/datos/guias-auto.json";
+import { yaPublicado } from "./calendario";
 import { GUIAS_COMPARATIVAS } from "./guias-comparativas";
 import { GUIAS_MEJORES } from "./guias-mejores";
 import { GUIAS_NAVIDAD } from "./guias-navidad";
+import { GUIAS_TEMPORADA } from "./guias-temporada";
 import { GUIAS_USO } from "./guias-uso";
 
 /**
@@ -29,6 +31,8 @@ export interface BloqueGuia {
 
 export interface Guia {
   slug: string;
+  /** Día de publicación (AAAA-MM-DD, hora de Madrid). Antes no existe. Ver calendario.ts. */
+  publicar?: string;
   /** Día en que se escribió (AAAA-MM-DD), si se sabe. */
   creada?: string;
   /** Título de la página (SEO). */
@@ -1421,7 +1425,10 @@ const GUIAS_BASE: Guia[] = [
  */
 const GUIAS_AUTO = guiasAuto as unknown as Guia[];
 
-export const GUIAS: Guia[] = [...GUIAS_USO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_AUTO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
+/** Todas, también las que aún no han salido. */
+export const TODAS_LAS_GUIAS: Guia[] = [...GUIAS_TEMPORADA.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_USO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_AUTO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
+
+export const GUIAS: Guia[] = TODAS_LAS_GUIAS.filter(yaPublicado);
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 
