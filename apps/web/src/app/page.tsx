@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { ChollosDelDia } from "@/components/ChollosDelDia";
+import { Escaparate } from "@/components/Escaparate";
 import { CHOLLOS } from "@/datos/chollos";
 import { MODELOS_WEB, VERSIONES } from "@chollesla/core";
 import { FiltroModelo } from "@/components/FiltroModelo";
@@ -63,6 +64,7 @@ export default function Inicio() {
         </section>
         <FiltroModelo enlaces={ENLACES_MODELO} />
       </div>
+      <Escaparate />
       <ChollosDelDia />
       <LoMasBuscado grande />
       <MasClicados inicial={destacados()} />
