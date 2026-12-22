@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
-          ref: main
+          ref: ${{ inputs.prueba && github.ref_name || 'main' }}  # la prueba usa la rama desde la que se lanza
       - uses: actions/setup-node@v4
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
