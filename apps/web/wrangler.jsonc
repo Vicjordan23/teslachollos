@@ -15,7 +15,7 @@
       "service": "chollesla"
     }
   ],
-  // Alertas «avísame si baja» de Chollesla, Chollo Voltio y Chollobrico (src/lib/avisos-precio.ts). La tabla se crea sola.
+  // Alertas de precio retiradas el 22/12/2026: solo para que se puedan ver y borrar (src/lib/avisos-precio.ts).
   "d1_databases": [
     {
       "binding": "AVISOS",

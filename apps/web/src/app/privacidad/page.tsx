@@ -52,11 +52,11 @@ export default function Privacidad() {
           enlace para darte de baja con un clic; al darte de baja dejamos de enviarte nada.
         </li>
         <li>
-          <strong>Alertas «Avísame si baja»</strong>: si pides una, guardamos tu email (o el identificador de tu chat con
-          nuestro bot, si eliges Telegram), el producto, el precio de ese momento y la fecha, solo para enviarte ese aviso.
-          Base legal: tu consentimiento (art. 6.1.a del RGPD). La alerta se cierra al enviarte el aviso y se borra 90 días
-          después, o al año si el precio no baja. Puedes borrarla antes con el enlace de cada correo o escribiendo /borrar
-          al bot.
+          <strong>Alertas «Avísame si baja»</strong>: retiradas el 22/12/2026. Ya no guardamos alertas nuevas ni enviamos
+          avisos. Si pediste una, conservamos tu email (o el identificador de tu chat con nuestro bot de Telegram), el
+          producto, el precio de ese momento y la fecha hasta 90 días después de enviarte el aviso, o un año como máximo.
+          Puedes borrarlo antes con el enlace del correo que recibiste, escribiendo /borrar al bot o pidiéndolo al
+          contacto de arriba.
         </li>
       </ul>
       <p>No usamos cookies publicitarias, analítica con cookies ni perfiles. No vendemos ni cedemos datos.</p>
@@ -74,7 +74,7 @@ export default function Privacidad() {
           Cloudflare, Inc. aloja la web. Es una empresa de EE. UU. adherida al Marco de Privacidad de Datos UE-EE. UU. y
           que ofrece cláusulas contractuales tipo de la Comisión Europea.
         </li>
-        <li>Las alertas de precio se guardan en la base de datos de Cloudflare (D1). Las de Telegram se envían a través de Telegram.</li>
+        <li>Los datos de las alertas retiradas siguen en la base de datos de Cloudflare (D1) hasta que se borran.</li>
         <li>Supabase guarda las cuentas y sus datos en servidores de la UE (Fráncfort, Alemania).</li>
         <li>
           Los emails (enlace para entrar y alertas) se envían a través de un proveedor de envío de correo con contrato de

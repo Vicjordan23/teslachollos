@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 22/12/2026 - Retirado «Avísame si baja» en las tres webs (decisión de Vic)
+
+- Motivo: las políticas de Amazon Afiliados, apartado (y), no permiten seguimiento ni alertas de precio sin acuerdo con Amazon (https://afiliados.amazon.es/help/operating/policies). Vic eligió quitarlo sin pedir permiso. No volver a ponerlo.
+- Fuera: `AvisameSiBaja.tsx`, el alta y el envío (`/api/avisos-precio` y `/envio`), la acción «Avisos de precio» y sus scripts, y las menciones en las guías.
+- Se queda, solo para borrar datos: `/api/avisos-precio/baja` (enlaces de los correos ya enviados), /alertas y /borrar en el bot, y el borrado por plazo (90 días o un año), que ahora se hace desde el webhook de Telegram.
+- Las alertas de `/alertas` (novedades por palabra, con cuenta) y `/bajadas-de-precio` no cambian.
+
 ## 22/12/2026 - Temporadas: guías con fecha y destacado automático
 
 - `lib/calendario.ts`: una guía con `publicar` no existe hasta ese día (igual que en Voltio y Chollobrico). `GUIAS` solo lleva las ya publicadas; `TODAS_LAS_GUIAS`, todas.

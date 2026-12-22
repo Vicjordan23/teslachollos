@@ -1,6 +1,6 @@
-/** Lo que el bot contesta a quien le escribe por privado: activar, ver y borrar alertas de precio. */
+/** Lo que el bot contesta a quien le escribe por privado: las alertas de precio están retiradas y solo se pueden ver y borrar. */
 import { formatoEuros } from "@chollesla/core";
-import { activarTelegram, borrarDeChat, deChat, MAX_POR_PERSONA, WEBS, type Aviso } from "@/lib/avisos-precio";
+import { borrarDeChat, deChat, WEBS, type Aviso } from "@/lib/avisos-precio";
 import { bot } from "@/lib/telegram-bot";
 
 export interface Mensaje {
@@ -8,18 +8,15 @@ export interface Mensaje {
   text?: string;
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 const cuando = (a: Aviso) =>
-  a.objetivo ? `cuando cueste ${formatoEuros(a.objetivo)} o menos` : `cuando baje de los ${formatoEuros(a.base)} que cuesta ahora`;
+  a.objetivo ? `cuando costara ${formatoEuros(a.objetivo)} o menos` : `cuando bajara de ${formatoEuros(a.base)}`;
 
 const AYUDA = [
-  "Soy el bot de alertas de precio de Chollesla, Chollo Voltio y Chollobrico.",
+  "Soy el bot de Chollesla, Chollo Voltio y Chollobrico. Las alertas de precio ya no están disponibles y no enviamos avisos.",
   "",
-  "Para crear una, abre un producto en cualquiera de las tres webs y pulsa «Avísame por Telegram».",
-  "",
-  "/alertas: ver las que tienes",
-  "/borrar: borrarlas todas",
+  "Si pediste alguna:",
+  "/alertas: ver lo que tenemos guardado",
+  "/borrar: borrarlo todo",
 ].join("\n");
 
 export async function atenderMensaje(m: Mensaje): Promise<void> {
@@ -27,14 +24,6 @@ export async function atenderMensaje(m: Mensaje): Promise<void> {
   const texto = (m.text ?? "").trim();
   const responder = (text: string) => bot("sendMessage", { chat_id: m.chat.id, text, link_preview_options: { is_disabled: true } });
 
-  const inicio = texto.match(/^\/start(?:@\w+)?\s+(\S+)$/)?.[1];
-  if (inicio && UUID.test(inicio)) {
-    const a = await activarTelegram(inicio, m.chat.id);
-    if (a === "maximo") await responder(`Ya tienes ${MAX_POR_PERSONA} alertas, el máximo. Borra alguna en /alertas y vuelve a probar.`);
-    else if (!a) await responder("Esta alerta ya no es válida. Vuelve al producto y pulsa otra vez «Avísame por Telegram».");
-    else await responder(`Hecho. Te escribo aquí ${cuando(a)}. Es un solo mensaje por alerta, y miro los precios varias veces al día.\n\n/alertas: ver las que tienes\n/borrar: borrarlas todas`);
-    return;
-  }
   const una = texto.match(/^\/borrar_(\d+)/)?.[1];
   if (una) {
     await responder((await borrarDeChat(m.chat.id, Number(una))) ? "Alerta borrada." : "No encuentro esa alerta.");
@@ -49,8 +38,8 @@ export async function atenderMensaje(m: Mensaje): Promise<void> {
     const lista = await deChat(m.chat.id);
     await responder(
       lista.length
-        ? lista.map((a) => `${WEBS[a.web].nombre}, producto ${a.asin}: ${cuando(a)}.\n/borrar_${a.id}`).join("\n\n")
-        : "No tienes ninguna alerta de precio activa.",
+        ? "Ya no enviamos avisos. Esto es lo que tenemos guardado:\n\n" + lista.map((a) => `${WEBS[a.web].nombre}, producto ${a.asin}: ${cuando(a)}.\n/borrar_${a.id}`).join("\n\n")
+        : "No tenemos guardada ninguna alerta tuya.",
     );
     return;
   }
