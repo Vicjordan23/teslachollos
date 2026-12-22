@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
 import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, PANEL, Reparto, type Cifras, type Evolucion, type Resumen, type Web } from "./Tablero";
+import { VisitasReels } from "./VisitasReels";
 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
 type Per = (typeof PERIODOS)[number][0];
@@ -170,6 +171,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
         </div>
       )}
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
+      <VisitasReels token={token} refresco={refresco} periodo={periodo} />
       {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
       <EvolucionDiaria webs={webs} evolucion={evolucion} />
       <Reparto webs={webs} periodo={periodo} titulo={PERIODOS.find(([id]) => id === periodo)![1]} />

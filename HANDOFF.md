@@ -478,3 +478,5 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 21/12/2026: artículo automático «Fundas de asiento FREESOO para Tesla Model 3 (2024-2026)» (/guias/review-fundas-asiento-freesoo-tesla-model-3-2024-2026). Workflow «Artículos automáticos».
 - 21/12/2026: artículo automático «Protectores de umbral KUNIST para Tesla Model Y Juniper» (/guias/review-protectores-umbral-kunist-tesla-model-y-juniper). Workflow «Artículos automáticos».
 - 22/12/2026: artículo automático «Comparativa de parasoles para Tesla Model Y Juniper y Model 3» (/guias/parasoles-gafat-vs-spigen-tesla-model-y-juniper-model-3-highland-comparativa). Workflow «Artículos automáticos».
+
+- 22/12/2026: «Todas las webs» (/central y /admin): tarjeta «Visitas que traen los reels» (VisitasReels.tsx, visitasDeReels en lib/trafico.ts): visitas por red (Instagram, Facebook, TikTok, YouTube) y por tipo de enlace (reel de producto, reel del espacio, bio) de Chollesla, Voltio y Brico. Se apoya en utm_source/utm_campaign; el enlace de las bios es `?utm_source=<red>&utm_medium=social&utm_campaign=bio`. Recetas solo en su panel de WordPress.
