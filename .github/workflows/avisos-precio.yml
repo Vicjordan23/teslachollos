@@ -1,0 +1,49 @@
+name: Avisos de precio
+
+# Alertas «avísame si baja» de Chollesla, Chollo Voltio y Chollobrico: mira los precios cada hora de día y avisa por
+# correo o Telegram. Las alertas se guardan en la base AVISOS del Worker chollesla (apps/web/src/lib/avisos-precio.ts).
+on:
+  schedule:
+    - cron: "23 6-21 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba_email:
+        description: "Prueba: manda un correo de ejemplo a esta dirección y no toca las alertas reales. Vacío = tirada normal."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency: avisos-precio
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: Vicjordan23/chollovoltio
+          path: voltio
+      - uses: actions/checkout@v4
+        with:
+          repository: Vicjordan23/chollobrico
+          path: brico
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w packages/core
+      - run: node --test scripts/avisos-precio.test.mjs
+      - name: Avisar
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTAS_REMITENTE: ${{ secrets.ALERTAS_REMITENTE }}
+          PRUEBA_EMAIL: ${{ inputs.prueba_email }}
+        run: node scripts/avisos-precio.mjs voltio brico
