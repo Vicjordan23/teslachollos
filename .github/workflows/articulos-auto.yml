@@ -7,6 +7,9 @@ name: Artículos automáticos
 # si la web compila y pasan los tests, la sube a main (Cloudflare la publica). Lo que no tiene sentido se apunta en
 # scripts/articulos-descartados.json y no se vuelve a intentar.
 #
+# 22/12/2026: cada día se lanza dos veces (cron-job.org por la mañana y este horario); entre las dos, 5 artículos como máximo.
+# La segunda recupera lo que Gemini no pudo por la mañana, y si no hay ninguno sale uno de scripts/articulos-reserva.json.
+#
 # Secreto: GEMINI_API_KEY (gratis, la misma clave de los vídeos de tesla-telegram). Si algún día se añade
 # ANTHROPIC_API_KEY, redacta Claude. Sin ninguno avisa y no hace nada.
 # Disparo: el horario de abajo y, si se quiere a una hora fija, cron-job.org con POST a /dispatches.
@@ -59,7 +62,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
-          ref: main
+          ref: ${{ inputs.prueba && github.ref_name || 'main' }}  # la prueba usa la rama desde la que se lanza
       - uses: actions/setup-node@v4
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         with:
@@ -93,7 +96,7 @@ jobs:
           SLUG: ${{ steps.guia.outputs.slug }}
           TITULO: ${{ steps.guia.outputs.titulo }}
         run: |
-          if git diff --quiet -- apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/fichas-quiero.txt; then echo "Sin cambios."; exit 0; fi
+          if git diff --quiet -- apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/articulos-reserva.json scripts/fichas-quiero.txt; then echo "Sin cambios."; exit 0; fi
           if [ -n "$SLUG" ]; then
             MENSAJE="guías: $TITULO (automática)"
           else
@@ -101,7 +104,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/fichas-quiero.txt HANDOFF.md
+          git add apps/web/src/datos/guias-auto.json scripts/articulos-descartados.json scripts/articulos-reserva.json scripts/fichas-quiero.txt HANDOFF.md
           git commit -m "$MENSAJE"
           git pull --rebase -q origin main
           git push origin HEAD:main

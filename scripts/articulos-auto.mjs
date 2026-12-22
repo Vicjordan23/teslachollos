@@ -1,10 +1,13 @@
 // Convierte las propuestas de «Qué crear ahora» (https://chollesla.es/api/cola) en comparativas o análisis.
-// Lo lanza el workflow «Artículos automáticos» una vez al día: hasta MAXIMO (5) por ejecución (17/12/2026, Vic: «los que
+// Lo lanza el workflow «Artículos automáticos» una vez al día: hasta MAXIMO (5) al día (17/12/2026, Vic: «los que
 // sean necesarios, máximo 5»). Cuando la cola de clics se acaba sigue con propuestas propias del catálogo
 // (propuestasPropias: comparativas por tipo y modelo que aún no existen y análisis de productos sin guía). Escribe apps/web/src/datos/guias-auto.json y, si una
 // propuesta no tiene sentido, la apunta en scripts/articulos-descartados.json para no volver a intentarla.
 //
-// Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Solo con datos de las fichas:
+// 22/12/2026: el máximo de 5 es por día, no por ejecución (hay dos al día y se escribían 10). Los días buenos se guardan
+// artículos en scripts/articulos-reserva.json y sale uno el día que no hay ninguno (lib/reserva.mjs).
+//
+// Redacta Gemini (GEMINI_API_KEY, gratis, las claves de los vídeos; reparto y reintentos en lib/gemini.mjs); Claude solo si existe ANTHROPIC_API_KEY. Solo con datos de las fichas:
 // el texto pasa por validarGuia (sin precios, sin números que no salgan de la ficha, sin «lo hemos probado»...).
 //
 // Uso: node scripts/articulos-auto.mjs [--prueba]   (--prueba: no escribe nada, enseña la guía)
@@ -12,12 +15,15 @@
 import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { CATEGORIAS } from "@chollesla/core";
 import { construirGuia, elegirPropuesta, fichaTexto, propuestasPropias, validarGuia } from "./lib/articulos-auto.mjs";
+import { crearGemini, separarClaves } from "./lib/gemini.mjs";
+import { RESERVA, sacarDeReserva, vaALaReserva } from "./lib/reserva.mjs";
 
 const SITIO = process.env.SITIO || "https://chollesla.es";
 const FICHAS = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/fichas_video.json";
 const WEB = new URL("../apps/web/src/", import.meta.url);
 const AUTO = new URL("datos/guias-auto.json", WEB);
 const DESCARTES = new URL("./articulos-descartados.json", import.meta.url);
+const RESERVADAS = new URL("./articulos-reserva.json", import.meta.url);
 const PRUEBA = process.argv.includes("--prueba");
 const MAXIMO = PRUEBA ? 1 : Number(process.env.MAXIMO || 5);
 /** Productos de los que se quiere la ficha completa para analizarlos (la lee fichas_video.py de tesla-telegram). */
@@ -121,30 +127,10 @@ async function conClaude(texto) {
   return JSON.parse(r.content.find((b) => b.type === "text").text);
 }
 
-/** Prueba cada clave de GEMINI_API_KEY (una por línea) y cada modelo hasta que uno responda (cuota agotada = siguiente). */
+let gemini;
 async function conGemini(texto) {
-  // 17/12: los vídeos van primero. Los artículos empiezan por la última clave y no tocan la primera si hay más de una
-  // (la voz y los guiones de los reels empiezan por la primera).
-  const todas = process.env.GEMINI_API_KEY.split(/\s+/).filter(Boolean);
-  const claves = (todas.length > 1 ? todas.slice(1) : todas).reverse();
-  const cuerpo = JSON.stringify({ contents: [{ parts: [{ text: `${texto}\n\nDevuelve solo JSON con las claves: ${ESQUEMA.required.join(", ")}.` }] }], generationConfig: { responseMimeType: "application/json" } });
-  for (const clave of claves) {
-    for (const modelo of ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"]) {
-      try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
-          body: cuerpo,
-        });
-        if (!r.ok) { console.log(`Gemini clave ${todas.indexOf(clave) + 1} ${modelo}: HTTP ${r.status}`); continue; }
-        console.log(`Gemini: clave ${todas.indexOf(clave) + 1}, ${modelo}`);
-        return JSON.parse((await r.json()).candidates[0].content.parts[0].text);
-      } catch (e) {
-        console.log(`Gemini clave ${todas.indexOf(clave) + 1} ${modelo}: ${e.name}`);
-      }
-    }
-  }
-  throw Object.assign(new Error("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)"), { sinCuota: true });
+  gemini ??= crearGemini({ claves: separarClaves(process.env.GEMINI_API_KEY) });
+  return gemini(`${texto}\n\nDevuelve solo JSON con las claves: ${ESQUEMA.required.join(", ")}.`);
 }
 
 /** Gemini (gratis, la clave de los vídeos) por defecto; Claude solo si existe ANTHROPIC_API_KEY. */
@@ -186,6 +172,10 @@ async function main() {
   console.log(`Propuestas en «Qué crear ahora»: ${cola.length}`);
   const auto = leer(AUTO);
   const descartes = leer(DESCARTES);
+  const reserva = leer(RESERVADAS);
+  const yaHoy = auto.filter((g) => g.creada === hoy).length;
+  const cupo = PRUEBA ? 1 : Math.max(0, MAXIMO - yaHoy);
+  console.log(`Automáticos ya publicados hoy: ${yaHoy}; se escriben hasta ${cupo}.`);
   const catalogo = leer(new URL("datos/oficiales.json", WEB));
   const enCurso = process.env.EN_CURSO && existsSync(process.env.EN_CURSO) ? readFileSync(process.env.EN_CURSO, "utf8") : "";
   const fichas = (await fetch(FICHAS).then((x) => (x.ok ? x.json() : { fichas: {} })).catch(() => ({ fichas: {} }))).fichas ?? {};
@@ -193,8 +183,8 @@ async function main() {
   const nuevas = [];
   const intentadas = new Set();
   let quiero = [];
-  while (nuevas.length < MAXIMO) {
-    const propias = propuestasPropias(catalogo, textoGuias(auto), completas);
+  while (nuevas.length < cupo || reserva.length < RESERVA) {
+    const propias = propuestasPropias(catalogo, textoGuias([...auto, ...reserva]), completas);
     quiero = propias.quiero;
     const lista = [...cola, ...propias.propuestas].filter((p) => !intentadas.has([...p.slugs].sort().join("|")));
     const { propuesta, clave, tipo, productos, saltadas } = elegirPropuesta(lista, catalogo, descartes, enCurso);
@@ -204,7 +194,7 @@ async function main() {
     console.log(`\nToca ${tipo}${propuesta.propia ? " (propuesta propia)" : ""}: ${propuesta.nombre}`);
     let r;
     try {
-      r = await escribir(tipo, productos, fichas, auto);
+      r = await escribir(tipo, productos, fichas, [...reserva, ...auto]);
     } catch (e) {
       if (e.sinCuota) { console.log(`::warning::${e.message} Se para aquí con ${nuevas.length} escritas.`); break; }
       throw e;
@@ -216,11 +206,27 @@ async function main() {
       continue;
     }
     if (PRUEBA) { console.log(JSON.stringify(r.nueva, null, 2)); return; }
+    if (vaALaReserva(yaHoy + nuevas.length, reserva.length)) {
+      const { creada, ...sinFecha } = r.nueva;
+      reserva.push(sinFecha);
+      console.log(`A la reserva (${reserva.length}): ${r.nueva.titulo}`);
+      continue;
+    }
     auto.push(r.nueva);
     nuevas.push(r.nueva);
     console.log(`::notice::Nueva guía: ${SITIO}/guias/${r.nueva.slug}`);
   }
   if (PRUEBA) { console.log("Nada que escribir hoy."); return; }
+  if (!yaHoy && !nuevas.length) {
+    const g = sacarDeReserva(reserva, { enCatalogo: new Set(catalogo.map((p) => p.slug)), slugsUsados: slugsUsados(auto) });
+    if (g) {
+      const guia = { ...g, creada: hoy };
+      auto.push(guia);
+      nuevas.push(guia);
+      console.log(`::notice::Sale un artículo de la reserva: ${g.titulo} (quedan ${reserva.length})`);
+    }
+  }
+  writeFileSync(RESERVADAS, `${JSON.stringify(reserva, null, 2)}\n`);
   writeFileSync(DESCARTES, `${JSON.stringify(descartes, null, 2)}\n`);
   writeFileSync(QUIERO, `${quiero.join("\n")}\n`);
   if (!nuevas.length) { console.log("Nada que escribir hoy."); return; }
@@ -229,7 +235,7 @@ async function main() {
   writeFileSync(new URL("../HANDOFF.md", import.meta.url), nuevas.map((g) => `- ${dia}: artículo automático «${g.titulo}» (/guias/${g.slug}). Workflow «Artículos automáticos».\n`).join(""), { flag: "a" });
   const titulo = nuevas.length === 1 ? nuevas[0].titulo : `${nuevas.length} artículos nuevos`;
   writeFileSync(process.env.GITHUB_OUTPUT || "/dev/null", `slug=${nuevas[0].slug}\ntitulo=${titulo}\nn=${nuevas.length}\n`, { flag: "a" });
-  console.log(`Escritas hoy: ${nuevas.length} de ${MAXIMO} como máximo.`);
+  console.log(`Escritas ahora: ${nuevas.length}; hoy en total ${yaHoy + nuevas.length} de ${MAXIMO} como máximo.`);
 }
 
 main().catch((e) => { console.error(`::error::${e.message}`); process.exit(1); });
