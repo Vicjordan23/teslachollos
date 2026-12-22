@@ -4,6 +4,7 @@ import guiasAuto from "@/datos/guias-auto.json";
 import { GUIAS_COMPARATIVAS } from "./guias-comparativas";
 import { GUIAS_MEJORES } from "./guias-mejores";
 import { GUIAS_NAVIDAD } from "./guias-navidad";
+import { GUIAS_USO } from "./guias-uso";
 
 /**
  * Guías de compra (páginas editoriales). El texto son consejos generales verdaderos para cualquier unidad;
@@ -28,6 +29,8 @@ export interface BloqueGuia {
 
 export interface Guia {
   slug: string;
+  /** Día en que se escribió (AAAA-MM-DD), si se sabe. */
+  creada?: string;
   /** Título de la página (SEO). */
   titulo: string;
   h1: string;
@@ -1418,7 +1421,7 @@ const GUIAS_BASE: Guia[] = [
  */
 const GUIAS_AUTO = guiasAuto as unknown as Guia[];
 
-export const GUIAS: Guia[] = [...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_AUTO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
+export const GUIAS: Guia[] = [...GUIAS_USO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_NAVIDAD.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_COMPARATIVAS.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_AUTO.map((g) => ({ ...g, preguntas: [...g.preguntas, PREGUNTA_AFILIADO] })), ...GUIAS_BASE, ...GUIAS_MEJORES];
 
 export const GUIA_POR_SLUG = new Map(GUIAS.map((g) => [g.slug, g]));
 

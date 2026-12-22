@@ -13,6 +13,7 @@ import { Rejilla } from "@/components/Rejilla";
 import { TiraChollos } from "@/components/TiraChollos";
 import { chollosDeModelo, chollosDeVersion, chollosDeVersionCategoria, formatoFecha, pagina, primeros, resumen, totalPaginas, ULTIMA_REVISION } from "@/datos/chollos";
 import { HUBS_VERSION, IDS_HUBS_VERSION } from "@/lib/contenido";
+import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
@@ -135,7 +136,7 @@ function HubVersion({ id }: { id: string }) {
 
       <nav aria-label={`Categorías para ${hub.nombre}`} className="flex flex-wrap gap-2">
         {secciones.map((s) => (
-          <Link key={s.c.id} href={`/modelo/${hub.version}/${s.c.id}`} className="rounded-full border border-borde bg-superficie px-4 py-1.5 text-sm hover:border-verde-boton">
+          <Link key={s.c.id} href={hayPaginaDeModelo(hub.version, s.c.id) ? `/modelo/${hub.version}/${s.c.id}` : `/categoria/${s.c.id}`} className="rounded-full border border-borde bg-superficie px-4 py-1.5 text-sm hover:border-verde-boton">
             {s.c.nombre} ({s.lista.length})
           </Link>
         ))}
@@ -144,7 +145,7 @@ function HubVersion({ id }: { id: string }) {
       {secciones.map((s) => (
         <div key={s.c.id} className="flex flex-col gap-2">
           <TiraChollos titulo={`${s.c.nombre} para ${hub.nombre}`} etiqueta={`${s.c.nombre} para ${hub.nombre}`} lista={primeros(s.lista, 6)} />
-          <Link href={`/modelo/${hub.version}/${s.c.id}`} className="w-fit text-sm font-medium text-verde-boton hover:underline">
+          <Link href={hayPaginaDeModelo(hub.version, s.c.id) ? `/modelo/${hub.version}/${s.c.id}` : `/categoria/${s.c.id}`} className="w-fit text-sm font-medium text-verde-boton hover:underline">
             Ver las {s.lista.length} opciones de {s.c.nombre.toLowerCase()} para {hub.nombre} →
           </Link>
         </div>

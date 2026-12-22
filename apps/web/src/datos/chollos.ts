@@ -26,6 +26,9 @@ export interface CholloOficial {
   /** Tipo de comparativa y ventajas que anuncia el vendedor (11/12/2026). */
   tipo?: string;
   puntos?: string[];
+  /** Título completo de la tienda y todas las fotos, si el catálogo los trae. */
+  tituloCompleto?: string;
+  fotos?: string[];
 }
 
 export const POR_PAGINA = 24;
