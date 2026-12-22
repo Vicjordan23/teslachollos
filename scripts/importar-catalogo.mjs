@@ -81,38 +81,26 @@ mkdirSync(dirname(destino), { recursive: true });
 writeFileSync(destino, JSON.stringify(chollos, null, 1) + "\n");
 registrar(chollos);
 
-// Cambios de precio recientes, a la baja o al alza (10/12/2026): del historial del agente a datos/bajadas.json.
-// Solo si el precio actual del catálogo coincide con el del historial y la bajada es de los últimos 30 días.
-try {
-  const historial = leer("historial_precios.json");
-  const limite = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
-  const bajadas = {};
-  for (const c of chollos) {
-    const h = historial[c.id];
-    if (h && h.p === c.precioTienda && (h.fc ?? "") >= limite && Math.abs(h.ant - h.p) >= 50) bajadas[c.id] = { antes: h.ant, fecha: h.fc };
-  }
-  writeFileSync(join(dirname(destino), "bajadas.json"), JSON.stringify(bajadas, null, 1) + "\n");
-  console.log("Bajadas de precio:", Object.keys(bajadas).length);
-} catch (e) {
-  console.warn("Sin historial de precios:", e.message);
-}
-
 // Disponibilidad y ofertas flash de Amazon (08/12/2026), tal como las da la API de Amazon. Solo los productos del catálogo.
+// `ref` es el precio anterior o recomendado que da Amazon: de ahí sale /bajadas-de-precio (chollos.ts).
+let refAmazon = {};
 try {
   const { f, items } = leer("stock_amazon.json");
   const ids = new Set(chollos.filter((c) => c.tienda === "amazon").map((c) => c.id));
   const stock = Object.fromEntries(Object.entries(items).filter(([id]) => ids.has(id)));
   writeFileSync(join(dirname(destino), "stock.json"), JSON.stringify({ f, items: stock }, null, 1) + "\n");
+  refAmazon = stock;
   console.log("Stock de Amazon:", Object.keys(stock).length);
 } catch (e) {
   console.warn("Sin stock de Amazon:", e.message);
 }
 
 // Chollos del día (11/12/2026): mayor descuento real de hoy, calculado por el agente tras revisar los precios.
+// Solo los que comparan con el precio de referencia de Amazon: los del historial propio del agente no entran (22/12/2026).
 try {
   const { f, items } = leer("ofertas_dia.json");
   const porId = new Map(chollos.map((c) => [c.id, c]));
-  const vigentes = items.filter((o) => porId.get(o.asin)?.precioTienda === o.ahora);
+  const vigentes = items.filter((o) => porId.get(o.asin)?.precioTienda === o.ahora && refAmazon[o.asin]?.ref?.p === o.antes);
   writeFileSync(join(dirname(destino), "ofertas.json"), JSON.stringify({ f, items: vigentes }, null, 1) + "\n");
   console.log("Chollos del día:", vigentes.length);
 } catch (e) {

@@ -1,5 +1,4 @@
 import { modelosDe, versionesDe, precioFinal, porcentajeAhorro, type IdCategoria, type IdModelo, type IdTienda, type IdVersion } from "@chollesla/core";
-import bajadas from "./bajadas.json";
 import stockAmazon from "./stock.json";
 import ofertasAmazon from "./ofertas.json";
 import datos from "./oficiales.json";
@@ -103,15 +102,20 @@ export const ORDENES = [
 ] as const;
 export type IdOrden = (typeof ORDENES)[number]["id"];
 
-const BAJADAS = bajadas as Record<string, { antes: number; fecha: string }>;
+type ItemStock = { t?: string; m?: string; deal?: Record<string, unknown>; ref?: { p: number; t?: string } };
+const STOCK = stockAmazon as { f: string; items: Record<string, ItemStock> };
 
-/** Bajada de precio reciente (precio de tienda anterior y fecha del cambio), o undefined. */
-export function bajadaDe(c: CholloOficial): { antes: number; fecha: string } | undefined {
-  const b = BAJADAS[c.id];
-  return b && b.antes > c.precioTienda ? b : undefined;
+/**
+ * Rebaja que muestra Amazon: el precio anterior o recomendado que da su API junto al actual, desde 0,50 €. Nunca un historial
+ * propio: las políticas de Amazon Afiliados prohíben el seguimiento de precios (22/12/2026). Si el dato es de otro día, nada.
+ */
+export function bajadaDe(c: CholloOficial): { antes: number } | undefined {
+  if (c.tienda !== "amazon" || !STOCK.f || STOCK.f < c.fecha) return undefined;
+  const antes = STOCK.items[c.id]?.ref?.p ?? 0;
+  return antes - c.precioTienda >= 50 ? { antes } : undefined;
 }
 
-/** Productos que han bajado de precio: primero los que más bajan en proporción. */
+/** Productos rebajados en Amazon: primero los de mayor rebaja en proporción. */
 export const CHOLLOS_BAJADOS: CholloOficial[] = CHOLLOS.filter((c) => bajadaDe(c)).sort(
   (a, b) => (bajadaDe(b)!.antes - b.precioTienda) / bajadaDe(b)!.antes - (bajadaDe(a)!.antes - a.precioTienda) / bajadaDe(a)!.antes,
 );
@@ -124,8 +128,6 @@ export interface Urgencia {
   flash: boolean;
   fin?: string;
 }
-
-const STOCK = stockAmazon as { f: string; items: Record<string, { t?: string; m?: string; deal?: Record<string, unknown> }> };
 
 /**
  * Avisos de urgencia REALES (08/12/2026): solo lo que dice la API de Amazon en la última revisión de precios
@@ -145,18 +147,16 @@ export function urgenciaDe(c: CholloOficial): Urgencia | undefined {
 export const finalDe = (c: CholloOficial) => precioFinal(c.precioTienda, c.tienda);
 const OFERTAS = ofertasAmazon as { f: string; items: { asin: string; ahora: number; antes: number; pct: number }[] };
 const OFERTA_DE = new Map(OFERTAS.items.map((o) => [o.asin, o]));
-/** Una bajada de precio cuenta como descuento durante una semana. */
-const DIAS_REBAJA = 7;
 
 /**
- * Descuento real en Amazon: la oferta de hoy (precio anterior o PVPR) o, si no hay, la bajada de la última semana.
+ * Descuento real en Amazon: la oferta de hoy o, si es pequeña para ser chollo, la rebaja que muestra la tienda.
  * Con el código de tienda ya no hay descuento (Amazon no tiene), así que sin esto todo salía a 0 %.
  */
 export function rebajaDe(c: CholloOficial): { antes: number; pct: number } | undefined {
   const o = OFERTA_DE.get(c.id);
   if (o && OFERTAS.f >= ULTIMA_REVISION && o.ahora === c.precioTienda && o.antes > o.ahora) return { antes: o.antes, pct: o.pct };
   const b = bajadaDe(c);
-  if (!b || Date.parse(ULTIMA_REVISION) - Date.parse(b.fecha) > DIAS_REBAJA * 86_400_000) return undefined;
+  if (!b) return undefined;
   const pct = porcentajeAhorro(c.precioTienda, b.antes);
   return pct > 0 ? { antes: b.antes, pct } : undefined;
 }

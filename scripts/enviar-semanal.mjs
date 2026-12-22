@@ -20,20 +20,19 @@ const cab = { apikey: clave, Authorization: `Bearer ${clave}`, "Content-Type": "
 
 const leer = (ruta) => JSON.parse(readFileSync(new URL(`../apps/web/src/datos/${ruta}`, import.meta.url), "utf8"));
 const catalogo = leer("oficiales.json").filter((c) => c.tienda === "amazon");
-const bajadas = leer("bajadas.json");
-const hoy = new Date();
-const haceSiete = new Date(hoy.getTime() - 7 * 864e5).toISOString().slice(0, 10);
+const stock = leer("stock.json");
+const haceSiete = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 
-// Bajadas de los últimos 7 días con precio revisado reciente, de más a menos porcentaje.
+// Rebajas que muestra Amazon hoy (precio anterior o recomendado de su API), de más a menos porcentaje. Sin historial propio.
 const lista = catalogo
-  .filter((c) => bajadas[c.id] && bajadas[c.id].fecha >= haceSiete && c.fecha >= haceSiete && bajadas[c.id].antes > c.precioTienda)
-  .map((c) => ({ ...c, antes: bajadas[c.id].antes, pct: Math.round((1 - c.precioTienda / bajadas[c.id].antes) * 100) }))
+  .filter((c) => stock.f >= c.fecha && c.fecha >= haceSiete && stock.items[c.id]?.ref?.p > c.precioTienda)
+  .map((c) => ({ ...c, antes: stock.items[c.id].ref.p, pct: Math.round((1 - c.precioTienda / stock.items[c.id].ref.p) * 100) }))
   .filter((c) => c.pct >= 5)
   .sort((a, b) => b.pct - a.pct)
   .slice(0, 10);
 
 if (lista.length < 3) {
-  console.log(`Solo ${lista.length} bajadas esta semana: no se envía.`);
+  console.log(`Solo ${lista.length} rebajas esta semana: no se envía.`);
   process.exit(0);
 }
 
@@ -68,8 +67,8 @@ function html(token) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6"><tr><td align="center" style="padding:16px 8px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#111827">
 <tr><td style="background:#111827;padding:18px 24px"><a href="${sitio}/?${utm}" style="color:#ffffff;font-size:22px;font-weight:800;letter-spacing:2px;text-decoration:none">CHOLLESLA</a></td></tr>
-<tr><td style="padding:24px 24px 8px"><h1 style="margin:0 0 8px;font-size:22px;line-height:28px">Las bajadas de precio de la semana para tu Tesla</h1>
-<p style="margin:0;font-size:15px;line-height:22px;color:#374151">${lista8.length} accesorios para Model 3 y Model Y que cuestan hoy menos que la semana pasada en Amazon.es. Los precios cambian rápido: confírmalo en la tienda antes de comprar.</p></td></tr>
+<tr><td style="padding:24px 24px 8px"><h1 style="margin:0 0 8px;font-size:22px;line-height:28px">Las rebajas de la semana para tu Tesla</h1>
+<p style="margin:0;font-size:15px;line-height:22px;color:#374151">${lista8.length} accesorios para Model 3 y Model Y rebajados en Amazon.es sobre el precio anterior o recomendado que muestra la tienda. Los precios cambian rápido: confírmalo en la tienda antes de comprar.</p></td></tr>
 <tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${filas}</table></td></tr>
 <tr><td align="center" style="padding:24px"><a href="${sitio}/bajadas-de-precio?${utm}" style="display:inline-block;border:2px solid #111827;color:#111827;font-size:14px;font-weight:700;text-decoration:none;border-radius:6px;padding:10px 18px">Ver todas las bajadas</a>
 <div style="margin-top:12px;font-size:14px"><a href="${sitio}/chollos-tesla-esta-semana?${utm}" style="color:#374151">Chollos de esta semana</a> · <a href="${sitio}/calculadora-coste-carga-tesla?${utm}" style="color:#374151">Calculadora de carga</a></div></td></tr>
