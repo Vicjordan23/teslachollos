@@ -28,6 +28,8 @@ import { acortar, metaPagina } from "@/lib/seo";
 import { TiraChollos } from "@/components/TiraChollos";
 import { ListaGuias } from "@/components/ListaGuias";
 import { guiasDeProducto } from "@/lib/guias";
+import { comparativaPorId } from "@/lib/comparativas";
+import { marcaDe } from "@/lib/marca";
 import { FichaRetirada } from "@/components/FichaRetirada";
 import { retiradoPorSlug, RETIRADOS } from "@/datos/retirados";
 
@@ -46,6 +48,18 @@ function relacionadosDe(c: CholloOficial): CholloOficial[] {
   const elegidos = compatibles.filter((x) => x !== base[0]).slice(0, 5);
   const resto = base.filter((x) => !elegidos.includes(x));
   return [...elegidos, ...resto.slice(0, 6 - elegidos.length)];
+}
+
+/** Títulos cortos repetidos entre fichas: esas añaden su modelo de fabricante (o su referencia) para no competir entre sí. */
+const VECES = CHOLLOS.reduce((m, c) => {
+  const t = acortarSinPuntos(c.titulo, 48).toLowerCase();
+  return m.set(t, (m.get(t) ?? 0) + 1);
+}, new Map<string, number>());
+
+function tituloUnico(c: CholloOficial): string {
+  const corto = acortarSinPuntos(c.titulo, 48);
+  if ((VECES.get(corto.toLowerCase()) ?? 0) < 2) return corto;
+  return `${acortarSinPuntos(c.titulo, 34)} (${c.id})`;
 }
 
 // Solo existen las rutas generadas en el build; el resto da 404.
@@ -73,7 +87,7 @@ export async function generateMetadata({ params }: PageProps<"/chollo/[slug]">):
   const final = precioFinal(c.precioTienda, c.tienda);
   const precio = formatoEuros(final);
   const ahorro = porcentajeAhorro(final, c.precioTienda);
-  const titulo = `${acortarSinPuntos(c.titulo, 48)} por ${precio}`;
+  const titulo = `${tituloUnico(c)} por ${precio}`;
   const descripcion = acortar(
     `${acortar(c.titulo, 70)}: ${precio}${ahorro > 0 ? ` (-${ahorro} %)` : ""} con el precio final ya calculado${t.codigo ? ` usando el código ${t.codigo}` : ""} en ${t.nombre}. Compatible con ${acortar(c.modelos, 45)}.`,
     158,
@@ -101,6 +115,8 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
   const propio = textoPropio(c.slug);
   const compatibles = versionesDe(c.modelos);
   // Datos estructurados de producto: sin valoraciones ni opiniones (regla de Vic: nada inventado).
+  const marca = marcaDe(c.tituloCompleto ?? c.titulo);
+  const comparativa = c.tipo ? comparativaPorId(c.tipo) : undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -112,7 +128,8 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
       : {}),
     category: nombreCategoria(c.categoria),
     sku: c.id,
-    image: [c.foto],
+    ...(marca ? { brand: { "@type": "Brand", name: marca } } : {}),
+    image: (c.fotos?.length ? c.fotos : [c.foto]).slice(0, 5),
     offers: {
       "@type": "Offer",
       price: (final / 100).toFixed(2),
@@ -274,6 +291,16 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               {nombreCategoria(c.categoria)}
             </Link>
           </dd>
+          {comparativa && (
+            <>
+              <dt className="font-medium text-texto">Cómo elegir</dt>
+              <dd>
+                <Link href={`/comparativas/${comparativa.id}`} className="text-verde-boton hover:underline">
+                  {comparativa.nombre}: guía y comparativa
+                </Link>
+              </dd>
+            </>
+          )}
           <dt className="font-medium text-texto">Compatible con</dt>
           <dd>
             {c.modelos}
@@ -294,6 +321,17 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           <dt className="font-medium text-texto">Precio revisado</dt>
           <dd>{formatoFecha(c.fecha)}</dd>
         </dl>
+        {!!c.puntos?.length && (
+          <div className="flex flex-col gap-1.5">
+            <h3 className="text-lg font-semibold">Lo que anuncia el vendedor</h3>
+            {c.tituloCompleto && c.tituloCompleto !== c.titulo && <p className="text-texto-suave">Nombre completo en {t.nombre}: {c.tituloCompleto}</p>}
+            <ul className="list-disc pl-5 text-texto-suave">
+              {c.puntos.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p className="text-texto-suave">
           El precio es el de Amazon.es en la última revisión. Antes de pagar, confirma en Amazon el año y la versión de tu coche: los
           accesorios a medida cambian entre generaciones.

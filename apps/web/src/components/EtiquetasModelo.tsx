@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { etiquetasDe } from "@chollesla/core";
+import { etiquetasDe, MODELOS_WEB } from "@chollesla/core";
 import { HUBS_VERSION } from "@/lib/contenido";
 import { urlFiltro } from "@/lib/explorar";
 
@@ -27,10 +27,10 @@ export function EtiquetasModelo({ modelos, className = "" }: { modelos: string; 
     <ul aria-label="Compatible con" className={`flex flex-wrap gap-1.5 ${className}`}>
       {etiquetas.map((e) => {
         const clase = `block rounded px-2 py-1 text-xs font-bold leading-5 sm:text-sm ${COLORES[e.id] ?? "bg-[#3f3f46] text-white"}`;
-        const href = e.version && HUBS_VERSION[e.version] ? `/modelo/${e.version}` : e.modelo ? urlFiltro({ modelo: e.modelo, version: e.version ?? undefined }) : "";
+        const href = e.version && HUBS_VERSION[e.version] ? `/modelo/${e.version}` : e.modelo && (e.version || MODELOS_WEB.some((m) => m.id === e.modelo)) ? urlFiltro({ modelo: e.modelo, version: e.version ?? undefined }) : "";
         return (
           <li key={e.id}>
-            {e.modelo ? (
+            {href ? (
               <Link href={href} rel={href.startsWith("/buscar") ? "nofollow" : undefined} className={`${clase} hover:brightness-110`}>
                 {e.texto}
               </Link>

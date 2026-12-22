@@ -6,12 +6,13 @@ import { ListaGuias } from "@/components/ListaGuias";
 import { Filtros } from "@/components/Filtros";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
-import { chollosDeCategoria, chollosDeVersionCategoria, pagina, primeros, totalPaginas } from "@/datos/chollos";
+import { chollosDeCategoria, pagina, primeros, totalPaginas } from "@/datos/chollos";
 import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION } from "@/lib/contenido";
+import { comparativasDeCategoria, hayPaginaDeModelo } from "@/lib/enlaces";
 import { guiasDeCategoria } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
@@ -103,6 +104,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
   if (!id) notFound();
   const lista = chollosDeCategoria(id);
   const guias = guiasDeCategoria(id);
+  const comparativas = comparativasDeCategoria(id);
   return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
       <Migas migas={[{ nombre: nombreCategoria(id), ruta: `/categoria/${id}` }]} />
@@ -137,7 +139,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
         <p className="max-w-3xl text-texto-suave">
           Por versión:{" "}
           {Object.values(HUBS_VERSION)
-            .filter((h) => chollosDeVersionCategoria(h.version, id).length >= 8)
+            .filter((h) => hayPaginaDeModelo(h.version, id))
             .map((h, i) => (
               <span key={h.version}>
                 {i > 0 && " · "}
@@ -147,6 +149,19 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
               </span>
             ))}
         </p>
+        {comparativas.length > 0 && (
+          <p className="max-w-3xl text-texto-suave">
+            Cómo elegir:{" "}
+            {comparativas.map((c, i) => (
+              <span key={c.id}>
+                {i > 0 && " · "}
+                <Link href={`/comparativas/${c.id}`} className="font-medium text-verde-boton hover:underline">
+                  {c.nombre}: guía y comparativa
+                </Link>
+              </span>
+            ))}
+          </p>
+        )}
       </section>
       <Filtros filtro={{ categoria: id }} />
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
