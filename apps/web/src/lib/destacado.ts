@@ -1,11 +1,13 @@
+import { deTemporada } from "./temporadas";
+
 /** «Lo más buscado ahora»: la página de guía o categoría con más visitas recientes. */
 export interface Destacado {
   ruta: string;
   titulo: string;
 }
 
-/** Mientras no haya visitas suficientes para elegir (y en campaña de Navidad), se destaca esta. */
-export const DESTACADO_POR_DEFECTO: Destacado = { ruta: "/guias/regalos-para-quien-tiene-un-tesla", titulo: "Regalos de Navidad" };
+/** Mientras no haya visitas suficientes para elegir se destaca la guía de la temporada (temporadas.ts) o, fuera de campaña, esta. */
+export const DESTACADO_POR_DEFECTO: Destacado = deTemporada() ?? { ruta: "/bajadas-de-precio", titulo: "Bajadas de precio" };
 
 /** Visitas mínimas en 7 días para desplazar al destacado por defecto: con menos, el orden es casualidad. */
 export const MINIMO_VISITAS = 20;

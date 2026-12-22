@@ -1,5 +1,19 @@
 # HANDOFF
 
+## 22/12/2026 - Temporadas: guías con fecha y destacado automático
+
+- `lib/calendario.ts`: una guía con `publicar` no existe hasta ese día (igual que en Voltio y Chollobrico). `GUIAS` solo lleva las ya publicadas; `TODAS_LAS_GUIAS`, todas.
+- `lib/guias-temporada.ts`: San Valentín (18/1), Semana Santa (22/2), verano (10/5), Prime Day (24/5) y Black Friday (18/10). Sin año en la dirección, para reutilizarlas.
+- `lib/temporadas.ts`: qué guía se destaca en cada época (`DESTACADO_POR_DEFECTO`), por mes y día. Semana Santa se revisa cada año; Prime Day se añade cuando Amazon diga la fecha.
+
+## 22/12/2026 - Alertas «Avísame si baja» en Chollesla, Voltio y Chollobrico
+
+- En cada ficha de Amazon, `AvisameSiBaja.tsx`: alerta de ese producto por email o Telegram, sin cuenta, con precio máximo opcional. Sin él, avisa con una bajada de al menos un 3 % y 0,50 €. Un solo aviso y se cierra.
+- Las tres webs guardan en la misma base: D1 `chollesla-avisos` (binding `AVISOS`, se crea sola). Rutas `/api/avisos-precio` (alta), `/baja` (borrar, con botón de confirmar) y `/envio` (solo para la acción de GitHub; su clave se deriva de `SUPABASE_SERVICE_ROLE_KEY`, no hay secreto nuevo).
+- Acción «Avisos de precio» (`avisos-precio.yml`, cada hora de 6 a 21 UTC): `scripts/avisos-precio.mjs` compara con los tres catálogos y manda los correos por Resend. Los de Telegram los manda el Worker con @teslaaccesorios_bot. Entrada `prueba_email` para un correo de ejemplo.
+- El webhook del bot pasa a recibir también mensajes privados (`asegurarWebhook` lo activa solo en la primera tirada): /alertas, /borrar.
+- Las alertas de `/alertas` (novedades por palabra, con cuenta) no cambian.
+
 ## 22/12/2026 - Animaciones y dinamismo (pedido de Vic, las 4 webs)
 
 - `app/movimiento.css` + `components/Escaparate.tsx` (iguales en Chollesla, Chollo Voltio y Chollobrico): cinta con los mayores descuentos de hoy en la portada (con botón de pausa; no sale con menos de 6 ofertas), tarjetas que entran con el scroll y se elevan al pasar el ratón, brillo en «Ver en Amazon» y carrito que salta.
