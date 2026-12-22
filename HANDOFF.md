@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 22/12/2026 - Animaciones y dinamismo (pedido de Vic, las 4 webs)
+
+- `app/movimiento.css` + `components/Escaparate.tsx` (iguales en Chollesla, Chollo Voltio y Chollobrico): cinta con los mayores descuentos de hoy en la portada (con botón de pausa; no sale con menos de 6 ofertas), tarjetas que entran con el scroll y se elevan al pasar el ratón, brillo en «Ver en Amazon» y carrito que salta.
+- «Ahorras X €» y barra de lo que queda de día en los chollos del día (antes − ahora, dato real).
+- Solo transform/opacity y animaciones ligadas al scroll por CSS, sin JavaScript nuevo. Con «reducir movimiento» no se anima nada.
+- El brillo de `.btn-reclamo` movía `left`; ahora usa transform.
+- Clases: `tarjeta-viva` (tarjeta), `brillo` (botón), `brillo-fijo` (brillo cada 5 s).
+
 ## 19/12/2026 - /central: dashboard de las 3 webs en una página aparte
 
 - Vic quiere una página solo para el dashboard de las 3 webs; /admin queda para Chollesla (de momento no se le quita nada).

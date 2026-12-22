@@ -13,6 +13,7 @@ import { BotonCuenta } from "@/components/Cuenta";
 import { INDEXAR, SITIO } from "@/lib/sitio";
 import { OG_POR_DEFECTO } from "@/lib/seo";
 import "./globals.css";
+import "./movimiento.css";
 import { TELEGRAM } from "@/lib/telegram";
 import { SoloSitio } from "@/components/SoloSitio";
 import { MenuLateral } from "@/components/MenuLateral";

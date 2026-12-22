@@ -36,9 +36,11 @@ export function CuentaAtrasChollos({ fecha }: { fecha: string }) {
   const resta = 86400 - (h * 3600 + mi * 60 + s);
   const reloj = `${dos(Math.floor(resta / 3600))}:${dos(Math.floor((resta % 3600) / 60))}:${dos(resta % 60)}`;
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-verde-boton px-3 py-2 text-sm font-bold text-white" role="timer" aria-label={`Estos chollos del ${dm} terminan hoy en ${reloj}`}>
+    <p className="relative flex flex-wrap items-center gap-x-3 gap-y-1 overflow-hidden rounded-xl bg-verde-boton px-3 py-2 text-sm font-bold text-white" role="timer" aria-label={`Estos chollos del ${dm} terminan hoy en ${reloj}`}>
       <span>⏱ Chollos de HOY ({dm}): solo valen hoy</span>
       <span className="tabular-nums text-lg" suppressHydrationWarning>termina en {reloj}</span>
+      {/* Lo que queda de día: la barra se vacía hasta medianoche. */}
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-white/70" style={{ transform: `scaleX(${resta / 86400})` }} />
     </p>
   );
 }
