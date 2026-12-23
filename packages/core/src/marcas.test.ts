@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contarSitemap, estadoReels, ingresosPorMes, leerTikTok, madridAMs, proyectarMes } from "./marcas";
+import { contarSitemap, estadoReels, ingresosPorMes, leerImporte, leerTikTok, madridAMs, proyectarMes } from "./marcas";
 
 describe("madridAMs", () => {
   it("convierte la hora de Madrid a UTC en invierno y verano", () => {
@@ -74,5 +74,14 @@ describe("proyectarMes", () => {
   it("extiende el ritmo diario al mes entero", () => {
     expect(proyectarMes(300, 10, 31)).toBe(930);
     expect(proyectarMes(0, 0, 31)).toBeNull();
+  });
+});
+
+describe("leerImporte", () => {
+  it("entiende coma, punto, miles, euro y negativos (devoluciones)", () => {
+    expect(["12,34", "12.34", "1.234,56", "1.234", "7", "0", "-3,20 €", "0,1"].map(leerImporte)).toEqual([1234, 1234, 123456, 123400, 700, 0, -320, 10]);
+  });
+  it("rechaza lo que no es un importe", () => {
+    expect(["", "abc", "1,2,3", "12,345", "1.23,4", "-"].map(leerImporte)).toEqual([null, null, null, null, null, null]);
   });
 });

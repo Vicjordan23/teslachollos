@@ -161,3 +161,14 @@ export function proyectarMes(comision: number, diasAnotados: number, diasDelMes:
   if (diasAnotados <= 0) return null;
   return Math.round((comision / Math.min(diasAnotados, diasDelMes)) * diasDelMes);
 }
+
+/**
+ * Importe escrito a mano → céntimos: «12,34», «12.34», «1.234,56», «-3,20 €». null si no es un importe.
+ * Un único punto con tres cifras detrás es separador de miles («1.234» = 1.234 €), como se escribe en España.
+ */
+export function leerImporte(texto: string): number | null {
+  const t = texto.replace(/[\s€]/g, "").replace("−", "-");
+  const conPuntos = /^-?\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t);
+  if (!conPuntos && !/^-?\d+([.,]\d{1,2})?$/.test(t)) return null;
+  return Math.round(Number((conPuntos ? t.replace(/\./g, "") : t).replace(",", ".")) * 100);
+}

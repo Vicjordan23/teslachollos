@@ -1,7 +1,7 @@
 /** Solo para el servidor. Datos de las 3 marcas para el panel principal («Todas las webs»). */
 import { contarSitemap, estadoReels, leerTikTok, type EntradaCola, type EnviadosTikTok, type EstadoReels, type Publicados } from "@chollesla/core";
 import { TIENDA_VISITA } from "@/lib/clics";
-import { esResumen, periodo, type Ingreso } from "@/lib/panel";
+import { periodo } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
 import { datosCanal, type DatosCanal } from "@/lib/telegram-datos";
 import { resumirTrafico, type Fila } from "@/lib/trafico";
@@ -59,7 +59,6 @@ export interface DatosMarca {
   /** Lo más visto y clicado en 7 días (null = esta web no lo da sin una clave). */
   detalle: Detalle | null;
   email: number | null;
-  comisiones: { mes: number; ultima: string | null } | null;
   /** Datos que faltan y qué hace falta para tenerlos. */
   faltan: string[];
 }
@@ -151,21 +150,6 @@ async function suscriptoresEmail(): Promise<number | null> {
   return r?.ok && Number.isFinite(n) ? n : null;
 }
 
-/** Comisión anotada este mes en «Afiliados» (céntimos) y la última fecha con dato. */
-async function comisiones(): Promise<DatosMarca["comisiones"]> {
-  const inicio = periodo("hoy").fechaDesde.slice(0, 8) + "01";
-  const [mes, ultima] = await Promise.all([
-    servicio(`ingresos_afiliados?select=fecha,comision_cents,notas&fecha=gte.${inicio}&limit=1000`),
-    servicio("ingresos_afiliados?select=fecha&order=fecha.desc&limit=1"),
-  ]);
-  if (!mes?.ok) return null;
-  const filas = (await mes.json()) as Pick<Ingreso, "fecha" | "comision_cents" | "notas">[];
-  const dias = filas.filter((f) => !esResumen(f as Ingreso));
-  const total = (dias.length ? dias : filas).reduce((s, f) => s + (f.comision_cents ?? 0), 0);
-  const u = ultima?.ok ? ((await ultima.json()) as { fecha: string }[])[0]?.fecha ?? null : null;
-  return { mes: total, ultima: u };
-}
-
 /** Lo que no se puede leer sin un acceso nuevo de Vic. */
 function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null): string[] {
   const comunes = !meta
@@ -175,23 +159,22 @@ function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null)
       : meta.avisos && Object.keys(meta.avisos).length
         ? ["Vistas de reels de Facebook e Instagram: al generar el token de Meta faltan los permisos read_insights e instagram_manage_insights."]
         : [];
-  if (id === "recetas") return ["Productos y páginas más clicados: el plugin RAF Chollo necesita un endpoint con clave.", "Suscriptores de la newsletter (Jetpack): hace falta acceso a WordPress.com.", "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
-  if (id === "voltio") return [...(detalle ? [] : ["Productos y páginas más clicados: pon la clave del panel de Chollo Voltio como secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla."]), "Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", ...comunes];
-  return ["Comisiones: Amazon no da API; se anotan a mano en «Afiliados».", "Vistas de YouTube: hace falta una clave de la API de YouTube.", ...comunes];
+  if (id === "recetas") return ["Productos y páginas más clicados: el plugin RAF Chollo necesita un endpoint con clave.", "Suscriptores de la newsletter (Jetpack): hace falta acceso a WordPress.com.", ...comunes];
+  if (id === "voltio") return [...(detalle ? [] : ["Productos y páginas más clicados: pon la clave del panel de Chollo Voltio como secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla."]), ...comunes];
+  return ["Vistas de YouTube: hace falta una clave de la API de YouTube.", ...comunes];
 }
 
 export async function datosMarca(id: IdMarca): Promise<DatosMarca | null> {
   const m = MARCAS.find((x) => x.id === id);
   if (!m) return null;
-  const [telegram, tt, rl, cont, detalle, email, com, meta] = await Promise.all([
+  const [telegram, tt, rl, cont, detalle, email, meta] = await Promise.all([
     datosCanal(m.telegram, true).catch(() => null),
     tiktok(m.tiktok),
     reels(m),
     contenido(m),
     id === "chollesla" ? detalleChollesla() : id === "voltio" ? detalleVoltio() : null,
     id === "chollesla" ? suscriptoresEmail() : null,
-    id === "chollesla" ? comisiones() : null,
     metricasMeta(m),
   ]);
-  return { id, meta, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, comisiones: com, faltan: faltan(id, detalle, meta) };
+  return { id, meta, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, faltan: faltan(id, detalle, meta) };
 }

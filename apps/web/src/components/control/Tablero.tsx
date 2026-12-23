@@ -160,7 +160,7 @@ export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas:
 
 /* ---------------------------------------------------------------- Ingresos de Amazon */
 
-export function Ingresos({ amazon, clicsMes, ir }: { amazon: Evolucion["amazon"] | undefined; clicsMes: number | null; ir: (p: string) => void }) {
+export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | undefined; clicsMes: number | null }) {
   const [sobre, setSobre] = useState<number | null>(null);
   if (amazon === undefined) return <section className="ctl-card ctl-ancha"><h2>Ingresos de Amazon</h2><div className="ctl-vacio">Cargando…</div></section>;
   if (!amazon) return <section className="ctl-card ctl-ancha"><h2>Ingresos de Amazon</h2><p className="ctl-error">No se pudieron leer las ganancias anotadas.</p></section>;
@@ -179,7 +179,7 @@ export function Ingresos({ amazon, clicsMes, ir }: { amazon: Evolucion["amazon"]
       <h2>
         Ingresos de Amazon
         <span style={{ display: "flex", gap: 12 }}>
-          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => ir("resumen")}>Anotar →</button>
+          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => document.getElementById("comisiones")?.scrollIntoView({ block: "start" })}>Anotar ↑</button>
           <a href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver ganancias ↗</a>
         </span>
       </h2>
@@ -246,7 +246,7 @@ export function Ingresos({ amazon, clicsMes, ir }: { amazon: Evolucion["amazon"]
           ))}
         </div>
       </details>
-      <div className="ctl-upd">Lo anotado a mano en «Afiliados» (Amazon no tiene API). Último día anotado: {amazon.ultima ? fechaCorta(amazon.ultima) : "ninguno"}.</div>
+      <div className="ctl-upd">Lo anotado a mano en «Comisiones de Amazon», arriba (Amazon no tiene API). Último día anotado: {amazon.ultima ? fechaCorta(amazon.ultima) : "ninguno"}.</div>
     </section>
   );
 }

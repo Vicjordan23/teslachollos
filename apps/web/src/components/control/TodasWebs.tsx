@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Comisiones } from "./Comisiones";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
 import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, PANEL, Reparto, type Cifras, type Evolucion, type Resumen, type Web } from "./Tablero";
 import { VisitasReels } from "./VisitasReels";
@@ -63,7 +64,7 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
     ["A la cesta de Amazon", (w) => nn(w.datos?.[periodo]?.cestas)],
     ["Clics por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? `${(Math.round((c.clics / c.visitas) * 1000) / 10).toLocaleString("es-ES")} %` : "—"; }],
     ["Páginas por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? (Math.round((c.paginas / c.visitas) * 10) / 10).toLocaleString("es-ES") : "—"; }],
-    ["Telegram", (_, m) => nn(m?.telegram?.suscriptores)],
+    ["Telegram (suscriptores)", (_, m) => nn(m?.telegram?.suscriptores)],
     ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores))],
     ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores))],
     ["TikTok (seguidores)", (_, m) => nn(m?.tiktok?.seguidores)],
@@ -113,6 +114,13 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
     const t = setInterval(() => void cargarEvolucion(), 600000);
     return () => clearInterval(t);
   }, [cargarEvolucion, refresco]);
+  /** Al anotar comisiones se rehacen los gráficos, pero una sola vez cuando se deja de escribir (la petición lee 30 días de clics). */
+  const espera = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(espera.current), []);
+  const comisionGuardada = useCallback(() => {
+    clearTimeout(espera.current);
+    espera.current = setTimeout(() => void cargarEvolucion(), 4000);
+  }, [cargarEvolucion]);
   const [periodo, setPeriodo] = useState<Per>("hoy");
   const [webs, setWebs] = useState<Web[] | null>(null);
   const [error, setError] = useState("");
@@ -170,6 +178,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
           {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics a Amazon; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}.</>}
         </div>
       )}
+      <Comisiones token={token} refresco={refresco} guardado={comisionGuardada} />
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
       <VisitasReels token={token} refresco={refresco} periodo={periodo} />
       {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
@@ -191,7 +200,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       ))}
       <Atencion webs={webs} marcas={marcas} evolucion={evolucion} ir={ir} />
       <Accesos ir={ir} />
-      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} ir={ir} />
+      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} />
       <div className="ctl-upd ctl-ancha">Visitas, páginas y clics de cada web; redes, reels y contenido de fuentes públicas (Telegram, TikTok, GitHub, WordPress). Cifras actualizadas a las {generado?.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" })}; se refrescan cada 2 minutos (redes y reels, cada 10).</div>
     </div>
   );

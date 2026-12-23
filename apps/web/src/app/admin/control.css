@@ -174,3 +174,61 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-comp .ctl-th { font-size: 10.5px; line-height: 1.2; }
 @media (min-width: 700px) { .ctl-comp .ctl-tabla { font-size: 13.5px; } .ctl-comp .ctl-tr { gap: 10px; } .ctl-comp .ctl-th { font-size: 12px; } }
 @media (max-width: 520px) { .ctl-card { padding: 12px; } .ctl-kpis .ctl-big { font-size: clamp(20px, 6vw, 30px); } }
+
+/* Redes de cada web: una tarjeta por red, con la cifra de gente en grande y una línea por dato */
+.ctl-redes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); margin-top: 8px; }
+.ctl-red { background: var(--c-card2); border: 1px solid var(--c-line); border-radius: 12px; padding: 14px; min-width: 0; }
+.ctl-red-nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+.ctl-red-nombre b { font-weight: 600; }
+.ctl-red-nombre small { color: var(--c-muted); font-size: 12px; overflow-wrap: anywhere; }
+.ctl-red-gente { margin: 10px 0 12px; color: var(--c-ink2); font-size: 13px; }
+.ctl-red-gente b { font-size: 28px; font-weight: 500; line-height: 1; color: var(--c-ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.ctl-red dl { margin: 0; }
+.ctl-red dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--c-line); font-size: 13px; }
+.ctl-red dt { color: var(--c-ink2); }
+.ctl-red dd { margin: 0; font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Comisiones: meses desplegables con una casilla por día */
+#comisiones { scroll-margin-top: 12px; }
+.ctl-com-ir { width: auto; margin-top: 16px; padding: 10px 16px; }
+.ctl-com-guia { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; margin-top: 16px; }
+.ctl-com-guia p { margin: 0; }
+.ctl-com-mas { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-ink2); cursor: pointer; padding: 6px 0; }
+.ctl-com-mas input { width: 17px; height: 17px; accent-color: var(--c-rojo); }
+.ctl-com-anio { display: flex; justify-content: space-between; margin-top: 16px; padding: 0 14px 6px; color: var(--c-ink2); font-size: 13px; }
+.ctl-com-anio b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.ctl-com-mes { border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-card2); margin-bottom: 8px; }
+.ctl-com-cab { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: center; width: 100%; border: 0; background: none; padding: 13px 14px; text-align: left; cursor: pointer; border-radius: 12px; }
+.ctl-com-cab:hover { background: var(--c-blanco-soft); }
+.ctl-com-cab i { font-style: normal; color: var(--c-muted); }
+.ctl-com-cab span { font-size: 15px; font-weight: 500; }
+.ctl-com-cab small { color: var(--c-muted); font-size: 12px; font-weight: 400; margin-left: 10px; }
+.ctl-com-cab b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctl-com-dias { padding: 2px 14px 12px; max-width: 560px; }
+.ctl-com-dias.todo { max-width: none; }
+.ctl-com-dia { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(88px, 1fr); gap: 4px 12px; align-items: center; padding: 4px 0; border-top: 1px solid var(--c-line); font-size: 14px; }
+.ctl-com-dia.ctl-th { border-top: 0; font-size: 11px; }
+.ctl-com-dia > :last-child:not(.ctl-com-error), .ctl-com-suma { text-align: right; }
+.ctl-com-nombre small { color: var(--c-ok); }
+.ctl-com-casilla { position: relative; display: block; }
+.ctl-com-casilla .ctl-input { margin: 0; padding: 8px 26px 8px 10px; font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.ctl-com-casilla .ctl-input:disabled { opacity: .5; }
+.ctl-com-casilla i { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; color: var(--c-muted); pointer-events: none; }
+.ctl-com-casilla.ok i { color: var(--c-ok); }
+.ctl-com-casilla.mal i { color: var(--c-bad); }
+.ctl-com-casilla.mal .ctl-input { border-color: var(--c-bad); }
+.ctl-com-suma { color: var(--c-ink2); font-variant-numeric: tabular-nums; }
+.ctl-com-error { grid-column: 1 / -1; color: var(--c-bad); font-size: 12px; }
+.ctl-com-total { font-weight: 600; border-top-color: var(--c-ink2); padding-top: 9px; }
+.ctl-com-total b { font-weight: 600; text-align: right; padding-right: 26px; font-variant-numeric: tabular-nums; }
+.todo .ctl-com-dia { grid-template-columns: 74px repeat(4, minmax(0, 1fr)) minmax(88px, 1fr); }
+/* Con todos los datos, en el móvil cada día ocupa dos filas de casillas con su nombre encima */
+@media (max-width: 700px) {
+  .todo .ctl-com-dia { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 0; }
+  .todo .ctl-com-dia.ctl-th { display: none; }
+  .todo .ctl-com-suma { order: -1; }
+  .todo .ctl-com-nombre, .todo .ctl-com-total > span:first-child { order: -2; }
+  .todo .ctl-com-casilla::before, .todo .ctl-com-total b::before { content: attr(data-t); display: block; font-size: 11.5px; font-weight: 400; color: var(--c-muted); margin-bottom: 3px; }
+  .todo .ctl-com-casilla i { top: auto; bottom: 10px; transform: none; }
+  .todo .ctl-com-total b { text-align: left; padding: 0; }
+}
