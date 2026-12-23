@@ -88,7 +88,7 @@ export default function PaginaQueTesla() {
         </Link>
       </p>
       <Faq preguntas={PREGUNTAS} />
-      <AvisoTelegram />
+      <AvisoTelegram pos="que-tesla-tengo" />
     </main>
   );
 }

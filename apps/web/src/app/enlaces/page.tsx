@@ -59,7 +59,7 @@ export default function Enlaces() {
       <h1 className="text-2xl font-semibold sm:text-3xl">Lo que sale en nuestros vídeos</h1>
       <TiraChollos titulo="De los últimos vídeos" etiqueta="De los últimos vídeos" lista={ultimos} prioridad={2} />
       <TiraChollos titulo="De vídeos anteriores" etiqueta="De vídeos anteriores" lista={anteriores} />
-      <AvisoTelegram />
+      <AvisoTelegram pos="enlaces" />
       <section className="flex flex-col gap-3">
         <h2 className="text-2xl font-semibold">Guías de compra</h2>
         <ul className="flex flex-col gap-2">

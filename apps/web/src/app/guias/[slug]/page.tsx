@@ -158,6 +158,8 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         )}
       </section>
 
+      <AvisoTelegram pos="guia-arriba" texto="¿Prefieres que los accesorios para tu Tesla te lleguen al móvil?" />
+
       {g.comparativa && <Comparativa datos={g.comparativa} />}
 
       <section className="flex max-w-3xl flex-col gap-2">
@@ -241,7 +243,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         </ul>
       </section>
 
-      <AvisoTelegram texto="Te avisamos de los mejores accesorios para tu Tesla, con precio final y enlace directo a la tienda." />
+      <AvisoTelegram pos="guia-final" />
       <SuscripcionEmail origen={`guia-${g.slug}`.slice(0, 60)} />
 
       <Faq preguntas={g.preguntas} />

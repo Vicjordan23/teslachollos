@@ -98,7 +98,7 @@ export default function PaginaCalendario() {
       </section>
       <SuscripcionEmail origen="calendario-mantenimiento" titulo="Un email los viernes" texto="Las mayores bajadas de precio de la semana en accesorios para Model 3 y Model Y. Gratis y te das de baja con un clic." />
       <div className="print:hidden"><Faq preguntas={PREGUNTAS} /></div>
-      <div className="print:hidden"><AvisoTelegram texto="Accesorios para tu Tesla con su precio de hoy, en Telegram. Gratis y sin spam." /></div>
+      <div className="print:hidden"><AvisoTelegram pos="calendario-mantenimiento-tesla" /></div>
     </main>
   );
 }

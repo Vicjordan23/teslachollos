@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 23/12/2026 - Canal de Telegram más visible (pedido de Vic, las 4 webs)
+
+- `lib/telegram.ts`: frase y regalo del canal (un PDF en el mensaje fijado). `AvisoTelegram` y `BotonTelegram` salen en fichas, guías, categorías y portada; `pos` dice desde dónde se pulsa.
+- `AvisoSalida.tsx` (igual en Chollesla, Voltio y Chollobrico): tarjeta pequeña al irse, una vez por visita. En ordenador, cuando el ratón sale por arriba; en móvil, al volver hacia arriba tras 25 s de lectura. No sale con el aviso de cookies abierto, viniendo de Telegram ni a quien ya entró.
+- Los clics al canal se guardan como `/telegram/<sitio>` y salen en Tráfico, en campañas, como «Clics hacia Telegram». No cuentan como páginas vistas.
+- Fuera los textos que prometían avisar de bajadas de un producto (Amazon Afiliados no permite alertas de precio).
+- Deshacer: revertir el PR. Solo la tarjeta de salida: quitar `<AvisoSalida />` de `app/layout.tsx`.
+
 ## 23/12/2026 - Secciones en recuadros de color, páginas «Para…» y botón de la cesta (pedido de Vic, como en Recetas)
 
 - `Seccion.tsx` y `app/secciones.css`: cada bloque de la portada va en un recuadro con título grande, icono y color. Iguales en Chollesla, Voltio y Chollobrico: un cambio va en las tres.
