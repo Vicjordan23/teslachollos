@@ -37,6 +37,11 @@ export function FiltroModelo({ enlaces }: { enlaces: Record<string, string> }) {
           </button>
         ))}
       </div>
+      {!modelo && (
+        <Link href="/que-tesla-tengo" className="text-sm font-medium text-verde-boton hover:underline">
+          No sé qué versión es la mía →
+        </Link>
+      )}
       {modelo && (
         <ul className="flex flex-wrap gap-2 lg:justify-end">
           {versionesDeModelo(modelo).map((v) => (

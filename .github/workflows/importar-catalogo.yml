@@ -50,7 +50,12 @@ jobs:
         run: npm run build -w packages/core
       - name: Importar el catálogo
         if: steps.secreto.outputs.hay == 'si'
-        run: node scripts/importar-catalogo.mjs tg
+        env:
+          GH_TOKEN: ${{ secrets.TG_LECTURA }}
+        run: |
+          # Amazon pide enseñar la hora de los precios: es la del último guardado de precios.json en tesla-telegram.
+          export PRECIOS_GUARDADOS="$(gh api 'repos/Vicjordan23/tesla-telegram/commits?path=precios.json&per_page=1' --jq '.[0].commit.committer.date' || true)"
+          node scripts/importar-catalogo.mjs tg
       - name: Traducir al español los títulos que vengan en otro idioma
         if: steps.secreto.outputs.hay == 'si'
         run: node scripts/traducir-titulos.mjs

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Rejilla } from "@/components/Rejilla";
-import { CHOLLOS_BAJADOS, formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
+import { CHOLLOS_BAJADOS, formatoFecha, TEXTO_REVISION, ULTIMA_REVISION } from "@/datos/chollos";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 
@@ -45,7 +45,7 @@ export default function BajadasDePrecio() {
         <h1 className="text-2xl font-semibold sm:text-3xl">Accesorios Tesla rebajados en Amazon</h1>
         <p className="text-texto-suave">
           Revisamos los precios cada día. Aquí están los {CHOLLOS_BAJADOS.length} productos que Amazon.es vende por debajo del precio anterior o recomendado que muestra, primero los de mayor rebaja. Última
-          revisión: {formatoFecha(ULTIMA_REVISION)}.
+          revisión: {TEXTO_REVISION}.
         </p>
       </section>
       {AMAZON.length > 0 && (
