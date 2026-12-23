@@ -65,7 +65,7 @@ export default function CalculadoraCosteCarga() {
       </p>
       <SuscripcionEmail origen="calculadora-carga" />
       <Faq preguntas={PREGUNTAS} />
-      <AvisoTelegram />
+      <AvisoTelegram pos="calculadora-coste-carga-tesla" />
     </main>
   );
 }

@@ -107,6 +107,8 @@ export function Analitica() {
   useEffect(() => {
     // Clic en «Ir al chollo»: se anota siempre en el recuento propio; a Google Analytics solo si aceptó las cookies.
     const alPulsar = (e: MouseEvent) => {
+      const canal = (e.target as Element | null)?.closest?.("a[data-telegram]") as HTMLAnchorElement | null;
+      if (canal && e.isTrusted && e.type === "click") avisar("/api/visita", `/telegram/${canal.dataset.telegram}\n`);
       const enlace = (e.target as Element | null)?.closest?.("a[data-ir-slug]") as HTMLAnchorElement | null;
       // Pulsado de verdad (no por un programa) con el botón principal o, en auxclick, con el central.
       if (!enlace || !e.isTrusted || e.button !== (e.type === "auxclick" ? 1 : 0)) return;
@@ -154,6 +156,7 @@ export function Analitica() {
 
   return (
     <div
+      data-aviso-cookies
       role="dialog"
       aria-label="Aviso de cookies de analítica"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-borde bg-superficie px-4 py-4 shadow-2xl"

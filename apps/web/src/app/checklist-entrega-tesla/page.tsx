@@ -197,7 +197,7 @@ export default function ChecklistEntrega() {
         <Faq preguntas={PREGUNTAS} />
       </div>
       <div className="print:hidden">
-        <AvisoTelegram texto="Te avisamos en Telegram cuando bajan de precio los accesorios para tu Tesla." />
+        <AvisoTelegram pos="checklist-entrega-tesla" />
       </div>
     </main>
   );

@@ -7,8 +7,7 @@ import { acortarSinPuntos, aplicarAfiliado, formatoEuros, jsonLdMigas, modelosDe
 import { CompartirFicha, CopiarCodigo } from "@/components/AccionesChollo";
 import { AvisoPrecio } from "@/components/AvisoPrecio";
 import { ofertaDe } from "@/lib/ofertas";
-import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { TELEGRAM } from "@/lib/telegram";
+import { AvisoTelegram, BotonTelegram } from "@/components/AvisoTelegram";
 import { bajadaDe, urgenciaDe, CHOLLOS, cholloPorSlug, chollosDeCategoria, formatoFecha, formatoRevision, type CholloOficial } from "@/datos/chollos";
 import { fichaIndexable, textoDe, textoPropio } from "@/datos/textos";
 import { Faq } from "@/components/Faq";
@@ -250,19 +249,11 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
               Añadir a la cesta de Amazon (y decidir después)
             </a>
           )}
-          <a
-            href={TELEGRAM}
-            target="_blank"
-            rel="noopener"
-            className="flex w-fit items-center gap-2 rounded-full border-2 border-[#229ED9] px-5 py-2 text-base font-semibold text-[#229ED9] hover:bg-[#229ED9] hover:text-white"
-          >
-            📢 ¿Aún no te decides? Mira las bajadas de precio de cada día en Telegram
-          </a>
+          <BotonTelegram pos="ficha" texto="Más accesorios para tu Tesla, en Telegram" className="w-fit" />
           <CompartirFicha ruta={`/chollo/${c.slug}`} titulo={c.titulo} />
           <Reportar slug={c.slug} />
         </div>
       </article>
-      <AvisoTelegram texto="Si este u otro accesorio baja de precio, lo publicamos allí con el precio final y el enlace directo." />
       {propio.length > 0 && (
         <section aria-label="Antes de comprar este modelo" className="flex max-w-3xl flex-col gap-2">
           <h2 className="text-2xl font-semibold">Antes de comprar este modelo</h2>
@@ -337,6 +328,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           accesorios a medida cambian entre generaciones.
         </p>
       </section>
+      <AvisoTelegram pos="ficha-bloque" />
       <section aria-label="Información de Chollesla sobre este producto" className="flex max-w-3xl flex-col gap-4">
         <h2 className="text-2xl font-semibold">Qué debes saber antes de comprarlo</h2>
         {texto.secciones.map((s) => (
