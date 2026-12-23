@@ -2,7 +2,7 @@ import { BotonCesta } from "@/components/BotonCesta";
 import { CuentaAtrasChollos } from "@/components/CuentaAtrasChollos";
 import Link from "next/link";
 import { aplicarAfiliado, fotoConAncho, formatoEuros } from "@chollesla/core";
-import { formatoFecha } from "@/datos/chollos";
+import { formatoFecha, TEXTO_REVISION } from "@/datos/chollos";
 import { FECHA_OFERTAS, OFERTAS_HOY } from "@/lib/ofertas";
 import { atributosSalida, enlaceSalida } from "@/lib/salida";
 
@@ -48,7 +48,7 @@ export function ChollosDelDia() {
         })}
       </ul>
       <p className="text-xs text-texto-suave">
-        Precios y descuentos de Amazon.es del {formatoFecha(FECHA_OFERTAS)}, consultados a las 9:00; pueden cambiar. Mañana habrá chollos nuevos. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.
+        Precios y descuentos de Amazon.es del {TEXTO_REVISION} (hora peninsular); pueden cambiar. <a href="#aviso-precios" className="underline">Detalles</a>. Mañana habrá chollos nuevos. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.
       </p>
     </section>
   );

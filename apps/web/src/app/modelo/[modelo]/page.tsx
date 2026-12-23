@@ -11,7 +11,7 @@ import { Migas } from "@/components/Migas";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
 import { TiraChollos } from "@/components/TiraChollos";
-import { chollosDeModelo, chollosDeVersion, chollosDeVersionCategoria, formatoFecha, pagina, primeros, resumen, totalPaginas, ULTIMA_REVISION } from "@/datos/chollos";
+import { chollosDeModelo, chollosDeVersion, chollosDeVersionCategoria, pagina, primeros, resumen, TEXTO_REVISION, totalPaginas } from "@/datos/chollos";
 import { HUBS_VERSION, IDS_HUBS_VERSION } from "@/lib/contenido";
 import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { metaPagina } from "@/lib/seo";
@@ -130,7 +130,7 @@ function HubVersion({ id }: { id: string }) {
         <p>
           Hoy hay <strong>{r.total.toLocaleString("es-ES")}</strong> accesorios para el {hub.nombre}, desde{" "}
           <strong>{formatoEuros(r.minimo)}</strong> hasta <strong>{formatoEuros(r.maximo)}</strong> en Amazon.es. Precios
-          revisados el {formatoFecha(ULTIMA_REVISION)}.
+          revisados el {TEXTO_REVISION}.
         </p>
       </section>
 

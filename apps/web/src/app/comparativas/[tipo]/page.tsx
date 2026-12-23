@@ -9,7 +9,7 @@ import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Volver } from "@/components/Volver";
 import { JsonLd } from "@/components/JsonLd";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
-import { formatoFecha, ULTIMA_REVISION } from "@/datos/chollos";
+import { formatoRevision, ULTIMA_REVISION } from "@/datos/chollos";
 import { COMPARATIVAS, comparados, comparativaPorId, type Comparado } from "@/lib/comparativas";
 import { GUIA_POR_SLUG } from "@/lib/guias";
 import { rutaEn } from "@/lib/guias-en";
@@ -101,7 +101,7 @@ function Producto({ x, n }: { x: Comparado; n: number }) {
             Añadir a la cesta
           </a>
         )}
-        <p className="text-xs text-texto-suave">Precio del {formatoFecha(c.fecha)}; puede variar.</p>
+        <p className="text-xs text-texto-suave">Precio del {formatoRevision(c.fecha, c.hora)}; puede variar.</p>
       </div>
     </article>
   );

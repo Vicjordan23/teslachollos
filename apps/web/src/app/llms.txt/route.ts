@@ -11,6 +11,7 @@ export function GET() {
 ## Páginas principales
 - [Chollos de esta semana](${SITIO}/chollos-tesla-esta-semana): accesorios con más descuento, con precio revisado en los últimos 7 días.
 - [Comparativas](${SITIO}/comparativas): accesorios de Amazon comparados por tipo.
+- [¿Qué Tesla tengo?](${SITIO}/que-tesla-tengo): cómo distinguir un Model 3 Highland, un Model Y Juniper, un Standard y la generación anterior.
 - [Calculadora de coste de carga](${SITIO}/calculadora-coste-carga-tesla): cuánto cuesta cargar un Tesla en casa al mes frente a la gasolina.
 - [Checklist de entrega](${SITIO}/checklist-entrega-tesla): lista imprimible para revisar un Tesla Model 3 o Model Y el día de la entrega.
 - [Calendario de mantenimiento](${SITIO}/calendario-mantenimiento-tesla): fechas de ITV, filtros, escobillas, neumáticos y frenos según la matriculación, para añadir al calendario.

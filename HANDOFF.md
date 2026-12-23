@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 23/12/2026 - Hora junto a los precios y «¿Qué Tesla tengo?» (pedido de Vic: más mejoras)
+
+- Amazon Afiliados pide un sello de fecha y hora junto al precio cuando se consulta menos de una vez por hora, y su declaración completa a mano (licencia, 2.i). `SelloPrecio.tsx` y `formatoRevision` lo pintan; la declaración está en el pie (`#aviso-precios`).
+- La hora sale del último guardado de `precios.json` en tesla-telegram (`PRECIOS_GUARDADOS` en importar-catalogo.yml). Si no se sabe, solo sale la fecha.
+- `/que-tesla-tengo` (`lib/identificar.ts`, con fuentes): dos o tres preguntas y sale la versión. Enlazada desde el filtro de la portada, el sitemap y llms.txt.
+- Portada: `HerramientasPortada.tsx` enseña las tres herramientas gratis.
+
 ## 22/12/2026 - «Bajadas de precio» solo con datos de Amazon (decisión de Vic)
 
 - Amazon Afiliados prohíbe el seguimiento de precios (requisitos de participación, 6 y). `/bajadas-de-precio`, las etiquetas, las comparativas, los chollos del día y el email de los viernes usan el precio anterior o recomendado que da la API (`ref` en `stock.json`), no el historial del agente.

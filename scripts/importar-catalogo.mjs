@@ -41,6 +41,15 @@ const limiteAmazon = fechasAmazon.length
   ? new Date(Date.parse(fechasAmazon.at(-1)) - 2 * 86_400_000).toISOString().slice(0, 10)
   : "";
 
+// Hora de Madrid a la que se guardaron los precios (la web la enseña junto a cada uno). Solo vale para los precios de ese mismo día.
+function selloDe(iso) {
+  const d = new Date(iso ?? "");
+  if (Number.isNaN(d.getTime())) return { dia: "", hora: undefined };
+  const zona = { timeZone: "Europe/Madrid" };
+  return { dia: d.toLocaleDateString("sv-SE", zona), hora: d.toLocaleTimeString("es-ES", { ...zona, hour: "numeric", minute: "2-digit" }) };
+}
+const sello = selloDe(process.env.PRECIOS_GUARDADOS);
+
 for (const [archivo, tiendaPorDefecto] of archivos) {
   for (const p of leer(archivo)) {
     if (p.pausado) { descartes.pausado++; continue; }
@@ -69,6 +78,7 @@ for (const [archivo, tiendaPorDefecto] of archivos) {
       precioTienda: precio.p,
       desde: precio.d === 1,
       fecha: precio.f,
+      hora: precio.f === sello.dia ? sello.hora : undefined,
       tipo: p.tipo,
       puntos: p.puntos?.length ? p.puntos : undefined,
     });
