@@ -13,6 +13,7 @@ export function GET() {
 - [Comparativas](${SITIO}/comparativas): accesorios de Amazon comparados por tipo.
 - [Calculadora de coste de carga](${SITIO}/calculadora-coste-carga-tesla): cuánto cuesta cargar un Tesla en casa al mes frente a la gasolina.
 - [Checklist de entrega](${SITIO}/checklist-entrega-tesla): lista imprimible para revisar un Tesla Model 3 o Model Y el día de la entrega.
+- [Calendario de mantenimiento](${SITIO}/calendario-mantenimiento-tesla): fechas de ITV, filtros, escobillas, neumáticos y frenos según la matriculación, para añadir al calendario.
 - [Accesorios Model Y Juniper](${SITIO}/modelo/model-y-juniper): accesorios compatibles con el Model Y de 2025 en adelante.
 - [Accesorios Model 3 Highland](${SITIO}/modelo/model-3-highland): accesorios compatibles con el Model 3 de 2024 en adelante.
 - [Categorías](${SITIO}/categoria/alfombrillas): alfombrillas, protectores de pantalla, carga, iluminación, organización y más.
