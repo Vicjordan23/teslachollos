@@ -1,3 +1,4 @@
+import { META_KITS } from "@/lib/kits-datos";
 import { SECCIONES } from "@/lib/secciones";
 import { SITIO } from "@/lib/sitio";
 
@@ -12,6 +13,7 @@ export function GET() {
 ## Páginas principales
 - [Chollos de esta semana](${SITIO}/chollos-tesla-esta-semana): accesorios con más descuento, con precio revisado en los últimos 7 días.
 - [Comparativas](${SITIO}/comparativas): accesorios de Amazon comparados por tipo.
+- [${META_KITS.h1}](${SITIO}/kits): ${META_KITS.descripcion}
 ${SECCIONES.map((x) => `- [${x.h1}](${SITIO}/para/${x.slug}): ${x.descripcion}`).join("\n")}
 - [¿Qué Tesla tengo?](${SITIO}/que-tesla-tengo): cómo distinguir un Model 3 Highland, un Model Y Juniper, un Standard y la generación anterior.
 - [Calculadora de coste de carga](${SITIO}/calculadora-coste-carga-tesla): cuánto cuesta cargar un Tesla en casa al mes frente a la gasolina.

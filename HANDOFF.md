@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 23/12/2026 - Kits en un clic (pedido de Vic)
+
+- `/kits` y, dentro de cada `/para/` que toca, su kit: productos que se usan juntos, con casillas, tres opciones por pieza, total y un botón que los manda todos a la cesta de Amazon.
+- `lib/kits.ts`, `KitCompra.tsx`, `KitsWeb.tsx` y `app/kits` son iguales en Chollesla, Voltio y Chollobrico (un cambio va en las tres); los kits de cada web están en `lib/kits-datos.ts`.
+- Los productos no se fijan a mano: salen del catálogo de cada día con los filtros de la pieza, primero los rebajados hoy y después los más baratos. Si falta una pieza obligatoria, el kit no sale. Al cambiar un filtro, mirar qué productos entran.
+- No hay descuento por llevarlo junto y la página lo dice.
+- Deshacer: revertir el PR.
+
 ## 23/12/2026 - Canal de Telegram más visible (pedido de Vic, las 4 webs)
 
 - `lib/telegram.ts`: frase y regalo del canal (un PDF en el mensaje fijado). `AvisoTelegram` y `BotonTelegram` salen en fichas, guías, categorías y portada; `pos` dice desde dónde se pulsa.

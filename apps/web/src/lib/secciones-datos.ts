@@ -204,6 +204,7 @@ export const MENU_LATERAL: EntradaMenu[] = [
   { grupo: "Hoy", icono: "🔥", nombre: "Chollos de hoy", href: "/#chollos-hoy", soloAncho: true },
   { grupo: "Hoy", icono: "👀", nombre: "Lo más mirado", href: "/#mas-visto", soloAncho: true },
   { grupo: "Hoy", icono: "📉", nombre: "Bajadas de precio", href: "/bajadas-de-precio", soloAncho: true },
+  { grupo: "Hoy", icono: "🧺", nombre: "Kits en un clic", href: "/kits" },
   { grupo: "Hoy", icono: "📢", nombre: "Canal de Telegram", href: TELEGRAM, soloAncho: true },
   { grupo: "Tu Tesla", icono: "🚙", nombre: "Model Y Juniper", href: "/modelo/model-y-juniper" },
   { grupo: "Tu Tesla", icono: "🚗", nombre: "Model 3 Highland", href: "/modelo/model-3-highland" },
