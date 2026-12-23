@@ -160,6 +160,13 @@ export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas:
 
 /* ---------------------------------------------------------------- Ingresos de Amazon */
 
+/** El bloque de comisiones sale cerrado: se abre y se lleva a la vista. */
+const abrirComisiones = () => {
+  const bloque = document.getElementById("comisiones");
+  bloque?.setAttribute("open", "");
+  bloque?.scrollIntoView({ block: "start" });
+};
+
 export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | undefined; clicsMes: number | null }) {
   const [sobre, setSobre] = useState<number | null>(null);
   if (amazon === undefined) return <section className="ctl-card ctl-ancha"><h2>Ingresos de Amazon</h2><div className="ctl-vacio">Cargando…</div></section>;
@@ -179,7 +186,7 @@ export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | u
       <h2>
         Ingresos de Amazon
         <span style={{ display: "flex", gap: 12 }}>
-          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => document.getElementById("comisiones")?.scrollIntoView({ block: "start" })}>Anotar ↑</button>
+          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={abrirComisiones}>Anotar ↑</button>
           <a href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver ganancias ↗</a>
         </span>
       </h2>

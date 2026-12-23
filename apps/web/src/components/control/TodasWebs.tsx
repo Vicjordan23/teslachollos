@@ -178,12 +178,12 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
           {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics a Amazon; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}.</>}
         </div>
       )}
-      <Comisiones token={token} refresco={refresco} guardado={comisionGuardada} />
       <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
       <VisitasReels token={token} refresco={refresco} periodo={periodo} />
       {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
       <EvolucionDiaria webs={webs} evolucion={evolucion} />
       <Reparto webs={webs} periodo={periodo} titulo={PERIODOS.find(([id]) => id === periodo)![1]} />
+      <Comisiones token={token} refresco={refresco} guardado={comisionGuardada} />
       {webs.map((w) => (
         <Bloque
           key={w.id}
