@@ -33,6 +33,8 @@ const GUIAS_CARGA = new Set([
   "accesorios-camping-y-viaje-para-tesla",
 ]);
 
+const GUIAS_MANTENIMIENTO = new Set(["mantenimiento-tesla-que-revisar-y-cada-cuanto", "itv-tesla-cuando-toca-y-que-miran", "mejores-filtros-de-cabina-hepa-para-tesla"]);
+
 const GUIAS_ENTREGA = new Set([
   "chuches-para-tesla-antes-de-la-entrega",
   "chuches-tesla-model-y-juniper",
@@ -135,6 +137,11 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         {GUIAS_CARGA.has(g.slug) && (
           <Link href="/calculadora-coste-carga-tesla" className="w-fit font-medium text-verde-boton hover:underline">
             🔌 Calculadora: cuánto cuesta cargar tu Tesla en casa al mes →
+          </Link>
+        )}
+        {GUIAS_MANTENIMIENTO.has(g.slug) && (
+          <Link href="/calendario-mantenimiento-tesla" className="w-fit font-medium text-verde-boton hover:underline">
+            📅 Añade a tu calendario la ITV, los filtros y el resto →
           </Link>
         )}
         {GUIAS_ENTREGA.has(g.slug) && (
