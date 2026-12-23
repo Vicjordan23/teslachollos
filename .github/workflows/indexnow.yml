@@ -1,0 +1,26 @@
+name: Avisar a los buscadores
+
+# Una vez al día y a mano: manda a IndexNow (Bing y otros) las páginas nuevas y retiradas del sitemap.
+on:
+  schedule:
+    - cron: "51 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: indexnow
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Lista de la última vez. Si la caché caduca, se vuelven a mandar todas, que no hace daño.
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: python3 scripts/indexnow.py https://chollesla.es beb2e4c13db9faa826b53807d1ae3c6c .indexnow/enviadas.txt
