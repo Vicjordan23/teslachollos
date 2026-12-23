@@ -210,6 +210,8 @@ export const MENU_LATERAL: EntradaMenu[] = [
   { grupo: "Tu Tesla", icono: "🚙", nombre: "Todos los Model Y", href: "/modelo/model-y", soloAncho: true },
   { grupo: "Tu Tesla", icono: "🚗", nombre: "Todos los Model 3", href: "/modelo/model-3", soloAncho: true },
   { grupo: "Tu Tesla", icono: "🔎", nombre: "¿Qué Tesla tengo?", href: "/que-tesla-tengo" },
+  { grupo: "Tu Tesla", icono: "❓", nombre: "Dudas de tu Tesla", href: "/tu-tesla" },
+  { grupo: "Tu Tesla", icono: "🚨", nombre: "Códigos de error", href: "/tu-tesla/codigos-de-error-tesla" },
   ...SECCIONES.map((s) => ({ grupo: "¿Qué necesitas?", icono: s.icono, nombre: s.nombre, href: `/para/${s.slug}` })),
   ...COMPARATIVAS.map((c) => ({ grupo: c.grupo, icono: c.icono, nombre: c.nombre, href: `/comparativas/${c.id}` })),
   { grupo: "Ayuda", icono: "🧺", nombre: "Kits en un clic", href: "/kits" },

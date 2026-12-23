@@ -87,6 +87,11 @@ export default function PaginaQueTesla() {
           Qué accesorios cambian de una versión a otra →
         </Link>
       </p>
+      <p>
+        <Link href="/tu-tesla" className="font-medium text-verde-boton hover:underline">
+          Maletero, medidas, autonomía real y códigos de error de tu Tesla →
+        </Link>
+      </p>
       <Faq preguntas={PREGUNTAS} />
       <AvisoTelegram pos="que-tesla-tengo" />
     </main>

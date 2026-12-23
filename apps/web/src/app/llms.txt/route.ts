@@ -1,5 +1,6 @@
 import { SECCIONES } from "@/lib/secciones";
 import { SITIO } from "@/lib/sitio";
+import { rutaTema, TEMAS } from "@/lib/tu-tesla/indice";
 
 export const dynamic = "force-static";
 
@@ -21,6 +22,9 @@ ${SECCIONES.map((x) => `- [${x.h1}](${SITIO}/para/${x.slug}): ${x.descripcion}`)
 - [Accesorios Model Y Juniper](${SITIO}/modelo/model-y-juniper): accesorios compatibles con el Model Y de 2025 en adelante.
 - [Accesorios Model 3 Highland](${SITIO}/modelo/model-3-highland): accesorios compatibles con el Model 3 de 2024 en adelante.
 - [Categorías](${SITIO}/categoria/alfombrillas): alfombrillas, protectores de pantalla, carga, iluminación, organización y más.
+
+## Dudas de quien tiene un Tesla
+${TEMAS.map((t) => `- [${t.h1}](${SITIO}${rutaTema(t.slug)}): ${t.descripcion}`).join("\n")}
 
 ## Notas
 - Los precios se revisan a diario y pueden cambiar; la tienda es la fuente final.
