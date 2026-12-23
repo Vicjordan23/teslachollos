@@ -14,10 +14,11 @@ import { INDEXAR, SITIO } from "@/lib/sitio";
 import { OG_POR_DEFECTO } from "@/lib/seo";
 import "./globals.css";
 import "./movimiento.css";
+import "./secciones.css";
 import { TELEGRAM } from "@/lib/telegram";
 import { SoloSitio } from "@/components/SoloSitio";
 import { MenuLateral } from "@/components/MenuLateral";
-import { COMPARATIVAS } from "@/lib/comparativas";
+import { MENU_LATERAL, SECCIONES, TITULO_SECCIONES } from "@/lib/secciones";
 import { LoMasBuscado } from "@/components/LoMasBuscado";
 
 // Tipografías (12/12/2026, pedido de Vic): tres papeles distintos y de aire técnico, cercanos a la rotulación de Tesla.
@@ -54,7 +55,7 @@ const MENU = [
 ];
 
 const DESPLEGABLE =
-  "absolute left-0 top-full z-30 mt-1 flex max-h-96 w-60 flex-col overflow-y-auto rounded-xl border border-borde bg-superficie p-2 shadow-xl";
+  "absolute left-0 top-full z-30 mt-1 flex max-h-[70vh] w-64 flex-col overflow-y-auto rounded-xl border border-borde bg-superficie p-2 shadow-xl";
 const ENLACE_MENU = "flex items-center gap-2 rounded px-3 py-2 text-texto hover:bg-fondo hover:text-verde-boton";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -108,6 +109,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     {m.texto}
                   </Link>
                 ))}
+                <p className="mt-2 border-t border-borde px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-widest text-texto-suave">{TITULO_SECCIONES}</p>
+                {SECCIONES.map((x) => (
+                  <Link key={x.slug} href={`/para/${x.slug}`} className={ENLACE_MENU}>
+                    <span aria-hidden>{x.icono}</span> {x.nombre}
+                  </Link>
+                ))}
                 <Link href="/publicar" className={ENLACE_MENU}>Publicar chollo</Link>
               </div>
             </details>
@@ -138,7 +145,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <div className="flex flex-1 flex-col lg:flex-row">
           <SoloSitio>
-            <MenuLateral entradas={COMPARATIVAS.map(({ id, nombre, icono, grupo }) => ({ id, nombre, icono, grupo }))} />
+            <MenuLateral entradas={MENU_LATERAL} />
           </SoloSitio>
           <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>

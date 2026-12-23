@@ -15,3 +15,8 @@ export function hoy(): string {
 export function yaPublicado(x: { publicar?: string }): boolean {
   return !x.publicar || x.publicar <= hoy();
 }
+
+/** Lo más reciente primero (las piezas sin fecha, las de siempre, al final en su orden). */
+export function masRecientes<T extends { publicar?: string }>(lista: T[]): T[] {
+  return [...lista].sort((a, b) => (b.publicar ?? "").localeCompare(a.publicar ?? ""));
+}

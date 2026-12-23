@@ -7,6 +7,7 @@ import { HUBS_VERSION } from "@/lib/contenido";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS } from "@/lib/guias";
 import { GUIDES_EN } from "@/lib/guias-en";
+import { SECCIONES } from "@/lib/secciones";
 import { SITIO } from "@/lib/sitio";
 
 /** Mismo mínimo que `app/modelo/[modelo]/[categoria]`: solo se listan las páginas que existen. */
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITIO}/bajadas-de-precio`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITIO}/comparativas`, lastModified: revision, changeFrequency: "daily", priority: 0.9 },
     ...COMPARATIVAS.map((c) => ({ url: `${SITIO}/comparativas/${c.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
+    ...SECCIONES.map((s) => ({ url: `${SITIO}/para/${s.slug}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.8 })),
     { url: `${SITIO}/en`, lastModified: revision, changeFrequency: "weekly", priority: 0.7 },
     ...Object.values(GUIDES_EN).map((g) => ({ url: `${SITIO}/en/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
