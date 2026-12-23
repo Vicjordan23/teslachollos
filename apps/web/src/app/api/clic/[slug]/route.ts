@@ -1,5 +1,6 @@
 import { cholloPorSlug } from "@/datos/chollos";
 import { desdeLaWeb, esRobot, registrarClic } from "@/lib/clics";
+import { nombreDeClic } from "@/lib/kits";
 import { clicEnAnalytics } from "@/lib/ga-servidor";
 import { cookieNoMedir } from "@/lib/no-medir";
 import { leer } from "@/lib/supabase-servidor";
@@ -11,8 +12,10 @@ import { leer } from "@/lib/supabase-servidor";
 export async function POST(request: Request, { params }: RouteContext<"/api/clic/[slug]">) {
   const { slug } = await params;
   if (desdeLaWeb(request) && /^[a-z0-9-]{1,90}$/.test(slug)) {
+    const kit = nombreDeClic(slug);
     const c =
       cholloPorSlug(slug) ??
+      (kit ? { tienda: "amazon", titulo: `Kit: ${kit}` } : undefined) ??
       (await leer<{ tienda: string | null; titulo: string | null }>(`chollos_publicos?select=tienda,titulo&slug=eq.${slug}&limit=1`))[0];
     if (c) {
       const consulta = new URL(request.url).searchParams;

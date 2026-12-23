@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 23/12/2026 - Kits en un clic (pedido de Vic)
+
+- `/kits` y `/kits/<slug>`: todo lo necesario para un caso, marcado, y un botón que lo mete junto en la cesta de Amazon con nuestra etiqueta (`CestaKit.tsx`, formulario «Add to Cart» con `ASIN.1`, `ASIN.2`…). Salen en portada, menú, sitemap y llms.txt.
+- Kit nuevo o cambio de piezas: `lib/kits-datos.ts` (ASIN elegido a mano y, si falta en el catálogo, búsqueda por título). La lógica, `lib/kits.ts`, es igual en Chollesla, Voltio y Chollobrico: un cambio va en las tres.
+- Los clics se guardan como `kit-<slug>`.
+- Deshacer: revertir el PR.
+
 ## 23/12/2026 - Canal de Telegram más visible (pedido de Vic, las 4 webs)
 
 - `lib/telegram.ts`: frase y regalo del canal (un PDF en el mensaje fijado). `AvisoTelegram` y `BotonTelegram` salen en fichas, guías, categorías y portada; `pos` dice desde dónde se pulsa.

@@ -212,6 +212,7 @@ export const MENU_LATERAL: EntradaMenu[] = [
   { grupo: "Tu Tesla", icono: "🔎", nombre: "¿Qué Tesla tengo?", href: "/que-tesla-tengo" },
   ...SECCIONES.map((s) => ({ grupo: "¿Qué necesitas?", icono: s.icono, nombre: s.nombre, href: `/para/${s.slug}` })),
   ...COMPARATIVAS.map((c) => ({ grupo: c.grupo, icono: c.icono, nombre: c.nombre, href: `/comparativas/${c.id}` })),
+  { grupo: "Ayuda", icono: "🧺", nombre: "Kits en un clic", href: "/kits" },
   { grupo: "Ayuda", icono: "🗓️", nombre: "Calendario de mantenimiento", href: "/calendario-mantenimiento-tesla" },
   { grupo: "Ayuda", icono: "🧮", nombre: "Coste de carga", href: "/calculadora-coste-carga-tesla" },
   { grupo: "Ayuda", icono: "✅", nombre: "Lista para la entrega", href: "/checklist-entrega-tesla" },
