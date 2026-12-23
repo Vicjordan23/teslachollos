@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 23/12/2026 - Central: comisiones por mes y día, y redes en tarjetas (pedido de Vic)
+
+- `Comisiones.tsx` en «Todas las webs»: meses desplegables con una casilla por día. Guarda sola cada casilla (`/api/admin/comisiones`, PUT) y suma día, mes, año y total. Usa las mismas filas de `ingresos_afiliados` (tienda `amazon`, origen `manual`) que los gráficos y el formulario de /admin; no hay migración. Cada guardado toca solo esa columna.
+- `FichaMarca.tsx`: una tarjeta por red (gente, vistas y reels publicados) en lugar de las listas «Comunidad» y «Reels publicados».
+- Fuera «Comisión anotada este mes» de la ficha de Chollesla: sumaba también las importaciones antiguas (`amazon:tesla…`) y salía 296,11 € cuando lo anotado eran 119,11 €.
+- Deshacer: revertir el PR. Lo anotado se queda en la base y se sigue viendo en /admin.
+
 ## 23/12/2026 - Kits en un clic (pedido de Vic)
 
 - `/kits` y `/kits/<slug>`: todo lo necesario para un caso, marcado, y un botón que lo mete junto en la cesta de Amazon con nuestra etiqueta (`CestaKit.tsx`, formulario «Add to Cart» con `ASIN.1`, `ASIN.2`…). Salen en portada, menú, sitemap y llms.txt.
