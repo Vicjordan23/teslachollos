@@ -1,10 +1,10 @@
 // Convierte las propuestas de «Qué crear ahora» (https://chollesla.es/api/cola) en comparativas o análisis.
-// Lo lanza el workflow «Artículos automáticos» una vez al día: hasta MAXIMO (5) al día (17/12/2026, Vic: «los que
+// Lo lanza el workflow «Artículos automáticos» una vez al día: hasta MAXIMO al día: 1 desde el 23/12/2026 (Vic; las reseñas apenas salen en Google). Antes, 5 (17/12, Vic: «los que
 // sean necesarios, máximo 5»). Cuando la cola de clics se acaba sigue con propuestas propias del catálogo
 // (propuestasPropias: comparativas por tipo y modelo que aún no existen y análisis de productos sin guía). Escribe apps/web/src/datos/guias-auto.json y, si una
 // propuesta no tiene sentido, la apunta en scripts/articulos-descartados.json para no volver a intentarla.
 //
-// 22/12/2026: el máximo de 5 es por día, no por ejecución (hay dos al día y se escribían 10). Los días buenos se guardan
+// 22/12/2026: el máximo es por día, no por ejecución (hay dos al día y se escribían 10). Los días buenos se guardan
 // artículos en scripts/articulos-reserva.json y sale uno el día que no hay ninguno (lib/reserva.mjs).
 //
 // Redacta Gemini (GEMINI_API_KEY, gratis, las claves de los vídeos; reparto y reintentos en lib/gemini.mjs); Claude solo si existe ANTHROPIC_API_KEY. Solo con datos de las fichas:
@@ -25,7 +25,7 @@ const AUTO = new URL("datos/guias-auto.json", WEB);
 const DESCARTES = new URL("./articulos-descartados.json", import.meta.url);
 const RESERVADAS = new URL("./articulos-reserva.json", import.meta.url);
 const PRUEBA = process.argv.includes("--prueba");
-const MAXIMO = PRUEBA ? 1 : Number(process.env.MAXIMO || 5);
+const MAXIMO = PRUEBA ? 1 : Number(process.env.MAXIMO || 1);
 /** Productos de los que se quiere la ficha completa para analizarlos (la lee fichas_video.py de tesla-telegram). */
 const QUIERO = new URL("./fichas-quiero.txt", import.meta.url);
 const hoy = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());

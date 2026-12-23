@@ -8,6 +8,7 @@ name: Artículos automáticos
 # scripts/articulos-descartados.json y no se vuelve a intentar.
 #
 # 22/12/2026: cada día se lanza dos veces (cron-job.org por la mañana y este horario); entre las dos, 5 artículos como máximo.
+# 23/12/2026 (Vic): baja a 1 al día en total. Se cambia en MAXIMO, en scripts/articulos-auto.mjs.
 # La segunda recupera lo que Gemini no pudo por la mañana, y si no hay ninguno sale uno de scripts/articulos-reserva.json.
 #
 # Secreto: GEMINI_API_KEY (gratis, la misma clave de los vídeos de tesla-telegram). Si algún día se añade
@@ -79,7 +80,7 @@ jobs:
           for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number'); do
             gh api "repos/$GITHUB_REPOSITORY/pulls/$n" -H "Accept: application/vnd.github.diff" >> "$RUNNER_TEMP/en-curso.diff" || true
           done
-      - name: Redactar los artículos del día (hasta 5)
+      - name: Redactar los artículos del día (hasta 1)
         id: guia
         if: steps.secreto.outputs.hay == 'si' && !inputs.comprobar
         env:
