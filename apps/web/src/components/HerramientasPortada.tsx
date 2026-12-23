@@ -1,11 +1,24 @@
 import Link from "next/link";
 import { Seccion } from "@/components/Seccion";
+import { TarjetasTema } from "@/components/TarjetasTema";
+import { TEMA_POR_SLUG } from "@/lib/tu-tesla/indice";
 
 const HERRAMIENTAS = [
   { ruta: "/que-tesla-tengo", icono: "🔎", titulo: "¿Qué Tesla tengo?", texto: "Highland, Juniper, Standard o anterior, en tres toques." },
   { ruta: "/calendario-mantenimiento-tesla", icono: "🗓️", titulo: "Calendario de mantenimiento", texto: "Qué toca y cuándo, directo a tu móvil." },
   { ruta: "/calculadora-coste-carga-tesla", icono: "🔌", titulo: "Coste de carga", texto: "Cuánto gastas al mes frente a la gasolina." },
 ];
+
+const DUDAS = ["autonomia-real-tesla-model-y", "maletero-tesla-model-y", "codigos-de-error-tesla", "reiniciar-tesla", "tesla-no-carga", "tesla-model-3-o-model-y"].flatMap((s) => TEMA_POR_SLUG.get(s) ?? []);
+
+/** Las dudas más buscadas de quien tiene un Tesla, con enlace a todas. */
+export function DudasPortada() {
+  return (
+    <Seccion id="dudas" icono="❓" titulo="Dudas de tu Tesla" color="#1f4e79" enlace={{ href: "/tu-tesla", texto: "Ver todas" }}>
+      <TarjetasTema temas={DUDAS} />
+    </Seccion>
+  );
+}
 
 /** Las herramientas gratis de la web, a la vista en la portada. */
 export function HerramientasPortada() {

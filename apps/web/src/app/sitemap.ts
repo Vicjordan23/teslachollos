@@ -10,6 +10,8 @@ import { GUIDES_EN } from "@/lib/guias-en";
 import { KITS } from "@/lib/kits";
 import { SECCIONES } from "@/lib/secciones";
 import { SITIO } from "@/lib/sitio";
+import { FECHA_ISO } from "@/lib/tu-tesla/fuentes";
+import { rutaTema, TEMAS } from "@/lib/tu-tesla/indice";
 
 /** Mismo mínimo que `app/modelo/[modelo]/[categoria]`: solo se listan las páginas que existen. */
 const MINIMO_VERSION_CATEGORIA = 8;
@@ -30,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITIO}/en`, lastModified: revision, changeFrequency: "weekly", priority: 0.7 },
     ...Object.values(GUIDES_EN).map((g) => ({ url: `${SITIO}/en/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITIO}/tu-tesla`, lastModified: FECHA_ISO, changeFrequency: "monthly", priority: 0.9 },
+    ...TEMAS.map((t) => ({ url: `${SITIO}${rutaTema(t.slug)}`, lastModified: FECHA_ISO, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITIO}/checklist-entrega-tesla`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO}/que-tesla-tengo`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO}/calendario-mantenimiento-tesla`, changeFrequency: "monthly", priority: 0.8 },

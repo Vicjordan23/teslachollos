@@ -10,12 +10,14 @@ import { GUIAS, guiasMejores } from "@/lib/guias";
 import { Migas } from "@/components/Migas";
 import { Paginacion } from "@/components/Paginacion";
 import { Rejilla } from "@/components/Rejilla";
+import { TarjetasTema } from "@/components/TarjetasTema";
 import { TiraChollos } from "@/components/TiraChollos";
 import { chollosDeModelo, chollosDeVersion, chollosDeVersionCategoria, pagina, primeros, resumen, TEXTO_REVISION, totalPaginas } from "@/datos/chollos";
 import { HUBS_VERSION, IDS_HUBS_VERSION } from "@/lib/contenido";
 import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
+import { temasDeModelo } from "@/lib/tu-tesla/indice";
 
 export const dynamicParams = false;
 
@@ -95,11 +97,22 @@ export default async function PaginaModelo({ params }: PageProps<"/modelo/[model
       </section>
       <Rejilla chollos={pagina(lista, 1)} prioridad={3} />
       <Paginacion actual={1} total={totalPaginas(lista)} base={`/modelo/${id}`} prefijo={`/modelo/${id}`} />
+      <DudasModelo id={id} />
       <ListaGuias
         titulo={`Guías para tu Tesla ${nombreModelo(id)}`}
         guias={[...new Set([...GUIAS.filter((g) => versiones.some((v) => v.version === g.version)), ...guiasMejores()])].slice(0, 6)}
       />
     </main>
+  );
+}
+
+function DudasModelo({ id }: { id: IdModelo }) {
+  if (id !== "model-3" && id !== "model-y") return null;
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-2xl font-semibold">Dudas del {nombreModelo(id)}, resueltas</h2>
+      <TarjetasTema temas={temasDeModelo(id)} />
+    </section>
   );
 }
 
@@ -155,6 +168,8 @@ function HubVersion({ id }: { id: string }) {
         titulo={`Los mejores accesorios para ${hub.nombre}: guías`}
         guias={[...new Set([...GUIAS.filter((g) => g.version === hub.version), ...guiasMejores().filter((g) => g.bloques.some((b) => !b.version || b.version === hub.version))])].slice(0, 12)}
       />
+
+      <DudasModelo id={hub.modelo} />
 
       <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Más páginas útiles</h2>

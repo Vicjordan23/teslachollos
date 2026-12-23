@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 23/12/2026 - Dudas de tu Tesla: 49 páginas para que Google traiga gente (pedido de Vic)
+
+- Motivo: en 28 días Chollesla salió 344 veces en Google y Recetas, 344.000. La web enseñaba productos y no contestaba nada de lo que buscan los dueños de un Tesla.
+- `/tu-tesla` y `/tu-tesla/<slug>`: medidas, batería, qué versión elegir, cómo se hace, problemas al cargar y códigos de error. Textos en `lib/tu-tesla/*.ts`; datos por versión en `datos/tesla-versiones.json` (EV Database).
+- Fuentes: manual de Tesla y EV Database, 23/12/2026. Todo contado con nuestras palabras. Un código que no esté en el manual no se inventa. Al salir una versión nueva, revisar los datos y `FECHA_FUENTES`.
+- Enlazadas desde portada, menú, páginas de modelo, guías, sitemap y llms.txt. Prueba: `scripts/tu-tesla.test.mjs`.
+- Artículos automáticos de producto: de 5 a 1 al día (`MAXIMO` en `scripts/articulos-auto.mjs`), decisión de Vic.
+- Deshacer: revertir el PR.
+
 ## 23/12/2026 - Central: comisiones por mes y día, y redes en tarjetas (pedido de Vic)
 
 - `Comisiones.tsx` en «Todas las webs»: meses desplegables con una casilla por día. Guarda sola cada casilla (`/api/admin/comisiones`, PUT) y suma día, mes, año y total. Usa las mismas filas de `ingresos_afiliados` (tienda `amazon`, origen `manual`) que los gráficos y el formulario de /admin; no hay migración. Cada guardado toca solo esa columna.

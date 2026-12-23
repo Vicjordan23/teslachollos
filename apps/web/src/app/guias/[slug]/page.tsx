@@ -12,6 +12,7 @@ import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { Volver } from "@/components/Volver";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS_CATEGORIA } from "@/lib/guias-categoria";
+import { TarjetasTema } from "@/components/TarjetasTema";
 import { TiraChollos } from "@/components/TiraChollos";
 import { CHOLLOS, chollosDeVersion, primeros, resumen, TEXTO_REVISION, ULTIMA_REVISION } from "@/datos/chollos";
 import { listaDelBloque, MIN_BLOQUE, portadaDe, seleccion } from "@/lib/guias-fotos";
@@ -20,6 +21,7 @@ import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { GUIA_POR_SLUG, GUIAS, guiasRelacionadas, type BloqueGuia, type Guia } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
+import { temasQueEnlazan } from "@/lib/tu-tesla/indice";
 
 export const dynamicParams = false;
 
@@ -101,6 +103,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   const r = resumen(base);
   const hub = g.version ? HUBS_VERSION[g.version] : undefined;
   const otras = guiasRelacionadas(g);
+  const dudas = temasQueEnlazan(`/guias/${g.slug}`);
   const suCategoria = CATEGORIAS.find((c) => c.id === g.bloques[0]?.categoria);
   const categorias = COMPARATIVAS.filter((c) => GUIAS_CATEGORIA[c.id]?.guias.includes(g.slug));
 
@@ -242,6 +245,13 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
           ))}
         </ul>
       </section>
+
+      {dudas.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-2xl font-semibold">Dudas resueltas sobre esto</h2>
+          <TarjetasTema temas={dudas} />
+        </section>
+      )}
 
       <AvisoTelegram pos="guia-final" />
       <SuscripcionEmail origen={`guia-${g.slug}`.slice(0, 60)} />
