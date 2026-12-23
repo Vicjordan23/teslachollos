@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 23/12/2026 - Secciones en recuadros de color, páginas «Para…» y botón de la cesta (pedido de Vic, como en Recetas)
+
+- `Seccion.tsx` y `app/secciones.css`: cada bloque de la portada va en un recuadro con título grande, icono y color. Iguales en Chollesla, Voltio y Chollobrico: un cambio va en las tres.
+- `/para/<slug>`: 10 páginas por necesidad. Lógica en `lib/secciones.ts`; textos, filtros y menú en `lib/secciones-datos.ts`. Un bloque con menos de 3 productos no sale.
+- Menú de la izquierda por grupos: Hoy, Tu Tesla, ¿Qué necesitas?, tipos de accesorio y Ayuda.
+- «Añadir a la cesta» se salía de la tarjeta entre 1040 y 1160 px por la rejilla fija de 6 columnas. Ahora `.rejilla-compra` pone las que caben (mínimo 182 px).
+- Deshacer: revertir el PR.
+
 ## 23/12/2026 - Hora junto a los precios y «¿Qué Tesla tengo?» (pedido de Vic: más mejoras)
 
 - Amazon Afiliados pide un sello de fecha y hora junto al precio cuando se consulta menos de una vez por hora, y su declaración completa a mano (licencia, 2.i). `SelloPrecio.tsx` y `formatoRevision` lo pintan; la declaración está en el pie (`#aviso-precios`).

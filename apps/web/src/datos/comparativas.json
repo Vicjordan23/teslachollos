@@ -30,7 +30,7 @@
   },
   {
     "id": "pantallas-tras-volante",
-    "grupo": "Electrónica",
+    "grupo": "Carga y electrónica",
     "icono": "📟",
     "nombre": "Pantalla tras el volante",
     "intro": "Los Model 3 y Model Y no traen cuadro de instrumentos. Estas pantallas ponen velocidad y datos delante de tus ojos.",
@@ -86,7 +86,7 @@
   },
   {
     "id": "organizadores-consola",
-    "grupo": "Almacenaje",
+    "grupo": "Almacenaje y confort",
     "icono": "🗂️",
     "nombre": "Almacenaje en consola",
     "intro": "Para que cables, gafas y monedas dejen de bailar en el hueco de la consola central.",
@@ -109,7 +109,7 @@
   },
   {
     "id": "organizadores-maletero",
-    "grupo": "Almacenaje",
+    "grupo": "Almacenaje y confort",
     "icono": "📦",
     "nombre": "Almacenaje en maletero y frunk",
     "intro": "Separadores y cajas para que la compra no ruede.",
@@ -132,7 +132,7 @@
   },
   {
     "id": "parasoles",
-    "grupo": "Confort",
+    "grupo": "Almacenaje y confort",
     "icono": "☀️",
     "nombre": "Parasoles",
     "intro": "El techo de cristal calienta mucho en verano. Hay desde cortinas plegables hasta persianas eléctricas.",
@@ -155,7 +155,7 @@
   },
   {
     "id": "protectores-pantalla",
-    "grupo": "Electrónica",
+    "grupo": "Carga y electrónica",
     "icono": "📱",
     "nombre": "Protectores de pantalla",
     "intro": "Evitan rayas y, en versión mate, reducen reflejos y huellas.",
@@ -179,7 +179,7 @@
   },
   {
     "id": "soportes-movil",
-    "grupo": "Electrónica",
+    "grupo": "Carga y electrónica",
     "icono": "📲",
     "nombre": "Soportes de móvil",
     "intro": "Magnéticos o con carga inalámbrica, sin tapar la pantalla.",
@@ -202,7 +202,7 @@
   },
   {
     "id": "carga-movil-usb",
-    "grupo": "Electrónica",
+    "grupo": "Carga y electrónica",
     "icono": "🔌",
     "nombre": "Hubs USB y carga del móvil",
     "intro": "Más puertos en la guantera y la consola para Centinela, dashcam y móviles.",
@@ -247,7 +247,7 @@
   },
   {
     "id": "iluminacion",
-    "grupo": "Confort",
+    "grupo": "Almacenaje y confort",
     "icono": "💡",
     "nombre": "Iluminación ambiental",
     "intro": "Luz ambiente para el interior. Revisa si la instalación pasa por desmontar embellecedores.",
@@ -338,7 +338,7 @@
   },
   {
     "id": "fundas-llave",
-    "grupo": "Confort",
+    "grupo": "Almacenaje y confort",
     "icono": "🔑",
     "nombre": "Fundas de llave",
     "intro": "Para no llevar la tarjeta llave suelta en la cartera.",
@@ -358,7 +358,7 @@
   },
   {
     "id": "carga",
-    "grupo": "Carga",
+    "grupo": "Carga y electrónica",
     "icono": "⚡",
     "nombre": "Cables y cargadores",
     "intro": "Cargar en casa y fuera: cables Tipo 2, cargadores portátiles, wallbox y soportes.",

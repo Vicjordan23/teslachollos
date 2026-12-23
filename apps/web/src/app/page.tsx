@@ -4,6 +4,8 @@ import Link from "next/link";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { ChollosDelDia } from "@/components/ChollosDelDia";
+import { SeccionesPortada } from "@/components/SeccionesPortada";
+import { GuiasPortada } from "@/components/GuiasPortada";
 import { Escaparate } from "@/components/Escaparate";
 import { CHOLLOS } from "@/datos/chollos";
 import { MODELOS_WEB, VERSIONES } from "@chollesla/core";
@@ -18,6 +20,9 @@ import { HerramientasPortada } from "@/components/HerramientasPortada";
 import { SelloPrecio } from "@/components/SelloPrecio";
 import { Faq } from "@/components/Faq";
 import { LoMasBuscado } from "@/components/LoMasBuscado";
+import { portadaDe } from "@/lib/guias-fotos";
+import { masRecientes } from "@/lib/calendario";
+import { GUIAS } from "@/lib/guias";
 import { metaPagina } from "@/lib/seo";
 
 export const metadata: Metadata = metaPagina({
@@ -69,8 +74,10 @@ export default function Inicio() {
       <Escaparate />
       <ChollosDelDia />
       <LoMasBuscado grande />
+      <SeccionesPortada />
       <HerramientasPortada />
       <MasClicados inicial={destacados()} sello={<SelloPrecio />} />
+      <GuiasPortada titulo="Guías para elegir" guias={masRecientes(GUIAS).filter((g) => portadaDe(g.slug).length > 0).slice(0, 4)} todas />
       <CuentaAtrasPrecios />
       <Comparativas />
       <p>
