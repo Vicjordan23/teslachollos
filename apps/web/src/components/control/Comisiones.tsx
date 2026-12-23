@@ -49,7 +49,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({});
   const [todo, setTodo] = useState(false);
   const [extra, setExtra] = useState(0);
-  const caja = useRef<HTMLElement>(null);
+  const caja = useRef<HTMLDetailsElement>(null);
 
   const cargar = useCallback(async () => {
     const r = await fetch("/api/admin/comisiones", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
@@ -119,7 +119,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const suma = (l: typeof meses) => l.reduce((s, m) => s + m.comision, 0);
   const delAnio = (a: string) => suma(meses.filter((m) => m.mes.startsWith(a)));
   const campos = todo ? CAMPOS : CAMPOS.slice(0, 1);
-  const abierto = (mes: string) => abiertos[mes] ?? mes === mesHoy;
+  const abierto = (mes: string) => abiertos[mes] ?? false;
   const malas = Object.values(marcas).filter((m) => m.tipo === "mal").length;
 
   const pendiente = diasDe(mesHoy, hoy).find((d) => !vivas[d]);
@@ -142,18 +142,21 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   };
 
   return (
-    <section id="comisiones" ref={caja} className="ctl-card ctl-ancha">
-      <h2>
-        Comisiones de Amazon
-        <a className="ctl-boton" href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver en Amazon ↗</a>
-      </h2>
+    <details id="comisiones" ref={caja} className="ctl-card ctl-ancha">
+      <summary className="ctl-com-titulo">
+        <h2>Comisiones de Amazon</h2>
+        <span><small>{nombreMes(mesHoy)}</small> <b>{euros(meses[0]!.comision)}</b></span>
+      </summary>
       <div className="ctl-kpis cuatro">
         <div><div className="ctl-big">{euros(meses[0]!.comision)}</div><small>este mes ({nombreMes(mesHoy).toLowerCase()})</small></div>
         <div><div className="ctl-big">{euros(meses[1]!.comision)}</div><small>mes pasado ({nombreMes(meses[1]!.mes).toLowerCase()})</small></div>
         <div><div className="ctl-big">{euros(delAnio(mesHoy.slice(0, 4)))}</div><small>año {mesHoy.slice(0, 4)}</small></div>
         <div><div className="ctl-big">{euros(suma(meses))}</div><small>total anotado</small></div>
       </div>
-      {pendiente && <button type="button" className="ctl-btn ctl-com-ir" onClick={irAPendiente}>Anotar el {nombreDia(pendiente)}{pendiente === hoy ? " (hoy)" : ""}</button>}
+      <div className="ctl-com-acciones">
+        {pendiente && <button type="button" className="ctl-btn ctl-com-ir" onClick={irAPendiente}>Anotar el {nombreDia(pendiente)}{pendiente === hoy ? " (hoy)" : ""}</button>}
+        <a className="ctl-boton" href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver en Amazon ↗</a>
+      </div>
       <div className="ctl-com-guia">
         <p className="ctl-nota">Abre un mes y escribe la comisión de cada día. Se guarda al pasar a otra casilla (o con Intro) y se suma solo.</p>
         <label className="ctl-com-mas"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} /> Anotar también pedidos, ventas y clics</label>
@@ -243,6 +246,6 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
       ))}
       <button type="button" className="ctl-enlace" onClick={() => setExtra((x) => x + 1)}>Añadir un mes anterior</button>
       <div className="ctl-upd">Es el total de tu cuenta de Amazon Afiliados, de las 4 webs juntas. «—» es un día sin anotar; si no ganaste nada, escribe 0.</div>
-    </section>
+    </details>
   );
 }
