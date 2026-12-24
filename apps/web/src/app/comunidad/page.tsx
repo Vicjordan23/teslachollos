@@ -31,7 +31,7 @@ export default async function Comunidad({ searchParams }: PageProps<"/comunidad"
     `rounded-full px-3 py-1.5 text-sm ${activo ? "bg-verde-boton text-white" : "border border-borde bg-superficie hover:border-verde/40"}`;
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <section className="flex flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Chollos de la comunidad</h1>
         <p className="text-texto-suave">

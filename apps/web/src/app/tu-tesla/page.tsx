@@ -16,10 +16,10 @@ export const metadata: Metadata = metaPagina({ titulo: "Dudas de tu Tesla: medid
 
 export default function PaginaTuTesla() {
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Dudas de tu Tesla", ruta: RUTA }]} />
       <JsonLd datos={jsonLdColeccion({ url: `${SITIO}${RUTA}`, nombre: "Dudas de tu Tesla", descripcion: DESCRIPCION, elementos: TEMAS.map((t) => ({ nombre: t.h1, url: `${SITIO}${rutaTema(t.slug)}` })) })} />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Dudas de tu Tesla, resueltas</h1>
         <p className="text-texto-suave">Cuánto mide, cuánto anda de verdad, cómo se hace y qué significa ese aviso de la pantalla. Para Model 3 y Model Y, con la fuente al final de cada página.</p>
       </section>

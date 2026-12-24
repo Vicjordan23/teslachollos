@@ -40,7 +40,7 @@ export default async function FichaComunidad({ params }: PageProps<"/c/[slug]">)
   const host = enlace.estado === "ok" ? new URL(enlace.url).hostname.replace(/^www\./, "") : "";
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <nav className="text-sm text-texto-suave">
         <Link href="/comunidad" className="hover:underline">
           Comunidad

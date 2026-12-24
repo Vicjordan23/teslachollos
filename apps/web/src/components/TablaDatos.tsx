@@ -27,7 +27,7 @@ export function TablaDatos({ titulo, nota, cabeceras, filas }: { titulo: string;
           </tbody>
         </table>
       </div>
-      {nota && <p className="max-w-3xl text-sm text-texto-suave">{nota}</p>}
+      {nota && <p className="ancho-texto text-sm text-texto-suave">{nota}</p>}
     </section>
   );
 }

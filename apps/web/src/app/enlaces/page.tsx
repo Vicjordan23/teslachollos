@@ -55,7 +55,7 @@ export default function Enlaces() {
   const ultimos = ULTIMOS.flatMap((s) => cholloPorSlug(s) ?? []);
   const anteriores = ANTERIORES.flatMap((s) => cholloPorSlug(s) ?? []);
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <h1 className="text-2xl font-semibold sm:text-3xl">Lo que sale en nuestros vídeos</h1>
       <TiraChollos titulo="De los últimos vídeos" etiqueta="De los últimos vídeos" lista={ultimos} prioridad={2} />
       <TiraChollos titulo="De vídeos anteriores" etiqueta="De vídeos anteriores" lista={anteriores} />

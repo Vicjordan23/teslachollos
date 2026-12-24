@@ -37,7 +37,7 @@ export function CalculadoraCarga() {
   const ahorro = costeGas - costeEv;
 
   return (
-    <section aria-label="Calculadora de coste de carga" className="flex max-w-3xl flex-col gap-4 rounded-xl border border-borde bg-superficie p-4">
+    <section aria-label="Calculadora de coste de carga" className="flex ancho-texto flex-col gap-4 rounded-xl border border-borde bg-superficie p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <Campo id="km" etiqueta="Kilómetros al mes" valor={km} onCambio={setKm} />
         <Campo id="consumo" etiqueta="Consumo de tu Tesla (kWh/100 km)" valor={consumo} onCambio={setConsumo} ayuda="Míralo en el ordenador de a bordo; cambia con la velocidad y el frío." />

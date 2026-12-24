@@ -62,7 +62,7 @@ const ENLACES_MODELO: Record<string, string> = Object.fromEntries([
 
 export default function Inicio() {
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <section className="flex flex-col gap-1">
           <h1 className="text-3xl font-semibold">Accesorios para tu Tesla, comparados</h1>
@@ -90,7 +90,7 @@ export default function Inicio() {
       </p>
       <AvisoTelegram pos="portada" />
       <SuscripcionEmail origen="portada" />
-      <section className="flex max-w-3xl flex-col gap-3 text-texto-suave">
+      <section className="flex ancho-texto flex-col gap-3 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Accesorios para tu Tesla, con el precio final</h2>
         <p>
           Chollesla reúne accesorios para Tesla Model 3 y Model Y que se venden en Amazon.es.

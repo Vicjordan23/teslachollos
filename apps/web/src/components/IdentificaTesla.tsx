@@ -14,7 +14,7 @@ export function IdentificaTesla({ enlaces }: { enlaces: Record<string, string> }
   const atras = () => (version ? setVersion(null) : setCamino((c) => c.slice(0, -1)));
 
   return (
-    <section aria-label="Averigua tu versión" aria-live="polite" className="flex max-w-3xl flex-col gap-4 rounded-2xl border border-tarjeta-borde bg-tarjeta p-5">
+    <section aria-label="Averigua tu versión" aria-live="polite" className="flex ancho-texto flex-col gap-4 rounded-2xl border border-tarjeta-borde bg-tarjeta p-5">
       {version && rasgos ? (
         <>
           <p className="text-sm text-texto-suave">Tu coche es un</p>

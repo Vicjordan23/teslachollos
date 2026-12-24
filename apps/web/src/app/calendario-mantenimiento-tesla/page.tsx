@@ -44,7 +44,7 @@ const PREGUNTAS = [
 
 export default function PaginaCalendario() {
   return (
-    <main className="mx-auto flex w-full max-w-[900px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías", ruta: "/guias" }, { nombre: "Calendario de mantenimiento", ruta: RUTA }]} />
       <JsonLd
         datos={{
@@ -58,7 +58,7 @@ export default function PaginaCalendario() {
           offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         }}
       />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Calendario de mantenimiento de tu Tesla</h1>
         <p className="text-texto-suave">Dinos cuándo se matriculó tu Model 3 o Model Y y verás qué toca y cuándo. Puedes pasarlo al calendario del móvil para que te avise.</p>
       </section>

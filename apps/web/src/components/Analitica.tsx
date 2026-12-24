@@ -161,7 +161,7 @@ export function Analitica() {
       aria-label="Aviso de cookies de analítica"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-borde bg-superficie px-4 py-4 shadow-2xl"
     >
-      <div className="mx-auto flex max-w-[1250px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex ancho-web flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-texto">
           {en ? "We use Google Analytics to count visits and see which deals are useful. It only runs if you accept." : "Usamos Google Analytics para saber cuántas personas visitan la web y qué chollos interesan. Solo se activa si lo aceptas."}{" "}
           <Link href="/cookies" className="underline">
