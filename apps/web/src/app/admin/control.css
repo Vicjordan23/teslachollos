@@ -243,3 +243,24 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
   .todo .ctl-com-casilla i { top: auto; bottom: 10px; transform: none; }
   .todo .ctl-com-total b { text-align: left; padding: 0; }
 }
+
+/* Gráficos de comisiones: uno por dato, dos por fila en ordenador */
+.ctl-gra { margin-top: 22px; }
+.ctl-gra-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.ctl-gra-lista { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); margin-top: 10px; }
+@media (min-width: 700px) { .ctl-gra-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ctl-gra-uno { margin: 0; background: var(--c-card2); border: 1px solid var(--c-line); border-radius: 12px; padding: 14px; min-width: 0; }
+.ctl-gra-uno figcaption { display: flex; flex-direction: column; gap: 4px; }
+.ctl-gra-nombre { font-size: 14px; font-weight: 600; }
+.ctl-gra-total b { font-size: 24px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ctl-gra-total small { color: var(--c-ink2); font-size: 13px; }
+.ctl-gra-plano { position: relative; height: 120px; margin-top: 44px; touch-action: pan-y; }
+.ctl-gra-linea { position: absolute; left: 0; right: 0; border-top: 1px solid var(--c-line); pointer-events: none; }
+.ctl-gra-linea.cero { border-color: var(--c-muted); }
+.ctl-gra-linea i { position: absolute; right: 0; bottom: 3px; font-style: normal; font-size: 11px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.ctl-gra-barras { position: absolute; inset: 0; display: flex; }
+.ctl-gra-barras > span { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+.ctl-gra-barras > span.activa { background: var(--c-blanco-soft); }
+.ctl-gra-barras i { position: absolute; width: 100%; max-width: 44px; min-height: 1px; background: var(--c-plata); border-radius: 3px 3px 0 0; }
+.ctl-gra-barras i.neg { border-radius: 0 0 3px 3px; }
+.ctl-gra-barras i.curso { background: var(--c-rojo); }

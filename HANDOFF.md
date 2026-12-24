@@ -14,6 +14,7 @@
 - `Comisiones.tsx` en «Todas las webs»: meses desplegables con una casilla por día. Guarda sola cada casilla (`/api/admin/comisiones`, PUT) y suma día, mes, año y total. Usa las mismas filas de `ingresos_afiliados` (tienda `amazon`, origen `manual`) que los gráficos y el formulario de /admin; no hay migración. Cada guardado toca solo esa columna.
 - El bloque va debajo de «Reparto entre webs» y sale cerrado, con el total del mes a la vista (pedido de Vic).
 - Las casillas van en el orden de Amazon Afiliados: clics, productos pedidos, facturación de productos e ingresos. Salen siempre las cuatro al anotar (24/12, pedido de Vic); Intro recorre las cuatro casillas y pasa al día siguiente.
+- `GraficosComisiones.tsx` (24/12, pedido de Vic): evolución de clics, productos pedidos, facturación e ingresos, 30 o 90 días o por meses. Compara la media por día anotado, no el total.
 - `FichaMarca.tsx`: una tarjeta por red (gente, vistas y reels publicados) en lugar de las listas «Comunidad» y «Reels publicados».
 - Fuera «Comisión anotada este mes» de la ficha de Chollesla: sumaba también las importaciones antiguas (`amazon:tesla…`) y salía 296,11 € cuando lo anotado eran 119,11 €.
 - Deshacer: revertir el PR. Lo anotado se queda en la base y se sigue viendo en /admin.
