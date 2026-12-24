@@ -3,6 +3,7 @@
 /** Comisiones de Amazon: meses desplegables y, dentro, una casilla por día. Se guarda y se suma solo. */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ingresosPorMes, leerImporte, type FilaIngreso } from "@chollesla/core";
+import { GraficosComisiones } from "./GraficosComisiones";
 import { AMAZON_GANANCIAS } from "./Tablero";
 
 /** Mismo orden y nombres que el informe de Amazon Afiliados, para copiarlo de izquierda a derecha (pedido de Vic). */
@@ -160,6 +161,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
         {pendiente && <button type="button" className="ctl-btn ctl-com-ir" onClick={irAPendiente}>Anotar el {nombreDia(pendiente)}{pendiente === hoy ? " (hoy)" : ""}</button>}
         <a className="ctl-boton" href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver en Amazon ↗</a>
       </div>
+      <GraficosComisiones filas={Object.fromEntries(Object.entries(vivas).filter(([, f]) => !esResumen(f)))} meses={meses} hoy={hoy} />
       <div className="ctl-com-guia">
         <p className="ctl-nota">Abre un mes y escribe los datos de cada día. Intro guarda y pasa a la casilla siguiente; todo se suma solo.</p>
         <label className="ctl-com-mas"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} /> Anotar también clics, pedidos y facturación</label>
