@@ -5,11 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ingresosPorMes, leerImporte, type FilaIngreso } from "@chollesla/core";
 import { AMAZON_GANANCIAS } from "./Tablero";
 
+/** Mismo orden y nombres que el informe de Amazon Afiliados, para copiarlo de izquierda a derecha (pedido de Vic). */
 const CAMPOS = [
-  { id: "comision_cents", t: "Comisión", euros: true },
-  { id: "pedidos", t: "Pedidos", euros: false },
-  { id: "ventas_cents", t: "Ventas", euros: true },
   { id: "clics_tienda", t: "Clics", euros: false },
+  { id: "pedidos", t: "Productos pedidos", euros: false },
+  { id: "ventas_cents", t: "Facturación de productos", euros: true },
+  { id: "comision_cents", t: "Ingresos", euros: true },
 ] as const;
 type Campo = (typeof CAMPOS)[number];
 
@@ -118,7 +119,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const anios = [...new Set(meses.map((m) => m.mes.slice(0, 4)))];
   const suma = (l: typeof meses) => l.reduce((s, m) => s + m.comision, 0);
   const delAnio = (a: string) => suma(meses.filter((m) => m.mes.startsWith(a)));
-  const campos = todo ? CAMPOS : CAMPOS.slice(0, 1);
+  const campos = todo ? CAMPOS : CAMPOS.filter((c) => c.id === "comision_cents");
   const abierto = (mes: string) => abiertos[mes] ?? false;
   const malas = Object.values(marcas).filter((m) => m.tipo === "mal").length;
 
@@ -127,13 +128,13 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
     setAbiertos((x) => ({ ...x, [mesHoy]: true }));
     setTodo(true); // Al anotar un día se piden siempre todos los datos (pedido de Vic).
     requestAnimationFrame(() => {
-      const casilla = caja.current?.querySelector<HTMLInputElement>(`input[data-clave="${pendiente}:comision_cents"]`);
+      const casilla = caja.current?.querySelector<HTMLInputElement>(`input[data-clave^="${pendiente}:"]`);
       casilla?.scrollIntoView({ block: "center" });
       casilla?.focus({ preventScroll: true });
     });
   };
 
-  /** Intro pasa a la casilla siguiente: comisión, pedidos, ventas, clics y el día siguiente. */
+  /** Intro pasa a la casilla siguiente: clics, productos pedidos, facturación, ingresos y el día siguiente. */
   const siguiente = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
@@ -161,7 +162,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
       </div>
       <div className="ctl-com-guia">
         <p className="ctl-nota">Abre un mes y escribe los datos de cada día. Intro guarda y pasa a la casilla siguiente; todo se suma solo.</p>
-        <label className="ctl-com-mas"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} /> Anotar también pedidos, ventas y clics</label>
+        <label className="ctl-com-mas"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} /> Anotar también clics, pedidos y facturación</label>
       </div>
       {error && <p className="ctl-error">{error}</p>}
       {malas > 0 && <p className="ctl-error" role="alert">{malas === 1 ? "Hay una casilla sin guardar" : `Hay ${malas} casillas sin guardar`}, marcada en rojo.</p>}
@@ -202,7 +203,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
                             const clave = `${d}:${c.id}`;
                             const marca = marcas[clave];
                             const guardada = filas[d];
-                            const cero = !!guardada && !bloqueado && c.id !== "comision_cents" && !guardada[c.id];
+                            const cero = !!guardada && !bloqueado && !guardada[c.id];
                             return (
                               <span className={`ctl-com-casilla${marca ? ` ${marca.tipo}` : ""}`} data-t={c.t} key={c.id}>
                                 <input
@@ -211,7 +212,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
                                   data-clave={clave}
                                   inputMode={c.euros ? "decimal" : "numeric"}
                                   autoComplete="off"
-                                  // El cero de pedidos, ventas y clics va de fondo: suele ser «sin escribir» y no estorba al teclear.
+                                  // El cero va de fondo: suele ser «sin escribir» y no estorba al teclear.
                                   placeholder={cero ? "0" : "—"}
                                   aria-label={`${c.t} del ${nombreDia(d)} de ${nombreMes(m.mes).toLowerCase()}`}
                                   aria-invalid={marca?.tipo === "mal" || undefined}
