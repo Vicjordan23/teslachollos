@@ -3805,5 +3805,79 @@
       }
     ],
     "creada": "2026-12-23"
+  },
+  {
+    "slug": "review-cable-de-carga-lapp-mobility-tipo-2-de-22-kw",
+    "titulo": "Cable de carga LAPP Mobility Tipo 2 22 kW para Tesla: análisis",
+    "h1": "Análisis del cable de carga LAPP Mobility Tipo 2 de 22 kW",
+    "descripcion": "Análisis del cable de carga trifásico LAPP Mobility Tipo 2 de 22 kW y 32 A para Tesla: 5 m en color naranja, protección IP55 y 5 años de garantía.",
+    "resumen": "Análisis según la ficha del vendedor del cable de carga trifásico LAPP Mobility Tipo 2 de 22 kW y 5 m en color naranja.",
+    "intro": [
+      "Si buscas un cable de carga para tu Tesla en estaciones públicas o puntos de recarga privados, este modelo de LAPP Mobility ofrece conexión Tipo 2 en Modo 3 con una capacidad de hasta 22 kW y 32 A en trifásico.",
+      "En corto: encaja con quienes buscan un cable de 5 m en color naranja, ligero y con asa ergonómica para recargar vehículos eléctricos o híbridos en Europa. Según la ficha, ofrece protección IP55, contactos plateados y 5 años de garantía del fabricante."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara cada vendedor en su ficha (consultada el 24 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "cable-de-carga-lapp-mobility-tipo-2-de-22-kw"
+      ],
+      "nombres": [
+        "Cable LAPP Mobility 22 kW"
+      ],
+      "filas": [
+        [
+          "Compatibilidad declarada",
+          "Coches con conector Tipo 2 (el de Tesla en Europa) y puntos de recarga; compatible con vehículos híbridos y eléctricos europeos según normas IEC y EN"
+        ],
+        [
+          "Especificaciones de carga",
+          "Trifásico, Modo 3, hasta 22 kW y 32 A"
+        ],
+        [
+          "Longitud y color",
+          "5 m en color naranja"
+        ],
+        [
+          "Protección y construcción",
+          "Clasificación IP55 contra polvo, suciedad y agua; doble sellado en contactos y conectores con contactos plateados. Peso exacto: No consta"
+        ],
+        [
+          "Origen y garantía",
+          "Desarrollado y producido en Alemania; 5 años de garantía del fabricante"
+        ],
+        [
+          "Para quién",
+          "Quienes necesitan un cable Tipo 2 trifásico de 22 kW y 5 m fácil de manejar para cargar su Tesla u otro coche eléctrico en puntos caseros o públicos de toda Europa"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: Soporta carga trifásica en Modo 3 de hasta 22 kW y 32 A para un proceso rápido y eficiente.",
+      "A favor: Ofrece protección IP55 contra agua, polvo y suciedad, además de doble sellado en los contactos para resistir la lluvia.",
+      "A favor: Cuenta con asa ergonómica, es ligero y ofrece 5 años de garantía del fabricante.",
+      "A tener en cuenta: No consta el peso exacto en kilogramos ni si incluye funda de transporte."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más carga para Tesla",
+        "categoria": "carga"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Es compatible con los vehículos Tesla?",
+        "respuesta": "Sí, la ficha indica que es compatible con coches con conector Tipo 2 (el estándar de Tesla en Europa) y con vehículos eléctricos e híbridos europeos."
+      },
+      {
+        "pregunta": "¿Se puede utilizar bajo la lluvia?",
+        "respuesta": "Sí, cuenta con clasificación IP55 de protección contra polvo, suciedad y agua, además de un doble sellado en los contactos de la clavija y el acoplamiento para evitar el paso de la humedad."
+      },
+      {
+        "pregunta": "¿Qué longitud tiene y cuántos años de garantía incluye?",
+        "respuesta": "Tiene una longitud de 5 m en color naranja y cuenta con 5 años de garantía proporcionada por el fabricante."
+      }
+    ],
+    "creada": "2026-12-24"
   }
 ]
