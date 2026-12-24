@@ -47,7 +47,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const [borrador, setBorrador] = useState<Record<string, string>>({});
   const [marcas, setMarcas] = useState<Record<string, Marca>>({});
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({});
-  const [todo, setTodo] = useState(false);
+  const [todo, setTodo] = useState(true);
   const [extra, setExtra] = useState(0);
   const caja = useRef<HTMLDetailsElement>(null);
 
@@ -125,6 +125,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const pendiente = diasDe(mesHoy, hoy).find((d) => !vivas[d]);
   const irAPendiente = () => {
     setAbiertos((x) => ({ ...x, [mesHoy]: true }));
+    setTodo(true); // Al anotar un día se piden siempre todos los datos (pedido de Vic).
     requestAnimationFrame(() => {
       const casilla = caja.current?.querySelector<HTMLInputElement>(`input[data-clave="${pendiente}:comision_cents"]`);
       casilla?.scrollIntoView({ block: "center" });
@@ -132,10 +133,11 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
     });
   };
 
-  const siguiente = (e: React.KeyboardEvent<HTMLInputElement>, campo: Campo) => {
+  /** Intro pasa a la casilla siguiente: comisión, pedidos, ventas, clics y el día siguiente. */
+  const siguiente = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
-    const casillas = [...(caja.current?.querySelectorAll<HTMLInputElement>(`input[data-campo="${campo.id}"]:not(:disabled)`) ?? [])];
+    const casillas = [...(caja.current?.querySelectorAll<HTMLInputElement>("input[data-campo]:not(:disabled)") ?? [])];
     const otra = casillas[casillas.indexOf(e.currentTarget) + 1];
     if (otra) otra.focus();
     else e.currentTarget.blur();
@@ -158,7 +160,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
         <a className="ctl-boton" href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver en Amazon ↗</a>
       </div>
       <div className="ctl-com-guia">
-        <p className="ctl-nota">Abre un mes y escribe la comisión de cada día. Se guarda al pasar a otra casilla (o con Intro) y se suma solo.</p>
+        <p className="ctl-nota">Abre un mes y escribe los datos de cada día. Intro guarda y pasa a la casilla siguiente; todo se suma solo.</p>
         <label className="ctl-com-mas"><input type="checkbox" checked={todo} onChange={(e) => setTodo(e.target.checked)} /> Anotar también pedidos, ventas y clics</label>
       </div>
       {error && <p className="ctl-error">{error}</p>}
@@ -200,6 +202,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
                             const clave = `${d}:${c.id}`;
                             const marca = marcas[clave];
                             const guardada = filas[d];
+                            const cero = !!guardada && !bloqueado && c.id !== "comision_cents" && !guardada[c.id];
                             return (
                               <span className={`ctl-com-casilla${marca ? ` ${marca.tipo}` : ""}`} data-t={c.t} key={c.id}>
                                 <input
@@ -208,12 +211,13 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
                                   data-clave={clave}
                                   inputMode={c.euros ? "decimal" : "numeric"}
                                   autoComplete="off"
-                                  placeholder="—"
+                                  // El cero de pedidos, ventas y clics va de fondo: suele ser «sin escribir» y no estorba al teclear.
+                                  placeholder={cero ? "0" : "—"}
                                   aria-label={`${c.t} del ${nombreDia(d)} de ${nombreMes(m.mes).toLowerCase()}`}
                                   aria-invalid={marca?.tipo === "mal" || undefined}
                                   disabled={bloqueado}
                                   title={bloqueado ? "Este día guarda un total de varios días" : undefined}
-                                  value={borrador[clave] ?? (guardada && !bloqueado ? escribir(guardada[c.id], c) : "")}
+                                  value={borrador[clave] ?? (guardada && !bloqueado && !cero ? escribir(guardada[c.id], c) : "")}
                                   onFocus={(e) => e.currentTarget.select()}
                                   onChange={(e) => {
                                     const texto = e.currentTarget.value;
@@ -221,7 +225,7 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
                                     setMarcas((x) => { const copia = { ...x }; delete copia[clave]; return copia; });
                                   }}
                                   onBlur={() => void guardar(d, c)}
-                                  onKeyDown={(e) => siguiente(e, c)}
+                                  onKeyDown={(e) => siguiente(e)}
                                 />
                                 <i aria-hidden="true">{marca?.tipo === "ok" && guardada ? "✓" : marca?.tipo === "guardando" ? "…" : marca?.tipo === "mal" ? "!" : ""}</i>
                               </span>
