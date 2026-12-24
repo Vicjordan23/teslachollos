@@ -106,7 +106,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
   const guias = guiasDeCategoria(id);
   const comparativas = comparativasDeCategoria(id);
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <Migas migas={[{ nombre: nombreCategoria(id), ruta: `/categoria/${id}` }]} />
       <JsonLd
         datos={jsonLdColeccion({
@@ -122,9 +122,9 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
         <p className="text-texto-suave">
           {lista.length.toLocaleString("es-ES")} chollos de {nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y, con el precio de Amazon.es revisado cada día.
         </p>
-        <p className="max-w-3xl text-texto-suave">{CONSEJOS_CATEGORIA[id]}</p>
+        <p className="ancho-texto text-texto-suave">{CONSEJOS_CATEGORIA[id]}</p>
         {id === "alfombrillas" && (
-          <p className="max-w-3xl text-texto-suave">
+          <p className="ancho-texto text-texto-suave">
             Aquí tienes alfombrillas de interior y de maletero (incluido el frunk) en TPE, goma y 3D, para el Model 3 Highland y el Model Y Juniper. ¿No sabes cuál elegir? Lee la{" "}
             <Link href="/guias/alfombrillas-para-tesla-model-3-y-model-y" className="font-medium text-verde-boton hover:underline">
               guía de alfombrillas para Tesla
@@ -136,7 +136,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
             .
           </p>
         )}
-        <p className="max-w-3xl text-texto-suave">
+        <p className="ancho-texto text-texto-suave">
           Por versión:{" "}
           {Object.values(HUBS_VERSION)
             .filter((h) => hayPaginaDeModelo(h.version, id))
@@ -150,7 +150,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
             ))}
         </p>
         {comparativas.length > 0 && (
-          <p className="max-w-3xl text-texto-suave">
+          <p className="ancho-texto text-texto-suave">
             Cómo elegir:{" "}
             {comparativas.map((c, i) => (
               <span key={c.id}>

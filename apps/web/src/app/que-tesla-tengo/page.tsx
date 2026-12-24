@@ -40,9 +40,9 @@ const PREGUNTAS = [
 export default function PaginaQueTesla() {
   const filas = VERSIONES.flatMap((v) => (RASGOS[v.id] ? [{ v, r: RASGOS[v.id]! }] : []));
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías", ruta: "/guias" }, { nombre: "¿Qué Tesla tengo?", ruta: RUTA }]} />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">¿Qué Tesla tengo?</h1>
         <p className="text-texto-suave">Contesta con lo que ves en el coche. En dos o tres toques sabrás si es Highland, Juniper, Standard o de la generación anterior.</p>
       </section>
@@ -71,7 +71,7 @@ export default function PaginaQueTesla() {
             </tbody>
           </table>
         </div>
-        <p className="max-w-3xl text-sm text-texto-suave">
+        <p className="ancho-texto text-sm text-texto-suave">
           Fuentes, consultadas el 23/12/2026:{" "}
           {FUENTES.map((f, i) => (
             <span key={f.url}>

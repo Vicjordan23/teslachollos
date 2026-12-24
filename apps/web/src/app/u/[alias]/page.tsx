@@ -32,7 +32,7 @@ export default async function PerfilPublico({ params }: PageProps<"/u/[alias]">)
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-8">
       <section className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">@{p.alias}</h1>
         <p className="text-texto-suave">

@@ -108,7 +108,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
   const categorias = COMPARATIVAS.filter((c) => GUIAS_CATEGORIA[c.id]?.guias.includes(g.slug));
 
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías de compra", ruta: "/guias" }, { nombre: g.h1, ruta: `/guias/${g.slug}` }]} />
       <Volver />
       <JsonLdArticulo g={g} />
@@ -123,7 +123,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         />
       )}
 
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">{g.h1}</h1>
         <PortadaGuia slug={g.slug} className="h-44 sm:h-64" prioridad />
         {g.intro.map((p) => (
@@ -165,7 +165,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
 
       {g.comparativa && <Comparativa datos={g.comparativa} />}
 
-      <section className="flex max-w-3xl flex-col gap-2">
+      <section className="flex ancho-texto flex-col gap-2">
         <h2 className="text-2xl font-semibold">{g.tituloLista ?? "Qué mirar antes de comprar"}</h2>
         <ul className="list-disc space-y-1 pl-5 text-texto-suave">
           {g.comoElegir.map((t) => (
@@ -180,7 +180,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         return (
           <div key={b.titulo} className="flex flex-col gap-2">
             <TiraChollos titulo={b.titulo} etiqueta={b.titulo} lista={lista} />
-            {consejo && <p className="max-w-3xl text-sm text-texto-suave">{consejo}</p>}
+            {consejo && <p className="ancho-texto text-sm text-texto-suave">{consejo}</p>}
             {enlace && (
               <Link href={enlace.href} className="w-fit text-sm font-medium text-verde-boton hover:underline">
                 {enlace.texto} →
@@ -191,7 +191,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
       })}
 
       {g.fuentes && (
-        <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
+        <section className="flex ancho-texto flex-col gap-2 text-texto-suave">
           <h2 className="text-2xl font-semibold text-texto">Manual oficial de Tesla</h2>
           <ul className="list-disc space-y-1 pl-5">
             {g.fuentes.map((f) => (
@@ -205,7 +205,7 @@ export default async function PaginaGuia({ params }: PageProps<"/guias/[slug]">)
         </section>
       )}
 
-      <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
+      <section className="flex ancho-texto flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Sigue leyendo</h2>
         <ul className="list-disc space-y-1 pl-5">
           {suCategoria && (

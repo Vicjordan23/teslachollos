@@ -585,3 +585,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 9 páginas en `/tu-tesla` (`lib/tu-tesla/rivales.ts`): Model Y con BYD Sealion 7, Xpeng G6, BYD Atto 3 Evo, Toyota C-HR+, Skoda Elroq y Kia EV3; Model 3 con BYD Seal, Leapmotor B05 y Kia EV3. Datos de EV Database, sin precios. Si cambia un dato, releer los textos de ese coche.
 - Deshacer: revertir el PR.
 - 24/12/2026: artículo automático «Cable de carga LAPP Mobility Tipo 2 22 kW para Tesla: análisis» (/guias/review-cable-de-carga-lapp-mobility-tipo-2-de-22-kw). Workflow «Artículos automáticos».
+
+## 24/12/2026 - La web a todo el ancho en ordenador
+- `app/ancho.css` (igual en Chollesla, Chollo Voltio y Chollobrico): desde 1500 px el contenido ocupa todo el ancho. `ancho-web` es el marco de cada página, `ancho-texto` los bloques de lectura (de dos en dos), `rejilla-ancha` las tarjetas y `ancho-doble` los listados (dos columnas desde 2200 px). La checklist de entrega va en dos columnas. En el móvil no cambia nada; en portátil, comparativas y fichas llegan a 1250 px.
+- Página nueva: usar `ancho-web` en el `main` en vez de `max-w-[1250px]`.
+- Deshacer: revertir el PR.

@@ -33,7 +33,7 @@ export function CalendarioMantenimiento({ sitio }: { sitio: string }) {
   };
 
   return (
-    <section aria-label="Tu calendario" className="flex max-w-3xl flex-col gap-4 rounded-xl border border-borde bg-superficie p-4">
+    <section aria-label="Tu calendario" className="flex ancho-texto flex-col gap-4 rounded-xl border border-borde bg-superficie p-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm font-medium">
           ¿Cuándo se matriculó tu Tesla?

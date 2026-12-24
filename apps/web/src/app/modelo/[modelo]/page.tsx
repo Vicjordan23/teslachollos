@@ -59,7 +59,7 @@ export default async function PaginaModelo({ params }: PageProps<"/modelo/[model
   const lista = chollosDeModelo(id);
   const versiones = Object.values(HUBS_VERSION).filter((h) => h.modelo === id);
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <Migas migas={[{ nombre: `Tesla ${nombreModelo(id)}`, ruta: `/modelo/${id}` }]} />
       <JsonLd
         datos={jsonLdColeccion({
@@ -123,7 +123,7 @@ function HubVersion({ id }: { id: string }) {
   const secciones = CATEGORIAS.filter((c) => c.id !== "otros").map((c) => ({ c, lista: chollosDeVersionCategoria(hub.version, c.id) })).filter((s) => s.lista.length >= 3);
   const ruta = `/modelo/${hub.version}`;
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: `Tesla ${nombreModelo(hub.modelo)}`, ruta: `/modelo/${hub.modelo}` }, { nombre: hub.nombre, ruta }]} />
       <JsonLd
         datos={jsonLdColeccion({
@@ -133,7 +133,7 @@ function HubVersion({ id }: { id: string }) {
           elementos: secciones.flatMap((s) => primeros(s.lista, 2)).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
         })}
       />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Accesorios para {hub.completo}</h1>
         {hub.parrafos.map((p) => (
           <p key={p.slice(0, 30)} className="text-texto-suave">
@@ -171,7 +171,7 @@ function HubVersion({ id }: { id: string }) {
 
       <DudasModelo id={hub.modelo} />
 
-      <section className="flex max-w-3xl flex-col gap-2 text-texto-suave">
+      <section className="flex ancho-texto flex-col gap-2 text-texto-suave">
         <h2 className="text-2xl font-semibold text-texto">Más páginas útiles</h2>
         <p>
           Mira las <Link href="/comparativas" className="font-medium text-verde-boton hover:underline">comparativas</Link>, los{" "}

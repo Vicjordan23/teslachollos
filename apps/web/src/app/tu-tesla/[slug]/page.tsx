@@ -37,7 +37,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
   const relacionados = t.relacionados.flatMap((s) => TEMA_POR_SLUG.get(s) ?? []);
   const url = `${SITIO}${rutaTema(t.slug)}`;
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Dudas de tu Tesla", ruta: "/tu-tesla" }, { nombre: t.nombre, ruta: rutaTema(t.slug) }]} />
       <JsonLd
         datos={{
@@ -54,7 +54,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
           publisher: { "@type": "Organization", name: "Chollesla", url: SITIO },
         }}
       />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">{t.h1}</h1>
         <div className="flex flex-col gap-2 rounded-xl border-l-4 border-verde-boton bg-superficie p-4 text-lg">
           {t.respuesta.map((p) => (
@@ -63,13 +63,13 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
         </div>
       </section>
 
-      {t.aviso && <p className="max-w-3xl rounded-lg border border-current/20 p-3 font-medium">⚠️ {t.aviso}</p>}
+      {t.aviso && <p className="ancho-texto rounded-lg border border-current/20 p-3 font-medium">⚠️ {t.aviso}</p>}
       {t.slug === "codigos-de-error-tesla" && <ListaCodigos />}
 
       {t.tablas?.map((tabla) => <TablaDatos key={tabla.titulo} titulo={tabla.titulo} nota={tabla.nota} {...resolverTabla(tabla)} />)}
 
       {t.pasos && (
-        <section className="flex max-w-3xl flex-col gap-2">
+        <section className="flex ancho-texto flex-col gap-2">
           <h2 className="text-2xl font-semibold">{t.pasos.titulo}</h2>
           <ol className="list-decimal space-y-2 pl-6">
             {t.pasos.lista.map((p) => (
@@ -80,7 +80,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
       )}
 
       {t.secciones?.map((s) => (
-        <section key={s.titulo} className="flex max-w-3xl flex-col gap-2">
+        <section key={s.titulo} className="flex ancho-texto flex-col gap-2">
           <h2 className="text-2xl font-semibold">{s.titulo}</h2>
           {s.parrafos?.map((p) => <p key={p}>{p}</p>)}
           {s.lista && (
@@ -98,7 +98,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
       <Faq preguntas={t.preguntas} />
 
       {t.enlaces && (
-        <section className="flex max-w-3xl flex-col gap-2">
+        <section className="flex ancho-texto flex-col gap-2">
           <h2 className="text-2xl font-semibold">Te puede servir</h2>
           <ul className="list-disc space-y-1 pl-5">
             {t.enlaces.map((e) => (
@@ -119,7 +119,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
       <AvisoTelegram pos="tu-tesla-tema" />
       <SuscripcionEmail origen={`tema-${t.slug}`.slice(0, 60)} />
 
-      <p className="max-w-3xl text-sm text-texto-suave">
+      <p className="ancho-texto text-sm text-texto-suave">
         Fuentes, consultadas el {FECHA_FUENTES}:{" "}
         {t.fuentes.map((f, i) => (
           <span key={f.url}>

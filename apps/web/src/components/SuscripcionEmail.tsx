@@ -28,7 +28,7 @@ export function SuscripcionEmail({ origen, titulo, texto }: { origen: string; ti
   }
 
   return (
-    <aside aria-label="Email semanal de chollos" className="flex max-w-3xl flex-col gap-3 rounded-xl border border-borde bg-superficie p-4 print:hidden">
+    <aside aria-label="Email semanal de chollos" className="flex ancho-texto flex-col gap-3 rounded-xl border border-borde bg-superficie p-4 print:hidden">
       <p className="text-sm">
         <b>✉️ {titulo ?? "Los chollos Tesla de la semana, en tu email."}</b>{" "}
         {texto ?? "Un email los viernes con las mayores bajadas de precio de la semana. Gratis, sin cuenta y te das de baja con un clic."}

@@ -150,7 +150,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
   const relacionados = relacionadosDe(c);
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6 max-sm:pb-24">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6 max-sm:pb-24">
       {salida && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-borde bg-superficie px-4 py-3 sm:hidden">
           <strong className="text-xl">{formatoEuros(final)}</strong>
@@ -255,7 +255,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
         </div>
       </article>
       {propio.length > 0 && (
-        <section aria-label="Antes de comprar este modelo" className="flex max-w-3xl flex-col gap-2">
+        <section aria-label="Antes de comprar este modelo" className="flex ancho-texto flex-col gap-2">
           <h2 className="text-2xl font-semibold">Antes de comprar este modelo</h2>
           {propio.map((p) => (
             <p key={p} className="text-texto-suave">
@@ -264,7 +264,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           ))}
         </section>
       )}
-      <section aria-label="Datos del chollo" className="flex max-w-3xl flex-col gap-3">
+      <section aria-label="Datos del chollo" className="flex ancho-texto flex-col gap-3">
         <h2 className="text-2xl font-semibold">Datos de este chollo</h2>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-texto-suave">
           <dt className="font-medium text-texto">Tienda</dt>
@@ -329,7 +329,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
         </p>
       </section>
       <AvisoTelegram pos="ficha-bloque" />
-      <section aria-label="Información de Chollesla sobre este producto" className="flex max-w-3xl flex-col gap-4">
+      <section aria-label="Información de Chollesla sobre este producto" className="flex ancho-texto flex-col gap-4">
         <h2 className="text-2xl font-semibold">Qué debes saber antes de comprarlo</h2>
         {texto.secciones.map((s) => (
           <div key={s.id} className="flex flex-col gap-1.5">
@@ -351,7 +351,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
         <p className="text-sm text-texto-suave">Los datos salen del catálogo de Chollesla (título, compatibilidad y precio de la tienda); no son una valoración del producto.</p>
       </section>
       {c.categoria === "alfombrillas" && /maletero|frunk|trunk|cofre/i.test(c.titulo) && (
-        <p className="max-w-3xl text-texto-suave">
+        <p className="ancho-texto text-texto-suave">
           ¿Dudas con la zona de carga? Mira la{" "}
           <Link href="/guias/alfombrillas-de-maletero-tesla" className="font-medium text-verde-boton hover:underline">
             guía de alfombrillas de maletero para Tesla
@@ -359,7 +359,7 @@ export default async function FichaChollo({ params }: PageProps<"/chollo/[slug]"
           .
         </p>
       )}
-      <div className="max-w-3xl">
+      <div className="ancho-texto">
         <Faq preguntas={texto.faq} titulo="Preguntas frecuentes sobre este producto" />
       </div>
       <ListaGuias titulo="Guías relacionadas" guias={guiasDeProducto(c)} />

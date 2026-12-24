@@ -41,7 +41,7 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
   const productos = productosEn(id);
   const url = `${SITIO}/en/${g.slug}`;
   return (
-    <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-5 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <JsonLd datos={jsonLdMigas([{ nombre: "Guides", url: `${SITIO}/en` }, { nombre: g.name, url }])} />
       <JsonLd
         datos={{
@@ -67,12 +67,12 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
         <Link href="/en" className="hover:underline">Guides</Link> › <span aria-current="page">{g.name}</span>
       </nav>
       <h1 className="text-3xl font-semibold">{g.title}</h1>
-      <p className="max-w-3xl">{g.what}</p>
-      <div className="max-w-3xl"><Lista items={g.uses} /></div>
+      <p className="ancho-texto">{g.what}</p>
+      <div className="ancho-texto"><Lista items={g.uses} /></div>
 
       <h2 className={H2}>Where to buy (Amazon Spain)</h2>
       {productos.length === 0 && <p className="text-texto-suave">We do not currently list a product in this category.</p>}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 rejilla-ancha sm:grid-cols-2 lg:grid-cols-3">
         {productos.map((x) => (
           <article key={x.slug} className="flex flex-col gap-2 rounded-2xl border border-tarjeta-borde bg-tarjeta p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -87,18 +87,18 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
         ))}
       </div>
 
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h2 className={H2}>How to install</h2>
         <p><strong>Difficulty:</strong> {g.difficulty}.</p>
         <Lista items={g.steps} ordenada />
         {g.warning && <p className="rounded-xl border-l-4 border-verde-boton bg-ambar-claro p-3 text-sm">⚠️ {g.warning}</p>}
       </section>
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h2 className={H2}>Fitment and what to check</h2>
         <p>{g.fit}</p>
         <Lista items={g.check} />
       </section>
-      <section className="flex max-w-3xl flex-col gap-2">
+      <section className="flex ancho-texto flex-col gap-2">
         <h2 className={H2}>FAQ</h2>
         {g.faq.map(([q, a]) => (
           <details key={q} className="rounded-xl border border-tarjeta-borde bg-tarjeta p-4">
@@ -108,7 +108,7 @@ export default async function GuiaIngles({ params }: PageProps<"/en/[slug]">) {
         ))}
       </section>
       {g.sources && (
-        <p className="max-w-3xl text-sm text-texto-suave">
+        <p className="ancho-texto text-sm text-texto-suave">
           Sources:{" "}
           {g.sources.map((f) => (
             <a key={f.url} href={f.url} target="_blank" rel="noopener" className="underline">{f.text}</a>

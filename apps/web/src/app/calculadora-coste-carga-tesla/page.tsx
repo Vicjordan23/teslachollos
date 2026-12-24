@@ -37,7 +37,7 @@ const PREGUNTAS = [
 export default function CalculadoraCosteCarga() {
   const carga = primeros(ordenar(chollosDeCategoria("carga").filter((c) => c.tienda === "amazon"), "descuento"), 6);
   return (
-    <main className="mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías", ruta: "/guias" }, { nombre: "Calculadora de coste de carga", ruta: RUTA }]} />
       <JsonLd
         datos={{
@@ -51,7 +51,7 @@ export default function CalculadoraCosteCarga() {
           offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         }}
       />
-      <section className="flex max-w-3xl flex-col gap-3">
+      <section className="flex ancho-texto flex-col gap-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">¿Cuánto cuesta cargar tu Tesla en casa al mes?</h1>
         <p className="text-texto-suave">
           Pon los kilómetros que haces, el consumo de tu coche y lo que pagas por el kWh, y te decimos el coste mensual y cuánto ahorrarías frente a la gasolina.
@@ -59,7 +59,7 @@ export default function CalculadoraCosteCarga() {
       </section>
       <CalculadoraCarga />
       <TiraChollos titulo="Cables y cargadores con el precio de hoy" etiqueta="Cables y cargadores" lista={carga} />
-      <p className="max-w-3xl text-sm text-texto-suave">
+      <p className="ancho-texto text-sm text-texto-suave">
         ¿Dudas con el cable o el cargador? Mira la <Link href="/comparativas/carga" className="text-verde-boton hover:underline">comparativa de cables y cargadores</Link> y la guía de{" "}
         <Link href="/guias/cargador-y-cable-tipo-2-para-tesla-en-espana" className="text-verde-boton hover:underline">cable tipo 2 para Tesla en España</Link>.
       </p>

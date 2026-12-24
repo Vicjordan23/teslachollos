@@ -125,7 +125,7 @@ const PREGUNTAS = [
 export default function ChecklistEntrega() {
   const total = SECCIONES.reduce((n, s) => n + s.puntos.length, 0);
   return (
-    <main className="mx-auto flex w-full max-w-[900px] flex-1 flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
       <Migas migas={[{ nombre: "Guías", ruta: "/guias" }, { nombre: "Checklist de entrega", ruta: RUTA }]} />
       <JsonLd
         datos={{
@@ -147,7 +147,7 @@ export default function ChecklistEntrega() {
       </section>
 
       {SECCIONES.map((s) => (
-        <section key={s.titulo} className="flex flex-col gap-2 break-inside-avoid">
+        <section key={s.titulo} className="flex ancho-texto flex-col gap-2 break-inside-avoid">
           <h2 className="text-xl font-semibold">{s.titulo}</h2>
           {s.nota && <p className="text-sm text-texto-suave">{s.nota}</p>}
           <ul className="flex flex-col gap-1.5">
