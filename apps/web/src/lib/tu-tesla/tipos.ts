@@ -1,7 +1,7 @@
 import type { PreguntaFrecuente } from "@chollesla/core";
 import type { BloqueGuia } from "@/lib/guias";
 
-export type GrupoTema = "medidas" | "bateria" | "comparar" | "uso" | "carga" | "avisos";
+export type GrupoTema = "medidas" | "bateria" | "comparar" | "rivales" | "uso" | "carga" | "avisos";
 
 /** Datos de `datos/tesla-versiones.json` que se pueden enseñar en una columna (formato en `tablas.ts`). */
 export type Campo =

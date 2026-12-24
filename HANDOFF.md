@@ -578,3 +578,7 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - `indexnow.py` (igual en Chollesla, Chollo Voltio y Chollobrico) y el flujo «Avisar a los buscadores»: una vez al día manda a IndexNow las páginas nuevas y retiradas del sitemap. La primera vez las manda todas. Google no usa IndexNow.
 - La clave es pública: el archivo `.txt` con nombre de 32 letras y números en la carpeta `public`. No borrarlo.
 - Deshacer: borrar el flujo.
+
+## 24/12/2026 - Tesla frente a otras marcas
+- 9 páginas en `/tu-tesla` (`lib/tu-tesla/rivales.ts`): Model Y con BYD Sealion 7, Xpeng G6, BYD Atto 3 Evo, Toyota C-HR+, Skoda Elroq y Kia EV3; Model 3 con BYD Seal, Leapmotor B05 y Kia EV3. Datos de EV Database, sin precios. Si cambia un dato, releer los textos de ese coche.
+- Deshacer: revertir el PR.
