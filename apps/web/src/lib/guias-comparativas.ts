@@ -357,6 +357,73 @@ export const GUIAS_COMPARATIVAS: Guia[] = [
     destacada: { slug: "accesorios-tesla-para-invierno-frio-y-hielo", texto: "Guía de accesorios para el invierno" },
   },
   {
+    "slug": "review-escobillas-cyberbeans-tesla-model-3",
+    "titulo": "Escobillas CYBERBEANS para Tesla Model 3: análisis",
+    "h1": "Escobillas limpiaparabrisas CYBERBEANS para Tesla Model 3",
+    "descripcion": "Análisis de las escobillas CYBERBEANS 650 + 475 mm para Tesla Model 3: compatibilidad, material, montaje y qué revisar antes de pedirlas.",
+    "resumen": "Juego de dos escobillas de silicona para Model 3: cuándo te vale y qué comprobar.",
+    "intro": [
+      "Unas escobillas gastadas dejan rayas y ruido justo cuando más falta hace ver bien. Este juego de CYBERBEANS trae las dos, de 650 y 475 mm, con tiras de silicona.",
+      "Según el vendedor valen para Tesla Model 3 de 2017 a 2026, incluido el Highland. Son para Model 3: no las pidas para un Model Y."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara el vendedor en su ficha (consultada el 25 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "cyberbeans-escobillas-limpiaparabrisas-para-tesla-model-3-650-475-mm"
+      ],
+      "nombres": [
+        "Escobillas CYBERBEANS"
+      ],
+      "filas": [
+        [
+          "Coche",
+          "Tesla Model 3 de 2017 a 2026, incluido Highland"
+        ],
+        [
+          "Contenido",
+          "2 escobillas, de 650 y 475 mm"
+        ],
+        [
+          "Material",
+          "Goma de silicona con doble resorte de acero"
+        ],
+        [
+          "Temperatura",
+          "De -40 °C a 120 °C, según el vendedor"
+        ],
+        [
+          "Brazos no válidos",
+          "Los de gancho en U o en J"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: vienen las dos medidas en el mismo juego.",
+      "A favor: según el vendedor la silicona repele el agua, limpia con poco ruido y se cambia en pocos segundos, sin herramientas.",
+      "A tener en cuenta: las cifras de ruido, rozamiento y limpieza son del vendedor; no las hemos comprobado.",
+      "A tener en cuenta: la ficha dice que no sirven para brazos con gancho en U o en J. Mira cómo engancha la tuya antes de comprar.",
+      "A tener en cuenta: la ficha menciona también algunos Audi A3 y S3; para un Tesla, guíate por la compatibilidad con Model 3.",
+      "Antes de montarlas, limpia el parabrisas de restos de grasa y quita la tira de plástico que protege la goma. El vendedor recomienda hacerlas funcionar en seco 5 minutos a velocidad media después de montarlas."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más accesorios de exterior",
+        "categoria": "exterior"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Valen para el Model Y?",
+        "respuesta": "La ficha solo declara compatibilidad con Model 3 en Tesla, así que no las damos por válidas para el Model Y."
+      },
+      {
+        "pregunta": "¿Sirven para el Model 3 Highland?",
+        "respuesta": "Según el vendedor, sí: cubren el Model 3 de 2017 a 2026, incluida la serie Highland."
+      }
+    ]
+  },
+  {
     slug: "review-cubierta-salpicadero-cyberbeans-tesla",
     titulo: "Cubierta de salpicadero CYBERBEANS para Tesla: análisis",
     h1: "Cubierta de salpicadero CYBERBEANS para Model 3 Highland y Model Y Juniper",
