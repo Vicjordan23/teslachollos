@@ -29,7 +29,7 @@ ${TEMAS.map((t) => `- [${t.h1}](${SITIO}${rutaTema(t.slug)}): ${t.descripcion}`)
 ## Notas
 - Los precios se revisan a diario y pueden cambiar; la tienda es la fuente final.
 - No hay valoraciones ni reseñas inventadas. Chollesla no es una web oficial de Tesla.
-- Canal de Telegram: https://t.me/teslaaccesorios
+- Canal de Telegram: https://t.me/chollesla
 `;
   return new Response(cuerpo, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

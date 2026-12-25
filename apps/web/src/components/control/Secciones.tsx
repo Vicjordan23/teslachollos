@@ -6,7 +6,7 @@ import { Columnas, Periodos } from "./Trafico";
 
 /** Secciones Afiliados, Redes y Moderación del panel /admin. Solo cifras reales: lo que no hay sale vacío, nunca inventado. */
 
-const NOMBRE: Record<string, string> = Object.fromEntries([["principal", "teslaaccesorios"]]);
+const NOMBRE: Record<string, string> = Object.fromEntries([["principal", "chollesla"]]);
 const REDES = [
   { id: "instagram", texto: "Instagram" },
   { id: "facebook", texto: "Facebook" },

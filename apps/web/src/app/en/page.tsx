@@ -17,7 +17,7 @@ export default function PaginaEn() {
     <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-5 px-4 py-6">
       <h1 className="text-3xl font-semibold">Tesla Model 3 and Model Y accessory guides</h1>
       <p className="ancho-texto text-texto-suave">What each accessory does, whether it fits your car, how it installs and what to check before buying. Written for Model 3 Highland and Model Y Juniper owners. Prices are from Amazon Spain, which ships to many European countries.</p>
-      <p className="ancho-texto rounded-2xl border border-tarjeta-borde bg-tarjeta p-4">New accessory deals (in Spanish) on our Telegram channel: <a href="https://t.me/teslaaccesorios" target="_blank" rel="noopener" className="font-semibold underline">@teslaaccesorios</a></p>
+      <p className="ancho-texto rounded-2xl border border-tarjeta-borde bg-tarjeta p-4">New accessory deals (in Spanish) on our Telegram channel: <a href="https://t.me/chollesla" target="_blank" rel="noopener" className="font-semibold underline">@chollesla</a></p>
       <ul className="grid gap-3 rejilla-ancha sm:grid-cols-2 lg:grid-cols-3">
         {COMPARATIVAS.map((c) => (
           <li key={c.id}>
