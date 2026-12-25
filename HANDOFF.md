@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 25/12/2026 - El canal de Telegram pasa a ser t.me/chollesla (pedido de Vic)
+
+- Vic cambió el enlace público de t.me/teslaaccesorios a t.me/chollesla. Cambiado en la web, el panel y el webhook (`CANAL_PRINCIPAL`). El enlace viejo ya no abre nada.
+- No cambian: el bot @teslaaccesorios_bot ni las etiquetas de Amazon `teslaaccesorios-21`. En `telegram_altas`, las altas anteriores siguen con el nombre viejo.
+
 ## 23/12/2026 - Dudas de tu Tesla: 49 páginas para que Google traiga gente (pedido de Vic)
 
 - Motivo: en 28 días Chollesla salió 344 veces en Google y Recetas, 344.000. La web enseñaba productos y no contestaba nada de lo que buscan los dueños de un Tesla.

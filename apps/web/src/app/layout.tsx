@@ -167,7 +167,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p>
               Más chollos en nuestro canal de Telegram:{" "}
               <a href={TELEGRAM} target="_blank" rel="noopener" data-telegram="pie" className="font-medium text-texto hover:underline">
-                t.me/teslaaccesorios
+                t.me/chollesla
               </a>
             </p>
             <nav aria-label="Guías y accesorios" className="flex flex-wrap gap-x-4 gap-y-1">

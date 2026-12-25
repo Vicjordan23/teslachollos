@@ -96,7 +96,7 @@ Comprobado el 23/11/2026 con `curl` sobre `https://chollesla.es` tras el desplie
 - JSON-LD valido (se parsea con `json.loads`) y coherente con la pagina: Product (fichas), CollectionPage + ItemList, BreadcrumbList y FAQPage con el mismo texto visible.
 - Pendiente de comprobar por Vic o en la siguiente vuelta: errores de consola en Chrome y Lighthouse/CrUX (la API de PageSpeed no tenia cuota). El HTML gzip de la portada pesa 32 KB.
 
-## 7. Enlazado desde y hacia el canal `t.me/teslaaccesorios`
+## 7. Enlazado desde y hacia el canal `t.me/chollesla`
 
 - **Hacia el canal** (hecho): banner superior, botón en la cabecera y línea en el pie.
 - **Desde el canal** (otro agente / Vic): poner `https://chollesla.es` en la descripción del canal y en el mensaje fijado; que las publicaciones enlacen a `/chollo/<slug>` solo cuando la decisión de Vic lo permita; usar las páginas hub como enlace del mensaje fijado (`/chollos-tesla-esta-semana`, `/codigos-descuento`).

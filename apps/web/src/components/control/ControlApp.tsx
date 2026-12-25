@@ -193,7 +193,7 @@ function Panel({ sesion }: { sesion: Session }) {
 
   const principal = canales.find((c) => c.id === "principal")?.suscriptores ?? null;
   const hoy = diaMadrid(new Date());
-  const deHoy = (tipo: "alta" | "baja") => (avisos?.eventos ?? []).filter((e) => e.canal.toLowerCase() === "teslaaccesorios" && e.tipo === tipo && diaMadrid(e.creado) === hoy).length;
+  const deHoy = (tipo: "alta" | "baja") => (avisos?.eventos ?? []).filter((e) => e.canal.toLowerCase() === "chollesla" && e.tipo === tipo && diaMadrid(e.creado) === hoy).length;
   const marca = (
     <Link className="ctl-brand" href="/" aria-label="Ir a la página de inicio de Chollesla">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -210,7 +210,7 @@ function Panel({ sesion }: { sesion: Session }) {
         <button type="button" className="ctl-enlace" onClick={() => ir("trafico")}>Ver el tráfico completo →</button>
       </section>
       <section className="ctl-card" style={{ "--n": 1 } as React.CSSProperties}>
-        <h2>Suscriptores · t.me/teslaaccesorios</h2>
+        <h2>Suscriptores · t.me/chollesla</h2>
         <div className="ctl-big">{estado === "cargando" ? "…" : principal ?? "—"}</div>
         <p className="ctl-nota" style={{ marginTop: 6 }}>
           {avisos?.eventos ? (

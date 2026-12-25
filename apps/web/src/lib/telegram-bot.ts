@@ -1,7 +1,7 @@
 /** Solo servidor: bot @teslaaccesorios_bot (secreto de Cloudflare TELEGRAM_BOT_TOKEN). Nunca importar desde el cliente. */
 import { SITIO } from "@/lib/sitio";
 
-export const CANAL_PRINCIPAL = "teslaaccesorios";
+export const CANAL_PRINCIPAL = "chollesla";
 export const URL_WEBHOOK = `${SITIO}/api/telegram/webhook`;
 
 const token = () => process.env.TELEGRAM_BOT_TOKEN ?? "";

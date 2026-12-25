@@ -34,6 +34,6 @@ export async function POST(req: Request) {
     const w = await ponerWebhook();
     if (!w.ok) return respuesta({ error: w.description ?? "Telegram no aceptó el webhook." }, 502);
   } else if (accion !== "probar") return respuesta({ error: "Acción desconocida." }, 400);
-  const m = await avisarAVic(accion === "activar" ? "✅ Avisos de suscriptores activados. Te escribiré aquí con cada alta en t.me/teslaaccesorios." : "🧪 Prueba del aviso de suscriptores de Chollesla Control.");
+  const m = await avisarAVic(accion === "activar" ? "✅ Avisos de suscriptores activados. Te escribiré aquí con cada alta en t.me/chollesla." : "🧪 Prueba del aviso de suscriptores de Chollesla Control.");
   return m.ok ? respuesta({ ok: true }) : respuesta({ error: m.description ?? "No se pudo enviar el mensaje." }, 502);
 }
