@@ -35,6 +35,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
   if (!t) notFound();
   const productos = t.bloque ? seleccion(t.bloque) : [];
   const relacionados = t.relacionados.flatMap((s) => TEMA_POR_SLUG.get(s) ?? []);
+  const [fecha, fechaIso] = t.fecha ?? [FECHA_FUENTES, FECHA_ISO];
   const url = `${SITIO}${rutaTema(t.slug)}`;
   return (
     <main className="mx-auto flex w-full ancho-web flex-1 flex-col gap-6 px-4 py-6">
@@ -47,8 +48,8 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
           description: t.descripcion,
           inLanguage: "es-ES",
           image: `${SITIO}/og-chollesla.png`,
-          datePublished: FECHA_ISO,
-          dateModified: FECHA_ISO,
+          datePublished: fechaIso,
+          dateModified: fechaIso,
           mainEntityOfPage: url,
           author: { "@type": "Organization", name: "Chollesla", url: SITIO },
           publisher: { "@type": "Organization", name: "Chollesla", url: SITIO },
@@ -120,7 +121,7 @@ export default async function PaginaTema({ params }: PageProps<"/tu-tesla/[slug]
       <SuscripcionEmail origen={`tema-${t.slug}`.slice(0, 60)} />
 
       <p className="ancho-texto text-sm text-texto-suave">
-        Fuentes, consultadas el {FECHA_FUENTES}:{" "}
+        Fuentes, consultadas el {fecha}:{" "}
         {t.fuentes.map((f, i) => (
           <span key={f.url}>
             {i > 0 && " · "}

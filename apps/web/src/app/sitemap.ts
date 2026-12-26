@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(GUIDES_EN).map((g) => ({ url: `${SITIO}/en/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${SITIO}/guias`, lastModified: revision, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITIO}/tu-tesla`, lastModified: FECHA_ISO, changeFrequency: "monthly", priority: 0.9 },
-    ...TEMAS.map((t) => ({ url: `${SITIO}${rutaTema(t.slug)}`, lastModified: FECHA_ISO, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...TEMAS.map((t) => ({ url: `${SITIO}${rutaTema(t.slug)}`, lastModified: t.fecha?.[1] ?? FECHA_ISO, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITIO}/checklist-entrega-tesla`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO}/que-tesla-tengo`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITIO}/calendario-mantenimiento-tesla`, changeFrequency: "monthly", priority: 0.8 },

@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 26/12/2026 - Problemas conocidos del Model Y Juniper
+
+- `/tu-tesla/problemas-conocidos-model-y-juniper`, primera página del grupo «Problemas conocidos» (`lib/tu-tesla/problemas.ts`). El texto lo preparan los agentes de Muse de Vic y se revisa aquí antes de publicar. Faltan Highland, Model Y hasta 2024 y Model 3 hasta 2023.
+- Un tema puede llevar su propia fecha de consulta (`fecha`); si no, usa `FECHA_FUENTES`.
+- Contrastado con el boletín de Tesla, la copia del registro británico y la NHTSA. Los foros los revisó otro agente; desde aquí no abren.
+- Deshacer: revertir el PR.
+
 ## 25/12/2026 - El canal de Telegram pasa a ser t.me/chollesla (pedido de Vic)
 
 - Vic cambió el enlace público de t.me/teslaaccesorios a t.me/chollesla. Cambiado en la web, el panel y el webhook (`CANAL_PRINCIPAL`). El enlace viejo ya no abre nada.
