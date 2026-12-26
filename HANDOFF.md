@@ -600,3 +600,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - A todo el ancho se quedaba demasiado abierto en su pantalla de 2560 px. Desde 1950 px, menú y contenido se centran en 1900 px, los lados van en gris azulado y los párrafos no pasan de 56rem (`app/ancho.css`, igual en las tres webs). Por debajo de 1950 px no cambia nada.
 - Deshacer: revertir el PR.
 - 25/12/2026: artículo automático «Cubre pedales CYBERBEANS para Tesla Model 3 y Model Y» (/guias/review-cyberbeans-cubre-pedales-tesla-model-3-model-y). Workflow «Artículos automáticos».
+- 26/12/2026: artículo automático «Amortiguador de puerta CYBERBEANS para Tesla Model 3 y Model Y» (/guias/review-cyberbeans-amortiguador-puerta-tpe-tesla-model-3-y). Workflow «Artículos automáticos».
