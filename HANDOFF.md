@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 26/12/2026 - Abrir sin tarjeta, actualizar sin wifi y precalentar la batería
+
+- Tres dudas nuevas en `/tu-tesla`: `abrir-tesla-sin-tarjeta`, `actualizar-tesla-sin-wifi` y `precalentar-bateria-tesla`. Las prepararon los agentes de Muse de Vic, con sus frases de fuente, y se revisaron aquí.
+- El preacondicionamiento manual (software 2026.44.3.1) se ha contrastado en su fuente. El manual de Tesla no abre desde aquí: esas frases las comprobaron los agentes.
+- Deshacer: revertir el PR.
+
 ## 26/12/2026 - Problemas conocidos del Model Y Juniper
 
 - `/tu-tesla/problemas-conocidos-model-y-juniper`, primera página del grupo «Problemas conocidos» (`lib/tu-tesla/problemas.ts`). El texto lo preparan los agentes de Muse de Vic y se revisa aquí antes de publicar. Faltan Highland, Model Y hasta 2024 y Model 3 hasta 2023.
