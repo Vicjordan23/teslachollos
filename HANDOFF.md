@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 27/12/2026 - Cinco dudas de dueños que acaban en compra
+
+- En `/tu-tesla`: `carplay-android-auto-tesla`, `v2l-tesla`, `mando-garaje-tesla`, `portabicicletas-tesla` y `cargador-tesla-en-casa-potencia`. Preparadas por los agentes de Muse de Vic y revisadas aquí.
+- Contrastado: V2L (testcoches, 24/12/2026), potencias del Conector móvil (manual de Tesla) y que CarPlay no ha salido. **Si Tesla lanza CarPlay, cambiar esa página el mismo día.**
+- Deshacer: revertir el PR.
+
 ## 27/12/2026 - Problemas conocidos: Model 3 Highland, Model 3 hasta 2023 y Model Y hasta 2024
 
 - Tres páginas nuevas en `/tu-tesla` (`lib/tu-tesla/problemas.ts`), preparadas por los agentes de Muse de Vic y revisadas aquí. Con la del Juniper queda completo el grupo.

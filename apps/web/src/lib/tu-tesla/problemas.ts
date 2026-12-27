@@ -1149,4 +1149,749 @@ export const TEMAS_PROBLEMAS: Tema[] = [
       "reiniciar-tesla"
     ]
   },
+  {
+    aviso: "La potencia útil es la que tu instalación puede dar durante horas con seguridad, no la cifra grande de la caja del cargador.",
+    descripcion: "Model 3 y Model Y cargan en casa a 7,4 kW en monofásica y 11 kW en trifásica. Qué equipo elegir según tu instalación y tus kilómetros.",
+    enlaces: [
+      {
+        ruta: "/guias/cargar-tesla-en-enchufe-normal",
+        texto: "Cargar un Tesla en un enchufe normal"
+      },
+      {
+        ruta: "/guias/cargador-portatil-wallbox-o-wall-connector-comparativa",
+        texto: "Cargador portátil, wallbox o Wall Connector"
+      },
+      {
+        ruta: "/comparativas/carga",
+        texto: "Comparativas de carga"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Wall Connector, soporte de Tesla España",
+        url: "https://www.tesla.com/es_es/support/charging/wall-connector"
+      },
+      {
+        texto: "Manual europeo del Conector móvil de 3.ª generación",
+        url: "https://digitalassets.tesla.com/tesla-contents/image/upload/mobile-connector-gen-3-owners-manual-es-es.pdf"
+      },
+      {
+        texto: "Gestión dinámica de potencia del Wall Connector, Tesla",
+        url: "https://energylibrary.tesla.com/docs/Public/Charging/WallConnector/ApplicationNote/DynamicPowerManagement/EMEA/es-ES/smart_current_limits_es-ES.pdf"
+      },
+      {
+        texto: "Adaptador azul de 16 A y 32 A, tienda de Tesla",
+        url: "https://shop.tesla.com/es_es/product/adaptador-azul---16_a_32_a?sku=1104948-10-B"
+      }
+    ],
+    grupo: "carga",
+    h1: "Cargador de casa para tu Tesla: 7,4 kW o 11 kW, no 22 kW",
+    icono: "🔌",
+    nombre: "Potencia del cargador de casa",
+    pasos: {
+      lista: [
+        "Mira si tu vivienda es monofásica o trifásica y qué potencia tienes contratada. Eso manda más que el catálogo del cargador.",
+        "Cuenta tus kilómetros de un día normal y las horas que el coche duerme en casa. Con 3 kW entran unos 24 kWh brutos en 8 horas; con 7,4 kW, unos 59 kWh brutos, antes de pérdidas.",
+        "Si la potencia contratada va justa, pregunta al instalador por gestión dinámica: el cargador baja cuando la casa consume y sube cuando hay margen.",
+        "Deja la instalación a un electricista. Tesla dice que el Wall Connector debe instalarlo un instalador certificado de Tesla.",
+        "Configura el límite y el horario en el coche o en la app, y comprueba la primera noche que carga a los amperios esperados."
+      ],
+      titulo: "Cómo elegir sin pasarte"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Necesito un cargador de 22 kW para cargar rápido en casa?",
+        respuesta: "No. Tu Model 3 o Model Y se queda en 7,4 kW en monofásica y 11 kW en trifásica, aunque el equipo pueda dar 22 kW."
+      },
+      {
+        pregunta: "¿Vale un wallbox que no sea de Tesla?",
+        respuesta: "Sí, si es Tipo 2 y lo instala un electricista. La velocidad la limita el coche igual que con el Wall Connector."
+      },
+      {
+        pregunta: "¿Me basta el enchufe normal?",
+        respuesta: "Con el adaptador Schuko cargas a 3 kW como máximo. Si haces pocos kilómetros y el coche duerme muchas horas, puede bastar con la toma revisada."
+      },
+      {
+        pregunta: "¿Tengo que subir la potencia contratada?",
+        respuesta: "No siempre. Programar de noche y usar gestión dinámica suele evitarlo. Que lo calcule el instalador con tu consumo real."
+      }
+    ],
+    relacionados: [
+      "tesla-no-carga",
+      "hasta-cuanto-cargar-un-tesla",
+      "luz-puerto-de-carga-tesla"
+    ],
+    respuesta: [
+      "Para un Model 3 o un Model Y europeo basta un punto de carga de 7,4 kW si tu casa es monofásica, o de 11 kW si es trifásica. Es lo máximo que admite el coche en corriente alterna.",
+      "Un Wall Connector o un wallbox de 22 kW no lo hará cargar más rápido: el límite lo pone el cargador integrado del coche. En un enchufe normal con el Conector móvil, el adaptador Schuko da hasta 3 kW."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "El Wall Connector puede proporcionar hasta 22 kW y 32 amperios, pero en un Model 3 o un Model Y la tabla de Tesla se queda en 7,4 kW en monofásica de 230 V y 11 kW en trifásica de 400 V. Comprar más potencia solo compensa si otro coche de casa la aprovecha o si piensas cambiar de coche.",
+          "Tampoco necesitas un cargador de la marca para llegar a esas cifras: en Europa tu Tesla usa conector Tipo 2 en alterna, como el resto de coches. Lo que decide la velocidad es el menor de estos tres: tu instalación, el equipo y el coche."
+        ],
+        titulo: "Por qué 22 kW no acelera tu Tesla"
+      },
+      {
+        parrafos: [
+          "Con el adaptador Schuko del Conector móvil cargas a 13 A y 3 kW como máximo. Para trayectos cortos y muchas horas aparcado puede bastar, y es el equipo que llevas de viaje.",
+          "Eso sí, un enchufe doméstico no está pensado para dar potencia durante horas sin revisar. Si vas a cargar así casi a diario, que un electricista revise toma, línea y protecciones. Si el enchufe se calienta, huele o cambia de color, deja de cargar."
+        ],
+        titulo: "Cuándo basta el enchufe normal"
+      },
+      {
+        parrafos: [
+          "En una vivienda monofásica, un punto de 7,4 kW ya llena la batería en una noche normal para la mayoría de usos. Pasar a trifásica solo para cargar rara vez compensa el cambio de instalación y de contrato.",
+          "Si ya tienes trifásica, un equipo trifásico configurado a 16 A te da los 11 kW completos. El instalador debe dejar el amperaje acorde con tu cuadro y tus protecciones, no con el máximo del folleto."
+        ],
+        titulo: "Monofásica o trifásica"
+      },
+      {
+        parrafos: [
+          "Nada de alargadores, regletas ni adaptadores caseros entre el enchufe y el Conector móvil: Tesla lo prohíbe en su manual. Usa solo el adaptador que corresponde a cada toma y revisa que no haya daños antes de cargar.",
+          "Si el coche reduce la corriente, salta una protección o la toma se calienta, no insistas subiendo amperios. Baja la corriente en la pantalla y llama a un electricista."
+        ],
+        titulo: "Seguridad en casa"
+      }
+    ],
+    slug: "cargador-tesla-en-casa-potencia",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Monofásica 230 V",
+          "Trifásica 400 V"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "7,4 kW (32 A)",
+            "11 kW (16 A)"
+          ],
+          [
+            "Model 3 Highland",
+            "7,4 kW (32 A)",
+            "11 kW (16 A)"
+          ],
+          [
+            "Model Y hasta 2024",
+            "7,4 kW (32 A)",
+            "11 kW (16 A)"
+          ],
+          [
+            "Model Y Juniper",
+            "7,4 kW (32 A)",
+            "11 kW (16 A)"
+          ],
+          [
+            "Model Y Standard",
+            "7,4 kW (32 A)",
+            "11 kW (16 A)"
+          ]
+        ],
+        nota: "Tesla da estas cifras para Model 3 y Model Y con Wall Connector. Toca el icono del rayo en la pantalla para ver el amperaje máximo de tu coche.",
+        titulo: "Lo máximo que admite cada versión en casa"
+      },
+      {
+        cabeceras: [
+          "Equipo",
+          "Potencia máxima",
+          "Para quién encaja"
+        ],
+        filas: [
+          [
+            "Conector móvil con adaptador Schuko",
+            "3 kW (13 A)",
+            "Pocos kilómetros al día o carga ocasional, con la toma revisada"
+          ],
+          [
+            "Conector móvil con adaptador azul de 16 A",
+            "3,7 kW (16 A)",
+            "Toma industrial azul y carga tranquila de noche"
+          ],
+          [
+            "Conector móvil con adaptador azul de 32 A",
+            "7,4 kW (32 A)",
+            "Toma industrial azul de 32 A instalada para cargar"
+          ],
+          [
+            "Wall Connector o wallbox monofásico",
+            "7,4 kW (32 A)",
+            "La opción normal en una vivienda monofásica"
+          ],
+          [
+            "Wall Connector o wallbox trifásico",
+            "11 kW en tu Tesla, aunque el equipo dé 22 kW",
+            "Si ya tienes trifásica o la necesitas por otros motivos"
+          ]
+        ],
+        titulo: "Qué da cada equipo en casa"
+      }
+    ],
+    titulo: "Qué potencia de cargador necesita tu Tesla"
+  },
+  {
+    slug: "carplay-android-auto-tesla",
+    grupo: "uso",
+    icono: "📱",
+    nombre: "CarPlay y Android Auto",
+    titulo: "CarPlay y Android Auto en Tesla: qué hay",
+    h1: "CarPlay y Android Auto en un Tesla: no vienen de serie",
+    descripcion: "Ningún Model 3 o Model Y trae CarPlay ni Android Auto de serie. Qué sí hace por Bluetooth, qué alternativas hay y qué riesgos tienen.",
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    respuesta: [
+      "No: ningún Tesla Model 3 ni Model Y, de ninguna generación, trae Apple CarPlay ni Android Auto de serie. No es un extra que se active pagando ni un ajuste escondido en la pantalla.",
+      "Lo que sí tienes es el teléfono por Bluetooth para llamadas, contactos, mensajes y audio, además de la navegación y las aplicaciones multimedia propias de Tesla. Las soluciones de terceros van por el navegador del coche o con una pantalla aparte, y ninguna es oficial."
+    ],
+    tablas: [
+      {
+        titulo: "Por versión",
+        cabeceras: [
+          "Versión",
+          "CarPlay / Android Auto",
+          "Lo que sí lleva"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "No, de serie no",
+            "Bluetooth, navegación Tesla y aplicaciones multimedia del coche"
+          ],
+          [
+            "Model 3 Highland",
+            "No, de serie no",
+            "Bluetooth, navegación Tesla y aplicaciones multimedia del coche"
+          ],
+          [
+            "Model Y hasta 2024",
+            "No, de serie no",
+            "Bluetooth, navegación Tesla y aplicaciones multimedia del coche"
+          ],
+          [
+            "Model Y Juniper",
+            "No, de serie no",
+            "Bluetooth, navegación Tesla y aplicaciones multimedia del coche"
+          ],
+          [
+            "Model Y Standard",
+            "No, de serie no",
+            "Bluetooth, navegación Tesla y aplicaciones multimedia del coche"
+          ]
+        ],
+        nota: "Que una versión sea más nueva o más equipada no cambia esto: la pantalla sigue siendo el sistema de Tesla, no el de tu móvil."
+      }
+    ],
+    pasos: {
+      titulo: "Deja el móvil bien enlazado",
+      lista: [
+        "Empareja el teléfono por Bluetooth desde la pantalla del coche y confirma que el número que sale en ambos coincide.",
+        "Da permiso para contactos y archivos multimedia si quieres ver la agenda y reproducir tu música.",
+        "Si lleváis dos móviles, marca el tuyo como dispositivo prioritario para que el coche se conecte antes a ese.",
+        "Prueba una llamada y una canción antes de salir: así ves qué controles te deja usar sin tocar el teléfono."
+      ]
+    },
+    secciones: [
+      {
+        titulo: "Qué cubre el Bluetooth y qué no",
+        parrafos: [
+          "Con el teléfono emparejado puedes hacer y recibir llamadas en manos libres, ver contactos y llamadas recientes, leer y dictar mensajes y reproducir el audio de tu móvil por los altavoces del coche. Para la música también puedes usar las aplicaciones que ya trae Tesla, como Spotify o Apple Music si están disponibles en tu región y tienes conexión de datos.",
+          "Lo que no vas a tener es la pantalla de tu móvil proyectada: ni Google Maps o Waze como aplicación del coche, ni WhatsApp con su interfaz, ni tus aplicaciones tal cual. La navegación es la de Tesla, que muestra el mapa en la pantalla y planifica la ruta con las paradas de carga."
+        ]
+      },
+      {
+        titulo: "Alternativas de terceros, con letra pequeña",
+        parrafos: [
+          "Hay aplicaciones y adaptadores que muestran Android Auto o una interfaz parecida a CarPlay dentro del navegador web del coche, usando el punto de acceso wifi del teléfono. Funcionan sin tocar el software de Tesla, pero dependen del navegador: pueden ir con retraso, fallar tras una actualización del coche o del móvil y gastar datos y batería del teléfono.",
+          "La otra vía es una pantalla portátil aparte en el salpicadero, enlazada con tu móvil. Es independiente del Tesla y se puede quitar, pero añade un aparato más, cables y un posible estorbo a la vista. En ambos casos, el audio suele salir por Bluetooth y la integración con los mandos del coche es parcial."
+        ]
+      },
+      {
+        titulo: "Antes de comprar nada",
+        lista: [
+          "Comprueba que la solución sirve para tu móvil: no es lo mismo iPhone que Android, y algunas solo cubren uno de los dos.",
+          "Mira si necesita punto de acceso wifi, datos móviles o una tarjeta SIM propia, y cuánto consume en un viaje largo.",
+          "Evita soluciones que pidan tu contraseña de Tesla o instalar software en el coche: no hacen falta para proyectar el móvil.",
+          "Si lo que echas de menos es solo la música o los pódcast, prueba primero el Bluetooth y las aplicaciones del coche: igual te basta."
+        ]
+      }
+    ],
+    aviso: "Se ha publicado que Tesla estudia CarPlay, pero a fecha de esta página no hay anuncio oficial ni fecha. Compra el coche por lo que hace hoy, no por una promesa.",
+    preguntas: [
+      {
+        pregunta: "¿Se puede activar CarPlay con una actualización?",
+        respuesta: "Hoy no hay ninguna actualización de Tesla que lo añada. Si algún día llega, será por software y Tesla lo anunciará; mientras tanto, ninguna versión lo trae."
+      },
+      {
+        pregunta: "¿Puedo usar Waze o Google Maps en la pantalla?",
+        respuesta: "Como aplicación del coche, no. Solo con soluciones de terceros que lo muestran en el navegador, con sus limitaciones, o llevando el móvil en un soporte y escuchando las indicaciones por Bluetooth."
+      },
+      {
+        pregunta: "¿El Bluetooth sirve para llamadas y música a la vez?",
+        respuesta: "Sí. Emparejado el teléfono, tienes llamadas en manos libres, contactos, mensajes y el audio de tu móvil por los altavoces del coche."
+      },
+      {
+        pregunta: "¿Merece la pena un adaptador?",
+        respuesta: "Solo si usas a diario aplicaciones del móvil que Tesla no cubre y aceptas retrasos y posibles fallos tras actualizaciones. Para llamadas, música y navegar, el sistema del coche suele bastar."
+      }
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model Y: emparejamiento Bluetooth",
+        url: "https://service.tesla.com/docs/Public/diy/modely/es_es/GUID-1E34B9B4-A9F2-4832-8BE9-307564974393.html"
+      },
+      {
+        texto: "Manual del Model 3: mapas y navegación",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-01F1A582-99D1-4933-B5FB-B2F0203FFE6F.html"
+      },
+      {
+        texto: "ADSLZone: pantallas Tesla sin CarPlay ni Android Auto nativos",
+        url: "https://www.adslzone.net/e-movilidad/noticias-tecnologia/tesla-carplay-android-auto-coches-1125/"
+      }
+    ],
+    relacionados: [
+      "model-3-highland-diferencias",
+      "model-y-juniper-diferencias",
+      "tesla-standard-o-premium",
+      "reiniciar-tesla"
+    ]
+  },
+  {
+    aviso: "Antes de pagar el módulo, confirma dos cosas: que tu coche no lo lleva ya y que tu puerta concreta es compatible. Son dos compatibilidades distintas.",
+    descripcion: "HomeLink en Model 3 y Model Y en Europa: qué coches lo llevan, cómo programarlo, qué pasa con tu mando y qué alternativas tienes si no es compatible.",
+    enlaces: [
+      {
+        ruta: "/guias/compatibilidad-accesorios-tesla-highland-juniper-legacy",
+        texto: "Compatibilidad entre Highland, Juniper y versiones anteriores"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Tesla España, sistema de apertura de garaje Model 3/Y",
+        url: "https://shop.tesla.com/es_es/product/model-3_y-automatic-garage-opener"
+      },
+      {
+        texto: "Manual Tesla, garaje inteligente y HomeLink",
+        url: "https://www.tesla.com/ownersmanual/modely/es_pr/GUID-48B8F8C3-E7E0-4F7F-ABB6-E04FE7527628.html"
+      },
+      {
+        texto: "HomeLink en Europa: frecuencias y compatibilidad",
+        url: "https://www.1control.eu/blog/es/homelink-programar-mando-coche-garaje"
+      }
+    ],
+    grupo: "uso",
+    h1: "Mando de garaje en tu Tesla: HomeLink, retrofit o mando de siempre",
+    icono: "🔑",
+    nombre: "Mando de garaje",
+    pasos: {
+      lista: [
+        "Aparca con el parachoques delantero frente a la puerta, sin nadie ni nada en su recorrido. Durante la programación puede abrirse o cerrarse.",
+        "Pon pila nueva al mando original. Una pila floja es causa típica de que el coche no aprenda bien la señal.",
+        "En la pantalla, toca el icono de HomeLink en Controles, luego Crear HomeLink, pon un nombre y elige modo: Estándar si tienes mando, o Modo D o Modo UR si el receptor aprende directamente. En Europa el habitual de esos dos es el UR.",
+        "Pulsa Iniciar y sigue la pantalla. En modo Estándar te pedirá apuntar el mando al parachoques delantero, cerca del emblema, hasta que los faros parpadeen.",
+        "Si sale Preparar el receptor, tienes unos 30 segundos tras pulsar el botón de aprendizaje del motor para volver al coche y confirmar. Hazlo con ayuda si el motor está lejos.",
+        "Guarda, prueba varias veces y solo después activa la apertura automática al llegar o el cierre al salir."
+      ],
+      titulo: "Cómo programar HomeLink"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Todos los Tesla llevan HomeLink de serie?",
+        respuesta: "No. Depende de la fecha de fabricación, el mercado y las opciones elegidas al comprar. Búscalo en Controles o pregunta a Tesla por tu bastidor."
+      },
+      {
+        pregunta: "¿Se puede instalar HomeLink después?",
+        respuesta: "Sí. Tesla España vende el sistema de apertura automática para Model 3 y Model Y con envío al centro de servicio e instalación incluida en la compra. Después hay que pedir cita desde la aplicación."
+      },
+      {
+        pregunta: "¿Funcionará con mi garaje comunitario?",
+        respuesta: "Depende del mando y de si puedes acceder al aprendizaje del receptor. Con código evolutivo suele hacer falta ese acceso. Habla antes con la comunidad o con el mantenedor de la puerta."
+      },
+      {
+        pregunta: "¿HomeLink abre solo al llegar a casa?",
+        respuesta: "Puede, si activas la apertura automática y ajustas la distancia. Recuerda que no sabe si la puerta ya estaba abierta, así que en garajes compartidos conviene hacerlo a mano."
+      }
+    ],
+    relacionados: [
+      "model-y-juniper-diferencias",
+      "model-3-highland-diferencias",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "La forma integrada es HomeLink: el coche aprende tu puerta y la abre desde la pantalla, incluso solo al llegar si lo automatizas. No todos los Model 3 y Model Y lo traen de fábrica, pero Tesla España vende el módulo como accesorio con instalación y dice que vale para todos los Model 3 y Model Y.",
+      "Que el coche pueda llevar HomeLink no garantiza que tu puerta funcione. Antes de pagarlo, comprueba tu mando concreto: marca, modelo, frecuencia y si es de código fijo o evolutivo. En un garaje comunitario, además, puede que necesites acceso al botón de aprendizaje del motor."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "HomeLink puede manejar hasta tres dispositivos por radiofrecuencia: puerta de garaje, portón, luces o sistemas de seguridad. Aprende códigos fijos y también códigos evolutivos, los que cambian en cada pulsación, pero en ese caso el receptor tiene que aceptar el coche como un mando nuevo. Sin acceso al motor, como pasa en muchos garajes comunitarios, la programación puede quedarse a medias.",
+          "La frecuencia también importa. Los módulos HomeLink 5 trabajan en 433 y 868 MHz; mandos muy antiguos de 27, 30 o 40 MHz quedan fuera. Y hay sistemas propietarios que necesitan un receptor adicional del fabricante de la puerta. Por eso la comprobación buena es con tu mando exacto en HomeLink o con el instalador de tu puerta, no con un «vale para casi todos»."
+        ],
+        titulo: "Compatibilidad: lo que de verdad manda"
+      },
+      {
+        parrafos: [
+          "Una vez programada, HomeLink recuerda la ubicación y el control aparece en pantalla al acercarte. Puedes ajustar a qué distancia abre al llegar y si cierra al salir marcha atrás. También puedes hacer que se plieguen los retrovisores al llegar, útil en garajes estrechos.",
+          "Ojo con un detalle del manual: HomeLink no distingue si la puerta está abierta o cerrada. Si llegas y ya estaba abierta, la orden automática puede cerrarla. Tesla avisa de no fiarse solo de HomeLink para dar por hecho el cierre. En garajes compartidos, mejor abrir y cerrar tú desde la pantalla."
+        ],
+        titulo: "Apertura automática: cómoda, con cabeza"
+      },
+      {
+        lista: [
+          "Mando original en la consola: lo más simple y lo que seguro funciona. Déjalo a mano y con pila en buen estado.",
+          "Mando clon o universal: solo si el fabricante confirma tu marca, modelo, frecuencia y tipo de código. Que copie otro mando parecido no prueba que copie el tuyo.",
+          "Receptor universal en el motor: se conecta a la entrada de pulsador y permite que HomeLink u otro sistema lo accione. Es trabajo de instalador y, en comunidad, necesita permiso.",
+          "Sistema propio del fabricante de la puerta con aplicación móvil, si tu motor lo admite. Comprueba cobertura en el garaje antes de decidir.",
+          "No compres un emisor pensado para salir en la pantalla de otro coche sin comprobarlo: en un Tesla, un accesorio de terceros no aparece en su pantalla por sí solo."
+        ],
+        titulo: "Si no tienes HomeLink o tu puerta no entra"
+      },
+      {
+        parrafos: [
+          "No uses HomeLink con una puerta sin parada de emergencia y retroceso al encontrar un obstáculo. Es un aviso expreso del manual, y tiene sentido: la apertura automática mueve una puerta pesada sin que estés pulsando nada.",
+          "Si vendes el coche, borra los dispositivos HomeLink guardados. Si compras un Tesla de segunda mano y ves puertas programadas del dueño anterior, bórralas antes de programar la tuya."
+        ],
+        titulo: "Seguridad y venta del coche"
+      }
+    ],
+    slug: "mando-garaje-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "De fábrica",
+          "Si no lo lleva"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Depende de fecha, mercado y opciones de compra",
+            "Módulo HomeLink de Tesla con instalación en servicio técnico"
+          ],
+          [
+            "Model 3 Highland",
+            "Depende de fecha, mercado y opciones de compra",
+            "Módulo HomeLink de Tesla con instalación en servicio técnico"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Depende de fecha, mercado y opciones de compra",
+            "Módulo HomeLink de Tesla con instalación en servicio técnico"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Depende de fecha, mercado y opciones de compra",
+            "Módulo HomeLink de Tesla con instalación en servicio técnico"
+          ],
+          [
+            "Model Y Standard",
+            "Depende de fecha, mercado y opciones de compra",
+            "Módulo HomeLink de Tesla con instalación en servicio técnico"
+          ]
+        ],
+        nota: "Para saber si el tuyo lo lleva, busca el icono de HomeLink en Controles. Si no aparece, no des por hecho que está escondido en otro menú: pregunta a Tesla por tu bastidor.",
+        titulo: "HomeLink según la versión"
+      }
+    ],
+    titulo: "Mando de garaje en Tesla: HomeLink y alternativas"
+  },
+  {
+    slug: "portabicicletas-tesla",
+    grupo: "carga",
+    icono: "🚲",
+    nombre: "Portabicicletas",
+    titulo: "Portabicicletas para Tesla: bola o techo",
+    h1: "Portabicicletas en un Tesla: límites de bola y techo",
+    descripcion: "Cuánto peso admite el enganche y el techo del Model 3 y el Model Y, cómo sumar bicis y soporte, y qué pide la DGT con la señal V-20.",
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    respuesta: [
+      "Para bicicletas eléctricas o varias bicis, la bola es la vía cómoda si tu coche lleva paquete de remolque: el Model 3 admite 55 kg sobre el enganche y el Model Y 72 kg, contando el propio portabicicletas.",
+      "En el techo, las barras de Tesla admiten 68 kg en el Model 3 y 75 kg en el Model Y, también contando barras, soporte y bicis. Manda siempre el límite más bajo: coche, enganche o portabicicletas."
+    ],
+    tablas: [
+      {
+        titulo: "Límites por versión",
+        cabeceras: [
+          "Versión",
+          "Bola (portabicicletas)",
+          "Techo (barras Tesla)"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "55 kg; con llanta de 20 y cinco ocupantes, 20 kg",
+            "68 kg"
+          ],
+          [
+            "Model 3 Highland",
+            "55 kg con llanta de 18 o 19 pulgadas",
+            "68 kg"
+          ],
+          [
+            "Model Y hasta 2024",
+            "72 kg",
+            "75 kg"
+          ],
+          [
+            "Model Y Juniper",
+            "72 kg",
+            "75 kg"
+          ],
+          [
+            "Model Y Standard",
+            "72 kg si lleva paquete de remolque",
+            "75 kg"
+          ]
+        ],
+        nota: "Los kilos de la bola son para accesorios como el portabicicletas, no la carga vertical de remolque, que es otra cifra. Incluye siempre el peso del soporte en la suma."
+      }
+    ],
+    pasos: {
+      titulo: "Haz la suma antes de comprar",
+      lista: [
+        "Pesa cada bici tal como viaja, con batería si es eléctrica, y suma el peso del portabicicletas.",
+        "Compara ese total con el límite de tu coche y con la carga máxima y el peso por bici que marca el fabricante del soporte.",
+        "Comprueba el conector de luces del enganche y que el soporte no tape matrícula ni pilotos, o lleva placa supletoria con luces.",
+        "Si sobresale por detrás, coloca la señal V-20 en el extremo y mide que no pasa del 15 por ciento del largo del coche."
+      ]
+    },
+    secciones: [
+      {
+        titulo: "Bola o techo",
+        parrafos: [
+          "El de bola carga a la altura de la cintura, no hay que levantar la bici sobre la cabeza y muchos modelos se inclinan para abrir el maletero. Es lo que Thule recomienda para bicicletas eléctricas y para llevar varias, y además deja el techo libre. A cambio necesitas enganche con su instalación eléctrica y el conjunto sobresale por detrás.",
+          "El de techo deja libre la trasera y no necesita enganche, pero hay que subir cada bici hasta arriba, con el techo de cristal debajo: un golpe con un pedal o una rueda puede salir caro. Para una bici ligera y uso ocasional puede bastar; para eléctricas pesadas, la bola gana por comodidad y seguridad al cargar."
+        ]
+      },
+      {
+        titulo: "Ejemplo con números",
+        parrafos: [
+          "Tesla pone este ejemplo para el Model 3: si el portabicicletas pesa 18 kg, quedan 37 kg para las bicis, unas dos de 18 kg cada una. Dos eléctricas de 25 kg ya se pasarían en un Model 3 aunque el soporte las admita, porque manda el coche.",
+          "En un Model Y, esos mismos 18 kg de soporte dejan 54 kg para bicis dentro de los 72 kg del enganche. Aun así hay que mirar el límite por plaza del fabricante: hay soportes que admiten 25 o 30 kg por bici y un total menor que la suma de plazas."
+        ]
+      },
+      {
+        titulo: "Lo que pide la DGT",
+        lista: [
+          "La carga no puede tapar matrícula ni pilotos: si los tapa, placa supletoria con matrícula y luces propias.",
+          "Por los lados no puede sobresalir nada; si una bici sobresale, hay que desmontarla o recolocarla.",
+          "Por detrás, hasta el 15 por ciento del largo del coche, con señal V-20 en el extremo de la carga.",
+          "Si la carga ocupa todo el ancho trasero, van dos señales V-20 formando una V invertida.",
+          "Bicis bien sujetas, sin que se muevan, arrastren o hagan ruido, y desmonta el soporte cuando no lo uses."
+        ]
+      }
+    ],
+    aviso: "No montes un portabicicletas de bola en un coche sin paquete de remolque ni apoyes soportes de portón sin comprobar compatibilidad: el portón y el techo son de cristal en estos coches y un mal apoyo puede dañarlos.",
+    preguntas: [
+      {
+        pregunta: "¿Puedo llevar dos bicicletas eléctricas?",
+        respuesta: "En un Model Y suele caber la suma si soporte y bicis no pasan de 72 kg y cada bici respeta el límite por plaza. En un Model 3, con 55 kg en total, dos eléctricas pesadas normalmente se pasan."
+      },
+      {
+        pregunta: "¿Necesito la señal V-20 siempre?",
+        respuesta: "Si el conjunto sobresale por detrás del coche, sí, también con el portabicicletas vacío si sobresale. Va en el extremo de la carga, perpendicular al coche."
+      },
+      {
+        pregunta: "¿El portabicicletas afecta a las cámaras?",
+        respuesta: "Puede tapar la cámara trasera y los sensores, y algunas ayudas a la conducción pueden no funcionar como siempre. Tenlo en cuenta al aparcar marcha atrás."
+      },
+      {
+        pregunta: "¿Vale un soporte de techo de otra marca?",
+        respuesta: "Si encaja en las barras y respeta el límite de carga del techo contando todo el conjunto, sí. Comprueba la fijación a la ranura en T o a la barra y el peso máximo por bici del fabricante."
+      }
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model Y, España: accesorios de transporte, 72 kg",
+        url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-A6D6CF75-C9CA-4140-97FA-341E27E3B4D8.html"
+      },
+      {
+        texto: "Manual del Model 3 hasta 2023, España: accesorios, 55 kg",
+        url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-BD9A38D5-4410-45A3-8337-BDF7342750F3.html"
+      },
+      {
+        texto: "Tienda Tesla España: soporte de techo Model 3, 68 kg",
+        url: "https://shop.tesla.com/es_es/product/soporte-de-techo-del-model_3"
+      },
+      {
+        texto: "Tienda Tesla España: soporte de techo Model Y, 75 kg",
+        url: "https://shop.tesla.com/es_es/product/soporte-de-techo-del-model_y"
+      },
+      {
+        texto: "Thule España: cómo elegir portabicicletas",
+        url: "https://www.thule.com/es-es/articles/guides/how-to-pick-the-best-bike-rack-for-you"
+      },
+      {
+        texto: "DGT: cómo transportar la bici en el coche",
+        url: "https://www-pr.dgt.es/es/sabia-que/normas/2017/0707-Como-llevar-la-bici-correctamente-en-el-coche.shtml"
+      }
+    ],
+    relacionados: [
+      "bola-de-remolque-tesla",
+      "maletero-tesla-model-y",
+      "medidas-tesla-model-y",
+      "tesla-standard-o-premium"
+    ]
+  },
+  {
+    aviso: "Fecha de fabricación y pantalla mandan. Un Juniper matriculado en 2026 pero fabricado antes puede quedarse fuera, y un coche compatible sin el adaptador oficial tampoco da corriente.",
+    descripcion: "Powershare llega a Model 3 y Model Y europeos fabricados desde finales de 2026: potencia, adaptador, cómo comprobar tu coche y qué pasa con los anteriores.",
+    enlaces: [
+      {
+        ruta: "/guias/cargar-tesla-en-enchufe-normal",
+        texto: "Cargar un Tesla en un enchufe normal"
+      },
+      {
+        ruta: "/guias/compatibilidad-accesorios-tesla-highland-juniper-legacy",
+        texto: "Compatibilidad entre Highland, Juniper y versiones anteriores"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Tesla, adaptador de toma de corriente para Europa",
+        url: "https://shop.tesla.com/de_de/product/tesla-outlet-adapter"
+      },
+      {
+        texto: "Powershare en Europa desde software 2026.42.3",
+        url: "https://www.electrive.com/es/2026/12/23/los-nuevos-modelos-y-y-3-de-tesla-ya-son-compatibles-con-la-tecnologia-v2l/"
+      },
+      {
+        texto: "V2L solo en fabricados desde finales de 2026",
+        url: "https://testcoches.es/noticias/tesla-activa-el-v2l-en-los-model-3-y-model-y-en-europa-pero-solo-en-los-fabricados-desde-finales-de-2026/"
+      }
+    ],
+    grupo: "carga",
+    h1: "V2L en tu Tesla: qué coches pueden dar corriente en Europa",
+    icono: "🔌",
+    nombre: "V2L en tu Tesla",
+    pasos: {
+      lista: [
+        "En la pantalla del coche entra en Software y abre la información adicional del vehículo. Busca la línea de compatibilidad con Powershare activada.",
+        "Actualiza el coche: la función se desbloquea en vehículos compatibles desde el software 2026.42.3.",
+        "Con el adaptador oficial de Tesla, enchúfalo directamente al puerto de carga y conecta el aparato al enchufe Schuko del otro extremo.",
+        "Suma las potencias de lo que conectes y no pases de 3,7 kW en total. Un calefactor grande ya se come buena parte de ese margen.",
+        "Fija en la aplicación o en la pantalla un límite de descarga para no quedarte sin batería para volver. Revisa el tiempo restante que enseña el coche.",
+        "Al terminar, desconecta el aparato y guarda el adaptador. No dejes consumos conectados sin vigilar."
+      ],
+      titulo: "Cómo comprobar y usar Powershare"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Mi Model Y Juniper tiene V2L?",
+        respuesta: "Solo si está fabricado desde finales de 2026 y en Software e información adicional aparece la compatibilidad con Powershare activada. Los Juniper anteriores no lo tienen."
+      },
+      {
+        pregunta: "¿Cuánta potencia da en España?",
+        respuesta: "Hasta 3,7 kW a 230 V y 16 A con el adaptador oficial y enchufe Schuko. Suma todo lo que conectes y no superes ese total."
+      },
+      {
+        pregunta: "¿Puedo alimentar mi casa en un apagón?",
+        respuesta: "Puedes enchufar aparatos sueltos al adaptador, como una nevera o luces. No es un sistema para alimentar la vivienda entera ni para conectar al cuadro eléctrico."
+      },
+      {
+        pregunta: "¿Y si compro un adaptador de otra marca?",
+        respuesta: "Tesla avisa de que su garantía no cubre daños causados por adaptadores bidireccionales de terceros. En un coche sin Powershare, no des por hecha la compatibilidad."
+      }
+    ],
+    relacionados: [
+      "bateria-tesla-model-y",
+      "hasta-cuanto-cargar-un-tesla",
+      "tesla-no-carga",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "Ahora sí hay V2L oficial en Europa, pero solo en Model 3 y Model Y fabricados desde finales de 2026. Tesla lo llama Powershare: con su adaptador en el puerto de carga, el coche da hasta 3,7 kW a 230 V y 16 A con enchufe Schuko, para luces, herramientas, una nevera o un calefactor.",
+      "Si tu coche es anterior, aunque sea un Highland o un Juniper reciente, no tiene esa función y una actualización no se la va a dar: hace falta hardware de fábrica. La prueba no es el año de matriculación, es la pantalla: en Software e Información adicional del vehículo tiene que poner que la compatibilidad con Powershare está activada."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "V2L significa que la batería del coche alimenta aparatos sueltos por un enchufe. Sirve en un camping, en una obra pequeña o en un apagón para mantener una nevera, luces o cargar bicicletas eléctricas. Tesla también contempla cargar otro eléctrico en una emergencia, avisando de que será lento y con potencia limitada.",
+          "No es alimentar la casa entera ni devolver energía a la red. Eso sería V2H o V2G, y en Europa Tesla ha anunciado de momento solo el uso con aparatos enchufados al adaptador. No conectes el adaptador al cuadro eléctrico de casa ni hagas inventos con cables de enchufe a enchufe: es peligroso y no es el uso previsto."
+        ],
+        titulo: "Qué es V2L y qué no es"
+      },
+      {
+        parrafos: [
+          "En España y en la mayor parte de Europa continental son 3,7 kW a 16 A y 230 V. En Reino Unido e Irlanda baja a 3 kW a 13 A. Para hacerte una idea: un calefactor de 2 kW durante cinco horas gasta 10 kWh, sin contar pérdidas. En una batería grande es una parte seria, pero asumible si has fijado el límite de descarga.",
+          "El uso de la función no tiene coste aparte según Tesla; lo que gastas es carga de tu batería. Piensa en autonomía de vuelta antes de encender consumos grandes, sobre todo si estás lejos de un cargador."
+        ],
+        titulo: "Potencia y consumo, con números claros"
+      },
+      {
+        parrafos: [
+          "Hay adaptadores de otras marcas que prometen sacar corriente por el puerto de carga de coches sin Powershare. Tesla avisa en la ficha de su adaptador de que la garantía del vehículo no cubre daños causados por adaptadores o cargadores bidireccionales de terceros.",
+          "Traducción práctica: si tu coche no enseña Powershare activado, no des por hecho que un adaptador ajeno es equivalente ni seguro para tu batería y tu electrónica. Y si tu coche sí es compatible, el adaptador oficial es el camino claro."
+        ],
+        titulo: "Adaptadores de terceros: cuidado con la garantía"
+      },
+      {
+        lista: [
+          "No hay activación por software que te dé V2L: la compatibilidad depende del hardware montado en fábrica.",
+          "Para aparatos pequeños tienes los puertos USB y la toma de baja tensión del habitáculo, pensados para accesorios de poco consumo, no para un calefactor.",
+          "No uses la toma interior con inversores grandes como si fuera un V2L casero: no es su función y puedes sobrecargar el circuito.",
+          "Si estás comprando coche nuevo y el V2L te importa, pide confirmación de compatibilidad de esa unidad concreta antes de firmar, no solo del modelo."
+        ],
+        titulo: "Si tu coche es anterior a finales de 2026"
+      }
+    ],
+    slug: "v2l-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "V2L oficial en Europa",
+          "Qué comprobar"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "No",
+            "Nada que activar por software"
+          ],
+          [
+            "Model 3 Highland",
+            "Solo si está fabricado desde finales de 2026",
+            "Software, información adicional y Powershare activado"
+          ],
+          [
+            "Model Y hasta 2024",
+            "No",
+            "Nada que activar por software"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Solo si está fabricado desde finales de 2026",
+            "Software, información adicional y Powershare activado"
+          ],
+          [
+            "Model Y Standard",
+            "Solo si está fabricado desde finales de 2026 y la pantalla lo confirma",
+            "No te fíes del acabado: manda lo que ponga tu coche"
+          ]
+        ],
+        nota: "Tesla anunció la función en Europa el 22 de diciembre de 2026 y el adaptador para enero de 2027. La ficha oficial pide coche fabricado desde finales de 2026, sin dar un mes exacto.",
+        titulo: "V2L según la versión"
+      }
+    ],
+    titulo: "V2L en Tesla Model 3 y Model Y en Europa: Powershare"
+  },
 ];
