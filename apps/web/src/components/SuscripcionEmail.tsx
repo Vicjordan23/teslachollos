@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useState } from "react";
 
 /** Se enciende cuando exista la tabla `suscriptores_email` (migración 20261212000000). Mientras, el formulario no se pinta. */

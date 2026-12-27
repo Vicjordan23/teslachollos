@@ -1,6 +1,6 @@
 import { BotonCesta } from "@/components/BotonCesta";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { notFound } from "next/navigation";
 import { fotoConAncho, jsonLdMigas } from "@chollesla/core";
 import { JsonLd } from "@/components/JsonLd";

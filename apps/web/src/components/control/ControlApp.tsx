@@ -2,7 +2,7 @@
 
 import { TodasWebs } from "./TodasWebs";
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import type { Session } from "@supabase/supabase-js";
 import { NO_MEDIR } from "@/lib/no-medir";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";

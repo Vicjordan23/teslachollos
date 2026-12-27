@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { etiquetasDe, MODELOS_WEB } from "@chollesla/core";
 import { HUBS_VERSION } from "@/lib/contenido";
 import { urlFiltro } from "@/lib/explorar";

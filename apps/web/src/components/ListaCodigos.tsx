@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { CODIGOS } from "@/lib/tu-tesla/avisos";
 import { rutaTema, TEMAS } from "@/lib/tu-tesla/indice";
 

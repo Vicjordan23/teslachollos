@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { fotoConAncho, formatoEuros } from "@chollesla/core";
 import { OFERTAS_HOY } from "@/lib/ofertas";
 

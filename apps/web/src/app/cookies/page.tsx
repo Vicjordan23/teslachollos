@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { Legal } from "@/components/Legal";
 
 export const metadata: Metadata = { title: "Política de cookies", alternates: { canonical: "/cookies" }, robots: { index: false, follow: true } };

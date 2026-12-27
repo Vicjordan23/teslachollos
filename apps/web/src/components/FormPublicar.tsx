@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useState } from "react";
 import { useEstado } from "@/lib/interacciones";
 import { CUENTAS_ACTIVAS, supabase } from "@/lib/supabase";

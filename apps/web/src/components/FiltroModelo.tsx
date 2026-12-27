@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useState } from "react";
 import { MODELOS_WEB, versionesDeModelo, type IdModelo } from "@chollesla/core";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useMemo, useState } from "react";
 import { BotonImprimir } from "@/components/BotonImprimir";
 import { ANOS, calendarioIcs, citasDe, proximas, type DatosCoche } from "@/lib/mantenimiento";

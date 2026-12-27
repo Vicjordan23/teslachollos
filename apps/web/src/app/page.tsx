@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CuentaAtrasPrecios } from "@/components/CuentaAtrasPrecios";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { AvisoTelegram } from "@/components/AvisoTelegram";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
 import { ChollosDelDia } from "@/components/ChollosDelDia";
