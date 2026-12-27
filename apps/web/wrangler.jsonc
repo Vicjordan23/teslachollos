@@ -22,6 +22,10 @@
       "database_name": "chollesla-avisos"
     }
   ],
+  // Para atar la copia de las páginas a cada despliegue (cache-paginas.mjs).
+  "version_metadata": {
+    "binding": "VERSION"
+  },
   "observability": {
     "enabled": true
   }
