@@ -450,4 +450,703 @@ export const TEMAS_PROBLEMAS: Tema[] = [
     ],
     titulo: "Cómo precalentar la batería de un Tesla"
   },
+  {
+    slug: "problemas-conocidos-model-3-hasta-2023",
+    grupo: "problemas",
+    icono: "🔎",
+    nombre: "Problemas del Model 3 hasta 2023",
+    titulo: "Problemas conocidos del Model 3 hasta 2023",
+    h1: "Problemas conocidos del Model 3 hasta 2023: qué mirar y cuándo pedir cita",
+    descripcion: "Llamadas a revisión del Model 3 pre-Highland en Europa, quejas repetidas de propietarios y qué revisar en casa y al comprar uno de segunda mano.",
+    fecha: [
+      "26/12/2026",
+      "2026-12-26"
+    ],
+    respuesta: [
+      "El Model 3 anterior al Highland acumula muchas campañas, la mayoría de software resueltas por actualización. Comprueba tu VIN con Tesla e instala las actualizaciones pendientes. Las quejas repetidas son cinco: crujidos delanteros, condensación en pilotos, batería auxiliar, calefacción irregular y pintura en taloneras."
+    ],
+    tablas: [
+      {
+        titulo: "Llamadas a revisión",
+        cabeceras: [
+          "Campaña",
+          "Coches",
+          "Qué pasa",
+          "Solución"
+        ],
+        filas: [
+          [
+            "Pinzas de freno, SB-21-33-002",
+            "Fabricados del 16-12-2018 al 17-01-2021; 529 en Alemania (Model 3 y Y)",
+            "Fijaciones de las pinzas a las manguetas posiblemente sin el par correcto",
+            "Comprobar el par y apretar si hay fijaciones flojas o ausentes"
+          ],
+          [
+            "Anclajes de cinturón, SB-21-20-001",
+            "Fabricados del 06-07-2018 al 29-03-2021; 155 en Alemania (Model 3 y Y)",
+            "Anclajes de cinturón posiblemente defectuosos",
+            "Inspección y sustitución si procede"
+          ],
+          [
+            "Brazo lateral delantero, SB-21-31-003",
+            "Fabricados del 03-01-2019 al 04-06-2021; 77 en Alemania (Model 3 y Y)",
+            "El elemento del brazo lateral al subchasis puede aflojarse o soltarse",
+            "Comprobación por VIN con Tesla"
+          ],
+          [
+            "Dirección dura con frío, SB-24-32-001",
+            "Fabricados en 2022; 11.633 en Alemania (Model 3 y Y)",
+            "Dirección dura o entrecortada con frío",
+            "Actualización de software"
+          ],
+          [
+            "Pérdida de asistencia de dirección, SB-25-00-004",
+            "Fabricados del 28-02-2023 al 11-10-2023; 39.200 en Alemania (Model 3 y Y)",
+            "Pérdida de asistencia tras una parada, con aviso previo",
+            "Actualización de software"
+          ],
+          [
+            "Cámara trasera, SB-24-00-002",
+            "Fabricados del 03-04-2023 al 22-12-2023; 3.353 en Alemania",
+            "Pérdida de la imagen de la cámara trasera",
+            "Actualización 2023.44.30.7 o posterior"
+          ],
+          [
+            "Cámara trasera por cortocircuito, SB-25-00-001",
+            "Fabricados del 25-01-2023 al 16-12-2024 (Model 3, S, X e Y)",
+            "La cámara trasera puede fallar por un cortocircuito al encender el coche",
+            "Actualización de software"
+          ]
+        ],
+        nota: "Estas son las campañas de taller o de seguridad más relevantes; las cifras son el total de la campaña en Alemania y en varias incluyen también el Model Y. Hubo además campañas europeas de software (eCall, procesadores, carril, peatones, cinturón, pilar B, neumáticos). Las de Estados Unidos (bomba de calor, Autosteer, capó) no se dan por aplicables a un coche europeo. Manda el VIN."
+      }
+    ],
+    secciones: [
+      {
+        titulo: "Crujidos delanteros",
+        parrafos: [
+          "Hay casos de coches de 2018 a 2021 que crujen delante a baja velocidad en badenes, adoquines y giros; varios se resolvieron con brazos superiores y hay un silentblock del brazo inferior deteriorado a los 74.000 km. Graba vídeo girando despacio y en un badén, con y sin freno. Con holgura clara o cambio de trayectoria, pide cita sin esperar."
+        ]
+      },
+      {
+        titulo: "Condensación en pilotos traseros",
+        parrafos: [
+          "Gotitas por dentro tras lluvia o lavado, ya descritas en coches en 2020. Haz fotos fechadas tras el lavado y horas después: el vaho ligero que desaparece puede ser normal; agua acumulada o luz afectada es motivo de servicio."
+        ]
+      },
+      {
+        titulo: "Batería auxiliar de 12 V",
+        parrafos: [
+          "En los coches con batería de plomo, anteriores al cambio a litio hacia finales de 2021, hay avisos de sustitución, fallos sin aviso y avisos repetidos con baterías genéricas. No te fíes solo de la fecha: el tipo se ve en Controles > Software > Información adicional del vehículo. Si aparece el aviso de batería degradada, no lo dejes: el manual indica sustituirla lo antes posible, y mientras tanto el software no se actualiza."
+        ]
+      },
+      {
+        titulo: "Calefacción irregular",
+        parrafos: [
+          "En coches con bomba de calor, con casos de 2021 y 2022, hay propietarios que precalientan bien pero luego les entra aire frío en marcha. Anota temperatura, consigna, minutos hasta el frío y avisos, y prueba el desempañado; si no es eficaz, pide cita sin esperar."
+        ]
+      },
+      {
+        titulo: "Pintura en taloneras",
+        parrafos: [
+          "Descascarillado que deja ver la capa antigravilla, a veces al lavar a presión, con garantía variable según el caso: unos repintados en garantía y otros denegados. Revisa taloneras, pasos de rueda y borde trasero de puertas con luz rasante y fotografía pronto cualquier desprendimiento."
+        ]
+      },
+      {
+        titulo: "Al comprar un Model 3 hasta 2023 de segunda mano",
+        parrafos: [
+          "Pide el VIN y comprueba con Tesla campañas abiertas y completadas. Pide historial de brazos, batería auxiliar con tipo y fecha, pilotos, bomba de calor y repintados de taloneras.",
+          "Prueba en frío y a baja velocidad: dirección, badenes y giros, frenada sin tirones, climatización y desempañado. Revisa taloneras, pilotos, maletero seco, neumáticos, frenos y carga. Pide justificantes de rotación (10.000 km), revisión del líquido de frenos (cada 4 años) y filtro de cabina (2 años)."
+        ]
+      }
+    ],
+    aviso: "Son quejas de foros, no defectos probados ni cifras de afectados.",
+    preguntas: [
+      {
+        pregunta: "¿Tengo que preocuparme si mi Model 3 va bien?",
+        respuesta: "No. Comprueba el VIN, mantén el software al día y atiende los avisos de batería auxiliar y de dirección si aparecen."
+      },
+      {
+        pregunta: "¿Las campañas de Estados Unidos afectan a mi coche en España?",
+        respuesta: "Son campañas estadounidenses. Para un coche europeo manda lo que Tesla confirme para tu VIN."
+      },
+      {
+        pregunta: "¿La condensación en un piloto es una avería?",
+        respuesta: "El vaho ligero que desaparece puede ser normal. Gotas persistentes, agua acumulada o luz afectada sí son motivo de servicio."
+      }
+    ],
+    fuentes: [
+      {
+        texto: "EU Safety Gate A12/01056/21",
+        url: "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10004135"
+      },
+      {
+        texto: "EU Safety Gate A12/01054/21",
+        url: "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10004136"
+      },
+      {
+        texto: "EU Safety Gate A12/01806/21",
+        url: "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10004983"
+      },
+      {
+        texto: "EU Safety Gate A12/01807/21",
+        url: "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10004982"
+      },
+      {
+        texto: "Reproducción de datos Safety Gate",
+        url: "https://motoro.ch/en/fiche-technique/tesla/model-3/1td801"
+      },
+      {
+        texto: "Base de datos KBA reproducida (unidades alemanas)",
+        url: "https://autokaufclever.de/rueckruf-check/tesla"
+      },
+      {
+        texto: "NHTSA 22V-050",
+        url: "https://static.nhtsa.gov/odi/rcl/2022/RCLRPT-22V050-5142.PDF"
+      },
+      {
+        texto: "NHTSA 23V-838",
+        url: "https://static.nhtsa.gov/odi/rcl/2023/RCAK-23V838-3395.pdf"
+      },
+      {
+        texto: "NHTSA 24V-554",
+        url: "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V554-6569.PDF"
+      },
+      {
+        texto: "Manual Model 3 2017–2023, mantenimiento/servicio",
+        url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Manual Model 3 2017–2023, alertas",
+        url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html"
+      },
+      {
+        texto: "Manual Model 3 actual, criterio condensación luces (solo ese criterio)",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-1C209641-AA23-47AC-B0D1-3FE3779CF222.html"
+      },
+      {
+        texto: "Guía batería baja tensión (tipo plomo/litio y dónde comprobarlo)",
+        url: "https://sentrypro.app/es/guides/bateria-12v-tesla/"
+      },
+      {
+        texto: "Búsqueda oficial Tesla de llamadas a revisión por VIN",
+        url: "https://service.tesla.com/es-PR/vin-recall-search"
+      },
+      {
+        texto: "Crujidos delanteros: brazos superiores y silentblocks",
+        url: "https://foro.clubtesla.es/index.php?topic=6863.0"
+      },
+      {
+        texto: "Crujidos delanteros: brazos superiores y silentblocks (2)",
+        url: "https://tff-forum.de/t/querlenker-quietschen-knarzen/34168?page=32"
+      },
+      {
+        texto: "Crujidos delanteros: brazos superiores y silentblocks (3)",
+        url: "https://teslamotorsclub.com/tmc/threads/squeak-groan-from-front-of-m3.263950/"
+      },
+      {
+        texto: "Condensación en pilotos traseros",
+        url: "https://foro.clubtesla.es/index.php?msg=83775"
+      },
+      {
+        texto: "Condensación en pilotos traseros (2)",
+        url: "https://foro.clubtesla.es/index.php?topic=7080.0%3Bprev_next%3Dnext"
+      },
+      {
+        texto: "Condensación en pilotos traseros (3)",
+        url: "https://tff-forum.de/t/kondenswasser-in-rueckleuchten-garantie/86232"
+      },
+      {
+        texto: "Batería auxiliar 12 V de plomo (2)",
+        url: "https://foro.clubtesla.es/index.php?topic=8852.msg142826"
+      },
+      {
+        texto: "Batería auxiliar 12 V de plomo (3)",
+        url: "https://tff-forum.de/t/austausch-12-volt-batterie/319109?page=26"
+      },
+      {
+        texto: "Calefacción irregular",
+        url: "https://tff-forum.de/t/kalte-luft-nach-10-minuten/271650"
+      },
+      {
+        texto: "Calefacción irregular (2)",
+        url: "https://tff-forum.de/t/heizung-wird-bei-der-fahrt-kaelter/310238"
+      },
+      {
+        texto: "Calefacción irregular (3)",
+        url: "https://teslamotorsclub.com/tmc/threads/heating-system-unavailable-or-limited.253002/"
+      },
+      {
+        texto: "Pintura que se levanta en taloneras (2)",
+        url: "https://tff-forum.de/t/lack-an-schwellern-blaettert-ab/28959?page=26"
+      },
+      {
+        texto: "Pintura que se levanta en taloneras (3)",
+        url: "https://teslamotorsclub.com/tmc/threads/model-3-rocker-panel-paint-peeling-off.193744/"
+      }
+    ],
+    relacionados: [
+      "problemas-conocidos-model-y-juniper",
+      "codigos-de-error-tesla",
+      "reiniciar-tesla"
+    ]
+  },
+  {
+    slug: "problemas-conocidos-model-3-highland",
+    grupo: "problemas",
+    icono: "🔎",
+    nombre: "Problemas del Model 3 Highland",
+    titulo: "Problemas conocidos del Model 3 Highland",
+    h1: "Problemas conocidos del Model 3 Highland: qué mirar y cuándo pedir cita",
+    descripcion: "Llamadas a revisión del Model 3 Highland en Europa, quejas repetidas de propietarios y qué revisar en casa y al comprar uno de segunda mano.",
+    fecha: [
+      "26/12/2026",
+      "2026-12-26"
+    ],
+    respuesta: [
+      "No hay motivo de alarma general con el Highland, el Model 3 renovado de 2024 en adelante. Sí hay campañas europeas según fecha de fabricación y equipamiento, casi todas por software, y cuatro quejas repetidas: vibraciones y crujidos del volante, crujido del asiento y limpiaparabrisas irregular. Primero: comprueba tu VIN en Tesla e instala las actualizaciones pendientes."
+    ],
+    tablas: [
+      {
+        titulo: "Llamadas a revisión",
+        cabeceras: [
+          "Campaña",
+          "Coches",
+          "Qué pasa",
+          "Solución"
+        ],
+        filas: [
+          [
+            "Airbag lateral, SB-26-00-006",
+            "Model 3 Premium de origen China, del 30-06-2024 al 08-05-2026",
+            "En un impacto lateral contra un poste, la fuerza sobre el hombro puede superar el límite reglamentario",
+            "Actualización OTA de la estrategia de despliegue del airbag lateral"
+          ],
+          [
+            "Cámara trasera, SB-25-00-001",
+            "Model 3 de los años modelo 2024-2025 con ciertos ordenadores HW4, en Europa y otras regiones",
+            "Al arrancar puede cortocircuitarse una placa del ordenador y perderse la imagen trasera",
+            "Software 2024.44.25.3 o 2024.45.25.6 o posterior e inspección; sustitución del ordenador solo si no aparece la imagen trasera y constan las alertas VCFRONT_a233 o VCFRONT_a234"
+          ],
+          [
+            "Testigo de presión TPMS, SB-24-00-018",
+            "Model 3 e Y fabricados del 09-01-2018 al 21-11-2024",
+            "El testigo de presión puede no permanecer encendido entre ciclos",
+            "Actualización OTA"
+          ],
+          [
+            "Cámara del pilar B, SB-24-00-015",
+            "Model 3 del año modelo 2024 fabricados del 01-04-2023 al 07-08-2024",
+            "Error de software en el sistema de cámaras del pilar B con desviación del reglamento UNECE R79 en cambios automáticos de carril",
+            "Actualización OTA"
+          ],
+          [
+            "Cierre del capó delantero, SB-24-00-012",
+            "Model 3 de 2021-2024, también en Europa",
+            "El cierre puede no detectar el capó abierto y no avisar al circular",
+            "Software 2024.20.3 o posterior, o la versión de fábrica 2024.20.100"
+          ],
+          [
+            "Cumplimiento GSR europeo, SB-24-00-014",
+            "Model 3 de 2024 en Europa con hardware HW4",
+            "El software puede no cumplir plenamente el reglamento europeo de seguridad general (GSR)",
+            "Actualizar a 2024.20.9.1 o posterior, o la versión de fábrica 2024.20.100"
+          ]
+        ],
+        nota: "Ser de 2024 en adelante no significa estar en todas: manda fabricación, equipamiento y VIN. Mantén el software al día; si la cámara trasera se queda en negro repetidamente tras actualizar y limpiar, pide cita citando su campaña. Las campañas estadounidenses de contactores y tornillos del respaldo no se dan por aplicables a un coche europeo."
+      }
+    ],
+    secciones: [
+      {
+        titulo: "Vibraciones en el volante en autopista",
+        parrafos: [
+          "Vibración fina entre 90 y 125 km/h, variable con neumático, presión y temperatura del neumático. Mide presiones en frío según la etiqueta de la puerta y busca desgaste, bultos o cortes. Si persiste tras calentar el neumático, equilibrado; con desgaste desigual o desvío, alineado."
+        ]
+      },
+      {
+        titulo: "Crujidos del volante",
+        parrafos: [
+          "Crujidos plásticos al agarrar, empujar o girar, a veces según la temperatura; en algunos casos volvieron tras ajustes o cambio de volante. Graba el ruido con temperatura, velocidad y maniobra. Con holgura, no esperes."
+        ]
+      },
+      {
+        titulo: "Crujido del asiento del conductor",
+        parrafos: [
+          "Ruido tipo «cama vieja» en el respaldo al apoyarse, en glorietas o al mover el asiento. Prueba en parado y marcha lenta, con y sin entrada fácil, comparando ambos asientos, y graba el ruido anotando la posición. Con holgura, cita sin esperar."
+        ]
+      },
+      {
+        titulo: "Limpiaparabrisas automático irregular",
+        parrafos: [
+          "Respuestas tardías, barridos fantasma y paso a manual, delicado sin palanca tradicional. Practica en parado el botón y la rueda del volante, revisa escobillas, líquido y limpieza de cámaras. Si falla repetidamente con luna limpia y software al día, cita con vídeo de un acompañante."
+        ]
+      },
+      {
+        titulo: "Al comprar un Highland de segunda mano",
+        parrafos: [
+          "Confirma que es Highland por fabricación y bastidor, no solo matrícula. Pide el VIN, campañas, software e historial, sobre todo volante, ordenador, asiento, neumáticos y alineados, y pregunta si vibraciones o crujidos volvieron.",
+          "Prueba entre 90 y 120 km/h con presiones correctas: hormigueo en volante, asiento y suelo; en glorietas, crujido del asiento. Prueba volante en parado, ambos asientos, cámara trasera varias veces, neumáticos sin desgaste interior, presiones y testigo, limpiaparabrisas, botones y carga. Garantía y transferencia de cuenta por escrito antes de pagar. Sin pruebas ni VIN, cautela."
+        ]
+      }
+    ],
+    aviso: "Son quejas de foros, no defectos probados ni cifras de afectados. En el asiento y el limpiaparabrisas los hilos mezclan propietarios Highland con otros de versiones anteriores, así que tómalos como pista de qué probar, no como patrón exclusivo del Highland.",
+    preguntas: [
+      {
+        pregunta: "¿Tengo que preocuparme si mi Highland va bien?",
+        respuesta: "No. Comprueba el VIN en el buscador de Tesla y mantén el software al día: con eso cubres las campañas conocidas, casi todas por OTA."
+      },
+      {
+        pregunta: "¿Las campañas de contactores y respaldo afectan a mi coche en España?",
+        respuesta: "Son campañas de Estados Unidos. Para un coche europeo manda lo que diga el buscador oficial de Tesla con tu VIN."
+      },
+      {
+        pregunta: "¿Cuándo pido cita sin esperar?",
+        respuesta: "Ante una alerta de seguridad persistente, cámara trasera en negro repetida, testigo TPMS parpadeando al arrancar, presión muy baja, holgura en volante o asiento, o síntomas de frenos, dirección, cinturones o airbags."
+      }
+    ],
+    fuentes: [
+      {
+        texto: "Airbag lateral SB-26-00-006 / Safety Gate SR/02850/26 / KBA 16992R",
+        url: "https://llamadarevision.es/alerta/tesla-sr-02850-26/"
+      },
+      {
+        texto: "Airbag lateral SB-26-00-006 / Safety Gate SR/02850/26 / KBA 16992R (2)",
+        url: "https://www.adac.de/news/auto-rueckruf-tesla-model-3-airbag"
+      },
+      {
+        texto: "Airbag lateral SB-26-00-006 / Safety Gate SR/02850/26 / KBA 16992R (3)",
+        url: "https://autokaufclever.de/rueckruf-check/tesla"
+      },
+      {
+        texto: "Cámara trasera SB-25-00-001 / KBA 14809R",
+        url: "https://service.tesla.com/docs/ServiceBulletins/External/SB/SB-25-00-001_Update_Vehicle_Software_Or_Replace_Car_Computer_To_Correct_Loss_Of_Rearview_Display_R2.pdf"
+      },
+      {
+        texto: "TPMS SB-24-00-018 / KBA 14692R",
+        url: "https://car-recalls.eu/tesla-model-y-model-3-tyre-pressure-monitoring-system-malfunction-kba/"
+      },
+      {
+        texto: "Cámara pilar B SB-24-00-015 / KBA 14230R (2)",
+        url: "https://static.nhtsa.gov/odi/frcl/2024/FRCL-24F195-0001.pdf"
+      },
+      {
+        texto: "Capó SB-24-00-012",
+        url: "https://service.tesla.com/docs/ServiceBulletins/External/SB/SB-24-00-012_Update_Vehicle_Software_To_Rectify_Frunk_Latch_Status_Functionality.pdf"
+      },
+      {
+        texto: "GSR SB-24-00-014",
+        url: "https://service.tesla.com/docs/ServiceBulletins/External/SB/SB-24-00-014_Update_Vehicle_Software_to_Ensure_GSR_Compliance.pdf"
+      },
+      {
+        texto: "GSR SB-24-00-014 (2)",
+        url: "https://static.nhtsa.gov/odi/frcl/2024/FRCL-24F191-0001.pdf"
+      },
+      {
+        texto: "Solo EE. UU. contactores NHTSA 25V690",
+        url: "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V690-9693.pdf"
+      },
+      {
+        texto: "Solo EE. UU. respaldo SB-25-13-003",
+        url: "https://service.tesla.com/docs/ServiceBulletins/External/SB/SB-25-13-003_Inspect_1st_Row_Seatback_Fastener_Torque.pdf"
+      },
+      {
+        texto: "Buscador oficial Tesla de llamadas a revisión por VIN",
+        url: "https://service.tesla.com/es-PR/vin-recall-search"
+      },
+      {
+        texto: "Manual software",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-A5A60CB3-7659-4B08-B2FD-AFD12C2D6EE1.html"
+      },
+      {
+        texto: "Manual mantenimiento/servicio",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Manual neumáticos/TPMS",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html"
+      },
+      {
+        texto: "Manual limpieza (incluye limpieza de cámaras exteriores)",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-65384C1F-86F2-44E8-A8BC-8A12E7E00A40.html"
+      },
+      {
+        texto: "Vibraciones volante",
+        url: "https://foro.clubtesla.es/index.php?msg=228450"
+      },
+      {
+        texto: "Vibraciones volante (2)",
+        url: "https://foro.clubtesla.es/index.php?msg=230899"
+      },
+      {
+        texto: "Vibraciones volante (3)",
+        url: "https://foro.clubtesla.es/index.php?topic=13811.0"
+      },
+      {
+        texto: "Crujidos volante",
+        url: "https://foro.clubtesla.es/index.php?msg=209439"
+      },
+      {
+        texto: "Crujidos volante (2)",
+        url: "https://foro.clubtesla.es/index.php?topic=12327.0"
+      },
+      {
+        texto: "Crujidos volante (3)",
+        url: "https://foro.clubtesla.es/index.php?topic=12327.msg307594"
+      },
+      {
+        texto: "Crujidos volante (4)",
+        url: "https://foro.clubtesla.es/index.php?topic=12327.msg311165"
+      },
+      {
+        texto: "Crujido asiento",
+        url: "https://foro.clubtesla.es/index.php?msg=193206"
+      },
+      {
+        texto: "Crujido asiento (2)",
+        url: "https://foro.clubtesla.es/index.php?topic=9477.msg189184"
+      },
+      {
+        texto: "Crujido asiento (3)",
+        url: "https://foro.clubtesla.es/index.php?topic=9566.15"
+      },
+      {
+        texto: "Limpiaparabrisas (3)",
+        url: "https://foro.clubtesla.es/index.php?topic=8901.msg150641"
+      }
+    ],
+    relacionados: [
+      "problemas-conocidos-model-3-hasta-2023",
+      "codigos-de-error-tesla",
+      "reiniciar-tesla"
+    ]
+  },
+  {
+    slug: "problemas-conocidos-model-y-hasta-2024",
+    grupo: "problemas",
+    icono: "🔎",
+    nombre: "Problemas del Model Y hasta 2024",
+    titulo: "Problemas conocidos del Model Y hasta 2024",
+    h1: "Problemas conocidos del Model Y hasta 2024: qué mirar y cuándo pedir cita",
+    descripcion: "Llamadas a revisión del Model Y anterior al Juniper en Europa, quejas repetidas de propietarios y qué revisar en casa y al comprar uno de segunda mano.",
+    fecha: [
+      "26/12/2026",
+      "2026-12-26"
+    ],
+    respuesta: [
+      "No hay motivo de alarma general con el Model Y anterior al Juniper, pero sí bastantes campañas: 17 europeas de la KBA alemana más una de conformidad europea. La mayoría se cierran por software; unas pocas exigen taller. Primero: comprueba tu VIN en el buscador oficial de Tesla e instala las actualizaciones pendientes."
+    ],
+    tablas: [
+      {
+        titulo: "Llamadas a revisión",
+        cabeceras: [
+          "Campaña",
+          "Coches",
+          "Qué pasa",
+          "Solución"
+        ],
+        filas: [
+          [
+            "Frenos y cinturones, SB-21-33-002 y SB-21-20-001",
+            "Primeros Model 3/Y",
+            "Pinzas o fijaciones de cinturón mal apretadas o defectuosas",
+            "Inspeccionar; reapretar o sustituir"
+          ],
+          [
+            "Suspensión, SB-21-31-003",
+            "Model 3/Y 2019-2021",
+            "Componentes de suspensión mal atornillados",
+            "Confirmar la actuación para tu VIN"
+          ],
+          [
+            "Manguetas, SB-21-31-004",
+            "Model Y 2020-2021",
+            "Manguetas que pueden deformarse o romperse",
+            "Inspección, con prueba de dureza, y sustitución si procede"
+          ],
+          [
+            "Dirección dura con frío, SB-24-32-001",
+            "Model 3/Y 2022-2023 europeos, incluida España",
+            "Dirección dura o entrecortada con frío",
+            "OTA, con software 2023.36 o posterior"
+          ],
+          [
+            "Pérdida de asistencia, SB-25-00-004",
+            "Model 3/Y 28-02-2023 a 11-10-2023",
+            "Pérdida de asistencia tras parar, con aviso",
+            "OTA; con software 2023.38.4 o posterior no hace falta cita"
+          ],
+          [
+            "Piloto trasero, SB-23-17-010",
+            "Model Y",
+            "La tercera luz de freno puede apagar el piloto derecho",
+            "Sustituir el piloto"
+          ],
+          [
+            "Soldaduras del asiento, SB-24-13-003",
+            "Model Y 22-06-2022 a 25-03-2024, 25 en el mundo",
+            "Pueden faltar soldaduras del respaldo",
+            "Inspeccionar; sustituir si procede"
+          ],
+          [
+            "Cámara trasera, SB-25-00-001",
+            "Model 3/S/X/Y 25-01-2023 a 16-12-2024",
+            "Puede fallar por cortocircuito del ordenador al encender",
+            "Software; si hay síntomas, sustituir el ordenador"
+          ]
+        ],
+        nota: "Las principales a comprobar. Las cifras KBA mezclan modelos y países: para tu coche manda el VIN. El resto son de software: eCall, refrigeración de procesadores, limpiaparabrisas tras bloqueo, cambio automático de carril, aviso a peatones, aviso de cinturón, cámara del pilar B, presión de neumáticos y conformidad GSR de 2024. Las cubre el software al día. Las campañas de Estados Unidos, como la válvula de la bomba de calor o el tornillo del volante, no las des por aplicables en Europa."
+      }
+    ],
+    secciones: [
+      {
+        titulo: "Crujidos delanteros",
+        parrafos: [
+          "Ruido de cama vieja o clics al girar y en badenes. Tesla cambió en garantía los brazos inferiores delanteros en varios casos, a veces dos veces, y a veces la holgura se vio solo en inspección. Graba el ruido; si hay holgura o desgaste irregular, pide cita sin esperar."
+        ]
+      },
+      {
+        titulo: "Frenadas fantasma",
+        parrafos: [
+          "Con TACC o Autopilot, frenadas bruscas sin obstáculo: adelantando vehículos grandes en curva, en rasantes o siempre en el mismo punto. Mejora con actualizaciones sin desaparecer. Anota lugar y condiciones para la cita; mantén distancia y manos en el volante."
+        ]
+      },
+      {
+        titulo: "Ruidos de frenos tras parar",
+        parrafos: [
+          "Sobre todo en el Performance: roce y golpes de pastillas al salir, peor con humedad, que desaparecen tras frenar varias veces. El manual recomienda usar el pedal para secar pastillas y discos. Si persiste o frena peor, cita."
+        ]
+      },
+      {
+        titulo: "Limpiaparabrisas errático",
+        parrafos: [
+          "Barridos en seco con sol, sobre todo con TACC o Autopilot, y lluvia sin barrido. El manual dice que el Auto está en beta. Limpia la zona de cámaras y revisa escobillas; si sigue, vídeo para la cita."
+        ]
+      },
+      {
+        titulo: "Al comprar uno de segunda mano",
+        parrafos: [
+          "Pide el VIN y comprueba campañas abiertas, sobre todo las de taller, versión de software e historial, en especial cambios repetidos de brazos.",
+          "En elevador busca holgura en brazos, silentblocks y rótulas aunque no cruja. Prueba en frío giro completo, frenos al salir y frenada recta. Comprueba cámara trasera, avisos de eCall, presión y cinturón, y en autovía TACC y limpias en Auto. Busca humedad bajo las tapas del maletero, revisa juntas y pintura, prueba carga en alterna y continua y confirma la garantía restante. Sin VIN ni pruebas, cautela."
+        ]
+      }
+    ],
+    aviso: "Son quejas de foros, no defectos probados ni cifras de afectados.",
+    preguntas: [
+      {
+        pregunta: "¿Tengo que preocuparme si mi Model Y va bien?",
+        respuesta: "No. Comprueba el VIN en el buscador de Tesla y mantén el software al día. Con eso cubres las campañas conocidas; las de taller, si te tocan, saldrán ahí."
+      },
+      {
+        pregunta: "¿Las campañas de Estados Unidos afectan a mi coche en España?",
+        respuesta: "No las des por aplicables. Para un coche europeo manda lo que diga el buscador oficial de Tesla con tu VIN."
+      },
+      {
+        pregunta: "¿Un crujido al girar es grave?",
+        respuesta: "Puede ser holgura en los brazos delanteros, un fallo repetido en estos coches. Grábalo, y si viene con holgura o desgaste irregular, pide cita sin esperar."
+      }
+    ],
+    fuentes: [
+      {
+        texto: "Base de datos KBA: buerger",
+        url: "https://www.kba-online.de/rrdb/buerger/"
+      },
+      {
+        texto: "Base de datos KBA: export",
+        url: "https://www.kba-online.de/rrdb/buerger/api/rueckruf/export?format=csv&type=cars"
+      },
+      {
+        texto: "Tesla: recall-vehicle-firmware-correct-loss-of-epas",
+        url: "https://www.tesla.com/es_es/support/recall-vehicle-firmware-correct-loss-of-epas"
+      },
+      {
+        texto: "Tesla: recall-enable-b-pillar-blindness-detection",
+        url: "https://www.tesla.com/en_gb/support/recall-enable-b-pillar-blindness-detection"
+      },
+      {
+        texto: "Tesla Service: SB-24-00-014_Update_Vehicle_Software_to_Ensure_GSR_Compliance.pdf",
+        url: "https://service.tesla.com/docs/ServiceBulletins/External/SB/SB-24-00-014_Update_Vehicle_Software_to_Ensure_GSR_Compliance.pdf"
+      },
+      {
+        texto: "NHTSA: FRCL-24F191-0001.pdf",
+        url: "https://static.nhtsa.gov/odi/frcl/2024/FRCL-24F191-0001.pdf"
+      },
+      {
+        texto: "NHTSA: FRCL-23F279-0002.pdf",
+        url: "https://static.nhtsa.gov/odi/frcl/2023/FRCL-23F279-0002.pdf"
+      },
+      {
+        texto: "NHTSA: RCRIT-25V002-2275.pdf",
+        url: "https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V002-2275.pdf"
+      },
+      {
+        texto: "EU Safety Gate: search",
+        url: "https://ec.europa.eu/safety-gate-alerts/screen/search"
+      },
+      {
+        texto: "Tesla Service: vin-recall-search",
+        url: "https://service.tesla.com/vin-recall-search"
+      },
+      {
+        texto: "NHTSA: RCLRPT-22V050-2023.PDF",
+        url: "https://static.nhtsa.gov/odi/rcl/2022/RCLRPT-22V050-2023.PDF"
+      },
+      {
+        texto: "NHTSA: RCAK-23V385-4216.pdf",
+        url: "https://static.nhtsa.gov/odi/rcl/2023/RCAK-23V385-4216.pdf"
+      },
+      {
+        texto: "NHTSA: RCAK-24V554-4901.pdf",
+        url: "https://static.nhtsa.gov/odi/rcl/2024/RCAK-24V554-4901.pdf"
+      },
+      {
+        texto: "NHTSA: RCLRPT-26V507-4585.pdf",
+        url: "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V507-4585.pdf"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?msg=312225"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?topic=14291.0"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?msg=306352"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?topic=10651.0"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?topic=9627.msg167477"
+      },
+      {
+        texto: "Foro TFF: 310542",
+        url: "https://tff-forum.de/t/assistenzsysteme-tempomat-schildererkennung-ap-eap-fsd-usw-teil-4/310542?page=185"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?topic=12909.0"
+      },
+      {
+        texto: "Foro ClubTesla",
+        url: "https://foro.clubtesla.es/index.php?topic=12088.0"
+      },
+      {
+        texto: "Tesla: GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html",
+        url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Tesla: GUID-A5C33F3D-E41D-4671-ADE5-C2FB73203323.html",
+        url: "https://www.tesla.com/ownersmanual/2020_2024_modely/es_pr/GUID-A5C33F3D-E41D-4671-ADE5-C2FB73203323.html"
+      }
+    ],
+    relacionados: [
+      "problemas-conocidos-model-y-juniper",
+      "codigos-de-error-tesla",
+      "reiniciar-tesla"
+    ]
+  },
 ];
