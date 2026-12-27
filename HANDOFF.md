@@ -620,3 +620,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - Deshacer: revertir el PR.
 - 25/12/2026: artículo automático «Cubre pedales CYBERBEANS para Tesla Model 3 y Model Y» (/guias/review-cyberbeans-cubre-pedales-tesla-model-3-model-y). Workflow «Artículos automáticos».
 - 26/12/2026: artículo automático «Amortiguador de puerta CYBERBEANS para Tesla Model 3 y Model Y» (/guias/review-cyberbeans-amortiguador-puerta-tpe-tesla-model-3-y). Workflow «Artículos automáticos».
+- 27/12/2026: artículo automático «Protector mate ASZSK vs pack Spigen para pantalla Tesla» (/guias/protectores-pantalla-tesla-model-3-highland-y-juniper-comparativa). Workflow «Artículos automáticos».
