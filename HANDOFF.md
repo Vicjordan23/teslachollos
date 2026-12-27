@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 27/12/2026 - Problemas conocidos: Model 3 Highland, Model 3 hasta 2023 y Model Y hasta 2024
+
+- Tres páginas nuevas en `/tu-tesla` (`lib/tu-tesla/problemas.ts`), preparadas por los agentes de Muse de Vic y revisadas aquí. Con la del Juniper queda completo el grupo.
+- Contrastado: campañas y cifras alemanas en la copia del registro KBA, airbag del Model 3 (SR/02850/26) y boletín de Tesla de la cámara trasera. Los foros los revisó otro agente; desde aquí no abren.
+- Deshacer: revertir el PR.
+
 ## 26/12/2026 - Abrir sin tarjeta, actualizar sin wifi y precalentar la batería
 
 - Tres dudas nuevas en `/tu-tesla`: `abrir-tesla-sin-tarjeta`, `actualizar-tesla-sin-wifi` y `precalentar-bateria-tesla`. Las prepararon los agentes de Muse de Vic, con sus frases de fuente, y se revisaron aquí.
