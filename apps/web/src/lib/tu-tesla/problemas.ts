@@ -1894,4 +1894,1301 @@ export const TEMAS_PROBLEMAS: Tema[] = [
     ],
     titulo: "V2L en Tesla Model 3 y Model Y en Europa: Powershare"
   },
+  {
+    aviso: "Un adaptador que solo cambia la forma del enchufe, sin limitar la corriente, puede sobrecargar una toma doméstica. Si no es del fabricante de tu cargador, no lo uses.",
+    descripcion: "En Europa tu Model 3 o Model Y ya trae Tipo 2 y CCS Combo 2. Qué adaptadores del Conector móvil sí sirven y cuáles no debes comprar.",
+    enlaces: [
+      {
+        ruta: "/guias/cargar-tesla-en-enchufe-normal",
+        texto: "Cargar un Tesla en un enchufe normal"
+      },
+      {
+        ruta: "/comparativas/carga",
+        texto: "Comparativas de carga"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual europeo del Conector móvil de 3.ª generación",
+        url: "https://digitalassets.tesla.com/tesla-contents/image/upload/mobile-connector-gen-3-owners-manual-es-es.pdf"
+      },
+      {
+        texto: "Manual del adaptador CCS Combo 2 de Tesla",
+        url: "https://digitalassets.tesla.com/tesla-contents/image/upload/ccs-combo-2-adapter-owners-manual-es.pdf"
+      },
+      {
+        texto: "Adaptador azul de 16 A y 32 A, tienda de Tesla",
+        url: "https://shop.tesla.com/es_es/product/adaptador-azul---16_a_32_a?sku=1104948-10-B"
+      },
+      {
+        texto: "Tipos de conectores en España",
+        url: "https://electriconsejos.com/es-es/guia/tipos-de-conectores-coche-electrico/"
+      }
+    ],
+    grupo: "carga",
+    h1: "Adaptadores de carga para tu Tesla: cuáles necesitas en Europa",
+    icono: "🧩",
+    nombre: "Adaptadores de carga",
+    pasos: {
+      lista: [
+        "El Conector móvil con su adaptador Schuko, para una casa, un hotel o una urgencia.",
+        "Un cable Tipo 2 a Tipo 2 si usas postes públicos de alterna sin manguera: no es un adaptador, es el cable que pones tú.",
+        "El adaptador azul solo si sabes que donde vas hay toma industrial azul de 16 A o de 32 A, como un camping o un taller.",
+        "Antes de cada uso, mira que adaptador, cable y toma no estén dañados, sueltos ni quemados. Si algo se calienta, para de cargar."
+      ],
+      titulo: "Qué llevar en el maletero"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Necesito un adaptador CCS para cargar rápido?",
+        respuesta: "No. Tu Model 3 o Model Y europeo ya trae CCS Combo 2 en la toma. El adaptador CCS de Tesla es para Model S y Model X."
+      },
+      {
+        pregunta: "¿Qué cable llevo para postes públicos?",
+        respuesta: "Un cable Tipo 2 a Tipo 2, porque muchos postes de alterna no traen manguera. En carga rápida CCS la manguera es del poste."
+      },
+      {
+        pregunta: "¿Puedo usar un alargador con el Conector móvil?",
+        respuesta: "No. Tesla lo prohíbe en el manual, igual que regletas y adaptadores de varias tomas. Enchufa directo a una toma en buen estado y con tierra."
+      },
+      {
+        pregunta: "¿Sirve un adaptador CHAdeMO en mi Tesla?",
+        respuesta: "No lo compres sin confirmación del fabricante para tu modelo. En Europa carga en postes CCS Combo 2, que es tu conector de carga rápida."
+      }
+    ],
+    relacionados: [
+      "cable-de-carga-atascado-tesla",
+      "tesla-no-carga",
+      "luz-puerto-de-carga-tesla"
+    ],
+    respuesta: [
+      "En España y en Europa no necesitas ningún adaptador para cargar tu Model 3 o tu Model Y: la toma del coche ya es Tipo 2 para la carga normal y CCS Combo 2 para la rápida, como la del resto de coches.",
+      "Los adaptadores que sí tienen sentido son los del Conector móvil de Tesla para enchufarlo a distintas tomas: Schuko para el enchufe de casa y azul industrial de 16 A o 32 A. Nada de alargadores ni adaptadores caseros."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "La parte redonda de arriba de la toma es el Tipo 2: sirve para casa, trabajo y postes de alterna, hasta 7,4 kW en monofásica y 11 kW en trifásica en tu coche. El conjunto entero, con los dos contactos gruesos de abajo, es el CCS Combo 2 de la carga rápida en continua, con la manguera fija del poste.",
+          "Por eso un adaptador CCS de Tesla no es para tu coche: el manual de ese adaptador dice que está diseñado únicamente para Model S y Model X. En un Model 3 o un Model Y europeo no hace falta y no debes interponerlo."
+        ],
+        titulo: "Tipo 2 y CCS Combo 2, sin adaptador"
+      },
+      {
+        parrafos: [
+          "El Conector móvil cambia de adaptador según la toma: Schuko para el enchufe doméstico y azul IEC 60309 para tomas industriales monofásicas. Cada adaptador marca su corriente máxima, de 3 kW en Schuko a 7,4 kW en el azul de 32 A, siempre que la instalación lo aguante.",
+          "Usa solo adaptadores del propio Conector móvil y en tomas para las que están diseñados. Tesla advierte de que no se usen alargadores, regletas, adaptadores de varias tomas ni enchufes adaptadores para conectar el Conector móvil."
+        ],
+        titulo: "Los adaptadores que sí sirven"
+      },
+      {
+        parrafos: [
+          "CHAdeMO es el conector de carga rápida de algunos coches japoneses y Tipo 1 el de alterna de coches antiguos o de otros mercados. Tu Tesla europeo no los necesita: en un viaje busca postes CCS Combo 2 y Tipo 2, que son el estándar aquí.",
+          "Existen adaptadores entre sistemas, pero en carga rápida no basta con que la forma encaje: tiene que funcionar la comunicación con tu coche y con el poste. No compres uno sin confirmación del fabricante para tu modelo exacto. Lo mismo vale para adaptadores NACS, el conector de Tesla en Norteamérica."
+        ],
+        titulo: "CHAdeMO, Tipo 1 y NACS: no compres a ciegas"
+      },
+      {
+        parrafos: [
+          "Antes de culpar a un adaptador, prueba en otro poste y mira el mensaje de la pantalla y el color de la luz del puerto. Muchos fallos vienen del poste, de la autorización o de un conector mal metido.",
+          "Si el cable se queda bloqueado, desbloquea el coche y usa el desbloqueo del puerto en la pantalla. No tires del cable ni del adaptador a la fuerza."
+        ],
+        titulo: "Si el poste no carga"
+      }
+    ],
+    slug: "adaptadores-carga-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Carga normal",
+          "Carga rápida"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Tipo 2, sin adaptador",
+            "CCS Combo 2, sin adaptador"
+          ],
+          [
+            "Model 3 Highland",
+            "Tipo 2, sin adaptador",
+            "CCS Combo 2, sin adaptador"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Tipo 2, sin adaptador",
+            "CCS Combo 2, sin adaptador"
+          ],
+          [
+            "Model Y Juniper",
+            "Tipo 2, sin adaptador",
+            "CCS Combo 2, sin adaptador"
+          ],
+          [
+            "Model Y Standard",
+            "Tipo 2, sin adaptador",
+            "CCS Combo 2, sin adaptador"
+          ]
+        ],
+        nota: "Si tu coche viene de fuera de Europa, mira la forma de la toma antes de comprar nada y pregunta a Tesla: el conector de Norteamérica es otro.",
+        titulo: "Por versión: adaptador para cargar en Europa"
+      },
+      {
+        cabeceras: [
+          "Adaptador",
+          "Corriente",
+          "Potencia a 230 V"
+        ],
+        filas: [
+          [
+            "Schuko, el enchufe de casa",
+            "13 A",
+            "3 kW"
+          ],
+          [
+            "Azul industrial de 16 A",
+            "16 A",
+            "3,7 kW"
+          ],
+          [
+            "Azul industrial de 32 A",
+            "32 A",
+            "7,4 kW"
+          ]
+        ],
+        nota: "Cifras del manual europeo del Conector móvil. El adaptador fija la corriente: el conector lo detecta y ajusta la intensidad.",
+        titulo: "Adaptadores del Conector móvil"
+      }
+    ],
+    titulo: "Adaptadores de carga para tu Tesla en Europa"
+  },
+  {
+    aviso: "Arrancar con pinzas revive el coche para moverlo o cargarlo, no arregla una batería agotada. Si el aviso de sustitución sigue ahí, la batería hay que cambiarla.",
+    descripcion: "Plomo de 12 V en los Model 3 y Model Y antiguos y litio de 15,5 V en los nuevos: cómo saber cuál lleva el tuyo y qué hacer si salta el aviso.",
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model 3 2017-2023, arranque con pinzas plomo y litio",
+        url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html"
+      },
+      {
+        texto: "Manual del Model Y, intervalos y batería de baja tensión",
+        url: "https://service.tesla.com/docs/Public/diy/modely/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Batería de baja tensión por modelo y avisos en pantalla",
+        url: "https://sentrypro.app/es/guides/bateria-12v-tesla/"
+      }
+    ],
+    grupo: "bateria",
+    h1: "La batería de 12 V de tu Tesla: si es de plomo o de litio y cuándo cambiarla",
+    icono: "🔋",
+    nombre: "Batería de 12 V",
+    pasos: {
+      lista: [
+        "Lee el aviso entero y apunta el código si lo muestra. El de sustitución dice que programes servicio para cambiar la batería de baja tensión y que el software se actualizará tras el cambio.",
+        "Pide la cita cuanto antes en la aplicación de Tesla o en un taller que cambie baterías de baja tensión de tu tipo, plomo o litio. Mientras no se cambie, las actualizaciones de software no se completan.",
+        "No esperes a que el coche se quede sin corriente: con la batería de baja tensión descargada no se desbloquea, no se abre ni carga, ni siquiera enchufado a un cargador.",
+        "Si el aviso habla de potencia reducida o de que el vehículo se está apagando, detente en un lugar seguro y contacta con la asistencia en carretera desde la aplicación.",
+        "Tras el cambio, comprueba que el aviso ha desaparecido y deja que el coche instale las actualizaciones pendientes."
+      ],
+      titulo: "Si salta el aviso de cambiar la batería"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Cómo sé si mi batería es de plomo o de litio?",
+        respuesta: "En Controles, Software, Información adicional del vehículo. No te fíes solo del año: el corte de finales de 2021 es aproximado y el manual lo da para las fábricas de Shanghái y Fremont."
+      },
+      {
+        pregunta: "¿Cada cuánto hay que cambiar la batería de 12 V?",
+        respuesta: "Tesla no da un plazo fijo para ninguno de los dos tipos. La señal es el aviso en pantalla de programar servicio para cambiar la batería de baja tensión; pide la cita cuanto antes."
+      },
+      {
+        pregunta: "¿Puedo montar una batería de 12 V normal en un Highland o un Juniper?",
+        respuesta: "No. Esos coches llevan una de iones de litio de 15,5 V y esperan esa batería. Una de plomo de 12 V no es el recambio, aunque la gente siga llamándola la batería de 12 V."
+      },
+      {
+        pregunta: "¿Puedo arrancar otro coche con mi Tesla?",
+        respuesta: "No. El manual dice que el Model 3 y el Model Y no pueden utilizarse para arrancar otro vehículo y que hacerlo puede causar daños. Al revés sí: el tuyo se puede arrancar con una fuente externa en los puntos indicados."
+      }
+    ],
+    relacionados: [
+      "bateria-tesla-model-y",
+      "bateria-tesla-model-3",
+      "abrir-frunk-tesla-sin-bateria",
+      "codigos-de-error-tesla"
+    ],
+    respuesta: [
+      "Todos los Model 3 y Model Y llevan una batería pequeña de baja tensión además de la grande que mueve el coche, pero no todas son de 12 V. Los antiguos llevan una de plomo-ácido de 12 V y los nuevos, una de iones de litio de 15,5 V.",
+      "El corte está hacia finales de 2021 en los Model 3 hasta 2023 y Model Y hasta 2024. Todos los Highland, Juniper y Standard llevan la de litio. No hay un plazo fijo de cambio: la señal es el aviso en pantalla de programar servicio para cambiar la batería de baja tensión."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "La batería de baja tensión alimenta los ordenadores, los cierres de las puertas, la pantalla y el pestillo del maletero delantero. La batería principal la mantiene cargada también con el coche aparcado y desenchufado, mientras la carga mostrada no baje a alrededor del 0 %.",
+          "Por eso dejar el coche llegar al 0 % es tan mala idea: puede dañar componentes como esta batería, y Tesla avisa de que esos gastos corren por tu cuenta. Si vas a dejar el coche parado semanas, déjalo enchufado y con carga de sobra."
+        ],
+        titulo: "Para qué sirve si ya hay una batería grande"
+      },
+      {
+        parrafos: [
+          "Si tu coche lleva plomo-ácido, el recambio tiene que ser del mismo tipo. Tesla lo dice claro para la de plomo: montar otro tipo puede causar daños que la garantía no cubre. En los coches norteamericanos el manual cita una AtlasBX o Hankook 85B24LS de 12 V y 45 Ah; esa referencia es para esos coches, no la uses como compra directa para un coche europeo sin confirmarla con tu bastidor.",
+          "Para la de litio no hay procedimiento de cambio para el propietario en el manual. No es una batería de 12 V de tienda de recambios ni se sustituye por una de plomo aunque encaje en el hueco: su tensión es de 15,5 V y el coche espera esa batería."
+        ],
+        titulo: "Plomo y litio no se intercambian"
+      },
+      {
+        lista: [
+          "Con la batería de baja tensión descargada, primero hay que abrir el maletero delantero dando corriente a los cables que hay tras la tapa de la anilla de remolque delantera, rojo con rojo y negro con negro, 30 segundos como máximo y desconectando primero el negro.",
+          "Esos cables solo sueltan el pestillo: no cargan la batería ni abren un coche bloqueado que todavía tiene corriente.",
+          "Después se arranca con pinzas en los puntos que indica el manual de tu coche, que cambian según sea de plomo o de litio. La pantalla puede tardar varios minutos en encenderse.",
+          "Nunca uses tu Tesla para arrancar otro coche, y nunca arranques el tuyo a través de la toma de corriente del habitáculo: el manual lo desaconseja y puede causar daños.",
+          "En cuanto la pantalla responda, enchufa el coche a cargar y pide cita para revisar o cambiar la batería de baja tensión."
+        ],
+        titulo: "Si el coche ya no responde"
+      }
+    ],
+    slug: "bateria-12v-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Batería de baja tensión",
+          "Quién la cambia"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Plomo-ácido de 12 V si se fabricó antes de octubre de 2021 en Shanghái o de diciembre de 2021 en Fremont; litio después",
+            "La de plomo tiene procedimiento para el propietario en coches norteamericanos; en Europa, pide cita o taller"
+          ],
+          [
+            "Model 3 Highland",
+            "Iones de litio de 15,5 V",
+            "Servicio Tesla o taller que trabaje baterías de baja tensión de litio"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Plomo-ácido de 12 V en los primeros; litio desde el mismo corte de finales de 2021",
+            "Igual que el Model 3 de esos años: comprueba antes cuál llevas"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Iones de litio de 15,5 V",
+            "Servicio Tesla o taller especializado"
+          ],
+          [
+            "Standard (Model 3 y Model Y)",
+            "Iones de litio de 15,5 V",
+            "Servicio Tesla o taller especializado"
+          ]
+        ],
+        nota: "Las fechas de corte son aproximadas y el manual las da para Shanghái y Fremont. Para saber qué lleva tu coche, mira en Controles, Software, Información adicional del vehículo.",
+        titulo: "Qué batería de baja tensión lleva cada versión"
+      }
+    ],
+    titulo: "Batería de 12 V de tu Tesla: cuál lleva y qué hacer"
+  },
+  {
+    descripcion: "Colchón oficial Tesla de 191 x 130 cm en el Model Y y 210 x 131 cm en el Model 3 desde 2024, qué cabe en los anteriores y cómo medir tu coche.",
+    enlaces: [
+      {
+        ruta: "/modelo/model-y",
+        texto: "Accesorios para el Model Y"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Colchón hinchable para el Model Y, tienda Tesla España",
+        url: "https://shop.tesla.com/es_es/product/colchon-hinchable-para-el-model_y"
+      },
+      {
+        texto: "Colchón hinchable para el Model 3, tienda Tesla España",
+        url: "https://shop.tesla.com/es_es/product/model-3-air-mattress"
+      },
+      {
+        texto: "Colchón de espuma a medida 192 x 105 cm y compatibilidades",
+        url: "https://www.greendrive-accessories.com/es/content/85-colchon-tesla-dormir-coche-modo-camping"
+      },
+      {
+        texto: "Modo acampada, manual del Model 3",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html"
+      }
+    ],
+    grupo: "medidas",
+    h1: "Qué medida de colchón cabe en tu Model 3 o Model Y para dormir",
+    icono: "🛏️",
+    nombre: "Colchón: medidas",
+    pasos: {
+      lista: [
+        "Abate del todo los asientos traseros y echa los delanteros hacia delante hasta donde puedas dormir sin que te molesten al conducir al día siguiente.",
+        "Mide el largo útil desde el borde interior del maletero hasta el respaldo de los asientos delanteros, en la posición en la que vas a dormir.",
+        "Mide el ancho entre los pasos de rueda traseros: es el punto más estrecho y manda sobre cualquier colchón rectangular.",
+        "Mide la altura libre sobre la zona de las piernas. En el Model 3 queda la bandeja fija bajo la luneta trasera; en el Model Y hay bastante más aire sobre la cabeza.",
+        "Compara esas tres medidas con la ficha del colchón y confirma que la ficha cita tu modelo y tu año, no solo la marca."
+      ],
+      titulo: "Cómo medir tu coche antes de comprar"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Qué medida de colchón compro para un Model Y?",
+        respuesta: "La referencia es 191 x 130 x 8 cm, la del colchón oficial, válido para todos los Model Y. Si prefieres espuma sin inflar, los a medida de 192 x 105 cm encajan entre los pasos de rueda."
+      },
+      {
+        pregunta: "¿El colchón oficial del Model 3 vale para uno de 2022?",
+        respuesta: "No. Tesla lo indica solo para Model 3 fabricados a partir de 2024. Para un Model 3 anterior, busca uno a medida de unos 192 x 105 cm que cite tu año."
+      },
+      {
+        pregunta: "¿Por qué unos colchones miden 130 cm de ancho y otros 105 cm?",
+        respuesta: "Porque son productos distintos: el oficial de Tesla declara 130 cm de ancho total y el de espuma a medida, 105 cm. Antes de comprar, mide tu coche y confirma que la ficha cita tu modelo y año."
+      },
+      {
+        pregunta: "¿Se puede dormir en el coche con la climatización puesta?",
+        respuesta: "Sí, con el modo acampada, que mantiene la temperatura y la pantalla con el coche en estacionamiento. Ten en cuenta que desactiva el Modo centinela y la alarma, y deja batería de sobra para el día siguiente."
+      }
+    ],
+    relacionados: [
+      "maletero-tesla-model-y",
+      "maletero-tesla-model-3",
+      "medidas-tesla-model-y"
+    ],
+    respuesta: [
+      "Para el Model Y, la medida de referencia es 191 x 130 x 8 cm: es el colchón hinchable oficial de Tesla y la marca dice que vale para todos los Model Y. Para el Model 3 Highland, el oficial mide 210 x 131 x 10 cm y Tesla lo limita a los Model 3 fabricados a partir de 2024.",
+      "Si tu Model 3 es anterior a 2024, busca un colchón a medida de unos 192 x 105 cm. Es más estrecho porque va cortado entre los pasos de rueda, y en un Model 3 se duerme más justo de altura que en un Model Y."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "El colchón de espuma a medida típico mide 192 x 105 x 6,6 cm, va en tres piezas encajables y se guarda comprimido en una bolsa con correas en el hueco bajo el piso del maletero. No hay que inflar nada: se despliega, se coloca y a dormir. Su punto débil es el ancho: 105 cm para dos personas es justo, sobre todo si uno de los dos se mueve mucho.",
+          "El hinchable oficial de Tesla es más ancho sobre el papel, 130 cm en el Model Y y 131 cm en el Model 3. Lleva bomba de aire y se desinfla para guardarlo en el hueco trasero. A cambio, dependes de la bomba y de que no se pinche; por eso incluye kit o parches de reparación."
+        ],
+        titulo: "Espuma a medida o hinchable"
+      },
+      {
+        parrafos: [
+          "En el Model Y el portón y el techo alto dejan sentarse en la cama y cambiarse dentro. En el Model 3, berlina con tapa de maletero y bandeja fija, el colchón entra doblado o enrollado por una boca más pequeña y la altura sobre las piernas es la que es: un colchón muy grueso te deja sin sitio para girarte. Por eso en el Model 3 manda un colchón fino o el oficial, y conviene probar antes de una ruta larga.",
+          "Para dos personas y varias noches, el Model Y es el coche. Para una noche de paso, el Model 3 cumple si aceptas dormir encajado."
+        ],
+        titulo: "Dormir en el Model 3 no es dormir en el Model Y"
+      },
+      {
+        lista: [
+          "El modo acampada mantiene la climatización y la pantalla encendidas con el coche en estacionamiento, y alimenta los puertos USB y la toma de baja tensión.",
+          "Con el modo acampada activo se desactivan el Modo centinela y la alarma, y el cierre por alejamiento no funciona: cierra tú las puertas.",
+          "No duermas con la batería principal baja: si llega a niveles muy bajos, la climatización se apaga. Deja margen para llegar a un cargador al despertar.",
+          "El colchón es solo con el coche parado. Recógelo y vuelve a poner los asientos antes de circular, como avisa la propia Tesla en sus colchones."
+        ],
+        titulo: "Modo acampada y seguridad"
+      }
+    ],
+    slug: "colchon-tesla-medidas",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Colchón que encaja",
+          "Ojo con esto"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "A medida de unos 192 x 105 x 6,6 cm, en tres piezas",
+            "El oficial de Tesla no es para tu coche: es solo para Model 3 desde 2024"
+          ],
+          [
+            "Model 3 Highland",
+            "Oficial Tesla de 210 x 131 x 10 cm, o a medida de 192 x 105 cm",
+            "La bandeja fija bajo la luneta deja poca altura sobre las piernas"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Oficial Tesla de 191 x 130 x 8 cm, o a medida de 192 x 105 cm",
+            "El de espuma a medida se cita para Model Y 2021-2024"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Oficial Tesla de 191 x 130 x 8 cm",
+            "En colchones de espuma de terceros, confirma que citan el Juniper 2025 en adelante"
+          ],
+          [
+            "Standard (Model 3 y Model Y)",
+            "El oficial de cada modelo: 210 x 131 cm en el 3 y 191 x 130 cm en el Y",
+            "Tesla dice que el del Model Y vale para todos los Model Y y el del Model 3, para los fabricados desde 2024"
+          ]
+        ],
+        nota: "Las medidas son del colchón desplegado, con los asientos traseros totalmente abatidos. Confirma siempre modelo y año en la ficha del colchón.",
+        titulo: "Medida que cabe según tu versión"
+      }
+    ],
+    titulo: "Colchón para dormir en tu Tesla: medidas por modelo"
+  },
+  {
+    aviso: "Si cambias los filtros y el olor sigue, pide cita en vez de seguir cambiando filtros.",
+    descripcion: "Dos filtros de cabina cada 2 años en Model 3 y Model Y, HEPA cada 3 solo en el Model Y que lo lleva, referencias equivalentes y cómo cambiarlos.",
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model 3 2017-2023, intervalos de servicio",
+        url: "https://www.tesla.com/ownersmanual/2017_2023_model3/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Manual del Model Y, intervalos de servicio y HEPA",
+        url: "https://service.tesla.com/docs/Public/diy/modely/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Filtro de aire del Model 3/Y en la tienda Tesla España",
+        url: "https://shop.tesla.com/es_es/product/filtro-de-aire-del-model_3_y"
+      },
+      {
+        texto: "Purflux AHH736-2, equivalencias Bosch, Mann y Tesla",
+        url: "https://www.purfluxgroupcatalog.com/BI/fichiers/PDF/PFX_1512_AHH736-2_SP.pdf"
+      },
+      {
+        texto: "Model Y Standard frente a Premium, sin filtro HEPA",
+        url: "https://testcoches.es/modelos/tesla-model-y-2025/"
+      },
+      {
+        texto: "Tesla, guía para el propietario del Model 3: filtros de cabina, tornillo T20 o pestañas y cables naranjas",
+        url: "https://service.tesla.com/docs/Public/diy/model3/es_es/GUID-ECA7C07B-7944-496B-8FC5-12762BF061F1.html"
+      },
+      {
+        texto: "Manual del Model Y: filtros de cabina, tornillo de 6 mm o pestañas y HEPA si está instalado",
+        url: "https://www.tesla.com/ownersmanual/2020_2024_modely/es_mx/GUID-ECA7C07B-7944-496B-8FC5-12762BF061F1.html"
+      },
+      {
+        texto: "Valeo, filtros de habitáculo: partículas y carbón activado contra olores y gases",
+        url: "https://www.valeo.com/en/cabin-filters/"
+      }
+    ],
+    grupo: "uso",
+    h1: "Filtro de habitáculo de tu Tesla: cada cuánto cambiarlo y cuál comprar",
+    icono: "🌬️",
+    nombre: "Filtro del habitáculo",
+    pasos: {
+      lista: [
+        "Apaga la climatización, echa el asiento del acompañante hacia atrás del todo y retira la alfombrilla.",
+        "Retira el panel de los pies del acompañante y el lateral derecho de la consola central, soltando los clips con cuidado y sin tirar de los cables de la luz ni del altavoz.",
+        "Suelta la tapa del módulo de climatización según tu modelo: en el Model 3 puede ir con un tornillo T20, un híbrido T20/6 mm o pestañas de bloqueo; en el Model Y, con un tornillo de 6 mm o con pestañas. En el Model 3, si hay cables naranjas de alta tensión unidos a la tapa, no los estires, dobles ni dañes; si están dañados, para y pide cita.",
+        "Dobla las pestañas de los filtros, saca primero el superior y después levanta el inferior para sacarlo de su alojamiento.",
+        "Mete primero el filtro nuevo inferior y luego el superior, con las flechas de los dos apuntando hacia la parte trasera del coche, y dobla las pestañas hacia dentro.",
+        "Vuelve a montar tapa y paneles, enciende la climatización para comprobar que sale aire y restablece el intervalo del filtro en el resumen de mantenimiento de la pantalla."
+      ],
+      titulo: "Cómo cambiar los dos filtros de cabina"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Cuántos filtros de habitáculo lleva mi Tesla?",
+        respuesta: "Dos de cabina, uno encima del otro, en todos los Model 3 y Model Y. Si tu Model Y lleva HEPA, suma dos filtros HEPA y dos de carbón bajo el maletero delantero."
+      },
+      {
+        pregunta: "¿El filtro del Highland o del Juniper es distinto?",
+        respuesta: "No. Tesla indica el mismo filtro de cabina para todos los Model 3 y Model Y, y se requieren dos unidades. Lo que cambia es cómo va sujeta la tapa según el modelo y la fecha de fabricación: tornillo T20 o híbrido en el Model 3, tornillo de 6 mm en el Model Y, o pestañas en algunos coches."
+      },
+      {
+        pregunta: "¿Cada cuánto se cambia el HEPA?",
+        respuesta: "Cada 3 años, junto con los dos filtros de carbón, y solo en el Model Y que lo lleva equipado. El Model Y Standard no lo lleva y en el manual del Model 3 no figura un plazo de HEPA."
+      },
+      {
+        pregunta: "¿Puedo cambiarlo yo en casa?",
+        respuesta: "Sí, Tesla publica el procedimiento para el propietario. Apaga la climatización, pon las flechas hacia la parte trasera del coche y restablece el intervalo en el resumen de mantenimiento al terminar."
+      }
+    ],
+    relacionados: [
+      "escobillas-tesla-medida-y-cambio",
+      "model-y-juniper-diferencias",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "En el Model 3 y en el Model Y los filtros de la cabina se cambian cada 2 años y son dos unidades, una encima de la otra tras el guarnecido de los pies del acompañante. El mismo filtro sirve para todos los Model 3 y Model Y, también Highland, Juniper y Standard.",
+      "Aparte va el conjunto HEPA con filtros de carbón del Model Y que lo lleva equipado: ese toca cada 3 años. El Model Y Standard no lo lleva, y en el manual del Model 3 no figura un plazo de HEPA."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "La referencia original de Tesla es 1107681-00-A, también citada como 110768100A y 110768100B. En catálogos de fabricantes de filtros, esa misma pieza aparece como Purflux AHH736-2, Bosch A8583 (0 986 628 583) y Mann FP 25 015, en formato de dos filtros por coche. Purflux da para el suyo 243 mm de largo, 143 mm de ancho y 30 mm de alto.",
+          "Antes de pedir, cruza la referencia con tu modelo y año en el buscador del fabricante. Hay filtros combinados con carbón activado, que además de atrapar polvo y partículas capturan olores y ciertos gases, y filtros de partículas para polvo y polen."
+        ],
+        titulo: "Referencias que encajan"
+      },
+      {
+        parrafos: [
+          "En el Model Y que lo lleva equipado, el conjunto HEPA trabaja junto a dos filtros de carbón y su plazo es cada 3 años. No sustituye a los dos filtros de cabina: cada sistema tiene su fecha.",
+          "Si tu Model Y es Standard, no busques ese conjunto: esa versión viene sin filtro HEPA. En el manual del Model 3 no figura un plazo de HEPA."
+        ],
+        titulo: "El HEPA del Model Y es otra cosa"
+      },
+      {
+        lista: [
+          "Sale menos aire por los difusores con el ventilador al mismo nivel que antes: al acumularse polvo, hollín y polen, el filtro se atasca y el aire pasa peor.",
+          "Circulas mucho por ciudad o por zonas con polvo o polen: adelanta el cambio si notas esa pérdida de caudal."
+        ],
+        titulo: "Señales de que toca antes de los 2 años"
+      }
+    ],
+    slug: "filtro-habitaculo-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Filtro de cabina",
+          "HEPA y carbón"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Dos unidades, cada 2 años",
+            "Sin plazo HEPA en su manual"
+          ],
+          [
+            "Model 3 Highland",
+            "Dos unidades, cada 2 años",
+            "Sin plazo HEPA en su manual"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Dos unidades, cada 2 años",
+            "Dos HEPA y dos de carbón cada 3 años, si lo lleva equipado"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Dos unidades, cada 2 años",
+            "Dos HEPA y dos de carbón cada 3 años"
+          ],
+          [
+            "Standard (Model 3 y Model Y)",
+            "Dos unidades, cada 2 años",
+            "Model Y Standard sin HEPA"
+          ]
+        ],
+        nota: "Tesla vende el filtro de cabina por separado y avisa de que se requieren dos unidades. No compres solo uno.",
+        titulo: "Qué filtro lleva cada versión"
+      }
+    ],
+    titulo: "Filtro de habitáculo Tesla: cuál lleva y cada cuánto"
+  },
+  {
+    aviso: "Si tu coche deslumbra a menudo o un faro alumbra distinto del otro, no lo dejes en manos del automatismo: quita las largas y pide revisión del reglaje.",
+    descripcion: "Faros matriciales y adaptativos en Model 3 y Model Y en Europa: qué lleva cada versión, cómo comprobarlo en pantalla y cómo usar las largas sin deslumbrar.",
+    enlaces: [
+      {
+        ruta: "/guias/compatibilidad-accesorios-tesla-highland-juniper-legacy",
+        texto: "Compatibilidad entre Highland, Juniper y versiones anteriores"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual Tesla Model 3, luces y faros adaptativos",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-1C209641-AA23-47AC-B0D1-3FE3779CF222.html"
+      },
+      {
+        texto: "Manual Tesla Model Y hasta 2024, luces",
+        url: "https://www.tesla.com/ownersmanual/2020_2024_modely/es_es/GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html"
+      },
+      {
+        texto: "Activación europea con software 2024.8",
+        url: "https://www.notebookcheck.org/Los-Teslas-heredados-reciben-una-actualizacion-de-las-luces-de-carretera-adaptativas-asi-como-mas-paises-y-funciones-de-faros-matriciales.812932.0.html"
+      },
+      {
+        texto: "Model Y Standard en España, sin faros adaptativos",
+        url: "https://forococheselectricos.com/noticias/tesla-model-y-standard-precio-espana-20251010-38561.html"
+      },
+      {
+        texto: "Model 3 Standard europeo con faros adaptativos",
+        url: "https://www.coches.net/noticias/nuevo-tesla-model-3-standard"
+      },
+      {
+        texto: "Reglamento General de Circulación, artículo 102",
+        url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20250617&tn=1#a102"
+      }
+    ],
+    grupo: "uso",
+    h1: "Luces del Model 3 y del Model Y: qué faros lleva cada versión",
+    icono: "💡",
+    nombre: "Luces del Tesla",
+    pasos: {
+      lista: [
+        "En Controles, entra en Luces y deja las exteriores en Automático.",
+        "Busca Faros adaptativos y déjalo activado si tu coche lo ofrece.",
+        "En carretera oscura, pon las largas como indique tu coche. Si tiene faros adaptativos, atenuará los píxeles que apuntan a otros vehículos.",
+        "Si ves que deslumbras, quita las largas tú. El sistema ayuda, pero no sustituye tu criterio.",
+        "Con poca visibilidad, comprueba que van encendidas las de cruce y las traseras."
+      ],
+      titulo: "Cómo comprobar y usar tus faros"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Mi Model 3 de 2020 tiene faros matriciales?",
+        respuesta: "Depende del equipamiento. Mira si en Controles y Luces aparece Faros adaptativos; si no aparece, no des por hecho que los tiene."
+      },
+      {
+        pregunta: "¿El Model Y Standard tiene largas adaptativas?",
+        respuesta: "No. El Model Y Standard pierde los faros adaptativos frente a otros acabados."
+      },
+      {
+        pregunta: "¿Puedo dejar las largas siempre puestas de noche?",
+        respuesta: "No sin mirar. Con faros adaptativos puedes llevarlas más tiempo en carretera oscura, pero si el sistema no recorta bien o hay niebla, lluvia o peatones, pasa a cruce."
+      },
+      {
+        pregunta: "¿Una actualización puede darme faros adaptativos?",
+        respuesta: "Solo si el coche ya tiene el equipamiento adecuado. En Europa la función se activó por software en 2024 en coches heredados; comprueba el ajuste en tu pantalla."
+      }
+    ],
+    relacionados: [
+      "model-y-juniper-diferencias",
+      "model-3-highland-diferencias",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "Algunos Model 3 y Model Y en Europa tienen faros adaptativos: mantienen las largas y atenúan solo los píxeles que deslumbrarían a quien viene de frente o va delante. El Model Y Standard no los lleva.",
+      "No te fíes solo del año. En la pantalla, en Controles y Luces, busca Faros adaptativos: si aparece el ajuste, tu coche lo tiene. Si no aparece, no des por hecho que una actualización lo va a añadir."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "Con largas automáticas clásicas, el coche elige entre cruce y carretera: si detecta luz delante, quita las largas enteras. Con faros matriciales adaptativos, las largas siguen puestas y se oscurece solo la zona del otro coche. Por eso ves un hueco oscuro alrededor del vehículo de delante y el resto de la carretera sigue iluminado a lo lejos.",
+          "El manual avisa de que la función depende del equipamiento y del software. Por eso manda lo que enseñe tu pantalla, no solo el año del coche."
+        ],
+        titulo: "Matriz no es lo mismo que largas automáticas"
+      },
+      {
+        parrafos: [
+          "La prueba buena es la pantalla: busca Faros adaptativos en Controles y Luces.",
+          "Si el ajuste no aparece con el coche actualizado, pide a Tesla que confirme el equipamiento por bastidor antes de comprar un faro de recambio."
+        ],
+        titulo: "Cómo comprobarlo en tu coche"
+      },
+      {
+        parrafos: [
+          "Que el coche gestione las largas no te quita la obligación de no deslumbrar. El Reglamento General de Circulación dedica su artículo 102 al deslumbramiento y exige pasar a cruce cuando la larga puede molestar a otro usuario. Tesla dice lo mismo en el manual: Faros adaptativos es una ayuda con limitaciones y el conductor debe llevar los faros bien ajustados según el tiempo y la carretera.",
+          "Si un faro alumbra alto, bajo o torcido tras un golpe o un cambio de faro, pide reglaje en taller."
+        ],
+        titulo: "Normativa y responsabilidad en España"
+      },
+      {
+        lista: [
+          "Si ves agua acumulada dentro de un faro o la luz se ve tapada, pide cita en Tesla.",
+          "Comprueba en tu coche qué iluminación lleva: el equipamiento cambia según versión y acabado.",
+          "Con poca luz, revisa que las luces exteriores y traseras van encendidas."
+        ],
+        titulo: "Condensación, ambiente y otros detalles"
+      }
+    ],
+    slug: "luces-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Faros",
+          "Largas adaptativas por píxeles"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Depende del equipamiento",
+            "Solo si aparece el ajuste; la activación europea llegó con el software 2024.8"
+          ],
+          [
+            "Model 3 Highland",
+            "Comprueba el ajuste en pantalla",
+            "Si aparece Faros adaptativos, sí"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Depende del equipamiento",
+            "Solo si aparece el ajuste; la activación europea llegó con el software 2024.8"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Comprueba el ajuste en pantalla",
+            "Si aparece Faros adaptativos, sí"
+          ],
+          [
+            "Model Y Standard",
+            "Sin faros adaptativos",
+            "No"
+          ]
+        ],
+        nota: "Tesla avisa en el manual de que la función depende de la región, la configuración, las opciones compradas y el software. En un coche importado de fuera de Europa, manda lo que enseñe su pantalla.",
+        titulo: "Qué faros lleva cada versión en Europa"
+      }
+    ],
+    titulo: "Luces de Tesla Model 3 y Model Y: matriz y adaptativas"
+  },
+  {
+    aviso: "Si cambias de diámetro de llanta, comprueba antes que la combinación está en tu ficha técnica o es equivalente legal, y que la llanta deja hueco a la pinza de freno, sobre todo en Performance.",
+    descripcion: "Medidas de fábrica del Model 3 y el Model Y por generación, índices mínimos, marca T, espuma acústica y cómo elegir sin perder autonomía.",
+    enlaces: [
+      {
+        ruta: "/guias/cadenas-de-nieve-tesla-model-3-model-y",
+        texto: "Cadenas de nieve para Model 3 y Model Y"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model 3 Highland, Europa: ruedas y neumáticos",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/Owners_Manual.pdf"
+      },
+      {
+        texto: "Manual del Model Y: ruedas, neumáticos e índices mínimos",
+        url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+      },
+      {
+        texto: "Michelin España: Pilot Sport EV para eléctricos",
+        url: "https://espacioprensa.michelin.es/notas/nuevo-michelin-pilot-sport-ev/"
+      },
+      {
+        texto: "Continental España: neumáticos para vehículos eléctricos",
+        url: "https://www.continental-neumaticos.es/about-us/stories/the-right-tire-for--almost--every-e-vehicle/"
+      },
+      {
+        texto: "Manual Model Y hasta 2024: marca T en el flanco",
+        url: "https://www.tesla.com/ownersmanual/2020_2024_modely/es_mx/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+      }
+    ],
+    grupo: "medidas",
+    h1: "Qué neumáticos poner a tu Tesla: medida por versión",
+    icono: "🔧",
+    nombre: "Qué neumáticos poner",
+    pasos: {
+      lista: [
+        "Lee la medida y la presión en la etiqueta del montante de la puerta, no de memoria ni de un configurador.",
+        "Copia también el índice de carga, la letra de velocidad y si lleva XL: el nuevo debe igualar o superar los tres.",
+        "Decide el tipo según tu uso: verano, todo tiempo con símbolo de nieve o invierno si subes a la nieve a menudo.",
+        "Compara la etiqueta europea: agarre en mojado, resistencia a la rodadura y ruido. En un eléctrico, la rodadura se nota en autonomía."
+      ],
+      titulo: "Antes de pedirlos"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Tienen que ser los cuatro iguales?",
+        respuesta: "Lo ideal es el mismo modelo en los cuatro, y como mínimo el mismo en cada eje. En los Performance con traseros más anchos, respeta la pareja de medidas de fábrica."
+      },
+      {
+        pregunta: "¿Vale un neumático todo tiempo todo el año?",
+        respuesta: "En buena parte de España sí, si lleva el símbolo de nieve de tres picos y cumple medida e índices. Si subes a la nieve a menudo, un invierno de verdad agarra mejor en frío."
+      },
+      {
+        pregunta: "¿Pierdo autonomía si cambio de marca?",
+        respuesta: "Puedes perder o ganar algo según la resistencia a la rodadura. Mira esa nota en la etiqueta europea y compárala con la de tu neumático actual antes de decidir."
+      },
+      {
+        pregunta: "¿Cada cuánto hay que cambiarlos?",
+        respuesta: "Cuando la banda de rodadura se acerca a los testigos o el neumático envejece, aunque le quede dibujo. Revisa cortes, bultos y desgaste irregular en cada rotación."
+      }
+    ],
+    relacionados: [
+      "ruedas-y-presion-tesla-model-y",
+      "ruedas-y-presion-tesla-model-3",
+      "calibrar-presion-neumaticos-tesla",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "Pon la medida que marca la etiqueta del montante de la puerta del conductor y tu ficha técnica, con índice de carga y velocidad iguales o superiores. Esa etiqueta manda sobre cualquier tabla, incluida esta.",
+      "Como referencia, el manual actual del Model Y marca 235/55R18 en 18 pulgadas, 255/45R19 en 19 y 255/40R20 en 20, con traseros más anchos en el Performance. En el Model 3, manda la etiqueta y la ficha de tu coche."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "Los neumáticos desarrollados con Tesla se identifican por una marca T en el flanco, como T0, T1 o T2. Tesla dice que están desarrollados para funcionar con el vehículo y optimizar rendimiento, seguridad, fiabilidad y durabilidad.",
+          "No es obligatorio montar marca T: puedes poner otro neumático de la medida e índices correctos. Si el tuyo lleva espuma interior y montas uno sin ella, avisa al taller antes de reparar un pinchazo, porque el procedimiento puede cambiar."
+        ],
+        titulo: "Marca T y espuma acústica"
+      },
+      {
+        parrafos: [
+          "Michelin y Continental coinciden en lo mismo: el peso de la batería y el par instantáneo castigan la banda de rodadura, y el ruido de rodadura se oye más. Por eso los neumáticos pensados para eléctricos refuerzan la estructura, cuidan la resistencia a la rodadura para no perder autonomía y trabajan el ruido con espumas y dibujos específicos.",
+          "Eso no significa que necesites un neumático con la palabra eléctrico en el nombre. Significa que conviene mirar carga, rodadura y ruido con más cuidado que en un coche ligero, y rotar y alinear cuando toca para que el desgaste sea parejo."
+        ],
+        titulo: "Por qué un eléctrico gasta más neumático"
+      },
+      {
+        lista: [
+          "Bajar el índice de carga o quitar el XL porque esa medida sale más barata.",
+          "Montar una medida distinta sin comprobar equivalencia y ficha técnica.",
+          "Mezclar modelos muy distintos entre ejes o dejar un neumático muy gastado junto a uno nuevo en el mismo eje.",
+          "Olvidar actualizar la configuración de ruedas y neumáticos en la pantalla tras cambiar de medida o rotar.",
+          "Inflar a la presión máxima que pone el flanco: la buena es la de la etiqueta de la puerta, en frío."
+        ],
+        titulo: "Errores que salen caros"
+      }
+    ],
+    slug: "neumaticos-tesla-cuales-poner",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Llanta",
+          "Neumático"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "La de tu coche",
+            "La medida de la etiqueta de la puerta y de tu ficha técnica"
+          ],
+          [
+            "Model 3 Highland",
+            "La de tu coche",
+            "La de la etiqueta y la ficha; en el Performance, el manual marca 275/30R20 detrás"
+          ],
+          [
+            "Model Y hasta 2024",
+            "19 / 20 / 21 pulgadas",
+            "255/45R19 · 255/40R20 · Performance: 255/35R21 delante y 275/35R21 detrás"
+          ],
+          [
+            "Model Y Juniper",
+            "18 / 19 / 20 / 21 pulgadas",
+            "235/55R18 · 255/45R19 · 255/40R20 · Performance: 255/35R21 delante y 275/35R21 detrás"
+          ],
+          [
+            "Model Y Standard",
+            "18 pulgadas",
+            "235/55R18, índice 104 XL y velocidad H como mínimo"
+          ]
+        ],
+        nota: "En el Model Y, Tesla marca mínimos XL: 104 en 18 y 19 pulgadas, 101 o 104 en 20, y 98 delante y 103 detrás en el 21 del Performance. No bajes de ahí.",
+        titulo: "Medidas de fábrica por versión"
+      }
+    ],
+    titulo: "Qué neumáticos poner a tu Tesla Model 3 o Y"
+  },
+  {
+    descripcion: "Pantalla trasera de 8 pulgadas en el Model 3 Highland y el Model Y Juniper, menos en los Standard. Los modelos anteriores no la llevan.",
+    enlaces: [
+      {
+        ruta: "/modelo/model-y",
+        texto: "Accesorios para el Model Y"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model 3, pantalla táctil trasera",
+        url: "https://www.tesla.com/ownersmanual/model3/es_pr/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+      },
+      {
+        texto: "Manual del Model Y, difusores y coches sin pantalla trasera",
+        url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-CED714A6-5EED-4CDC-86B9-39131F5D2FA6.html"
+      },
+      {
+        texto: "Qué Tesla tienen pantalla trasera y de qué tamaño",
+        url: "https://tescast.app/es/pantalla-trasera-tesla-explicada"
+      },
+      {
+        texto: "Model 3 Standard en España, sin pantalla de segunda fila",
+        url: "https://forococheselectricos.com/noticias/tesla-model-3-standard-espana-precio-35000-euros-20251205-39151.html"
+      },
+      {
+        texto: "Model Y Standard frente a Premium en España",
+        url: "https://testcoches.es/modelos/tesla-model-y-2025/"
+      }
+    ],
+    grupo: "uso",
+    h1: "Pantalla trasera de Tesla: qué Model 3 y Model Y la llevan y para qué sirve",
+    icono: "📺",
+    nombre: "Pantalla trasera",
+    preguntas: [
+      {
+        pregunta: "¿Mi Model Y de 2023 tiene pantalla trasera?",
+        respuesta: "No. La pantalla trasera llegó con el Model Y Juniper de 2025 y el Standard no la trae. Los Model Y hasta 2024 no la llevan."
+      },
+      {
+        pregunta: "¿El Model 3 Standard lleva pantalla trasera?",
+        respuesta: "No. Aunque es un Highland, la versión Standard pierde la pantalla de la segunda fila y las salidas de aire traseras pasan a ser manuales. Lo mismo pasa en el Model Y Standard."
+      },
+      {
+        pregunta: "¿Se puede ver vídeo en la pantalla trasera en marcha?",
+        respuesta: "Sí, el vídeo de atrás sigue con imagen y sonido mientras conduces; la que se pausa es la pantalla delantera. Necesitas datos y la suscripción de cada servicio."
+      },
+      {
+        pregunta: "¿Cuántos auriculares se pueden conectar?",
+        respuesta: "Hasta dos juegos de auriculares Bluetooth, emparejados desde los ajustes de la pantalla trasera o desde la aplicación de control de la pantalla delantera."
+      }
+    ],
+    relacionados: [
+      "model-3-highland-diferencias",
+      "model-y-juniper-diferencias",
+      "tesla-standard-o-premium"
+    ],
+    respuesta: [
+      "La pantalla trasera de 8 pulgadas viene en todos los Model 3 Highland y Model Y Juniper menos los Standard. Los anteriores al Highland y los Model Y hasta 2024 no la tienen, y las versiones Standard de los dos modelos tampoco, aunque sean coches nuevos.",
+      "Sirve para que los pasajeros de atrás controlen su climatización y la calefacción de sus asientos, muevan el asiento del acompañante, escuchen música, vean vídeo de las aplicaciones de Tesla y jueguen, con hasta dos auriculares Bluetooth emparejados."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "El manual enumera para la pantalla trasera el encendido del climatizador trasero, la velocidad del ventilador y la dirección del aire, el control de la calefacción de los asientos traseros y el movimiento del asiento del acompañante hacia delante o hacia atrás. En el Model Y también se reclinan y abaten los asientos traseros desde esa pantalla.",
+          "En entretenimiento hay control de la música, acceso a los servicios de vídeo de Tesla y juegos. También se puede ver la ruta en tiempo real y los alrededores del coche. Para el sonido se emparejan hasta dos juegos de auriculares Bluetooth desde los ajustes de la propia pantalla o desde la pantalla delantera."
+        ],
+        titulo: "Qué se puede hacer desde atrás"
+      },
+      {
+        parrafos: [
+          "El vídeo de atrás sigue funcionando mientras conduces: es la pantalla delantera la que pausa el vídeo al salir de estacionamiento. Eso sí, hacen falta datos, por wifi, por el punto de acceso del móvil o con conectividad premium, y cada servicio de vídeo pide su propia suscripción.",
+          "Lo que no hay es un navegador normal con barra de direcciones. Solo funcionan las aplicaciones de vídeo de Tesla; una web de streaming abierta en el navegador delantero no aparece en la pantalla trasera. Si tu plan era que los niños vieran cualquier página, cuenta con una tableta."
+        ],
+        titulo: "Vídeo en marcha, navegador no"
+      },
+      {
+        parrafos: [
+          "Desde los asientos delanteros se manda sobre la pantalla trasera con su aplicación en la barra inferior de la pantalla principal: audio, vídeo y climatización. También se puede bloquear el acceso a la pantalla trasera, útil con niños pequeños que tocan todo, y emparejar los auriculares sin bajar del coche.",
+          "Ojo con el volumen y la música: los controles multimedia de atrás también modifican los ajustes de la parte delantera. Si de repente cambia la canción o sube el volumen, mira primero atrás antes de pensar en un fallo."
+        ],
+        titulo: "Control y bloqueo desde delante"
+      },
+      {
+        parrafos: [
+          "En los Model 3 y Model Y sin pantalla trasera, el aire de atrás se dirige ajustando a mano los difusores de la parte trasera de la consola central, como indica el manual del Model Y para los coches sin pantalla. La temperatura y el ventilador se siguen mandando desde delante.",
+          "Consejo: si la pantalla te importa, elige un Premium o un Performance que ya la traiga de fábrica. En un Standard nuevo o en un modelo anterior, la alternativa práctica es una tableta con soporte, sabiendo que no controlará la climatización del coche."
+        ],
+        titulo: "Si tu coche no la lleva"
+      }
+    ],
+    slug: "pantalla-trasera-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Pantalla trasera",
+          "Qué hay en su lugar"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "No",
+            "Difusores traseros en la consola central, sin pantalla"
+          ],
+          [
+            "Model 3 Highland, menos el Standard",
+            "Sí, de 8 pulgadas",
+            "Climatización, asientos, vídeo, juegos y navegación desde atrás"
+          ],
+          [
+            "Model Y hasta 2024",
+            "No",
+            "Difusores traseros en la consola central, sin pantalla"
+          ],
+          [
+            "Model Y Juniper Premium y Performance",
+            "Sí, de 8 pulgadas",
+            "Climatización, asientos, vídeo, juegos y navegación desde atrás"
+          ],
+          [
+            "Standard (Model 3 y Model Y)",
+            "No",
+            "Salidas de aire traseras manuales, sin control digital desde atrás"
+          ]
+        ],
+        nota: "Que un coche sea Highland o Juniper no basta: manda el acabado. Si compras de segunda mano y la pantalla te importa, mírala en el coche o pide una foto de la parte trasera de la consola.",
+        titulo: "Pantalla trasera según la versión"
+      }
+    ],
+    titulo: "Pantalla trasera Tesla: qué versiones la llevan"
+  },
+  {
+    aviso: "Cambiar una rueda en el arcén es peligroso. Si hay tráfico cerca o poca visibilidad, aléjate del coche y pide asistencia aunque lleves repuesto.",
+    descripcion: "El Model 3 y el Model Y no traen rueda de repuesto. Qué kit llevar, qué gato y adaptador necesitas y dónde apoyar sin dañar la batería.",
+    enlaces: [
+      {
+        ruta: "/guias/pinchazo-tesla-sin-rueda-de-repuesto",
+        texto: "Pinchazo en un Tesla sin rueda de repuesto: paso a paso"
+      }
+    ],
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Manual del Model 3 Highland, Europa: elevación y kit temporal",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/Owners_Manual.pdf"
+      },
+      {
+        texto: "Tienda Tesla España: kit de reparación y compresor",
+        url: "https://shop.tesla.com/es_es/product/kit-de-reparacion-de-neumaticos-_-compresor-de-aire"
+      },
+      {
+        texto: "Soporte Tesla España: reparación de neumáticos",
+        url: "https://www.tesla.com/es_es/support/tire-repair-and-maintenance"
+      },
+      {
+        texto: "Manual del Model Y: kit de reparación temporal, máximo 20 minutos",
+        url: "https://www.tesla.com/ownersmanual/modely/es_es/GUID-3A420F3F-D897-4A26-BFEE-B13742D06865.html"
+      }
+    ],
+    grupo: "uso",
+    h1: "Rueda de repuesto y gato: qué llevar en un Model 3 o Y",
+    icono: "🛞",
+    nombre: "Rueda de repuesto y gato",
+    pasos: {
+      lista: [
+        "Para en un sitio seguro y plano, señaliza y mira en la pantalla qué rueda pierde presión y a qué ritmo.",
+        "Si es un pinchazo pequeño en la banda de rodadura, el kit temporal puede sellarlo para llegar al taller más cercano, despacio y sin pasar de 100 km.",
+        "Si el corte está en el flanco, el agujero pasa de 6 mm o la rueda no retiene el aire, no uses el sellador: pide asistencia.",
+        "No saques el tornillo o clavo que veas clavado: ayuda a que el neumático aguante hasta el taller."
+      ],
+      titulo: "Si pinchas"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Cabe una rueda de repuesto en el maletero?",
+        respuesta: "Una compacta suele caber en el hueco bajo el piso del Model Y y ocupa parte del maletero en el Model 3. Mide el hueco de tu coche y el diámetro de la compacta antes de comprarla."
+      },
+      {
+        pregunta: "¿Vale cualquier gato de coche?",
+        respuesta: "No. Necesitas capacidad suficiente para el peso por esquina y el adaptador que encaja en el punto de elevación de Tesla. Un gato pequeño o mal apoyado puede deslizarse o dañar la batería."
+      },
+      {
+        pregunta: "¿Puedo seguir conduciendo con el sellador puesto?",
+        respuesta: "Solo para llegar al taller más cercano, despacio y sin pasar de 100 km. El neumático hay que repararlo o cambiarlo cuanto antes, y el sensor de presión puede necesitar sustitución."
+      },
+      {
+        pregunta: "¿La grúa puede remolcar mi Tesla con dos ruedas en el suelo?",
+        respuesta: "No. Tesla pide transportarlo con las cuatro ruedas separadas del suelo, en plataforma o con carros de ruedas, activando el modo de remolque para subirlo."
+      }
+    ],
+    relacionados: [
+      "ruedas-y-presion-tesla-model-y",
+      "ruedas-y-presion-tesla-model-3",
+      "calibrar-presion-neumaticos-tesla",
+      "maletero-tesla-model-y"
+    ],
+    respuesta: [
+      "Ni el Model 3 ni el Model Y traen rueda de repuesto de serie, en ninguna generación. De fábrica la salida es el kit temporal de sellador y compresor, si lo llevas, o la asistencia en carretera.",
+      "Si quieres poder cambiar una rueda tú mismo, necesitas tres cosas que casen con tu coche: una rueda compacta compatible, un gato con capacidad suficiente y el adaptador que encaja en el punto de elevación. Apoyar el gato bajo la batería puede dañarla."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "El kit de Tesla combina compresor y botella de sellador. Sirve para agujeros de hasta 6 mm en la banda de rodadura y es una solución de emergencia: hay que ir a un especialista lo antes posible y no conducir más de 100 km con el neumático así reparado. En el flanco no repara nada.",
+          "Ojo, porque Tesla no dice lo mismo en todas partes: la ficha de la tienda marca 30 minutos como máximo para el compresor y luego 60 de reposo, pero el manual del coche dice que no lo dejes encendido más de 20 minutos seguidos. Quédate con el límite más prudente, 20 minutos, y revisa también la caducidad del sellador."
+        ],
+        titulo: "El kit temporal: hasta dónde llega"
+      },
+      {
+        parrafos: [
+          "Las ruedas compactas de terceros existen para Model 3 y Model Y, pero tienen que casar con tu versión: diámetro total parecido al de tu rueda, índice de carga suficiente y hueco libre respecto a la pinza de freno, que en los Performance es más grande y no siempre deja sitio. Comprueba también la velocidad máxima que marca el fabricante de la compacta y respétala.",
+          "El gato debe tener capacidad de sobra para levantar una esquina de un coche pesado como estos, y necesitas el adaptador o taco que encaja en el orificio del punto de elevación para que no se deslice. Suma calzos, llave de vaso de 21 mm y una llave dinamométrica si quieres dejar el apriete a 175 Nm. Todo eso ocupa maletero: mídelo antes de comprarlo."
+        ],
+        titulo: "Si llevas rueda compacta y gato"
+      },
+      {
+        lista: [
+          "Solo en los puntos de elevación de la carrocería que marca el manual, con el adaptador bien asentado.",
+          "Nunca bajo la batería ni bajo los raíles laterales: Tesla lo prohíbe expresamente y el daño puede ser caro.",
+          "Suelo plano y firme, rueda en diagonal calzada y nadie dentro del coche mientras levantas.",
+          "Afloja las tuercas un poco antes de levantar, y apriétalas en cruz a 175 Nm ya con la rueda en el suelo.",
+          "Si el sitio no es seguro o el gato no asienta bien, no fuerces: asistencia y plataforma."
+        ],
+        titulo: "Dónde apoyar, y dónde no"
+      }
+    ],
+    slug: "rueda-de-repuesto-y-gato-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Rueda de repuesto",
+          "Apriete de tuercas"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "No de serie; kit temporal si lo llevas",
+            "175 Nm, vaso de 21 mm"
+          ],
+          [
+            "Model 3 Highland",
+            "No de serie; kit temporal si lo llevas",
+            "175 Nm, vaso de 21 mm"
+          ],
+          [
+            "Model Y hasta 2024",
+            "No de serie; kit temporal si lo llevas",
+            "175 Nm, vaso de 21 mm"
+          ],
+          [
+            "Model Y Juniper",
+            "No de serie; kit temporal si lo llevas",
+            "175 Nm, vaso de 21 mm"
+          ],
+          [
+            "Model Y Standard",
+            "No de serie; revisa si llevas kit",
+            "175 Nm, vaso de 21 mm"
+          ]
+        ],
+        nota: "Revisa tu maletero antes de un viaje: no des por hecho que el kit o el compresor van dentro, porque el equipamiento varía.",
+        titulo: "Por versión"
+      }
+    ],
+    titulo: "Rueda de repuesto y gato en tu Tesla"
+  },
+  {
+    aviso: "Si el ruido viene con peor frenada, dirección floja, desvío claro o un testigo rojo, para en un sitio seguro y contacta con Tesla. No lo dejes para la próxima revisión.",
+    descripcion: "Chasquidos, chirridos de frenos, golpeteos y vibraciones en Model 3 y Model Y: qué explica Tesla, qué cuentan los dueños y qué grabar.",
+    fecha: [
+      "27/12/2026",
+      "2026-12-27"
+    ],
+    fuentes: [
+      {
+        texto: "Sonidos normales, manual del Model 3 europeo",
+        url: "https://www.tesla.com/ownersmanual/model3/en_gb/GUID-AA58ED67-9C93-4EE6-8B19-9FDABE018787.html"
+      },
+      {
+        texto: "Mantenimiento y frenos, manual del Model 3",
+        url: "https://www.tesla.com/ownersmanual/model3/es_es/GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html"
+      },
+      {
+        texto: "Golpeteo delantero, foro TFF",
+        url: "https://tff-forum.de/t/model-y-standard-rwd-2026-fahrwerk-poltert-vorne/433139?page=4"
+      },
+      {
+        texto: "Chirridos de frenos, foro TFF",
+        url: "https://tff-forum.de/t/bremsen-quietschen/261399?page=14"
+      },
+      {
+        texto: "Vibraciones del Highland, foro TFF",
+        url: "https://tff-forum.de/t/lenkrad-ruckeln-vibrieren-highland/319482?page=38"
+      }
+    ],
+    grupo: "problemas",
+    h1: "Ruidos en tu Tesla: cuáles son normales y cuándo pedir cita",
+    icono: "🔊",
+    nombre: "Ruidos en tu Tesla",
+    pasos: {
+      lista: [
+        "Saca objetos sueltos del habitáculo, la guantera y los maleteros. Muchas vibraciones vienen de algo que se mueve.",
+        "Repite el recorrido sin música y graba con el móvil, sin manipularlo conduciendo: que grabe un acompañante o déjalo fijo.",
+        "Apunta velocidad, firme, lado, temperatura, si el coche estaba frío y qué hacías: girar, frenar, acelerar o pasar un badén.",
+        "Busca daños visibles en neumáticos y llantas.",
+        "Si pides cita, sube el vídeo y esos datos. Tesla pide fotos, grabaciones, fecha, velocidad y condiciones para estudiar un problema."
+      ],
+      titulo: "Antes de pedir cita"
+    },
+    preguntas: [
+      {
+        pregunta: "¿Es normal que cruja al salir tras estar parado?",
+        respuesta: "Puede serlo, sobre todo con frío o tras lluvia: los frenos sujetan las ruedas en parado y crujen al soltarse. Si se repite en marcha o al girar, grábalo y pide cita."
+      },
+      {
+        pregunta: "¿Un chirrido de frenos es una avería?",
+        respuesta: "No siempre. En frío y con humedad puede ser solo ruido. Si frena peor, el pedal va raro, sale un testigo o el desgaste es irregular, pide cita sin esperar."
+      },
+      {
+        pregunta: "¿Por qué zumba aparcado o cargando?",
+        respuesta: "Suele ser la climatización cuidando la temperatura de la batería, también sin cargar. Al supercargar se suman ventiladores y golpecitos por dilatación."
+      },
+      {
+        pregunta: "¿Qué grabo para que me hagan caso en el taller?",
+        respuesta: "Vídeo donde se oiga claro, con velocidad, firme, lado, temperatura y maniobra. Repite el mismo recorrido y apunta si pasa en frío o siempre."
+      }
+    ],
+    relacionados: [
+      "problemas-conocidos-model-y-juniper",
+      "problemas-conocidos-model-3-highland",
+      "codigos-de-error-tesla"
+    ],
+    respuesta: [
+      "Un Tesla no es silencioso del todo. Chasquidos al aparcar, zumbidos de climatización, golpecitos de la batería al supercargar entran en lo que Tesla describe como funcionamiento normal.",
+      "Pide cita si el ruido es nuevo y se repite al girar, pasar badenes o frenar, si vibra el volante en autopista o si viene con holgura, desvío, peor frenada o un testigo. Graba vídeo y apunta velocidad, firme, lado y temperatura."
+    ],
+    secciones: [
+      {
+        parrafos: [
+          "Al aparcar y al salir se oyen el freno de estacionamiento, un tac de las pastillas y chasquidos o golpecitos bajo el suelo cuando los contactores de la batería se abren o se cierran. Tras estar parado mucho tiempo, sobre todo con frío o lluvia, los frenos pueden crujir al soltar los discos.",
+          "En marcha entran el zumbido de la bomba de refrigerante o del compresor, el aviso a peatones a baja velocidad y un repiqueteo trasero si pisas y sueltas el acelerador de golpe. Camino de un Supercargador o supercargando, ventiladores, zumbidos y golpecitos del suelo por dilatación también pueden ser normales."
+        ],
+        titulo: "Ruidos que Tesla da por normales"
+      },
+      {
+        parrafos: [
+          "Hay dueños de Juniper y Standard que cuentan un traqueteo delante, a menudo a un lado, sobre juntas, badenes o firme irregular a baja velocidad. En versiones anteriores también hay dueños que cuentan crujidos al girar despacio o al subir un bordillo rebajado. Las causas que se cuentan varían, así que el sonido solo no dice qué pieza es.",
+          "No esperes si notas holgura en la dirección, el coche se desvía, el volante queda torcido o el ruido empeora rápido. En ese caso pide cita sin seguir probando en autopista."
+        ],
+        titulo: "Golpeteo o crujido de suspensión"
+      },
+      {
+        parrafos: [
+          "Tesla explica que los frenos pueden chirriar al pisar el pedal, sobre todo con lluvia, frío, humedad o corrosión superficial. Como la frenada regenerativa usa poco los discos, recomienda pisar el pedal con frecuencia para secar pastillas y discos y evitar óxido.",
+          "Hay dueños del Juniper que cuentan un chirrido fuerte justo antes de parar, peor con frío y humedad, que mejora un tiempo tras varias frenadas fuertes y vuelve. Si solo es ruido, pide cita con vídeo para que quede registrado. Si frena peor, el pedal va raro, sale un testigo o ves desgaste desigual, pide cita sin esperar."
+        ],
+        titulo: "Chirridos de frenos"
+      },
+      {
+        parrafos: [
+          "En el Highland hay quejas de vibración en el volante hacia 110 km/h o más, a veces desde la entrega y tras equilibrar las ruedas. No hay una sola causa demostrada para todos los casos: antes de concluir nada toca descartar llantas y neumáticos.",
+          "Si entra agua por una ventanilla o una queda desalineada, pide cita con fotos."
+        ],
+        titulo: "Vibraciones y ruido de viento"
+      }
+    ],
+    slug: "ruidos-tesla",
+    tablas: [
+      {
+        cabeceras: [
+          "Versión",
+          "Quejas que se repiten",
+          "Qué comprobar primero"
+        ],
+        filas: [
+          [
+            "Model 3 hasta 2023",
+            "Lo que cuentan dueños, sin frecuencia por versión",
+            "Si suena al girar despacio, al pasar badenes o solo al frenar en frío"
+          ],
+          [
+            "Model 3 Highland",
+            "Vibración en el volante a partir de unos 110 km/h en algunas unidades contadas por dueños",
+            "Daños en llanta o neumático y si vibra siempre a la misma velocidad"
+          ],
+          [
+            "Model Y hasta 2024",
+            "Lo que cuentan dueños, sin frecuencia por versión",
+            "Si el silbido cambia con la velocidad y si una ventanilla queda mal cerrada"
+          ],
+          [
+            "Model Y Juniper",
+            "Lo que cuentan dueños, sin frecuencia por versión",
+            "Si suena entre 10 y 40 km/h sobre juntas y badenes, y de qué lado viene"
+          ],
+          [
+            "Model Y Standard",
+            "Lo que cuentan dueños, sin frecuencia por versión",
+            "Objetos sueltos fuera, grabación en firme irregular y cita si se repite"
+          ]
+        ],
+        nota: "Lo de esta tabla son quejas repetidas de dueños, no defectos probados ni una medida de cuántos coches lo tienen.",
+        titulo: "Por versión: qué mirar primero"
+      }
+    ],
+    titulo: "Ruidos en un Tesla: normales y de taller"
+  },
 ];

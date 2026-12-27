@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 27/12/2026 - Nueve dudas más de dueños (completa las 14)
+
+- En `/tu-tesla`: `adaptadores-carga-tesla`, `bateria-12v-tesla`, `colchon-tesla-medidas`, `filtro-habitaculo-tesla`, `luces-tesla`, `neumaticos-tesla-cuales-poner`, `pantalla-trasera-tesla`, `rueda-de-repuesto-y-gato-tesla` y `ruidos-tesla`. Preparadas por los agentes de Muse de Vic y revisadas aquí.
+- Contrastado: Model Y Standard sin HEPA, pantalla trasera ni faros adaptativos, corte de plomo a litio y colchón a medida. El manual y la tienda de Tesla no abren desde aquí: esas frases las comprobaron los agentes.
+- Corregido: la pantalla trasera la llevan todos los Highland y Juniper menos los Standard, no solo Premium y Performance.
+- Deshacer: revertir el PR.
+
 ## 27/12/2026 - Cinco dudas de dueños que acaban en compra
 
 - En `/tu-tesla`: `carplay-android-auto-tesla`, `v2l-tesla`, `mando-garaje-tesla`, `portabicicletas-tesla` y `cargador-tesla-en-casa-potencia`. Preparadas por los agentes de Muse de Vic y revisadas aquí.
