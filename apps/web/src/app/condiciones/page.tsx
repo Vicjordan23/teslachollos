@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { Legal } from "@/components/Legal";
 
 export const metadata: Metadata = { title: "Condiciones de uso", alternates: { canonical: "/condiciones" }, robots: { index: false, follow: true } };

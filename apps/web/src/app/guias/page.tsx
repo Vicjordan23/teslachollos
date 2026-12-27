@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { jsonLdColeccion } from "@chollesla/core";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";

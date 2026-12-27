@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CATEGORIAS, formatoEuros, MODELOS, MODELOS_WEB, nombreCategoria, nombreModelo, type IdCategoria, type IdModelo } from "@chollesla/core";

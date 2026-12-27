@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { useEffect, useState } from "react";
 import { formatoEuros } from "@chollesla/core";
 import { useEstado } from "@/lib/interacciones";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { Seccion } from "@/components/Seccion";
 import { TarjetasTema } from "@/components/TarjetasTema";
 import { TEMA_POR_SLUG } from "@/lib/tu-tesla/indice";

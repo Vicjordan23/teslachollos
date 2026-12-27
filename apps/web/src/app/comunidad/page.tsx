@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { TarjetaChollo } from "@/components/TarjetaChollo";
 import { metaPagina } from "@/lib/seo";
 import { aTarjeta, CAMPOS } from "@/lib/comunidad";

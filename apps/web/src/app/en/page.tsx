@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIDES_EN, rutaEn } from "@/lib/guias-en";
 import { metaPagina } from "@/lib/seo";

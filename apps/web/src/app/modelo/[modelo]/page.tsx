@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Enlace";
 import { notFound } from "next/navigation";
 import { CATEGORIAS, formatoEuros, MODELOS_WEB, jsonLdColeccion, nombreModelo, type IdModelo } from "@chollesla/core";
 import { Faq } from "@/components/Faq";
