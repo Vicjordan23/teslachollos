@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 27/12/2026 - Copia de las páginas en Cloudflare para no agotar la CPU
+
+- El plan gratis corta a los 10 ms de CPU y algunas visitas recibían el error 1102 (503), también en páginas fijas. `cache-paginas.mjs` guarda un día cada página ya generada en el centro de datos de Cloudflare, atada a la versión desplegada (`VERSION` en `wrangler.jsonc`): con cada despliegue se empieza de cero. No entran panel, api ni navegación interna. Una respuesta que sale de la copia lleva `x-copia: si`.
+- Deshacer: revertir el PR.
+
 ## 27/12/2026 - Nueve dudas más de dueños (completa las 14)
 
 - En `/tu-tesla`: `adaptadores-carga-tesla`, `bateria-12v-tesla`, `colchon-tesla-medidas`, `filtro-habitaculo-tesla`, `luces-tesla`, `neumaticos-tesla-cuales-poner`, `pantalla-trasera-tesla`, `rueda-de-repuesto-y-gato-tesla` y `ruidos-tesla`. Preparadas por los agentes de Muse de Vic y revisadas aquí.
