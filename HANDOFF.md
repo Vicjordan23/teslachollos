@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 28/12/2026 - 45 dudas nuevas en /tu-tesla con los manuales de Tesla
+
+- Dos grupos nuevos: «Pantalla, móvil y ajustes» (`lib/tu-tesla/ajustes.ts`) y «Montar y cambiar cosas tú mismo» (`lib/tu-tesla/montaje.ts`). Total: 124 páginas.
+- Fuente: manuales en español de Model 3 y Model Y y guías de montaje de `service.tesla.com/docs/Public` (esa web sí abre; `www.tesla.com` da 403). Direcciones en `M`, dentro de `fuentes.ts`.
+- **`tesla-fsd-espana` caduca:** el 15/12/2026 la UE votó a favor y falta la decisión de la Comisión. Actualizarla cuando se publique o cuando se active en España.
+- Los bloques de productos con menos de 3 coincidencias no se pintan; saldrán solos al ampliar el catálogo.
+- Deshacer: revertir el PR.
+
 ## 27/12/2026 - Menos peticiones a Cloudflare
 
 - Cada página vista hacía entre 50 y 75 peticiones: Next pedía por adelantado los datos de todos los enlaces visibles. Los enlaces usan ahora `components/Enlace.tsx`, que solo los pide al pulsar. No importar `next/link` directamente.
