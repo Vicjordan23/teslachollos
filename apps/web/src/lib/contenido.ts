@@ -17,6 +17,8 @@ export interface HubVersion {
   preguntas: PreguntaFrecuente[];
   /** Párrafo que cambia según la versión en las páginas de categoría. */
   nota: string;
+  /** Solo páginas de accesorio con texto propio (lib/version-tipo), sin las automáticas por categoría. */
+  soloPropias?: boolean;
 }
 
 export const HUBS_VERSION: Record<string, HubVersion> = {
@@ -87,6 +89,82 @@ export const HUBS_VERSION: Record<string, HubVersion> = {
       },
     ],
     nota: "Para el Model 3 Highland, fíjate en que el producto indique 2024 o posterior (o la palabra Highland). Un accesorio del Model 3 anterior puede no encajar.",
+  },
+  "model-y-standard": {
+    version: "model-y-standard",
+    soloPropias: true,
+    nombre: "Model Y Standard",
+    completo: "Tesla Model Y Standard (desde finales de 2025)",
+    modelo: "model-y",
+    parrafos: [
+      "El Model Y Standard es la versión barata del Model Y actual. Por dentro cambia más de lo que parece: no lleva pantalla trasera, la consola central es abierta y más sencilla, los asientos son de tela y el techo de cristal va tapado con un forro.",
+      "Por eso muchos accesorios que ponen «Juniper» no le valen, aunque los dos coches sean del mismo año. Fallan sobre todo los organizadores de consola, los protectores de la pantalla trasera, los parasoles de techo, que aquí no hacen falta, y las tiras de luz que se conectan a la original.",
+      "Sí suelen valer los cables y cargadores Tipo 2, los soportes de móvil, los infladores y casi todo lo que no va a medida. En esta página solo hay productos cuya ficha nombra la versión Standard o que sirven para cualquier Tesla.",
+    ],
+    preguntas: [
+      { pregunta: "¿Le valen las alfombrillas del Juniper?", respuesta: "No lo des por hecho. Los fijadores y el hueco de la consola pueden cambiar. Busca que la ficha diga Standard o pregunta al vendedor antes de comprar." },
+      { pregunta: "¿Qué llanta lleva?", respuesta: "De 18 pulgadas, con neumático 235/55 R18 y tapacubos Aperture. Los tapacubos de 19 pulgadas del Juniper no entran." },
+      { pregunta: "¿Necesita parasol de techo?", respuesta: "No. El cristal va cubierto por dentro y no entra el sol. El del parabrisas sí ayuda." },
+      { pregunta: "¿Cómo sé si el mío es Standard?", respuesta: "Mira el frontal: el Standard no tiene la franja de luz que cruza de lado a lado. Detrás tampoco hay pantalla para los pasajeros." },
+    ],
+    nota: "El Model Y Standard no comparte todas las piezas con el Juniper: comprueba que la ficha diga Standard.",
+  },
+  "model-3-standard": {
+    version: "model-3-standard",
+    soloPropias: true,
+    nombre: "Model 3 Standard",
+    completo: "Tesla Model 3 Standard (desde finales de 2025)",
+    modelo: "model-3",
+    parrafos: [
+      "El Model 3 Standard es un Highland con menos equipamiento. Por fuera son casi iguales, así que en exterior la mayoría de piezas de carrocería coinciden. Las diferencias están dentro y en las ruedas.",
+      "No lleva pantalla trasera ni luz ambiental, los asientos mezclan tela, el volante se ajusta a mano y los tapacubos son los Prismata de 18 pulgadas en vez de los Photon del Premium.",
+      "A diferencia del Model Y Standard, aquí el techo de cristal queda a la vista: un parasol de techo sí tiene sentido en verano. Busca siempre que la ficha nombre la versión Standard en alfombrillas, fundas y consola.",
+    ],
+    preguntas: [
+      { pregunta: "¿Le vale lo que pone Highland?", respuesta: "Por fuera, casi siempre. Por dentro, no te fíes: la consola, los asientos y la zona trasera cambian. Los tapacubos tampoco son los mismos." },
+      { pregunta: "¿Qué tapacubos lleva?", respuesta: "Los Prismata, en llanta de 18 pulgadas. Son distintos de los Photon del Model 3 Premium, aunque midan lo mismo." },
+      { pregunta: "¿Puedo ponerle luz ambiental?", respuesta: "Hay tiras que se alimentan por USB y no dependen de la original. Las que se conectan al cableado de serie no sirven, porque el Standard no la trae." },
+      { pregunta: "¿Cómo sé si el mío es Standard?", respuesta: "Si es un Model 3 con la palabra TESLA en el maletero y sin pantalla para los asientos de atrás, es el Standard." },
+    ],
+    nota: "El Model 3 Standard comparte carrocería con el Highland, pero no el interior ni los tapacubos: comprueba que la ficha diga Standard.",
+  },
+  "model-y-legacy": {
+    version: "model-y-legacy",
+    soloPropias: true,
+    nombre: "Model Y 2020-2024",
+    completo: "Tesla Model Y anterior a Juniper (2020 a 2024)",
+    modelo: "model-y",
+    parrafos: [
+      "Es el Model Y de los dos faros separados y el logo con la T en el portón, vendido hasta principios de 2025. Hay muchos en la calle, pero las tiendas ya anuncian casi todo para el Juniper, y es fácil comprar la pieza equivocada.",
+      "No le valen los guardabarros, alerones ni protectores de paragolpes del Juniper, porque la carrocería cambió. Tampoco los organizadores de consola ni las alfombrillas que solo digan 2025 o posterior.",
+      "Antes de comprar, mira también tu año dentro de la generación: los coches hechos desde noviembre de 2021 tienen el USB de datos en la guantera, y los anteriores, en la consola. Afecta a la memoria de la dashcam y a los repartidores USB.",
+    ],
+    preguntas: [
+      { pregunta: "¿Qué tengo que buscar en el título?", respuesta: "Que ponga 2020-2024, o tu año. Si solo dice Juniper o 2025-2026, no es para tu coche." },
+      { pregunta: "Mi coche es de principios de 2025, ¿cuál es?", respuesta: "Mira el frontal. Si una franja de luz lo cruza de lado a lado, es el Juniper. Si hay dos faros separados y el techo de cristal se ve por dentro, es el anterior." },
+      { pregunta: "¿Qué ruedas lleva?", respuesta: "De 19 pulgadas (255/45), 20 (255/40) o, en el Performance, 21. El diámetro está en el flanco del neumático." },
+      { pregunta: "¿Merece la pena gastar en un coche de estos años?", respuesta: "En lo que evita desgaste, sí: alfombrillas, protector de pantalla y maletero. También ayuda a venderlo mejor." },
+    ],
+    nota: "Para el Model Y de 2020 a 2024, comprueba que la ficha incluya tu año. Lo que solo diga Juniper o 2025 no está hecho para él.",
+  },
+  "model-3-legacy": {
+    version: "model-3-legacy",
+    soloPropias: true,
+    nombre: "Model 3 2017-2023",
+    completo: "Tesla Model 3 anterior a Highland (2017 a 2023)",
+    modelo: "model-3",
+    parrafos: [
+      "Es el Model 3 con palanca de intermitentes, faros grandes y el logo con la T en el maletero. En España se vendió desde 2019 hasta la llegada del Highland, a finales de 2023.",
+      "Dentro de esta generación hay un corte importante a finales de 2020: cambió la consola central y llegaron el maletero eléctrico y la bomba de calor. Un organizador de consola para 2021-2023 no entra en un coche de 2019 o 2020.",
+      "Lo que ponga Highland o 2024 en adelante puede no encajar en pantalla, consola, alfombrillas ni carrocería. Aquí solo hay productos que nombran estos años o que sirven para cualquier Tesla.",
+    ],
+    preguntas: [
+      { pregunta: "¿Cómo sé si mi consola es la de 2021?", respuesta: "La antigua es de plástico negro brillante con tapas que se abren hacia arriba. La de 2021 a 2023 tiene acabado mate y tapa deslizante." },
+      { pregunta: "¿Qué ruedas lleva?", respuesta: "De 18 pulgadas con tapacubos Aero, de 19 o, en el Performance, de 20. Los tapacubos del Highland no valen." },
+      { pregunta: "¿Dónde va el USB de la dashcam?", respuesta: "En los coches hechos desde noviembre de 2021, en la guantera. En los anteriores, en los puertos delanteros de la consola." },
+      { pregunta: "¿Sirven los accesorios del Model Y de esos años?", respuesta: "Algunos del salpicadero y la consola, sí, porque los dos coches se parecían mucho por dentro. Las alfombrillas, el maletero y el exterior, no." },
+    ],
+    nota: "Para el Model 3 de 2017 a 2023, comprueba que la ficha incluya tu año. Lo que solo diga Highland o 2024 puede no encajar.",
   },
 };
 

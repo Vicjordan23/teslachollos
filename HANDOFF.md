@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 28/12/2026 - 58 páginas de accesorio por versión y 4 versiones nuevas
+
+- Páginas de versión nuevas: `/modelo/model-y-standard`, `model-3-standard`, `model-y-legacy` (2020-2024) y `model-3-legacy` (2017-2023). Llevan `soloPropias: true` en `HUBS_VERSION`: no se les crean páginas automáticas por categoría, para no publicar páginas casi iguales.
+- 58 páginas `/modelo/<version>/<accesorio>` con texto propio en `lib/version-tipo/` (un archivo por versión, `indice.ts` las junta). Para añadir una, copiar la forma de `tipos.ts`; `scripts/version-tipo.test.mjs` revisa títulos, enlaces y que no se repitan respuestas.
+- `elegidos` son ASIN del catálogo con su motivo, sacado de la ficha del vendedor. Si un producto deja de venderse, su tarjeta desaparece sola y la página sigue abierta.
+- Enlazadas desde la página de cada versión, las comparativas y el sitemap. El catálogo pasó de 482 a 704 productos (tesla-telegram PR 46, productos marcados `soloWeb`).
+- Deshacer: revertir el PR.
+
 ## 28/12/2026 - 45 dudas nuevas en /tu-tesla con los manuales de Tesla
 
 - Dos grupos nuevos: «Pantalla, móvil y ajustes» (`lib/tu-tesla/ajustes.ts`) y «Montar y cambiar cosas tú mismo» (`lib/tu-tesla/montaje.ts`). Total: 124 páginas.

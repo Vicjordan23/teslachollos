@@ -5,11 +5,13 @@ import { CATEGORIAS, formatoEuros, jsonLdColeccion, TIENDAS, type IdCategoria } 
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Migas } from "@/components/Migas";
+import { PaginaAccesorio } from "@/components/PaginaAccesorio";
 import { Rejilla } from "@/components/Rejilla";
 import { chollosDeVersionCategoria, formatoFecha, primeros, resumen, TEXTO_REVISION, ULTIMA_REVISION } from "@/datos/chollos";
 import { CONSEJOS_CATEGORIA, HUBS_VERSION, IDS_HUBS_VERSION } from "@/lib/contenido";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
+import { PAGINAS_TIPO, paginaTipo, rutaTipo } from "@/lib/version-tipo/indice";
 
 export const dynamicParams = false;
 
@@ -19,21 +21,23 @@ const MINIMO = 8;
 const MAXIMO = 36;
 
 export function generateStaticParams() {
-  return IDS_HUBS_VERSION.flatMap((modelo) =>
-    CATEGORIAS.filter((c) => c.id !== "otros" && chollosDeVersionCategoria(HUBS_VERSION[modelo]!.version, c.id).length >= MINIMO).map((c) => ({ modelo, categoria: c.id })),
-  );
+  const propias = PAGINAS_TIPO.map((p) => ({ modelo: p.version as string, categoria: p.slug }));
+  const genericas = IDS_HUBS_VERSION.flatMap((modelo) => CATEGORIAS.filter((c) => !paginaTipo(modelo, c.id) && resolver(modelo, c.id)).map((c) => ({ modelo, categoria: c.id as string })));
+  return [...propias, ...genericas];
 }
 
 function resolver(modelo: string, categoria: string) {
   const hub = HUBS_VERSION[modelo];
   const cat = CATEGORIAS.find((c) => c.id === categoria);
-  if (!hub || !cat || cat.id === "otros") return null;
+  if (!hub || hub.soloPropias || !cat || cat.id === "otros") return null;
   const lista = chollosDeVersionCategoria(hub.version, cat.id as IdCategoria);
   return lista.length >= MINIMO ? { hub, cat, lista } : null;
 }
 
 export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]/[categoria]">): Promise<Metadata> {
   const { modelo, categoria } = await params;
+  const propia = paginaTipo(modelo, categoria);
+  if (propia) return metaPagina({ titulo: propia.titulo, descripcion: propia.descripcion, ruta: rutaTipo(propia) });
   const r = resolver(modelo, categoria);
   if (!r) return {};
   const { hub, cat, lista } = r;
@@ -46,6 +50,8 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]/[
 
 export default async function PaginaVersionCategoria({ params }: PageProps<"/modelo/[modelo]/[categoria]">) {
   const { modelo, categoria } = await params;
+  const propia = paginaTipo(modelo, categoria);
+  if (propia) return <PaginaAccesorio p={propia} />;
   const r = resolver(modelo, categoria);
   if (!r) notFound();
   const { hub, cat, lista } = r;

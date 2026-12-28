@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Enlace";
 import { notFound } from "next/navigation";
 import { fotoConAncho, formatoEuros, TIENDAS } from "@chollesla/core";
+import { EnlacesTipo } from "@/components/EnlacesTipo";
 import { Faq } from "@/components/Faq";
 import { Migas } from "@/components/Migas";
 import { SuscripcionEmail } from "@/components/SuscripcionEmail";
@@ -17,6 +18,7 @@ import { GUIAS_CATEGORIA, type GuiaCategoria } from "@/lib/guias-categoria";
 import { atributosSalida } from "@/lib/salida";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
+import { PAGINAS_TIPO } from "@/lib/version-tipo/indice";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPARATIVAS.map((c) => ({ tipo: c.id }));
@@ -210,6 +212,8 @@ export default async function PaginaComparativa({ params }: PageProps<"/comparat
           </Parrafos>
         </>
       )}
+
+      <EnlacesTipo titulo="Elige tu Tesla" paginas={PAGINAS_TIPO.filter((p) => p.tipos?.[0] === c.id)} porCoche />
 
       <h2 id="comparativa" className={H2}>Comparativa de {c.nombre.toLowerCase()} y precios</h2>
 

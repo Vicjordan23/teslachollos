@@ -2,6 +2,7 @@ import { CHOLLOS, chollosDeVersionCategoria } from "@/datos/chollos";
 import type { IdCategoria } from "@chollesla/core";
 import { comparativaPorId, type Comparativa } from "@/lib/comparativas";
 import { HUBS_VERSION } from "@/lib/contenido";
+import { paginaTipo } from "@/lib/version-tipo/indice";
 
 /** Enlaces internos entre categoría, comparativa y artículos (22/12/2026): solo rutas que existen hoy. */
 
@@ -19,5 +20,6 @@ export function comparativasDeCategoria(id: IdCategoria, cuantas = 3): Comparati
 /** ¿Existe la página de esa categoría para esa versión? (mismas condiciones que app/modelo/[modelo]/[categoria]). */
 export function hayPaginaDeModelo(version: string, categoria: string): boolean {
   const hub = HUBS_VERSION[version];
-  return !!hub && categoria !== "otros" && chollosDeVersionCategoria(hub.version, categoria as IdCategoria).length >= 8;
+  if (paginaTipo(version, categoria)) return true;
+  return !!hub && !hub.soloPropias && categoria !== "otros" && chollosDeVersionCategoria(hub.version, categoria as IdCategoria).length >= 8;
 }

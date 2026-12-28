@@ -1,0 +1,251 @@
+import type { PaginaTipo } from "./tipos";
+
+/** Model 3 Highland (desde finales de 2023). */
+export const MODEL_3_HIGHLAND: PaginaTipo[] = [
+  {
+    version: "model-3-highland",
+    slug: "parasol-techo",
+    icono: "☀️",
+    nombre: "Parasol de techo",
+    titulo: "Parasol de techo para Tesla Model 3 Highland: opciones",
+    h1: "Parasol de techo para el Tesla Model 3 Highland",
+    descripcion: "Parasoles opacos, de malla o con película aislante para el techo del Model 3 Highland: qué cambia entre ellos, cómo se sujetan y su precio.",
+    respuesta: [
+      "En el Highland vas sentado más cerca del cristal que en un Model Y, así que el parasol tiene que quedar pegado al techo. Prioriza un marco rígido antes que el color.",
+      "Si lo quieres para dormir o para un niño, opaco. Si solo te molesta el sol del mediodía, uno de malla deja pasar luz.",
+    ],
+    elegidos: [
+      ["B0CN1PJ6ZX", "Opaco, de doble capa y con marco de acero, según VION."],
+      ["B0DJRS2ZC2", "Spigen, con 14 clips incluidos. Para quien quiere que no se mueva."],
+      ["B0F67DFJY7", "El más barato. Lleva una película aislante que se estira por encima si quieres más protección."],
+      ["B0D5BQQS7B", "GAFAT. La ficha nombra Highland y Standard."],
+    ],
+    noVale: [
+      "Los que dicen solo 2021-2023, aunque el techo se parezca.",
+      "Los del Model Y.",
+      "Un parasol de parabrisas: en los anuncios se mezclan bajo la palabra «delantero».",
+    ],
+    tipos: ["parasoles"],
+    buscar: "techo|sunroof|aislante|topfit",
+    preguntas: [
+      { pregunta: "¿Pierdo altura si soy alto?", respuesta: "Algo pierdes. Si ya rozas, baja el asiento del todo y pruébalo con el parasol sin clips antes de fijarlo." },
+      { pregunta: "¿Valen los de 2018 a 2026?", respuesta: "Los que incluyen el Highland en la ficha, sí, según el vendedor. Los hechos solo para Highland suelen ajustar mejor en los bordes." },
+      { pregunta: "¿Dónde lo guardo?", respuesta: "Plegado cabe en su bolsa, en el hueco inferior del maletero." },
+    ],
+    enlaces: [
+      { ruta: "/guias/parasol-techo-tesla-merece-la-pena", texto: "¿Merece la pena el parasol de techo?" },
+      { ruta: "/guias/parasol-para-tesla-model-3-y-model-y", texto: "Parasoles de parabrisas y ventanas" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "protector-de-pantalla",
+    icono: "🖥️",
+    nombre: "Protector de pantalla",
+    titulo: "Protector de pantalla Tesla Model 3 Highland: 15,4 y 8\"",
+    h1: "Protector de pantalla para el Tesla Model 3 Highland: delante y detrás",
+    descripcion: "El Highland tiene dos pantallas: 15,4 pulgadas delante y 8 detrás. Qué packs cubren las dos, si elegir mate y cuándo buscar uno de 16.",
+    respuesta: [
+      "Compra un pack de 15,4 y 8 pulgadas si llevas niños: la de atrás es la que más golpes recibe. Si vas casi siempre solo, basta con la de delante.",
+      "Antes mide la de delante. En algunos Tesla de 2026 y 2027 ya es de 16 pulgadas, y un protector de 15,4 se queda corto.",
+    ],
+    elegidos: [
+      ["B0HB49WPBK", "Las dos pantallas, transparente y con marco de colocación."],
+      ["B0HB4CXSJD", "Las dos pantallas en mate."],
+      ["B0HB431W3G", "Solo la de delante, en mate."],
+      ["B0GKNCC2PC", "Para coches con pantalla de 16 pulgadas, con la trasera incluida."],
+    ],
+    tabla: {
+      titulo: "Mate o transparente",
+      cabeceras: ["", "Mate", "Transparente"],
+      filas: [
+        ["Reflejos", "Pocos", "Los mismos que sin protector"],
+        ["Nitidez", "Algo menos en letra pequeña", "Igual que la original"],
+        ["Huellas", "Se ven menos", "Se ven más"],
+        ["Mejor para", "Sol de lado y gafas polarizadas", "Películas y cámaras"],
+      ],
+    },
+    noVale: [
+      "Los de 15 pulgadas del Model 3 de 2017 a 2023.",
+      "Un pack con trasera de 8, si tienes un Standard: no lleva esa pantalla.",
+    ],
+    tipos: ["protectores-pantalla"],
+    fuera: ["B0D6LQGM99", "B0HQD9NS3G", "B0GFW4DG3C", "B0D1G684SQ", "B0C383D57C", "B0HGB3T4WT", "B0H6FQWB8X", "B0GKNQPVCR"],
+    preguntas: [
+      { pregunta: "¿Cómo sé si es de 16 o de 15,4?", respuesta: "Mide en diagonal la zona iluminada. Unos 39 cm son 15,4 pulgadas y unos 40,6 cm son 16." },
+      { pregunta: "¿Es el mismo que el del Model Y Juniper?", respuesta: "En 15,4 pulgadas, sí: muchas fichas nombran los dos coches." },
+      { pregunta: "¿Afecta al mando de marchas en la pantalla?", respuesta: "No debería. Si al deslizar no responde, reinicia la pantalla y comprueba que no haya una burbuja en ese borde." },
+    ],
+    enlaces: [
+      { ruta: "/guias/protectores-de-pantalla-para-tesla", texto: "Todos los protectores por tamaño" },
+      { ruta: "/tu-tesla/pantalla-trasera-tesla", texto: "Para qué sirve la pantalla trasera" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "papelera",
+    icono: "🗑️",
+    nombre: "Papelera",
+    titulo: "Papelera para Tesla Model 3 Highland: cuál y dónde",
+    h1: "Papelera para el Tesla Model 3 Highland",
+    descripcion: "El Highland no trae sitio para la basura. Papeleras que se cuelgan de la puerta, del asiento o de la consola, con tapa y con precio de hoy.",
+    respuesta: [
+      "La que menos estorba es la que se cuelga del bolsillo de la puerta. Si compartes coche, ponla en el respaldo para que llegue todo el mundo.",
+      "Casi todas son parecidas: caja de plástico con tapa y gancho. Paga más solo si trae dos o si guarda los rollos de bolsas.",
+    ],
+    elegidos: [
+      ["B0H7WYQFS4", "Tapa abatible y ganchos para colgarla. La opción sencilla."],
+      ["B0HGN13VVJ", "Tapa de presión. Se cuelga de la puerta, del asiento o de la consola."],
+      ["B0HPJKQRVZ", "Dos unidades, con hueco abajo para el rollo de bolsas."],
+      ["B0FNWCDWQC", "De silicona, más silenciosa y sin tapa."],
+    ],
+    noVale: [
+      "Las de consola del Juniper: ese hueco no es igual en el Highland.",
+      "Una papelera grande en el suelo de atrás. En una frenada acaba bajo los pies.",
+    ],
+    buscar: "papelera|basura",
+    preguntas: [
+      { pregunta: "¿Huele?", respuesta: "Con tapa y bolsa, poco. Vacíala cada vez que cargues y no se te olvidará." },
+      { pregunta: "¿Se abre bien la puerta con ella puesta?", respuesta: "Sí, si no sobresale del bolsillo. Mira el fondo de la caja en las medidas del anuncio." },
+      { pregunta: "¿Vale para el Model 3 anterior?", respuesta: "Las de gancho suelen valer para los dos, pero el vendedor solo garantiza los años que escribe." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-papeleras-y-bolsas-de-basura-para-tesla", texto: "Papeleras para todos los Tesla" },
+      { ruta: "/guias/mejores-organizadores-de-consola-para-tesla", texto: "Organizadores de consola" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "fundas-de-asiento",
+    icono: "🪑",
+    nombre: "Fundas de asiento",
+    titulo: "Fundas de asiento para Tesla Model 3 Highland",
+    h1: "Fundas de asiento para el Tesla Model 3 Highland",
+    descripcion: "Lino, franela, polipiel o funda para perro: qué material conviene en un Model 3 Highland, qué plazas cubrir y qué evitar en los asientos delanteros.",
+    respuesta: [
+      "El lino es lo más fresco y deja pasar algo de aire. La franela abriga y se mancha. La polipiel se limpia mejor, pero anula la ventilación si tu Highland la lleva.",
+      "Empieza por la fila de atrás. Delante, Tesla desaconseja las fundas por el airbag del costado.",
+    ],
+    elegidos: [
+      ["B0CNRJN8XZ", "Lino transpirable. La forma barata de probar si te gusta llevar funda."],
+      ["B0CNRK55DD", "Franela, para climas fríos."],
+      ["B0DCZ7SKQ1", "Para perro: tapa el banco y los laterales, con ventana de malla."],
+      ["B0DK6YHTSP", "Juego de piel semicerrado, solo para el Premium. Es el más caro: confirma con el vendedor la abertura del airbag."],
+    ],
+    noVale: [
+      "Las de 2017-2023: el asiento cambió por completo.",
+      "Las del Premium en un Standard, que lleva otros asientos.",
+    ],
+    tipos: ["fundas-asiento"],
+    fuera: ["B0HJ2LJPT7", "B0CRS24NXQ", "B0CTHKDBKG"],
+    preguntas: [
+      { pregunta: "¿Se puede usar la calefacción?", respuesta: "Sí, pero tarda más en llegar. La ventilación casi desaparece con polipiel." },
+      { pregunta: "¿El Highland blanco se mancha mucho?", respuesta: "Lo que más marca son los vaqueros nuevos. Limpiando cada dos o tres semanas no suele hacer falta funda." },
+      { pregunta: "¿Se mueven?", respuesta: "Las que solo se apoyan, sí. Busca ganchos bajo el asiento y trasera antideslizante." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/fundas-asiento-tesla-airbag", texto: "Fundas y airbag: qué dice Tesla" },
+      { ruta: "/guias/mejores-fundas-para-perro-tesla", texto: "Fundas para llevar perro" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "borde-maletero",
+    icono: "🛡️",
+    nombre: "Protector de paragolpes",
+    titulo: "Protector de paragolpes para Tesla Model 3 Highland",
+    h1: "Protector de paragolpes trasero para el Tesla Model 3 Highland",
+    descripcion: "Goma, plástico o acero para el borde donde apoyas las maletas en el Highland. Qué aguanta más, qué se quita sin dejar marca y precio de hoy.",
+    respuesta: [
+      "La boca del maletero del Model 3 es estrecha y obliga a apoyar la maleta en el borde. Por eso se raya antes que en un Model Y.",
+      "La goma es la opción segura: no resbala y no hace ruido. El acero luce más, pero se marca él mismo y puede rayar lo que apoyas.",
+    ],
+    elegidos: [
+      ["B0D98D97MK", "TPE flexible, la más barata de las que cubren la repisa."],
+      ["B0DJ753TJ3", "TPE con relieve, para que la carga no resbale."],
+      ["B0D22WQBSJ", "Acero inoxidable, dos piezas: borde exterior y umbral de dentro."],
+      ["B0D5CPR3ZX", "De BASENOR, con superficie antideslizante."],
+    ],
+    noVale: [
+      "Los del Model 3 de 2017 a 2023: cambió el paragolpes.",
+      "Los del Model Y Juniper, aunque el anuncio junte los dos nombres.",
+    ],
+    buscar: "protector (de |para )?(parachoques|paragolpes)|borde del? maletero|umbral (del )?maletero",
+    preguntas: [
+      { pregunta: "¿Se pega o encaja?", respuesta: "La mayoría lleva adhesivo. Limpia la zona con alcohol y espera un día antes de cargar peso." },
+      { pregunta: "¿Se puede quitar para vender el coche?", respuesta: "Sí, con calor suave. Debajo la pintura se conserva mejor que alrededor, y al principio puede notarse." },
+      { pregunta: "¿Puedo pintar el arañazo que ya tengo?", respuesta: "Si es fino, con un lápiz del color de tu coche se disimula. Luego pones la pieza encima." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-protectores-de-parachoques-para-tesla", texto: "Protectores para todos los Tesla" },
+      { ruta: "/tu-tesla/lamina-protectora-pintura-tesla", texto: "Lámina protectora para la pintura" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "rejilla-delantera",
+    icono: "🦟",
+    nombre: "Rejilla delantera",
+    titulo: "Rejilla delantera para Tesla Model 3 Highland",
+    h1: "Rejilla delantera antiinsectos para el Tesla Model 3 Highland",
+    descripcion: "Los Highland de 2026 pueden llevar cámara en el paragolpes y necesitan una rejilla con hueco. Qué malla comprar según tu coche y su precio.",
+    respuesta: [
+      "Mira el centro de tu paragolpes. Si hay una cámara, compra solo una rejilla que diga que tiene el hueco. Si no la hay, te vale cualquiera de las hechas para Highland.",
+      "Sirve para que insectos, hojas y gravilla no lleguen al radiador. Se nota sobre todo si viajas mucho en verano.",
+    ],
+    elegidos: [
+      ["B0GC5TXB1L", "Con el hueco para la cámara frontal de los coches nuevos."],
+      ["B0CP9P72VY", "Malla de TOPABYTE para 2024 y 2025."],
+      ["B0CMXCYYTK", "De Arcoche, a medida del Highland."],
+      ["B0GZF3WPP6", "Otra pieza distinta: cubre la toma de aire bajo el capó, la del interior."],
+    ],
+    noVale: [
+      "Las de 2024 y 2025 sin hueco, si tu coche lleva cámara delantera.",
+      "Las del Juniper y las del Model 3 anterior.",
+    ],
+    buscar: "grill|parrilla|rejilla frontal|entrada de aire|rejilla abs",
+    preguntas: [
+      { pregunta: "¿Dos rejillas para qué?", respuesta: "Una protege el radiador, en el paragolpes. La otra evita que entren hojas en el aire que respiras, bajo el capó. Son independientes." },
+      { pregunta: "¿Tapa algún sensor?", respuesta: "El Highland no lleva radar ni ultrasonidos delante. Lo único que hay que dejar libre es la cámara, si la tiene." },
+      { pregunta: "¿Se monta en casa?", respuesta: "Las que encajan por fuera, sí, en media hora. Lee el anuncio por si pide soltar el paragolpes." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-protectores-de-rejillas-para-tesla", texto: "Rejillas de dentro y de fuera, para todos" },
+      { ruta: "/tu-tesla/filtro-habitaculo-tesla", texto: "Cambiar el filtro de cabina" },
+    ],
+  },
+  {
+    version: "model-3-highland",
+    slug: "soporte-movil",
+    icono: "📱",
+    nombre: "Soporte de móvil",
+    titulo: "Soporte de móvil para Tesla Model 3 Highland",
+    h1: "Soporte de móvil para el Tesla Model 3 Highland",
+    descripcion: "Detrás de la pantalla, en una esquina o en el lado del conductor: qué soporte de móvil le va al Highland y cuál queda oculto cuando no lo usas.",
+    respuesta: [
+      "Si lo vas a usar a diario, elige uno que se fije detrás de la pantalla: queda firme y no tapa nada. Si es para algún viaje, uno de esquina que se quite.",
+      "Todos los buenos llevan imán. Con un Android necesitas una funda con aro o el que venga en la caja.",
+    ],
+    elegidos: [
+      ["B0GXGSV3LW", "Spigen, va detrás de la pantalla y tiene brazo de dos ejes."],
+      ["B0DLLN9BJX", "VION de aluminio, en el lado del conductor."],
+      ["B0FSJVXJ61", "NEEWER, la opción básica y barata."],
+      ["B0H8SVJZJQ", "Se pliega y se esconde cuando no lo usas."],
+    ],
+    noVale: [
+      "Los de la pantalla de 15 pulgadas: el marco del Highland tiene otro grosor.",
+      "Los que se pegan con ventosa a la moldura de tela o a la tira de luz.",
+    ],
+    tipos: ["soportes-movil"],
+    fuera: ["B0H6MDW12X"],
+    preguntas: [
+      { pregunta: "¿Puedo inclinar la pantalla con el soporte?", respuesta: "El Highland no la gira. Si tu soporte va detrás, comprueba que la pantalla no vibre más que antes." },
+      { pregunta: "¿Se cae en los baches?", respuesta: "Con imán potente y sin funda gruesa, no suele. Si pesa mucho, ponlo en horizontal." },
+      { pregunta: "¿Es mejor la base de carga?", respuesta: "Para cargar, sí. El soporte es para mirar el móvil sin bajar la vista a la consola." },
+    ],
+    enlaces: [
+      { ruta: "/guias/soportes-de-movil-para-tesla", texto: "Soportes para todas las versiones" },
+      { ruta: "/tu-tesla/carplay-android-auto-tesla", texto: "CarPlay y Android Auto en un Tesla" },
+    ],
+  },
+];
