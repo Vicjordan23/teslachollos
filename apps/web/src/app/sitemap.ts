@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIAS, MODELOS_WEB, TIENDAS } from "@chollesla/core";
-import { CHOLLOS, chollosDeCategoria, chollosDeVersionCategoria, ULTIMA_REVISION } from "@/datos/chollos";
+import { CHOLLOS, chollosDeCategoria, ULTIMA_REVISION } from "@/datos/chollos";
 import { RETIRADOS } from "@/datos/retirados";
 import { fichaIndexable } from "@/datos/textos";
 import { HUBS_VERSION } from "@/lib/contenido";
+import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { COMPARATIVAS } from "@/lib/comparativas";
 import { GUIAS } from "@/lib/guias";
 import { GUIDES_EN } from "@/lib/guias-en";
@@ -12,9 +13,7 @@ import { SECCIONES } from "@/lib/secciones";
 import { SITIO } from "@/lib/sitio";
 import { FECHA_ISO } from "@/lib/tu-tesla/fuentes";
 import { rutaTema, TEMAS } from "@/lib/tu-tesla/indice";
-
-/** Mismo mínimo que `app/modelo/[modelo]/[categoria]`: solo se listan las páginas que existen. */
-const MINIMO_VERSION_CATEGORIA = 8;
+import { PAGINAS_TIPO, rutaTipo } from "@/lib/version-tipo/indice";
 
 /** Solo URL indexables y con 200: lo que está en `noindex` o da 404 no entra. `lastModified` = fecha real de los datos. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -41,13 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIAS.map((g) => ({ url: `${SITIO}/guias/${g.slug}`, lastModified: revision, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...hubsVersion.map((h) => ({ url: `${SITIO}/modelo/${h.version}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.9 })),
     ...hubsVersion.flatMap((h) =>
-      CATEGORIAS.filter((c) => c.id !== "otros" && chollosDeVersionCategoria(h.version, c.id).length >= MINIMO_VERSION_CATEGORIA).map((c) => ({
+      CATEGORIAS.filter((c) => hayPaginaDeModelo(h.version, c.id) && !PAGINAS_TIPO.some((p) => p.version === h.version && p.slug === c.id)).map((c) => ({
         url: `${SITIO}/modelo/${h.version}/${c.id}`,
         lastModified: revision,
         changeFrequency: "daily" as const,
         priority: 0.8,
       })),
     ),
+    ...PAGINAS_TIPO.map((p) => ({ url: `${SITIO}${rutaTipo(p)}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.8 })),
     ...MODELOS_WEB.map((m) => ({ url: `${SITIO}/modelo/${m.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.8 })),
     ...CATEGORIAS.filter((c) => chollosDeCategoria(c.id).length > 0).map((c) => ({ url: `${SITIO}/categoria/${c.id}`, lastModified: revision, changeFrequency: "daily" as const, priority: 0.7 })),
     { url: `${SITIO}/comunidad`, changeFrequency: "daily" as const, priority: 0.4 },

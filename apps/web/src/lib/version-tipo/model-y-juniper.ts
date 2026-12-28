@@ -1,0 +1,453 @@
+import type { PaginaTipo } from "./tipos";
+
+/** Model Y Juniper (desde 2025). Alfombrillas, guardabarros, alerones y organizadores ya tienen su guía. */
+export const MODEL_Y_JUNIPER: PaginaTipo[] = [
+  {
+    version: "model-y-juniper",
+    slug: "parasol-techo",
+    icono: "☀️",
+    nombre: "Parasol de techo",
+    titulo: "Parasol de techo para Tesla Model Y Juniper: cuál va bien",
+    h1: "Parasol de techo para el Tesla Model Y Juniper",
+    descripcion: "Opaco o de tela que deja pasar luz, de una pieza o de dos, con clips o con imán: qué parasol de techo le va al Model Y Juniper y su precio.",
+    respuesta: [
+      "Pregúntate si quieres oscuridad o solo menos calor. Los opacos de doble capa tapan el cielo por completo. Los de tela tipo «cristal de hielo» dejan una luz suave.",
+      "Prueba antes un par de semanas de sol sin nada. El cristal del Juniper refleja más calor que el del Model Y anterior, y a mucha gente le basta.",
+    ],
+    elegidos: [
+      ["B0F3HP9BB5", "Opaco. VION anuncia doble capa y marco de acero para que no se combe."],
+      ["B0F128C6V5", "Dos piezas y el más barato de los de techo. Puedes poner solo la de delante."],
+      ["B0DXN8DZ3Y", "En beige, para que no oscurezca el interior claro."],
+      ["B0FH6RN7VW", "Con imanes, si vas a ponerlo y quitarlo a menudo."],
+    ],
+    noVale: [
+      "Los de 2020 a 2024: el cristal y el borde del techo son otros.",
+      "Los del Model Y L, más largo.",
+      "En el Standard no hace falta: su techo ya va tapado por dentro.",
+    ],
+    tipos: ["parasoles"],
+    buscar: "techo|sunroof|Arcoche",
+    preguntas: [
+      { pregunta: "¿Se cae con el calor?", respuesta: "Los que llevan marco y clips rígidos, no. Los que cuelgan solo de la tela se comban con los meses." },
+      { pregunta: "¿Pierdo la luz ambiental?", respuesta: "No. La tira de luz va en el salpicadero y las puertas, y el parasol no la toca." },
+      { pregunta: "¿Hay que quitarlo para la ITV o el taller?", respuesta: "Para la ITV, no. Si van a cambiar el techo o las cortinas de airbag, quítalo antes." },
+    ],
+    enlaces: [
+      { ruta: "/guias/parasol-techo-tesla-merece-la-pena", texto: "¿Merece la pena el parasol de techo?" },
+      { ruta: "/modelo/model-y-juniper/cortinas-privacidad", texto: "Cortinas para dormir en el coche" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "cortinas-privacidad",
+    icono: "🏕️",
+    nombre: "Cortinas de privacidad",
+    titulo: "Cortinas de privacidad para Tesla Model Y Juniper",
+    h1: "Cortinas de privacidad para el Tesla Model Y Juniper",
+    descripcion: "Para dormir en el Juniper sin que se vea dentro: juegos de ocho piezas, paneles laterales sueltos, qué aísla de verdad y precio de hoy.",
+    respuesta: [
+      "Para dormir compra un juego de ocho piezas, que tapa todas las lunas. Para la siesta de un niño o cambiarte en la playa bastan unos paneles laterales.",
+      "La diferencia entre un juego barato y uno caro está en las capas: los finos dan intimidad y los de varias capas también aíslan del frío.",
+    ],
+    elegidos: [
+      ["B0FC2JBK88", "Ocho piezas opacas, el juego completo más barato."],
+      ["B0FFS34Y3F", "Ocho piezas. El vendedor calcula cinco minutos para montarlo."],
+      ["B0DYZ83WF1", "Cinco capas, para quien duerme en el coche a menudo y también en invierno."],
+      ["B0GWJ4C2HM", "Solo laterales, electrostáticos y semitransparentes. Quitan sol, pero de noche se ve dentro."],
+    ],
+    tabla: {
+      titulo: "Qué necesitas según el plan",
+      cabeceras: ["Plan", "Lo que basta"],
+      filas: [
+        ["Sol en la cara de un niño", "Paneles laterales"],
+        ["Dormir en verano", "Ocho piezas finas"],
+        ["Dormir con frío", "Ocho piezas de varias capas"],
+        ["Coche aparcado al sol", "Parasol de parabrisas y de techo"],
+      ],
+    },
+    noVale: [
+      "Los juegos de 2020-2024 para el portón y las lunas delanteras: cambian de forma.",
+      "Cualquier panel puesto mientras conduces en las lunas delanteras.",
+    ],
+    consejos: {
+      titulo: "La primera noche",
+      lista: [
+        "Activa el modo Camping: mantiene el clima y deja la pantalla baja.",
+        "Deja sitio al aire. Con todo tapado se empañan los cristales.",
+        "Quita el modo Centinela si no quieres que las luces salten cada vez que alguien pase.",
+        "Guarda cada pieza en orden. La del portón es la que más cuesta colocar a oscuras.",
+      ],
+    },
+    buscar: "cortina|parasoles para coche 8|sombrillas laterales",
+    preguntas: [
+      { pregunta: "¿Es legal dormir en el coche?", respuesta: "En general, si estás bien aparcado y no sacas nada fuera, sí. Algunos municipios lo restringen: mira las señales de la zona." },
+      { pregunta: "¿Cuánta batería gasta la noche?", respuesta: "Depende del frío. Cuenta con un 10 % en una noche suave y más si hiela." },
+      { pregunta: "¿Sirven para aparcar al sol?", respuesta: "Sí, aunque montar ocho piezas cada día cansa. Para el diario es más práctico un parasol de parabrisas." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/colchon-tesla-medidas", texto: "Medidas para el colchón del Model Y" },
+      { ruta: "/guias/modo-camping-y-modo-perro-tesla", texto: "Modo Camping: cómo funciona" },
+      { ruta: "/guias/accesorios-camping-y-viaje-para-tesla", texto: "Accesorios para viajar y acampar" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "barras-de-techo",
+    icono: "🧗",
+    nombre: "Barras de techo",
+    titulo: "Barras de techo para Tesla Model Y Juniper: qué mirar",
+    h1: "Barras de techo para el Tesla Model Y Juniper",
+    descripcion: "Las barras universales no se sujetan al Juniper. Cuáles son específicas, cuánto peso admiten, el consumo que añaden y qué precio tienen hoy.",
+    respuesta: [
+      "Solo valen barras hechas para este coche: el techo es de cristal, sin raíles, y se anclan en puntos ocultos bajo la goma.",
+      "Compara el precio con las originales de Tesla antes de decidir. En algo que lleva peso sobre un cristal, el ajuste importa más que unos euros.",
+    ],
+    elegidos: [
+      ["B0HBQ3TBY8", "Dos barras de aleación, solo para Juniper."],
+      ["B0HSR1F25Q", "Anunciadas para Juniper y Model 3. Son coches con techos distintos: pregunta al vendedor qué soporte envía."],
+    ],
+    noVale: [
+      "Las de pinza que se agarran al marco de la puerta: pueden rayar o romper el cristal.",
+      "Las del Model Y de 2020 a 2024, si la ficha no nombra el Juniper.",
+    ],
+    consejos: {
+      titulo: "Antes de cargar",
+      lista: [
+        "El límite de peso incluye las barras y el cofre, no solo lo que metes dentro.",
+        "Mira el peso máximo en el manual de tu coche y quédate con el menor entre ese y el de las barras.",
+        "Vuelve a apretar los tornillos a los 50 km.",
+        "En autopista baja la velocidad: un cofre se nota mucho en la autonomía.",
+      ],
+    },
+    buscar: "barras (de techo|transversales)",
+    preguntas: [
+      { pregunta: "¿Puedo dejarlas puestas todo el año?", respuesta: "Puedes, pero hacen ruido y gastan. Si solo esquías una semana, quítalas después." },
+      { pregunta: "¿Llevo la bici en el techo o detrás?", respuesta: "Detrás gasta menos y se carga mejor, pero necesitas bola de remolque." },
+      { pregunta: "¿Necesito declararlas en la ITV?", respuesta: "Las barras desmontables no suelen dar problema si son para tu coche. Si dudas, ve sin ellas." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/montar-baca-tesla", texto: "Cómo se montan en cada Tesla" },
+      { ruta: "/guias/mejores-barras-de-techo-para-tesla", texto: "Barras para todas las versiones" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "limpiaparabrisas",
+    icono: "🌧️",
+    nombre: "Limpiaparabrisas",
+    titulo: "Limpiaparabrisas para Tesla Model Y Juniper: recambio",
+    h1: "Limpiaparabrisas para el Tesla Model Y Juniper",
+    descripcion: "Escobillas completas o solo la goma para el Juniper: qué comprar según lo gastadas que estén, qué comprobar en la ficha y precio de hoy.",
+    respuesta: [
+      "Si el armazón está bien y solo rayan, puedes cambiar la goma y recortarla. Si saltan o hacen ruido, cambia la escobilla entera. Cuestan casi lo mismo, así que la entera suele ganar.",
+      "Las fichas de Juniper dan pocos datos. Antes de pagar, confirma que el anuncio diga la longitud de las dos y compárala con las que llevas.",
+    ],
+    elegidos: [
+      ["B0HQYSF72X", "Juego completo para 2025 y 2026."],
+      ["B0HSX5P7P6", "Juego completo, anunciado hasta 2027."],
+      ["B0HNRVKR8F", "Solo la goma, para recortar a medida. Caucho con recubrimiento."],
+    ],
+    noVale: [
+      "Las del Model 3: la del acompañante es más corta.",
+      "Las universales con adaptador de gancho, si no nombran el Tesla.",
+    ],
+    buscar: "limpiaparabrisas",
+    preguntas: [
+      { pregunta: "¿Por qué limpian solas cuando no llueve?", respuesta: "El modo automático usa la cámara, no un sensor de lluvia. Limpia bien el cristal delante de la cámara y mira si mejora." },
+      { pregunta: "¿Cada cuánto se cambian?", respuesta: "Tesla recomienda revisarlas una vez al año. En zonas de mucho sol duran menos." },
+      { pregunta: "¿Cómo corto la goma?", respuesta: "Mide con la vieja al lado y corta un poco de más. Siempre puedes quitar otro milímetro." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/escobillas-tesla-medida-y-cambio", texto: "Medidas y cambio paso a paso" },
+      { ruta: "/guias/mejores-limpiaparabrisas-para-tesla", texto: "Limpiaparabrisas para los demás Tesla" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "funda-exterior",
+    icono: "🧥",
+    nombre: "Funda exterior",
+    titulo: "Funda exterior para Tesla Model Y Juniper: ¿vale la pena?",
+    h1: "Funda exterior para el Tesla Model Y Juniper",
+    descripcion: "Una funda protege si el coche duerme parado en la calle, y puede rayar si la usas a diario. Qué fundas hay para el Juniper y para quién son.",
+    respuesta: [
+      "Compra una si el coche pasa días quieto al sol, bajo un árbol o junto al mar. Si lo mueves a diario, no: el polvo entre la tela y la pintura raya más que el sol.",
+      "Con la funda puesta no puedes usar el modo Centinela, porque tapa las cámaras.",
+    ],
+    elegidos: [
+      ["B0HNK2PW1M", "Tela Oxford ligera, para quien la va a llevar en el maletero."],
+      ["B0BVFMB71Z", "Con malla de ventilación y cremallera en el lado izquierdo para entrar sin quitarla."],
+      ["B0GD6R5CT8", "Diez capas y correas contra el viento. Para dormir en la calle."],
+    ],
+    noVale: [
+      "Las de talla «SUV grande» sin nombre de coche: hacen vela con el viento.",
+      "Ponerla con el coche sucio o mojado.",
+    ],
+    consejos: {
+      titulo: "Usarla sin rayar",
+      lista: [
+        "Lava el coche o quita el polvo con aire antes de ponerla.",
+        "Desenróllala desde el techo, no la arrastres.",
+        "Si llueve, quítala y sécala en cuanto puedas.",
+        "Deja libre el puerto de carga si vas a cargar.",
+      ],
+    },
+    buscar: "funda exterior",
+    preguntas: [
+      { pregunta: "¿Protege del granizo?", respuesta: "Poco. Una de varias capas amortigua piedras pequeñas. Contra granizo serio, solo un techo." },
+      { pregunta: "¿Gasta batería el coche tapado?", respuesta: "Menos, si apagas el Centinela y la protección contra el sobrecalentamiento." },
+      { pregunta: "¿Es mejor una lámina para la pintura?", respuesta: "Para arañazos de uso diario, sí. La funda es para el coche parado." },
+    ],
+    enlaces: [
+      { ruta: "/guias/cubrecoche-y-proteccion-exterior-para-tesla", texto: "Fundas y protección para otros Tesla" },
+      { ruta: "/tu-tesla/lamina-protectora-pintura-tesla", texto: "Lámina protectora: precio y zonas" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "papelera",
+    icono: "🗑️",
+    nombre: "Papelera",
+    titulo: "Papelera para Tesla Model Y Juniper: puerta o consola",
+    h1: "Papelera para el Tesla Model Y Juniper",
+    descripcion: "En la puerta, detrás de la consola o con correa: dónde poner la papelera en un Model Y Juniper, cuáles llevan tapa y cuánto cuestan hoy.",
+    respuesta: [
+      "Si vas delante, una de puerta. Si llevas niños, la que ocupa el hueco de detrás de la consola: la ven, la alcanzan y no roba sitio a los pies.",
+      "Con tapa, si vas a tirar restos de comida. Sin tapa, si es para tiques y envoltorios.",
+    ],
+    elegidos: [
+      ["B0GFBG4VH2", "De puerta, con tapa magnética y soporte para la bolsa. Para Premium y Performance."],
+      ["B0HFNLTL1D", "Detrás de la consola: mitad organizador y mitad papelera, en TPE lavable."],
+      ["B0GSZB6L7Q", "Dos cubos de puerta en un pedido."],
+      ["B0FNWCDWQC", "De silicona y la más barata. También vale para el Highland."],
+    ],
+    noVale: [
+      "Las de puerta del Model Y anterior: el bolsillo tiene otra forma.",
+      "La de Spigen, si tu coche es un Standard. Su ficha solo nombra Premium y Performance.",
+    ],
+    buscar: "papelera|basura",
+    preguntas: [
+      { pregunta: "¿Hace ruido al cerrar la puerta?", respuesta: "Las de plástico duro pueden vibrar si no encajan bien. Las de silicona o TPE son más silenciosas." },
+      { pregunta: "¿Qué bolsas uso?", respuesta: "Sirven las de recoger la caca del perro. Son pequeñas y baratas." },
+      { pregunta: "¿Quita sitio a la botella?", respuesta: "Las de puerta, sí, en esa puerta. Si siempre llevas botella ahí, ponla en la del acompañante." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-papeleras-y-bolsas-de-basura-para-tesla", texto: "Papeleras para todos los Tesla" },
+      { ruta: "/modelo/model-y-juniper/organizador-puertas", texto: "Organizadores para las puertas" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "organizador-puertas",
+    icono: "🚪",
+    nombre: "Organizador de puertas",
+    titulo: "Organizador de puertas para Tesla Model Y Juniper",
+    h1: "Organizador de puertas para el Tesla Model Y Juniper",
+    descripcion: "Bandejas de goma para los bolsillos de las puertas del Juniper: para qué sirven, cuáles cubren las cuatro y qué precio tienen hoy.",
+    respuesta: [
+      "Son fundas de goma que se meten en el bolsillo de la puerta. Evitan que las llaves suenen y que una botella que gotea moje el altavoz.",
+      "Compra un juego de cuatro. Los bolsillos de delante y detrás son distintos, y sueltas salen más caras.",
+    ],
+    elegidos: [
+      ["B0FGPX5C4N", "Cuatro bandejas, delante y detrás, con fondo antideslizante."],
+      ["B0H3LZ26G4", "De Spigen. Incluye posavasos para la consola."],
+      ["B0FFYMQWS3", "Cuatro piezas de TPE que se ajustan al contorno."],
+    ],
+    noVale: [
+      "Las del Model Y anterior y las del Highland, si la ficha no nombra el Juniper.",
+    ],
+    buscar: "puerta",
+    fuera: ["B0G2MFKWWF", "B0F1FPH4QY", "B0HQ6L95GG", "B0FVLZBWS1", "B0FS6VH16G", "B0FCFZ9YQ3", "B0FCG1BG9L", "B0F4KH638H"],
+    preguntas: [
+      { pregunta: "¿Merece la pena por lo que cuesta?", respuesta: "Si usas los bolsillos a diario, sí. Si van vacíos, gasta antes ese dinero en alfombrillas o en un protector de pantalla." },
+      { pregunta: "¿Reduce el espacio?", respuesta: "Unos milímetros. Una botella de medio litro sigue entrando en la mayoría." },
+      { pregunta: "¿Cómo se limpian?", respuesta: "Se sacan tirando hacia arriba y se lavan con agua y jabón." },
+    ],
+    enlaces: [
+      { ruta: "/modelo/model-y-juniper/papelera", texto: "Papeleras para la puerta o la consola" },
+      { ruta: "/guias/organizador-consola-tesla-flocado-abs-o-extension-spigen", texto: "Organizar también la consola" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "umbrales",
+    icono: "🚶",
+    nombre: "Protectores de umbral",
+    titulo: "Protectores de umbral para Tesla Model Y Juniper",
+    h1: "Protectores de umbral para el Tesla Model Y Juniper",
+    descripcion: "Los zapatos marcan el umbral desde el primer mes. Qué protectores van pegados, cuáles sin pegamento y por qué hay tanta diferencia de precio.",
+    respuesta: [
+      "Mira primero cómo se fijan. Los que encajan sin pegamento se pueden quitar si no te gustan. Los pegados no se mueven, pero tienes una sola oportunidad de alinearlos.",
+      "Cuenta también las piezas. Los juegos de ocho cubren el umbral interior y el exterior; los de cuatro, solo uno.",
+    ],
+    elegidos: [
+      ["B0FVLZBWS1", "De TPE y sin pegamento ni herramientas, según el vendedor."],
+      ["B0FS6VH16G", "Ocho piezas de TPE a precio contenido."],
+      ["B0F4KH638H", "Cinco tiras con velcro. La ficha incluye Standard, Premium y Performance."],
+    ],
+    noVale: [
+      "Los del Highland y los del Model Y anterior.",
+      "Las tiras adhesivas finas de «efecto carbono»: tapan arañazos, no golpes.",
+    ],
+    tipos: ["umbrales"],
+    fuera: ["B0FBHD7RVT", "B0FG2725QX"],
+    preguntas: [
+      { pregunta: "¿Hace falta con niños?", respuesta: "Es cuando más se nota. Detrás apoyan el pie en el umbral cada vez que suben." },
+      { pregunta: "¿Se levantan con el lavado?", respuesta: "Los pegados, no, si limpiaste con alcohol antes. En los de encaje, evita la lanza a presión de cerca." },
+      { pregunta: "¿Por qué unos cuestan el triple?", respuesta: "Por el número de piezas y la marca. Compara cuántas puertas cubre cada juego antes de mirar el precio." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-protectores-de-umbral-para-tesla", texto: "Protectores de umbral para otros Tesla" },
+      { ruta: "/modelo/model-y-juniper/borde-maletero", texto: "Proteger el borde del maletero" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "borde-maletero",
+    icono: "🛡️",
+    nombre: "Borde y paragolpes trasero",
+    titulo: "Protector de borde de maletero Tesla Model Y Juniper",
+    h1: "Protector de borde de maletero y paragolpes para el Tesla Model Y Juniper",
+    descripcion: "Hay tres piezas distintas y se confunden: la del paragolpes, la del borde interior y la del portón. Cuál evita cada arañazo en el Juniper.",
+    respuesta: [
+      "La que más falta hace es la del paragolpes, donde apoyas la maleta. La del borde interior protege el plástico de dentro, y la del portón, la tela que rozas al cerrar.",
+      "Empieza por una sola. Si al mes ves marcas en otro sitio, añade la segunda.",
+    ],
+    elegidos: [
+      ["B0FPPXCZ7Y", "Paragolpes. De Spigen, con adhesivo en todo el borde."],
+      ["B0FMF92JBY", "Paragolpes. De Arcoche, envuelve toda la repisa."],
+      ["B0FBHD7RVT", "Borde interior. Entra bajo la goma del maletero, sin pegar."],
+      ["B0F1FPH4QY", "Portón. Lámina de polipiel para la zona de tela."],
+    ],
+    tabla: {
+      titulo: "Qué protege cada pieza",
+      cabeceras: ["Pieza", "Evita", "Se fija"],
+      filas: [
+        ["Paragolpes", "Arañazos al apoyar maletas y al subir un perro", "Con adhesivo"],
+        ["Borde interior", "Golpes en el plástico de la entrada", "Bajo la goma del maletero"],
+        ["Portón", "Manchas y roces en la tela de la tapa", "Según el modelo"],
+      ],
+    },
+    noVale: [
+      "La del borde interior de 3W, si tienes un Standard: la ficha lo excluye.",
+      "Los difusores: son adorno y van debajo, no protegen la carga.",
+    ],
+    buscar: "protector de parachoques|umbral (del )?maletero|puerta trasera de maletero",
+    preguntas: [
+      { pregunta: "¿Puedo poner la del paragolpes con frío?", respuesta: "Mejor por encima de 15 grados. El adhesivo agarra peor en un garaje helado." },
+      { pregunta: "¿Se nota el pegamento al quitarla?", respuesta: "Suelen quedar restos. Salen con un quitacolas de cítricos y un paño." },
+      { pregunta: "¿Vale la del Model Y anterior?", respuesta: "No. El paragolpes del Juniper es nuevo." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-protectores-de-parachoques-para-tesla", texto: "Protectores para todos los Tesla" },
+      { ruta: "/guias/alfombrillas-de-maletero-tesla", texto: "Alfombrillas de maletero" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "fundas-de-asiento",
+    icono: "🪑",
+    nombre: "Fundas y protectores de asiento",
+    titulo: "Fundas de asiento para Tesla Model Y Juniper",
+    h1: "Fundas y protectores de asiento para el Tesla Model Y Juniper",
+    descripcion: "Los asientos del Juniper ventilan y una funda anula parte de eso. Qué proteger, con qué, y qué dice Tesla de las fundas delanteras.",
+    respuesta: [
+      "Si tu Juniper tiene asientos ventilados, no los tapes: una funda gruesa bloquea el aire por el que has pagado. Protege los respaldos y la fila de atrás.",
+      "Además, Tesla desaconseja las fundas delanteras por el airbag lateral.",
+    ],
+    elegidos: [
+      ["B0FG7M7J7H", "Respaldo de la fila trasera en TPE, con velcro. Para cargar sin rayar."],
+      ["B0HLDK145T", "Lo mismo en polipiel cosida, para Premium y Performance."],
+      ["B0CB2YLZXG", "Banco trasero completo, en tela."],
+      ["B0DK93PK6Z", "Espalda de los asientos delanteros, contra patadas."],
+    ],
+    noVale: [
+      "Las de polipiel cerrada en asientos ventilados.",
+      "Las del Model Y anterior, si la ficha no añade 2025 o Juniper.",
+    ],
+    tipos: ["fundas-asiento"],
+    fuera: ["B0G52WJ6D3", "B0FRXG5G4V"],
+    preguntas: [
+      { pregunta: "¿Se siguen plegando los asientos con el botón?", respuesta: "Con un protector de respaldo plano, sí. Con una funda entera, comprueba que no quede tela en la bisagra." },
+      { pregunta: "¿Y la pantalla trasera?", respuesta: "Un protector para la espalda del asiento no la toca: está en la consola, entre los dos." },
+      { pregunta: "¿Sirve para sillas infantiles?", respuesta: "Una base fina bajo la silla evita marcas. Que no tape los anclajes Isofix ni sea acolchada." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/fundas-asiento-tesla-airbag", texto: "Fundas y airbag: qué dice Tesla" },
+      { ruta: "/tu-tesla/isofix-tesla", texto: "Isofix en un Tesla: dónde está" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "filtros",
+    icono: "🌬️",
+    nombre: "Filtros de aire",
+    titulo: "Filtros para Tesla Model Y Juniper: cabina y HEPA",
+    h1: "Filtros de aire para el Tesla Model Y Juniper",
+    descripcion: "Tu Juniper aún no necesita filtros, salvo que huela o haya polvo. Cuándo tocan los de cabina y los HEPA, y qué kits le valen hoy.",
+    respuesta: [
+      "Los primeros Juniper son de 2025, así que el cambio de filtro de cabina llega en 2027 y el del HEPA en 2028. Antes, solo si notas mal olor o vives entre polvo.",
+      "Cuando toque, mira qué filtro pide el aviso del coche. Son piezas distintas en sitios distintos.",
+    ],
+    elegidos: [
+      ["B0FPX96927", "De cabina, hecho para Highland y Juniper. Cinco capas."],
+      ["B0C87PY7ZK", "De cabina, VION, con carbón activo."],
+      ["B0H83GHJ5Q", "Para la caja del capó: cuatro piezas, HEPA y carbón."],
+      ["B0F9FBF5ND", "Para la caja del capó, de CYBERBEANS. Declara de 2020 a 2027."],
+    ],
+    noVale: [
+      "Los kits HEPA del capó en un Standard: no lleva esa caja.",
+      "Cambiar solo una de las dos piezas de cabina.",
+    ],
+    buscar: "filtros? ",
+    preguntas: [
+      { pregunta: "¿El coche avisa?", respuesta: "Puedes ver el estado de los filtros en el menú de servicio de la pantalla y recibir el aviso de mantenimiento." },
+      { pregunta: "¿El modo contra armas biológicas gasta el filtro?", respuesta: "Hace pasar más aire por el HEPA, así que lo ensucia antes. Para un atasco con humo está bien." },
+      { pregunta: "¿Pierdo la garantía si lo cambio yo?", respuesta: "No por cambiar un filtro. Guarda la factura y no fuerces las tapas." },
+    ],
+    enlaces: [
+      { ruta: "/tu-tesla/cambiar-filtro-hepa-tesla", texto: "Cambiar el HEPA del Model Y" },
+      { ruta: "/tu-tesla/filtro-habitaculo-tesla", texto: "Cambiar el filtro de cabina" },
+    ],
+  },
+  {
+    version: "model-y-juniper",
+    slug: "rejilla-delantera",
+    icono: "🦟",
+    nombre: "Rejilla delantera",
+    titulo: "Rejilla delantera para Tesla Model Y Juniper: ¿hace falta?",
+    h1: "Rejilla delantera antiinsectos para el Tesla Model Y Juniper",
+    descripcion: "Una malla detrás de la entrada de aire frena piedras, hojas e insectos antes del radiador. Cuándo compensa en el Juniper y cuál comprar.",
+    respuesta: [
+      "Compensa si haces mucha carretera secundaria, campo o zonas de otoño con hojas. En ciudad es un gasto que puedes ahorrarte.",
+      "Compra una que diga Juniper y, si tu coche es Performance, pregunta: su paragolpes delantero es distinto.",
+    ],
+    elegidos: [
+      ["B0FZFD7FB5", "Malla para encajar en la entrada de aire. La más barata."],
+      ["B0F13CCCZB", "Malla de TOPABYTE. El vendedor dice que no frena el aire."],
+      ["B0F1FP6BYR", "Versión para Premium, anunciada hasta 2027."],
+    ],
+    noVale: [
+      "Las del Highland: la boca del paragolpes es distinta.",
+      "Las que tapan la cámara frontal del Juniper, en el paragolpes. Mira que haya hueco para ella.",
+    ],
+    consejos: {
+      titulo: "Mantenerla",
+      lista: [
+        "Límpiala por fuera cada pocas semanas. Atascada, es peor que no llevar nada.",
+        "Comprueba que la cámara frontal se ve limpia en la pantalla después de montarla.",
+        "Si la carga rápida se vuelve ruidosa de golpe, mira si hay hojas delante del radiador.",
+      ],
+    },
+    buscar: "grill|rejilla delantera|insertos de rejilla",
+    preguntas: [
+      { pregunta: "¿Se calienta más el coche?", respuesta: "Una malla abierta y limpia frena poco aire. Una muy tupida o sucia sí puede hacer trabajar más a los ventiladores." },
+      { pregunta: "¿Hay que desmontar el paragolpes?", respuesta: "No con las de encajar por fuera. Si el anuncio enseña el paragolpes quitado, cuenta con una mañana o un taller." },
+      { pregunta: "¿Es lo mismo que la rejilla de ventilación bajo el asiento?", respuesta: "No. Esa va dentro y evita que caigan cosas en la salida de aire de atrás." },
+    ],
+    enlaces: [
+      { ruta: "/guias/mejores-protectores-de-rejillas-para-tesla", texto: "Rejillas de dentro y de fuera, para todos" },
+      { ruta: "/tu-tesla/lamina-protectora-pintura-tesla", texto: "Proteger el frontal de las piedras" },
+    ],
+  },
+];

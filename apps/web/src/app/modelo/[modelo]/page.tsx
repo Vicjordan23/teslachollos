@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Enlace";
 import { notFound } from "next/navigation";
 import { CATEGORIAS, formatoEuros, MODELOS_WEB, jsonLdColeccion, nombreModelo, type IdModelo } from "@chollesla/core";
+import { EnlacesTipo } from "@/components/EnlacesTipo";
 import { Faq } from "@/components/Faq";
 import { Filtros } from "@/components/Filtros";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,11 +14,12 @@ import { Rejilla } from "@/components/Rejilla";
 import { TarjetasTema } from "@/components/TarjetasTema";
 import { TiraChollos } from "@/components/TiraChollos";
 import { chollosDeModelo, chollosDeVersion, chollosDeVersionCategoria, pagina, primeros, resumen, TEXTO_REVISION, totalPaginas } from "@/datos/chollos";
-import { HUBS_VERSION, IDS_HUBS_VERSION } from "@/lib/contenido";
+import { HUBS_VERSION, IDS_HUBS_VERSION, type HubVersion } from "@/lib/contenido";
 import { hayPaginaDeModelo } from "@/lib/enlaces";
 import { metaPagina } from "@/lib/seo";
 import { SITIO } from "@/lib/sitio";
 import { temasDeModelo } from "@/lib/tu-tesla/indice";
+import { paginasDeVersion } from "@/lib/version-tipo/indice";
 
 export const dynamicParams = false;
 
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]">
 export default async function PaginaModelo({ params }: PageProps<"/modelo/[modelo]">) {
   const { modelo } = await params;
   const hub = HUBS_VERSION[modelo];
-  if (hub) return <HubVersion id={hub.version} />;
+  if (hub) return <PaginaHub id={hub.version} />;
   const id = modeloValido(modelo);
   if (!id) notFound();
   const lista = chollosDeModelo(id);
@@ -74,10 +76,10 @@ export default async function PaginaModelo({ params }: PageProps<"/modelo/[model
         <p className="text-texto-suave">{lista.length.toLocaleString("es-ES")} chollos compatibles, incluidos los universales.</p>
         {versiones.length > 0 && (
           <p>
-            ¿Tienes la versión nueva? Mira los accesorios específicos para{" "}
+            Los accesorios cambian mucho de un año a otro. Mira los que valen para tu versión:{" "}
             {versiones.map((v, i) => (
               <span key={v.version}>
-                {i > 0 && " o "}
+                {i > 0 && ", "}
                 <Link href={`/modelo/${v.version}`} className="font-medium text-verde-boton hover:underline">
                   {v.nombre}
                 </Link>
@@ -116,7 +118,12 @@ function DudasModelo({ id }: { id: IdModelo }) {
   );
 }
 
-function HubVersion({ id }: { id: string }) {
+/** Página de esa categoría para la versión o, si no la hay, la categoría general. */
+function enlaceCategoria(hub: HubVersion, categoria: string) {
+  return hayPaginaDeModelo(hub.version, categoria) ? `/modelo/${hub.version}/${categoria}` : `/categoria/${categoria}`;
+}
+
+function PaginaHub({ id }: { id: string }) {
   const hub = HUBS_VERSION[id]!;
   const lista = chollosDeVersion(hub.version);
   const r = resumen(lista);
@@ -147,20 +154,26 @@ function HubVersion({ id }: { id: string }) {
         </p>
       </section>
 
-      <nav aria-label={`Categorías para ${hub.nombre}`} className="flex flex-wrap gap-2">
-        {secciones.map((s) => (
-          <Link key={s.c.id} href={hayPaginaDeModelo(hub.version, s.c.id) ? `/modelo/${hub.version}/${s.c.id}` : `/categoria/${s.c.id}`} className="rounded-full border border-borde bg-superficie px-4 py-1.5 text-sm hover:border-verde-boton">
-            {s.c.nombre} ({s.lista.length})
-          </Link>
-        ))}
-      </nav>
+      <EnlacesTipo titulo="¿Qué accesorio buscas?" paginas={paginasDeVersion(hub.version)} />
+
+      {!hub.soloPropias && (
+        <nav aria-label={`Categorías para ${hub.nombre}`} className="flex flex-wrap gap-2">
+          {secciones.map((s) => (
+            <Link key={s.c.id} href={enlaceCategoria(hub, s.c.id)} className="rounded-full border border-borde bg-superficie px-4 py-1.5 text-sm hover:border-verde-boton">
+              {s.c.nombre} ({s.lista.length})
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {secciones.map((s) => (
         <div key={s.c.id} className="flex flex-col gap-2">
-          <TiraChollos titulo={`${s.c.nombre} para ${hub.nombre}`} etiqueta={`${s.c.nombre} para ${hub.nombre}`} lista={primeros(s.lista, 6)} />
-          <Link href={hayPaginaDeModelo(hub.version, s.c.id) ? `/modelo/${hub.version}/${s.c.id}` : `/categoria/${s.c.id}`} className="w-fit text-sm font-medium text-verde-boton hover:underline">
-            Ver las {s.lista.length} opciones de {s.c.nombre.toLowerCase()} para {hub.nombre} →
-          </Link>
+          <TiraChollos titulo={`${s.c.nombre} para ${hub.nombre}`} etiqueta={`${s.c.nombre} para ${hub.nombre}`} lista={primeros(s.lista, hub.soloPropias ? 12 : 6)} />
+          {(!hub.soloPropias || hayPaginaDeModelo(hub.version, s.c.id)) && (
+            <Link href={enlaceCategoria(hub, s.c.id)} className="w-fit text-sm font-medium text-verde-boton hover:underline">
+              Ver las {s.lista.length} opciones de {s.c.nombre.toLowerCase()} para {hub.nombre} →
+            </Link>
+          )}
         </div>
       ))}
 
