@@ -49,6 +49,13 @@ describe("estadoReels", () => {
     expect(red("telegram").atrasados).toBe(1); // «revisar» no cuenta como publicado
   });
 
+  it("no da por atrasado lo que ese TikTok no publica a propósito", () => {
+    const c = [...cola, { id: "video-tapa", desde: "2026-12-16 17:00", tiktok: "x" }];
+    const atrasados = (solo?: string) => estadoReels(c, {}, {}, ["tiktok"], ahora, solo).redes[0]!.atrasados;
+    expect(atrasados()).toBe(3);
+    expect(atrasados("video-")).toBe(1);
+  });
+
   it("cuenta lo que aún está por salir", () => {
     expect(e.porSalir).toBe(1);
     expect(e.total).toBe(4);

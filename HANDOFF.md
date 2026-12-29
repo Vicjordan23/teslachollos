@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 29/12/2026 - /central: «6 reels sin salir» de Recetas era un falso aviso
+
+- El TikTok de Recetas solo publica los reels `video-…` (decisión de Vic del 24/12, `SOLO` en `publicar_tiktok.py` de recetas-telegram). El panel contaba como atrasados los demás. Ahora `soloTikTok` en `lib/marcas.ts` los descarta. Si cambia `SOLO` allí, cambiarlo aquí.
+- Deshacer: revertir el PR.
+
 ## 29/12/2026 - /central: que no falle y portada corta (elegido por Vic)
 
 - Causa de que saliera a medias: `toLocaleString` con zona horaria por cada fila de `clics_ir`. Con 6.000 filas eran unos 700 ms de CPU y el plan gratis de Cloudflare da 10. Ahora la hora de Madrid se calcula a mano (`packages/core/src/hora-madrid.ts`, comprobada hora a hora de 2025 a 2030). No volver a usar `toLocale…` dentro de bucles en el servidor.
