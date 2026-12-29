@@ -66,7 +66,7 @@ const VENTANA_ATRASO = 48 * 3600000;
  * Estado de los reels de una marca a partir de los archivos del repo: reels/cola.json, reels/publicados.json y reels/tiktok.json.
  * Un vídeo cuenta para una red si en la cola tiene texto para esa red.
  */
-export function estadoReels(cola: EntradaCola[], publicados: Publicados, tiktok: EnviadosTikTok, redes: string[], ahora = Date.now()): EstadoReels {
+export function estadoReels(cola: EntradaCola[], publicados: Publicados, tiktok: EnviadosTikTok, redes: string[], ahora = Date.now(), soloTikTok = ""): EstadoReels {
   const hoy = diaMadridDe(ahora);
   const hace7 = diaMadridDe(ahora - 6 * 864e5);
   const desdeDe = new Map(cola.map((e) => [e.id, e.desde ? madridAMs(e.desde) : null]));
@@ -99,6 +99,8 @@ export function estadoReels(cola: EntradaCola[], publicados: Publicados, tiktok:
     for (const e of cola) {
       const texto = e[red];
       if (typeof texto !== "string" || !texto.trim() || hecho.has(e.id)) continue;
+      // Reels que ese TikTok no publica a propósito: no están atrasados.
+      if (red === "tiktok" && !e.id.startsWith(soloTikTok)) continue;
       const ms = desdeDe.get(e.id);
       if (ms != null && ms <= ahora - MARGEN_ATRASO && ms >= ahora - VENTANA_ATRASO) atrasados++;
     }
