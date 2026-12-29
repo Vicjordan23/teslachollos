@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ingresosPorMes, leerImporte, type FilaIngreso } from "@chollesla/core";
 import { GraficosComisiones } from "./GraficosComisiones";
+import { pedir } from "./pedir";
 import { AMAZON_GANANCIAS } from "./Tablero";
 
 /** Mismo orden y nombres que el informe de Amazon Afiliados, para copiarlo de izquierda a derecha (pedido de Vic). */
@@ -54,10 +55,9 @@ export function Comisiones({ token, refresco, guardado }: { token: string; refre
   const caja = useRef<HTMLDetailsElement>(null);
 
   const cargar = useCallback(async () => {
-    const r = await fetch("/api/admin/comisiones", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-    const j = ((await r?.json().catch(() => ({}))) ?? {}) as { hoy?: string; filas?: FilaIngreso[]; error?: string };
-    if (r?.ok && j.hoy && j.filas) setDatos({ hoy: j.hoy, filas: Object.fromEntries(j.filas.map((f) => [f.fecha, f])) });
-    setError(r?.ok ? "" : (j.error ?? "No se pudieron leer las comisiones."));
+    const r = await pedir<{ hoy: string; filas: FilaIngreso[] }>("/api/admin/comisiones", token);
+    if (r.datos) setDatos({ hoy: r.datos.hoy, filas: Object.fromEntries(r.datos.filas.map((f) => [f.fecha, f])) });
+    setError(r.datos ? "" : r.error || "No se pudieron leer las comisiones.");
   }, [token]);
   useEffect(() => {
     queueMicrotask(() => void cargar());

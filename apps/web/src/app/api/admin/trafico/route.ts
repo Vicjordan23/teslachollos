@@ -35,6 +35,8 @@ export async function GET(req: Request) {
   const desde = Date.parse(per.desde);
   const largo = Date.parse(per.hasta) - desde;
   const hasta = Math.min(Date.now(), desde + largo);
+  // «solo=1»: sin el periodo anterior (quien no compara se ahorra leer la mitad).
+  const antes = params.get("solo") === "1" ? 0 : largo;
   const filas: Fila[] = [];
   let recortado = false;
   for (let i = 0; ; i++) {
@@ -42,7 +44,7 @@ export async function GET(req: Request) {
       recortado = true;
       break;
     }
-    const r = await servicio(`clics_ir?select=creado,slug,tienda,titulo&creado=gte.${new Date(desde - largo).toISOString()}&creado=lt.${per.hasta}&order=creado.desc&limit=${PAGINA}&offset=${i * PAGINA}`);
+    const r = await servicio(`clics_ir?select=creado,slug,tienda,titulo&creado=gte.${new Date(desde - antes).toISOString()}&creado=lt.${per.hasta}&order=creado.desc&limit=${PAGINA}&offset=${i * PAGINA}`);
     if (!r?.ok) return respuesta({ error: "No se pudieron leer las visitas." }, 503);
     const lote = (await r.json()) as Fila[];
     filas.push(...lote);

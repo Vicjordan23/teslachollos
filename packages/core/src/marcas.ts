@@ -1,9 +1,5 @@
 /** Lectura de datos públicos de las 3 marcas (Chollesla, Recetas Airfryer y Chollo Voltio) para el panel principal. */
-
-const ZONA = "Europe/Madrid";
-
-/** Día (AAAA-MM-DD) en hora de Madrid. */
-export const diaMadridDe = (ms: number) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: ZONA });
+import { desfaseMadrid, diaMadridDe } from "./hora-madrid.js";
 
 /** «2026-12-16 21:00» en hora de Madrid → milisegundos. */
 export function madridAMs(texto: string): number | null {
@@ -11,9 +7,7 @@ export function madridAMs(texto: string): number | null {
   if (!m) return null;
   const comoUtc = Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +m[4]!, +m[5]!);
   // Diferencia entre Madrid y UTC en ese momento (1 h en invierno, 2 h en verano).
-  const visto = new Date(comoUtc).toLocaleString("sv-SE", { timeZone: ZONA }).replace(" ", "T");
-  const desfase = Date.parse(`${visto}Z`) - comoUtc;
-  return comoUtc - desfase;
+  return comoUtc - desfaseMadrid(comoUtc);
 }
 
 /** «2026-12-16 18:02 UTC» → milisegundos. */

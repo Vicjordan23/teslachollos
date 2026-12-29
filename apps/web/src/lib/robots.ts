@@ -52,7 +52,7 @@ export function rafagas<T extends { creado: string; slug: string }>(clics: T[]):
 const DESDE_FILTRO_RED = Date.parse("2026-12-12T20:00:00Z");
 
 export const esRevisionDeMeta = (f: { creado: string; titulo: string | null }) =>
-  Date.parse(f.creado) < DESDE_FILTRO_RED && /^entrada:(facebook|fb|instagram|ig)[^|]*\|[mo]\|(US|SE)$/.test(f.titulo ?? "");
+  f.titulo !== null && f.titulo.startsWith("entrada:") && Date.parse(f.creado) < DESDE_FILTRO_RED && /^entrada:(facebook|fb|instagram|ig)[^|]*\|[mo]\|(US|SE)$/.test(f.titulo);
 
 /** Quita de una lista de clics los que llegaron en ráfaga. */
 export function sinRafagas<T extends { creado: string; slug: string }>(clics: T[]): T[] {

@@ -1,4 +1,6 @@
 /** Cálculos del panel de afiliados: periodos en días naturales de Madrid y tablas por día y por tienda. Funciones puras. */
+import { diaMadridDe } from "@chollesla/core";
+
 
 export interface Clic {
   creado: string;
@@ -37,10 +39,10 @@ export interface Cifras {
   programa: { clics: number; pedidos: number; ventas: number; comision: number; incompleto: boolean } | null;
 }
 
+/** Fecha aaaa-mm-dd en Madrid de un instante. */
 export const ZONA = "Europe/Madrid";
 
-/** Fecha aaaa-mm-dd en Madrid de un instante. */
-export const diaMadrid = (t: number) => new Date(t).toLocaleDateString("sv-SE", { timeZone: ZONA });
+export const diaMadrid = diaMadridDe;
 
 export const sumarDias = (dia: string, n: number) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 

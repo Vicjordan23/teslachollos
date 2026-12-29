@@ -1,28 +1,16 @@
 import { ingresosPorMes, type FilaIngreso } from "@chollesla/core";
 import { comprobarAdmin } from "@/lib/admin";
-import { TIENDA_VISITA } from "@/lib/clics";
-import { diaMadrid, periodo } from "@/lib/panel";
+import { ultimosDias } from "@/lib/dias-web";
+import { diaMadrid } from "@/lib/panel";
 import { servicio } from "@/lib/supabase-servidor";
-import { resumirTrafico, type Fila } from "@/lib/trafico";
 
 const respuesta = (cuerpo: object, status = 200) => Response.json(cuerpo, { status, headers: { "Cache-Control": "no-store" } });
-const PAGINA = 1000; // Supabase devuelve como mucho 1.000 filas por petición.
-const MAXIMO = 30;
 type Dia = { dia: string; visitas: number; paginas: number; clics: number };
-const aDias = (d: { dia: string; entradas: number; paginas: number; clics: number }[]): Dia[] => d.map((x) => ({ dia: x.dia, visitas: x.entradas, paginas: x.paginas, clics: x.clics }));
 
-/** Visitas, páginas y clics por día de Chollesla en 30 días (de la base propia). */
+/** Visitas, páginas y clics por día de Chollesla en 30 días (de la base propia; los días cerrados salen de la copia). */
 async function serieChollesla(): Promise<Dia[] | null> {
-  const per = periodo("30");
-  const filas: Fila[] = [];
-  for (let i = 0; i < MAXIMO; i++) {
-    const r = await servicio(`clics_ir?select=creado,slug,tienda,titulo&creado=gte.${per.desde}&creado=lt.${per.hasta}&order=creado.desc&limit=${PAGINA}&offset=${i * PAGINA}`);
-    if (!r?.ok) return null;
-    const lote = (await r.json()) as Fila[];
-    filas.push(...lote);
-    if (lote.length < PAGINA) break;
-  }
-  return aDias(resumirTrafico(filas, per.fechaDesde, per.fechaHasta, TIENDA_VISITA).dias);
+  const datos = await ultimosDias(30);
+  return datos && datos.dias.map(({ dia, visitas, paginas, clics }) => ({ dia, visitas, paginas, clics }));
 }
 
 /** Lo mismo de Chollo Voltio y de Chollobrico con su clave del panel (secretos VOLTIO_ADMIN_CLAVE y BRICO_ADMIN_CLAVE del Worker). */
@@ -31,7 +19,7 @@ async function serieOtra(clave: string | undefined, dominio: string): Promise<Di
   try {
     const r = await fetch(`https://${dominio}/api/admin/trafico?periodo=30`, { cache: "no-store", headers: { Authorization: `Bearer ${clave}` }, signal: AbortSignal.timeout(10000) });
     const j = r.ok ? ((await r.json()) as { dias?: { dia: string; entradas: number; paginas: number; clics: number }[] }) : null;
-    return Array.isArray(j?.dias) ? aDias(j.dias) : null;
+    return Array.isArray(j?.dias) ? j.dias.map((x) => ({ dia: x.dia, visitas: x.entradas, paginas: x.paginas, clics: x.clics })) : null;
   } catch {
     return null;
   }
@@ -47,12 +35,16 @@ async function amazon() {
 }
 
 /**
- * Datos para los gráficos de «Todas las webs»: evolución diaria de 30 días (Chollesla y, con su clave, Chollo Voltio;
- * Recetas solo da totales) y comisiones de Amazon por mes. Solo administradores.
+ * Datos de «Todas las webs», en dos peticiones para que un fallo no se lleve por delante lo demás:
+ * `?parte=amazon`, comisiones por mes; `?parte=series`, evolución diaria de 30 días (Recetas solo da totales). Solo administradores.
  */
 export async function GET(req: Request) {
   const a = await comprobarAdmin(req);
   if ("error" in a) return respuesta({ error: a.error }, a.status);
-  const [chollesla, voltio, brico, ingresos] = await Promise.all([serieChollesla(), serieOtra(process.env.VOLTIO_ADMIN_CLAVE, "chollovoltio.es"), serieOtra(process.env.BRICO_ADMIN_CLAVE, "chollobrico.es"), amazon()]);
-  return respuesta({ generado: new Date().toISOString(), series: { chollesla, voltio, brico, recetas: null }, amazon: ingresos });
+  if (new URL(req.url).searchParams.get("parte") === "amazon") {
+    const ingresos = await amazon();
+    return ingresos ? respuesta({ amazon: ingresos }) : respuesta({ error: "No se pudieron leer las ganancias anotadas." }, 503);
+  }
+  const [chollesla, voltio, brico] = await Promise.all([serieChollesla(), serieOtra(process.env.VOLTIO_ADMIN_CLAVE, "chollovoltio.es"), serieOtra(process.env.BRICO_ADMIN_CLAVE, "chollobrico.es")]);
+  return respuesta({ series: { chollesla, voltio, brico, recetas: null } });
 }

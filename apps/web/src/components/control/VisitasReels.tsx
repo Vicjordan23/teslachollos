@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { REDES_REELS, visitasDeReels } from "@/lib/trafico";
+import { pedir } from "./pedir";
 import type { DatosTrafico } from "./Trafico";
 
 const WEBS = [["chollesla", "Chollesla"], ["voltio", "Chollo Voltio"], ["brico", "Chollobrico"]] as const;
@@ -16,9 +17,8 @@ export function VisitasReels({ token, refresco, periodo }: { token: string; refr
     let vivo = true;
     for (const [id] of WEBS) {
       void (async () => {
-        const r = await fetch(`/api/admin/trafico?periodo=${DIAS[periodo] ?? "7"}${id === "chollesla" ? "" : `&web=${id}`}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-        const j = (await r?.json().catch(() => null)) as (DatosTrafico & { error?: string }) | null;
-        const fila: Fila = r?.ok && j ? visitasDeReels(j) : { error: j?.error ?? "No ha respondido." };
+        const r = await pedir<DatosTrafico>(`/api/admin/trafico?periodo=${DIAS[periodo] ?? "7"}&solo=1${id === "chollesla" ? "" : `&web=${id}`}`, token);
+        const fila: Fila = r.datos ? visitasDeReels(r.datos) : { error: r.error || "No ha respondido." };
         if (vivo) setLeido((v) => ({ periodo, webs: { ...(v.periodo === periodo ? v.webs : {}), [id]: fila } }));
       })();
     }

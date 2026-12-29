@@ -1,4 +1,5 @@
 /** Cálculos del panel de tráfico a partir de las filas de `clics_ir` (visitas y clics). Funciones puras. */
+import { horaMadridDe } from "@chollesla/core";
 import { diaMadrid, esCesta, leerMarca, MARCA_CESTA, sumarDias } from "@/lib/panel";
 import { esRevisionDeMeta, rafagas, TIENDA_ROBOT } from "@/lib/robots";
 
@@ -25,7 +26,16 @@ const NOMBRES: [RegExp, string][] = [
   [/^directo$/, "Directo o sin dato"],
 ];
 
-export const nombreOrigen = (o: string) => NOMBRES.find(([r]) => r.test(o))?.[1] ?? o;
+const nombresVistos = new Map<string, string>();
+export function nombreOrigen(o: string): string {
+  let n = nombresVistos.get(o);
+  if (n === undefined) {
+    n = NOMBRES.find(([r]) => r.test(o))?.[1] ?? o;
+    if (nombresVistos.size > 500) nombresVistos.clear();
+    nombresVistos.set(o, n);
+  }
+  return n;
+}
 
 /** Título de una visita de entrada: `entrada:<origen>[_<campaña>][|<m|o>|<país>]`. */
 export function leerEntrada(titulo: string) {
@@ -61,7 +71,7 @@ type Cuenta = { nombre: string; n: number }[];
 const ordenar = (m: Map<string, number>, max = 15): Cuenta => [...m].map(([nombre, n]) => ({ nombre, n })).sort((a, b) => b.n - a.n).slice(0, max);
 const sumar = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
 
-const horaMadrid = (iso: string) => Number(new Date(iso).toLocaleString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" }));
+const horaMadrid = (iso: string) => horaMadridDe(Date.parse(iso));
 
 /** Separa lo que no es de personas: redes de servidores, revisiones de Meta y clics en ráfaga. */
 function limpias(filas: Fila[], tiendaVisita: string) {
@@ -71,9 +81,11 @@ function limpias(filas: Fila[], tiendaVisita: string) {
 }
 
 /** Totales de un tramo: sirve para comparar con el periodo anterior. */
-export function totales(filas: Fila[], tiendaVisita: string) {
+export const totales = (filas: Fila[], tiendaVisita: string) => contar(limpias(filas, tiendaVisita).buenas, tiendaVisita);
+
+function contar(buenas: Fila[], tiendaVisita: string) {
   const t = { paginas: 0, entradas: 0, clics: 0, cestas: 0 };
-  for (const f of limpias(filas, tiendaVisita).buenas) {
+  for (const f of buenas) {
     if (f.tienda === tiendaVisita) {
       if (f.slug.startsWith("/buscar/") || f.slug.startsWith(A_TELEGRAM)) continue;
       t.paginas++;
@@ -96,6 +108,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   };
   const porOrigen = new Map<string, Map<string, number>>();
   const horas = Array.from({ length: 24 }, () => 0);
+  const diaSemana = new Map<string, number>();
   const semana = Array.from({ length: 7 }, () => 0);
   const horasClics = Array.from({ length: 24 }, () => 0);
   const { buenas, robots, rafaga } = limpias(filas, tiendaVisita);
@@ -126,7 +139,9 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
       if (f.slug.startsWith("/comparativas/")) sumar(m.categorias, f.slug.slice(14));
       if (f.slug.startsWith("/guias/")) sumar(m.guias, f.slug.slice(7));
       horas[horaMadrid(f.creado)]!++;
-      semana[(new Date(`${diaTexto}T12:00:00Z`).getUTCDay() + 6) % 7]!++;
+      let s = diaSemana.get(diaTexto);
+      if (s === undefined) diaSemana.set(diaTexto, (s = (new Date(`${diaTexto}T12:00:00Z`).getUTCDay() + 6) % 7));
+      semana[s]!++;
       if (f.titulo?.startsWith("entrada")) {
         if (dia) dia.entradas++;
         sumar(m.entradas, f.slug);
@@ -165,7 +180,7 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
     }
   }
   return {
-    total: totales(filas, tiendaVisita),
+    total: contar(buenas, tiendaVisita),
     dias: [...dias].map(([dia, c]) => ({ dia, ...c })),
     horas,
     horasClics,

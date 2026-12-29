@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Comisiones } from "./Comisiones";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
-import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, PANEL, Reparto, type Cifras, type Evolucion, type Resumen, type Web } from "./Tablero";
+import { guardar, pedir, ultima } from "./pedir";
+import { Plegable, useAbiertos } from "./Plegable";
+import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, MesAmazon, PANEL, Reparto, type Amazon, type Cifras, type Resumen, type Series, type Web } from "./Tablero";
 import { VisitasReels } from "./VisitasReels";
 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
@@ -99,41 +101,123 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
   );
 }
 
-/** Pestaña «Todas las webs»: Recetas Airfryer, Chollesla, Chollo Voltio y Chollobrico en una sola pantalla. */
-export function TodasWebs({ token, refresco, ir }: { token: string; refresco: number; ir: (pestana: string) => void }) {
-  const [evolucion, setEvolucion] = useState<Evolucion | null>(null);
-  const [errorEvolucion, setErrorEvolucion] = useState("");
-  const cargarEvolucion = useCallback(async () => {
-    const r = await fetch("/api/admin/evolucion", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-    const j = ((await r?.json().catch(() => ({}))) ?? {}) as Evolucion & { error?: string };
-    if (r?.ok && j.series) setEvolucion(j);
-    setErrorEvolucion(r?.ok ? "" : (j.error ?? "No se pudieron leer los gráficos."));
-  }, [token]);
-  useEffect(() => {
-    queueMicrotask(() => void cargarEvolucion());
-    const t = setInterval(() => void cargarEvolucion(), 600000);
-    return () => clearInterval(t);
-  }, [cargarEvolucion, refresco]);
-  /** Al anotar comisiones se rehacen los gráficos, pero una sola vez cuando se deja de escribir (la petición lee 30 días de clics). */
-  const espera = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(espera.current), []);
-  const comisionGuardada = useCallback(() => {
-    clearTimeout(espera.current);
-    espera.current = setTimeout(() => void cargarEvolucion(), 4000);
-  }, [cargarEvolucion]);
-  const [periodo, setPeriodo] = useState<Per>("hoy");
-  const [webs, setWebs] = useState<Web[] | null>(null);
+type Guardado<T> = { datos: T; t: number; copia: boolean };
+const hora = (t: number) => new Date(t).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+
+/**
+ * Lee una dirección al abrir, al actualizar y cada `cada` minutos. Si falla, deja lo último bueno de hoy (`copia`) y el aviso.
+ */
+function useLectura<T>(url: string, clave: string, token: string, refresco: number, cada: number) {
+  const [leido, setLeido] = useState<Guardado<T> | null>(null);
   const [error, setError] = useState("");
-  const [generado, setGenerado] = useState<Date | null>(null);
+  const cargar = useCallback(async () => {
+    const previa = ultima<T>(clave);
+    if (previa) setLeido((v) => v ?? { ...previa, copia: true });
+    const r = await pedir<T>(url, token);
+    if (r.datos) {
+      guardar(clave, r.datos);
+      setLeido({ datos: r.datos, t: Date.now(), copia: false });
+      setError("");
+    } else {
+      setLeido((v) => v && { ...v, copia: true });
+      setError(r.error || "No ha respondido.");
+    }
+  }, [url, clave, token]);
+  useEffect(() => {
+    queueMicrotask(() => void cargar());
+    const t = setInterval(() => void cargar(), cada * 60000);
+    return () => clearInterval(t);
+  }, [cargar, refresco, cada]);
+  return { leido, error, cargar };
+}
+
+/** Si una web no ha contestado, sus últimas cifras buenas de hoy valen más que un hueco (y se dice de qué hora son). */
+function completar(webs: Web[], previas: Record<string, { t: number; datos: Resumen }>): { webs: Web[]; viejas: string[] } {
+  const viejas: string[] = [];
+  return {
+    webs: webs.map((w) => {
+      const p = previas[w.id];
+      if (w.datos || !p) return w;
+      viejas.push(`${w.nombre} (${hora(p.t)})`);
+      return { ...w, datos: p.datos };
+    }),
+    viejas,
+  };
+}
+
+/** Portada: totales, comisión del mes y las 4 webs, para verlo de un vistazo en el móvil. */
+function Portada({ titulo, total, comp, h, webs, periodo, compDe, mes, abrir }: { titulo: string; total: Cifras; comp: { cur: Cifras; prev: Cifras } | null; h: number; webs: Web[]; periodo: Per; compDe: (w: Web) => { cur: Cifras; prev: Cifras } | null; mes: React.ReactNode; abrir: (id: string) => void }) {
+  return (
+    <section className="ctl-card ctl-ancha ctl-portada">
+      <h2>{titulo} {comp && <span className="ctl-sub">frente a ayer a las {h}:00</span>}</h2>
+      <div className="ctl-kpis cuatro">
+        {SIGNOS.filter(([k]) => total[k] !== undefined).map(([k, t]) => (
+          <div key={k}>
+            <div className="ctl-big">{num(total[k] ?? 0)}</div>
+            <small>{k === "cestas" ? "a la cesta" : t}</small> {comp && comp.cur[k] !== undefined && <Cambio a={comp.cur[k] ?? 0} b={comp.prev[k] ?? 0} />}
+          </div>
+        ))}
+      </div>
+      <div className="ctl-webs">
+        <div className="ctl-webs-fila ctl-th"><span>Web</span><span>Visitas</span><span>{comp ? "Cambio" : ""}</span><span>Clics</span></div>
+        {webs.map((w) => {
+          const c = w.datos?.[periodo];
+          const x = compDe(w);
+          return (
+            <button type="button" key={w.id} className="ctl-webs-fila" onClick={() => abrir(w.id)}>
+              <span><i className="ctl-marca" style={{ background: COLOR[w.id] }} />{w.nombre}</span>
+              <b>{nn(c?.visitas)}</b>
+              <span>{x && <Cambio a={x.cur.visitas} b={x.prev.visitas} />}</span>
+              <b>{nn(c?.clics)}</b>
+            </button>
+          );
+        })}
+      </div>
+      {mes}
+    </section>
+  );
+}
+
+const IDS = ["recetas", "chollesla", "voltio", "brico"] as const;
+
+/** Pestaña «Todas las webs»: arriba, lo que hay que ver cada día; debajo, el detalle plegado. */
+export function TodasWebs({ token, refresco, ir }: { token: string; refresco: number; ir: (pestana: string) => void }) {
+  const [periodo, setPeriodo] = useState<Per>("hoy");
+  const plegado = useAbiertos();
+  const lecturaWebs = useLectura<{ webs: Web[]; generado: string }>("/api/admin/todas", "todas", token, refresco, 2);
+  const amazon = useLectura<{ amazon: Amazon }>("/api/admin/evolucion?parte=amazon", "amazon", token, refresco, 10);
+  const series = useLectura<{ series: Series }>("/api/admin/evolucion?parte=series", "series", token, refresco, 10);
+
+  // Las últimas cifras buenas de cada web, por si una no contesta en la siguiente lectura.
+  const [previas, setPrevias] = useState<Record<string, { t: number; datos: Resumen }>>({});
+  const leidas = lecturaWebs.leido;
+  useEffect(() => {
+    if (!leidas) return;
+    queueMicrotask(() => {
+      setPrevias((v) => {
+        const nuevo = { ...v };
+        for (const w of leidas.datos.webs) {
+          if (w.datos && !leidas.copia) {
+            nuevo[w.id] = { t: leidas.t, datos: w.datos };
+            guardar(`web:${w.id}`, w.datos);
+          } else if (!w.datos && !nuevo[w.id]) {
+            const p = ultima<Resumen>(`web:${w.id}`);
+            if (p) nuevo[w.id] = p;
+          }
+        }
+        return nuevo;
+      });
+    });
+  }, [leidas]);
+
   const [marcas, setMarcas] = useState<Record<string, DatosMarca | null>>({});
   const [erroresMarca, setErroresMarca] = useState<Record<string, string>>({});
   const cargarMarcas = useCallback(async () => {
     await Promise.all(
-      ["recetas", "chollesla", "voltio", "brico"].map(async (id) => {
-        const r = await fetch(`/api/admin/marcas?web=${id}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-        const j = ((await r?.json().catch(() => ({}))) ?? {}) as { datos?: DatosMarca; error?: string };
-        if (r?.ok && j.datos) setMarcas((m) => ({ ...m, [id]: j.datos! }));
-        setErroresMarca((e) => ({ ...e, [id]: r?.ok ? "" : (j.error ?? "No se pudieron leer las redes y el contenido.") }));
+      IDS.map(async (id) => {
+        const r = await pedir<{ datos: DatosMarca }>(`/api/admin/marcas?web=${id}`, token);
+        if (r.datos) setMarcas((m) => ({ ...m, [id]: r.datos!.datos }));
+        setErroresMarca((e) => ({ ...e, [id]: r.datos ? "" : r.error || "No se pudieron leer las redes y el contenido. Pulsa actualizar." }));
       }),
     );
   }, [token]);
@@ -142,66 +226,84 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
     const t = setInterval(() => void cargarMarcas(), 600000);
     return () => clearInterval(t);
   }, [cargarMarcas, refresco]);
-  const cargar = useCallback(async () => {
-    const r = await fetch("/api/admin/todas", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-    const j = ((await r?.json().catch(() => ({}))) ?? {}) as { webs?: Web[]; generado?: string; error?: string };
-    if (r?.ok && j.webs) { setWebs(j.webs); setGenerado(new Date(j.generado ?? Date.now())); }
-    setError(r?.ok ? "" : (j.error ?? "No se pudieron leer las webs."));
-  }, [token]);
-  useEffect(() => {
-    queueMicrotask(() => void cargar());
-    const t = setInterval(() => void cargar(), 120000);
-    return () => clearInterval(t);
-  }, [cargar, refresco]);
 
-  if (!webs) return <div className="ctl-grid dos">{error ? <p className="ctl-error ctl-ancha">{error}</p> : <div className="ctl-vacio ctl-ancha">Cargando…</div>}</div>;
+  /** Al anotar comisiones se rehacen los totales, pero una sola vez cuando se deja de escribir. */
+  const espera = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(espera.current), []);
+  const cargarAmazon = amazon.cargar;
+  const comisionGuardada = useCallback(() => {
+    clearTimeout(espera.current);
+    espera.current = setTimeout(() => void cargarAmazon(), 4000);
+  }, [cargarAmazon]);
+
+  if (!leidas) return <div className="ctl-grid dos">{lecturaWebs.error ? <p className="ctl-error ctl-ancha">No se pudieron leer las webs. Pulsa actualizar.</p> : <div className="ctl-vacio ctl-ancha">Cargando…</div>}</div>;
+
+  const { webs, viejas } = completar(leidas.datos.webs, previas);
   const total = webs.reduce((s, w) => suma(s, de(w.datos, periodo)), CERO);
   // Comparación hoy / ayer a la misma hora: solo las webs que ya dan las cifras por horas.
   const h = webs.find((w) => w.datos?.hasta_hora)?.datos?.hasta_hora ?? 0;
-  const conH = webs.filter((w) => w.datos?.hoy_h && w.datos?.ayer_h);
-  const comp = periodo === "hoy" && h > 0 && conH.length === webs.length ? { cur: conH.reduce((s, w) => suma(s, w.datos!.hoy_h!), CERO), prev: conH.reduce((s, w) => suma(s, w.datos!.ayer_h!), CERO) } : null;
   const compDe = (w: Web) => (periodo === "hoy" && h > 0 && w.datos?.hoy_h && w.datos.ayer_h ? { cur: w.datos.hoy_h, prev: w.datos.ayer_h } : null);
+  const comps = webs.map(compDe).filter((c) => c !== null);
+  const comp = comps.length === webs.length ? { cur: comps.reduce((s, c) => suma(s, c.cur), CERO), prev: comps.reduce((s, c) => suma(s, c.prev), CERO) } : null;
   const caidas = webs.filter((w) => !w.datos);
+  const nombrePeriodo = PERIODOS.find(([id]) => id === periodo)![1];
+  const titulo = { hoy: "Hoy", ayer: "Ayer", d7: "Últimos 7 días", d30: "Últimos 30 días" }[periodo];
+  const ganancias = amazon.leido ? amazon.leido.datos.amazon : amazon.error ? null : undefined;
+  const abrir = (id: string) => {
+    plegado.cambiar(id, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(`p-${id}`)?.scrollIntoView({ block: "start" })));
+  };
+  const pleg = (id: string) => ({ id, abierto: plegado.abierto(id), cambiar: plegado.cambiar });
   return (
     <div className="ctl-grid dos">
       <div className="ctl-ancha">
-        <div className="ctl-seg" role="group" aria-label="Periodo">
+        <div className="ctl-seg ctl-periodos" role="group" aria-label="Periodo">
           {PERIODOS.map(([id, t]) => <button key={id} aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{t}</button>)}
         </div>
       </div>
-      {error && <p className="ctl-error ctl-ancha">{error}</p>}
-      {caidas.length > 0 && <p className="ctl-error ctl-ancha">Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
-      <div className="ctl-ancha"><Bloque titulo="Todas las webs" cifras={total} comp={comp} /></div>
-      {(comp || total.cestas !== undefined) && (
-        <div className="ctl-upd ctl-ancha">
-          {comp && <>Frente a ayer hasta las {h}:00 (horas completas). </>}
-          {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics a Amazon; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}.</>}
-        </div>
-      )}
-      <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
-      <VisitasReels token={token} refresco={refresco} periodo={periodo} />
-      {errorEvolucion && <p className="ctl-error ctl-ancha">{errorEvolucion}</p>}
-      <EvolucionDiaria webs={webs} evolucion={evolucion} />
-      <Reparto webs={webs} periodo={periodo} titulo={PERIODOS.find(([id]) => id === periodo)![1]} />
+      {lecturaWebs.error && <p className="ctl-viejo ctl-ancha">No se ha podido actualizar: estas cifras son de las {hora(leidas.t)}.</p>}
+      {viejas.length > 0 && <p className="ctl-viejo ctl-ancha">No responde ahora; última cifra buena de {viejas.join(", ")}.</p>}
+      {caidas.length > 0 && <p className="ctl-error ctl-ancha" style={{ margin: 0 }}>Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
+      <Portada titulo={titulo} total={total} comp={comp} h={h} webs={webs} periodo={periodo} compDe={compDe} abrir={abrir} mes={<MesAmazon amazon={ganancias} copia={!!amazon.error && !!amazon.leido} />} />
+      <Atencion webs={leidas.datos.webs} marcas={marcas} amazon={ganancias} leido={IDS.every((id) => marcas[id])} ir={ir} />
+
+      <Plegable {...pleg("vistazo")} titulo="Las 4 marcas de un vistazo" resumen="visitas, redes y reels">
+        <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
+      </Plegable>
+      <Plegable {...pleg("reels")} titulo="Visitas que traen los reels" resumen={nombrePeriodo}>
+        <VisitasReels token={token} refresco={refresco} periodo={periodo} />
+      </Plegable>
+      <Plegable {...pleg("evolucion")} titulo="Evolución y reparto" resumen="día a día">
+        {series.error && <p className="ctl-viejo">{series.leido ? `No se ha podido actualizar: la curva es de las ${hora(series.leido.t)}.` : "No se pudieron leer los gráficos. Pulsa actualizar."}</p>}
+        <EvolucionDiaria webs={webs} series={series.leido?.datos.series ?? (series.error ? {} : null)} />
+        <Reparto webs={webs} periodo={periodo} titulo={nombrePeriodo} />
+      </Plegable>
       <Comisiones token={token} refresco={refresco} guardado={comisionGuardada} />
+      <Plegable {...pleg("ingresos")} titulo="Ingresos por mes y objetivo" resumen="6 meses">
+        <Ingresos amazon={ganancias} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} />
+      </Plegable>
       {webs.map((w) => (
-        <Bloque
-          key={w.id}
-          ancha
-          titulo={w.nombre}
-          color={COLOR[w.id]}
-          cifras={de(w.datos, periodo)}
-          comp={compDe(w)}
-          enlace={w.url}
-          panel={PANEL[w.id]?.startsWith("#") ? <button type="button" className="ctl-boton" onClick={() => ir(PANEL[w.id]!.slice(1))}>Panel admin →</button> : PANEL[w.id] ? <a className="ctl-boton" href={PANEL[w.id]} target="_blank" rel="noreferrer">Panel admin ↗</a> : null}
-        >
-          <FichaMarca datos={marcas[w.id] ?? null} error={erroresMarca[w.id]} />
-        </Bloque>
+        <Plegable key={w.id} {...pleg(w.id)} titulo={w.nombre} color={COLOR[w.id]} resumen="redes, reels y contenido">
+          <Bloque
+            ancha
+            titulo={titulo}
+            cifras={de(w.datos, periodo)}
+            comp={compDe(w)}
+            enlace={w.url}
+            panel={PANEL[w.id]?.startsWith("#") ? <button type="button" className="ctl-boton" onClick={() => ir(PANEL[w.id]!.slice(1))}>Panel admin →</button> : PANEL[w.id] ? <a className="ctl-boton" href={PANEL[w.id]} target="_blank" rel="noreferrer">Panel admin ↗</a> : null}
+          >
+            <FichaMarca datos={marcas[w.id] ?? null} error={erroresMarca[w.id]} />
+          </Bloque>
+        </Plegable>
       ))}
-      <Atencion webs={webs} marcas={marcas} evolucion={evolucion} ir={ir} />
-      <Accesos ir={ir} />
-      <Ingresos amazon={evolucion ? evolucion.amazon : errorEvolucion ? null : undefined} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} />
-      <div className="ctl-upd ctl-ancha">Visitas, páginas y clics de cada web; redes, reels y contenido de fuentes públicas (Telegram, TikTok, GitHub, WordPress). Cifras actualizadas a las {generado?.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" })}; se refrescan cada 2 minutos (redes y reels, cada 10).</div>
+      <Plegable {...pleg("accesos")} titulo="Accesos directos" resumen="Amazon, Google, redes">
+        <Accesos ir={ir} />
+      </Plegable>
+      <div className="ctl-upd ctl-ancha">
+        {comp && <>El cambio compara hoy con ayer hasta las {h}:00. </>}
+        {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}. </>}
+        Cifras de las {hora(leidas.t)}; se refrescan cada 2 minutos (redes y reels, cada 10).
+      </div>
     </div>
   );
 }
