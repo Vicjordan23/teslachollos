@@ -180,10 +180,13 @@ function Portada({ titulo, total, comp, h, webs, periodo, compDe, mes, abrir }: 
 
 const IDS = ["recetas", "chollesla", "voltio", "brico"] as const;
 
-/** Pestaña «Todas las webs»: arriba, lo que hay que ver cada día; debajo, el detalle plegado. */
+/** Apartados desplegados al entrar (pedido de Vic, 29/12/2026). */
+const DE_ENTRADA = ["vistazo", "evolucion"];
+
+/** Pestaña «Todas las webs»: arriba, lo que hay que ver cada día; luego el detalle plegado y, al final, reels y avisos. */
 export function TodasWebs({ token, refresco, ir }: { token: string; refresco: number; ir: (pestana: string) => void }) {
   const [periodo, setPeriodo] = useState<Per>("hoy");
-  const plegado = useAbiertos();
+  const plegado = useAbiertos(DE_ENTRADA);
   const lecturaWebs = useLectura<{ webs: Web[]; generado: string }>("/api/admin/todas", "todas", token, refresco, 2);
   const amazon = useLectura<{ amazon: Amazon }>("/api/admin/evolucion?parte=amazon", "amazon", token, refresco, 10);
   const series = useLectura<{ series: Series }>("/api/admin/evolucion?parte=series", "series", token, refresco, 10);
@@ -265,13 +268,9 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       {viejas.length > 0 && <p className="ctl-viejo ctl-ancha">No responde ahora; última cifra buena de {viejas.join(", ")}.</p>}
       {caidas.length > 0 && <p className="ctl-error ctl-ancha" style={{ margin: 0 }}>Sin datos de: {caidas.map((w) => w.nombre).join(", ")}. El total no los incluye.</p>}
       <Portada titulo={titulo} total={total} comp={comp} h={h} webs={webs} periodo={periodo} compDe={compDe} abrir={abrir} mes={<MesAmazon amazon={ganancias} copia={!!amazon.error && !!amazon.leido} />} />
-      <Atencion webs={leidas.datos.webs} marcas={marcas} amazon={ganancias} leido={IDS.every((id) => marcas[id])} ir={ir} />
 
       <Plegable {...pleg("vistazo")} titulo="Las 4 marcas de un vistazo" resumen="visitas, redes y reels">
         <Comparativa webs={webs} marcas={marcas} periodo={periodo} />
-      </Plegable>
-      <Plegable {...pleg("reels")} titulo="Visitas que traen los reels" resumen={nombrePeriodo}>
-        <VisitasReels token={token} refresco={refresco} periodo={periodo} />
       </Plegable>
       <Plegable {...pleg("evolucion")} titulo="Evolución y reparto" resumen="día a día">
         {series.error && <p className="ctl-viejo">{series.leido ? `No se ha podido actualizar: la curva es de las ${hora(series.leido.t)}.` : "No se pudieron leer los gráficos. Pulsa actualizar."}</p>}
@@ -299,6 +298,10 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       <Plegable {...pleg("accesos")} titulo="Accesos directos" resumen="Amazon, Google, redes">
         <Accesos ir={ir} />
       </Plegable>
+      <Plegable {...pleg("reels")} titulo="Visitas que traen los reels" resumen={nombrePeriodo}>
+        <VisitasReels token={token} refresco={refresco} periodo={periodo} />
+      </Plegable>
+      <Atencion webs={leidas.datos.webs} marcas={marcas} amazon={ganancias} leido={IDS.every((id) => marcas[id])} ir={ir} />
       <div className="ctl-upd ctl-ancha">
         {comp && <>El cambio compara hoy con ayer hasta las {h}:00. </>}
         {total.cestas !== undefined && <>«A la cesta de Amazon» son clics en ese botón, ya incluidos en los clics; solo de {webs.filter((w) => w.datos?.[periodo]?.cestas !== undefined).map((w) => w.nombre).join(", ")}. </>}
