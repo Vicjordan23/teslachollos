@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 29/12/2026 - Todas las fichas abiertas a Google y /favicon.ico
+
+- Decisión de vic: las fichas de producto dejan de llevar `noindex` y entran todas en el sitemap (`TODAS_ABIERTAS` en `datos/textos.ts`). La puerta de calidad de antes se llama ahora `fichaConTexto` y solo ordena las fotos de las guías.
+- `/favicon.ico` daba 404: ahora está en `public/`.
+- Medir hacia el 26/1: páginas indexadas y «Rastreada, actualmente sin indexar». Si bajan las guías, poner `TODAS_ABIERTAS` en `false`.
+
 ## 28/12/2026 - 58 páginas de accesorio por versión y 4 versiones nuevas
 
 - Páginas de versión nuevas: `/modelo/model-y-standard`, `model-3-standard`, `model-y-legacy` (2020-2024) y `model-3-legacy` (2017-2023). Llevan `soloPropias: true` en `HUBS_VERSION`: no se les crean páginas automáticas por categoría, para no publicar páginas casi iguales.
