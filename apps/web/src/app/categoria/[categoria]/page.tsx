@@ -72,6 +72,21 @@ const TITULOS: Partial<Record<IdCategoria, string>> = {
   iluminacion: "Luz ambiental y LED para Tesla Model 3 y Model Y",
 };
 
+/** Descripción de cada categoría para Google (29/12/2026). El título no cambia: Google ya enseña estas páginas. */
+const DESCRIPCIONES: Partial<Record<IdCategoria, string>> = {
+  carga: "Wall Connector, cargadores portátiles, cables Tipo 2 y soportes para cargar tu Tesla en casa o de viaje",
+  volante: "Fundas de volante, volantes yoke y en forma de D para Tesla Model 3 y Model Y",
+  asientos: "Fundas de asiento, protectores de respaldo y cojines para Tesla Model 3 y Model Y",
+  pantalla: "Protectores de cristal templado, mate o brillo, para la pantalla delantera y trasera de tu Tesla",
+  iluminacion: "Luz ambiental, tiras LED de maletero y luces de puerta para Tesla Model 3 y Model Y",
+  organizacion: "Organizadores de consola, guantera, maletero y frunk para Tesla Model 3 y Model Y",
+  soportes: "Soportes de móvil y de pantalla para Tesla, con imán, de salpicadero o con carga",
+  electronica: "Hubs USB, llaveros para la tarjeta, memorias y otra electrónica para Tesla Model 3 y Model Y",
+  interior: "Protectores, molduras y accesorios de interior para Tesla Model 3 y Model Y",
+  exterior: "Guardabarros, alerones, fundas y protectores de exterior para Tesla Model 3 y Model Y",
+  otros: "Pegatinas, kits de limpieza, tuercas y otros accesorios para Tesla Model 3 y Model Y",
+};
+
 // Solo existen las rutas generadas en el build; el resto da 404.
 export const dynamicParams = false;
 
@@ -95,7 +110,7 @@ export async function generateMetadata({ params }: PageProps<"/categoria/[catego
     });
   }
   const titulo = TITULOS[id] ?? `${nombreCategoria(id)} para Tesla Model 3 y Model Y en oferta`;
-  const descripcion = `${n.toLocaleString("es-ES")} chollos de ${nombreCategoria(id).toLowerCase()} para Tesla Model 3 y Model Y en Amazon.es, con el precio revisado cada día.`;
+  const descripcion = `${DESCRIPCIONES[id] ?? `Accesorios de ${nombreCategoria(id).toLowerCase()} para Tesla`}. ${n.toLocaleString("es-ES")} con el precio de Amazon.es al día.`;
   return metaPagina({ titulo, descripcion, ruta: `/categoria/${id}` });
 }
 
@@ -116,7 +131,7 @@ export default async function PaginaCategoria({ params }: PageProps<"/categoria/
           elementos: primeros(lista, 24).map((c) => ({ nombre: c.titulo, url: `${SITIO}/chollo/${c.slug}` })),
         })}
       />
-      <h1 className="text-2xl font-semibold sm:text-3xl">{nombreCategoria(id)} para tu Tesla</h1>
+      <h1 className="text-2xl font-semibold sm:text-3xl">{id === "otros" ? "Otros accesorios" : nombreCategoria(id)} para tu Tesla</h1>
       {/* En el móvil el texto va debajo de los productos (max-sm:order), sin cambiar el orden del HTML. */}
       <section className="flex flex-col gap-3 max-sm:order-1">
         <p className="text-texto-suave">

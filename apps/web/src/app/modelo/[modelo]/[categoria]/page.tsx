@@ -41,9 +41,11 @@ export async function generateMetadata({ params }: PageProps<"/modelo/[modelo]/[
   const r = resolver(modelo, categoria);
   if (!r) return {};
   const { hub, cat, lista } = r;
+  // «Accesorios de iluminación para…», no «30 iluminación compatibles».
+  const nombre = ["carga", "iluminacion", "organizacion", "electronica", "interior", "exterior"].includes(cat.id) ? `Accesorios de ${cat.nombre.toLowerCase()}` : cat.nombre;
   return metaPagina({
-    titulo: `${cat.nombre} para Tesla ${hub.nombre}: ${lista.length} opciones`,
-    descripcion: `${lista.length} ${cat.nombre.toLowerCase()} compatibles con el ${hub.completo}, con su precio en Amazon.es revisado cada día y qué comprobar antes de comprar.`,
+    titulo: `${nombre} para Tesla ${hub.nombre}: ${lista.length} opciones`,
+    descripcion: `${lista.length} ${nombre.toLowerCase()} compatibles con el ${hub.completo}, con su precio en Amazon.es revisado cada día y qué comprobar antes de comprar.`,
     ruta: `/modelo/${hub.version}/${cat.id}`,
   });
 }

@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 29/12/2026 - Títulos y descripciones para Google (pedido de Vic)
+
+- Fichas: el título es el nombre del producto entero, sin precio (`lib/titulo-ficha.ts`). El precio sigue en la descripción.
+- `metaPagina` ya no deja títulos de más de 60 caracteres ni descripciones cortadas con «…». Títulos cortos a mano: `lib/titulos-seo.ts` (el H1 no cambia).
+- `datos/rutas-con-datos.json`: páginas que Google ya enseñaba el 29/12. Conservan su título de antes.
+- Cada ficha enlaza la página de su accesorio y modelo (`/modelo/<modelo>/<categoría>`).
+- Descripción propia en las 12 categorías. Las dos guías de alerones del Model 3 Highland ya no comparten título.
+- Medir hacia el 26/1/2027 en Search Console. Deshacer: revertir el PR.
+
 ## 29/12/2026 - Publicar las webs desde GitHub
 
 - Cloudflare agotó el 28/12 sus 3.000 minutos gratis al mes y dejó de publicar las tres webs. «Publicar las webs» (`publicar-webs.yml`) las construye y publica desde GitHub, gratis por ser repositorios públicos, cada mañana después de «Importar catálogo oficial» o a mano.
