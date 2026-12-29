@@ -10,13 +10,11 @@ export type Cifras = { visitas: number; paginas: number; clics: number; cestas?:
 export type Resumen = { hoy: Cifras; ayer?: Cifras; d7: Cifras; d30: Cifras; hasta_hora?: number; hoy_h?: Cifras; ayer_h?: Cifras };
 export type Web = { id: string; nombre: string; url: string; datos: Resumen | null };
 export type Dia = { dia: string; visitas: number; paginas: number; clics: number };
-export interface Evolucion {
-  series: Record<string, Dia[] | null>;
-  amazon: { meses: MesIngresos[]; ultima: string | null; hoy: string } | null;
-}
+export interface Amazon { meses: MesIngresos[]; ultima: string | null; hoy: string }
+export type Series = Record<string, Dia[] | null>;
 
-/** Objetivo de Vic: 200 € al mes en comisiones (antes 100 €, subido el 18/12/2026). */
-export const OBJETIVO_CENTS = 20000;
+/** Objetivo de Vic: 400 € al mes en comisiones (decidido el 26/12/2026; antes 100 y 200 €). */
+export const OBJETIVO_CENTS = 40000;
 export const AMAZON_GANANCIAS = "https://afiliados.amazon.es/p/reporting/earnings";
 
 /** Color fijo por marca (sigue a la marca, no a su orden). Paleta categórica validada en oscuro sobre la tarjeta. */
@@ -35,6 +33,8 @@ const euros = (c: number, dec = 2) => (c / 100).toLocaleString("es-ES", { style:
 const pct = (a: number, b: number) => (b ? `${(Math.round((a / b) * 1000) / 10).toLocaleString("es-ES")} %` : "—");
 const fechaCorta = (dia: string) => new Date(`${dia}T12:00:00Z`).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
 const NOMBRE_MES = (mes: string) => new Date(`${mes}-15T12:00:00Z`).toLocaleDateString("es-ES", { month: "short", timeZone: "UTC" }).replace(".", "");
+
+const NOMBRE_MES_LARGO = (mes: string) => new Date(`${mes}-15T12:00:00Z`).toLocaleDateString("es-ES", { month: "long", timeZone: "UTC" });
 
 /* ---------------------------------------------------------------- Accesos directos */
 
@@ -113,7 +113,7 @@ type Nivel = "mal" | "ojo" | "info";
 const ICONO: Record<Nivel, string> = { mal: "✗", ojo: "!", info: "i" };
 const ETIQUETA: Record<Nivel, string> = { mal: "Fallo", ojo: "Revisar", info: "Idea" };
 
-export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; evolucion: Evolucion | null; ir: (p: string) => void }) {
+export function Atencion({ webs, marcas, amazon: az, leido, ir }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; amazon: Amazon | null | undefined; leido: boolean; ir: (p: string) => void }) {
   const avisos: { nivel: Nivel; texto: string; enlace?: { t: string; url: string } }[] = [];
   for (const w of webs) {
     const m = marcas[w.id] ?? null;
@@ -127,33 +127,29 @@ export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas:
       avisos.push({ nivel: "ojo", texto: `${w.nombre}: hoy lleva ${num(d.hoy_h.visitas)} visitas frente a ${num(d.ayer_h.visitas)} ayer a esta hora.`, enlace: { t: "Panel", url: PANEL[w.id] ?? w.url } });
     if (m?.contenido.propuestas) avisos.push({ nivel: "info", texto: `${w.nombre}: ${m.contenido.propuestas} propuesta${m.contenido.propuestas === 1 ? "" : "s"} en «Qué crear ahora».` });
   }
-  const az = evolucion?.amazon;
   if (az) {
     const dias = az.ultima ? Math.floor((Date.parse(`${az.hoy}T12:00:00Z`) - Date.parse(`${az.ultima}T12:00:00Z`)) / 864e5) : null;
     if (dias === null || dias > 3) avisos.push({ nivel: "ojo", texto: dias === null ? "No hay ganancias de Amazon anotadas." : `Ganancias de Amazon sin anotar desde el ${fechaCorta(az.ultima!)} (${dias} días).`, enlace: { t: "Ver en Amazon", url: AMAZON_GANANCIAS } });
   }
   const orden: Nivel[] = ["mal", "ojo", "info"];
   avisos.sort((a, b) => orden.indexOf(a.nivel) - orden.indexOf(b.nivel));
+  const graves = avisos.filter((x) => x.nivel !== "info").length;
+  if (!avisos.length && !leido) return <section className="ctl-card ctl-ancha"><h2>Requiere atención</h2><p className="ctl-nota">Comprobando webs, reels y tokens…</p></section>;
   return (
     <section className="ctl-card ctl-ancha">
-      <h2>Requiere atención <span className="ctl-sub">{avisos.filter((x) => x.nivel !== "info").length || "nada"}</span></h2>
-      {avisos.length ? (
-        <div className="ctl-lista">
-          {avisos.map((x, i) => (
-            <div key={i} className={`ctl-aviso ${x.nivel}`}>
-              <span className="ctl-aviso-icono" aria-label={ETIQUETA[x.nivel]} title={ETIQUETA[x.nivel]}>{ICONO[x.nivel]}</span>
-              <span>{x.texto}</span>
-              {x.enlace && (x.enlace.url.startsWith("#") ? (
-                <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => ir(x.enlace!.url.slice(1))}>{x.enlace.t} →</button>
-              ) : (
-                <a href={x.enlace.url} target="_blank" rel="noreferrer" className="ctl-sub">{x.enlace.t} ↗</a>
-              ))}
-            </div>
+      <h2>Requiere atención <span className="ctl-sub">{graves || "nada"}</span></h2>
+      {!graves && <p className="ctl-nota"><span style={{ color: "var(--c-ok)" }}>✓</span> {leido ? "Todo en orden: las 4 webs responden, los reels salen y los tokens funcionan." : "Sin fallos hasta ahora; aún se están leyendo las redes."}</p>}
+      {avisos.map((x) => (
+        <div key={x.texto} className={`ctl-aviso ${x.nivel}`}>
+          <span className="ctl-aviso-icono" aria-label={ETIQUETA[x.nivel]} title={ETIQUETA[x.nivel]}>{ICONO[x.nivel]}</span>
+          <span>{x.texto}</span>
+          {x.enlace && (x.enlace.url.startsWith("#") ? (
+            <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => ir(x.enlace!.url.slice(1))}>{x.enlace.t} →</button>
+          ) : (
+            <a href={x.enlace.url} target="_blank" rel="noreferrer" className="ctl-sub">{x.enlace.t} ↗</a>
           ))}
         </div>
-      ) : (
-        <p className="ctl-nota"><span style={{ color: "var(--c-ok)" }}>✓</span> Todo en orden: las 4 webs responden, los reels salen y los tokens funcionan.</p>
-      )}
+      ))}
     </section>
   );
 }
@@ -161,13 +157,31 @@ export function Atencion({ webs, marcas, evolucion, ir }: { webs: Web[]; marcas:
 /* ---------------------------------------------------------------- Ingresos de Amazon */
 
 /** El bloque de comisiones sale cerrado: se abre y se lleva a la vista. */
-const abrirComisiones = () => {
+export const abrirComisiones = () => {
   const bloque = document.getElementById("comisiones");
   bloque?.setAttribute("open", "");
   bloque?.scrollIntoView({ block: "start" });
 };
 
-export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | undefined; clicsMes: number | null }) {
+/** Comisión del mes frente al objetivo, para la portada. Se pulsa para ir a anotar. */
+export function MesAmazon({ amazon, copia }: { amazon: Amazon | null | undefined; copia: boolean }) {
+  if (!amazon) return <p className="ctl-mes ctl-sub">{amazon === null ? "Comisión del mes: no se ha podido leer ahora." : "Leyendo la comisión del mes…"}</p>;
+  const mes = amazon.meses[amazon.meses.length - 1]!;
+  const [a, m] = amazon.hoy.split("-").map(Number) as [number, number];
+  const fin = proyectarMes(mes.comision, mes.dias, new Date(Date.UTC(a, m, 0)).getUTCDate());
+  return (
+    <button type="button" className="ctl-mes" onClick={abrirComisiones}>
+      <span className="ctl-fila"><span>Comisión de {NOMBRE_MES_LARGO(mes.mes)}</span><span><b>{euros(mes.comision)}</b> de {euros(OBJETIVO_CENTS, 0)}</span></span>
+      <span className="ctl-bar rojo" style={{ display: "block" }}><span style={{ "--v": Math.min(1, mes.comision / OBJETIVO_CENTS) } as React.CSSProperties} /></span>
+      <span className="ctl-fila ctl-sub" style={{ marginTop: 6 }}>
+        <span>{fin === null ? "Aún sin días anotados" : `A este ritmo, ${euros(fin, 0)}`}</span>
+        <span>{amazon.ultima ? `anotado hasta el ${fechaCorta(amazon.ultima)}` : ""}{copia ? " · copia" : ""}</span>
+      </span>
+    </button>
+  );
+}
+
+export function Ingresos({ amazon, clicsMes }: { amazon: Amazon | null | undefined; clicsMes: number | null }) {
   const [sobre, setSobre] = useState<number | null>(null);
   if (amazon === undefined) return <section className="ctl-card ctl-ancha"><h2>Ingresos de Amazon</h2><div className="ctl-vacio">Cargando…</div></section>;
   if (!amazon) return <section className="ctl-card ctl-ancha"><h2>Ingresos de Amazon</h2><p className="ctl-error">No se pudieron leer las ganancias anotadas.</p></section>;
@@ -186,7 +200,7 @@ export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | u
       <h2>
         Ingresos de Amazon
         <span style={{ display: "flex", gap: 12 }}>
-          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={abrirComisiones}>Anotar ↑</button>
+          <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={abrirComisiones}>Anotar</button>
           <a href={AMAZON_GANANCIAS} target="_blank" rel="noreferrer">Ver ganancias ↗</a>
         </span>
       </h2>
@@ -253,7 +267,7 @@ export function Ingresos({ amazon, clicsMes }: { amazon: Evolucion["amazon"] | u
           ))}
         </div>
       </details>
-      <div className="ctl-upd">Lo anotado a mano en «Comisiones de Amazon», arriba (Amazon no tiene API). Último día anotado: {amazon.ultima ? fechaCorta(amazon.ultima) : "ninguno"}.</div>
+      <div className="ctl-upd">Lo anotado a mano en «Comisiones de Amazon» (Amazon no tiene API). Último día anotado: {amazon.ultima ? fechaCorta(amazon.ultima) : "ninguno"}.</div>
     </section>
   );
 }
@@ -266,12 +280,12 @@ type Metrica = (typeof METRICAS)[number][0];
 const RANGOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
 type Rango = (typeof RANGOS)[number][0];
 
-export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: Evolucion | null }) {
+export function EvolucionDiaria({ webs, series: todas }: { webs: Web[]; series: Series | null }) {
   const [metrica, setMetrica] = useState<Metrica>("visitas");
   const [rango, setRango] = useState<Rango>("hoy");
   const [sobre, setSobre] = useState<number | null>(null);
   const n = rango === "d7" ? 7 : 30;
-  const series = webs.map((w) => ({ w, dias: evolucion?.series[w.id]?.slice(-n) ?? null })).filter((s): s is { w: Web; dias: Dia[] } => !!s.dias?.length);
+  const series = webs.map((w) => ({ w, dias: todas?.[w.id]?.slice(-n) ?? null })).filter((s): s is { w: Web; dias: Dia[] } => !!s.dias?.length);
   const sin = webs.filter((w) => !series.some((s) => s.w.id === w.id));
   const unDia = rango === "hoy" || rango === "ayer";
   const maxDia = Math.max(1, ...webs.map((w) => w.datos?.[rango as "hoy" | "ayer"]?.[metrica] ?? 0));
@@ -318,7 +332,7 @@ export function EvolucionDiaria({ webs, evolucion }: { webs: Web[]; evolucion: E
             );
           })}
         </div>
-      ) : !evolucion ? (
+      ) : !todas ? (
         <div className="ctl-vacio" style={{ marginTop: 14 }}>Cargando…</div>
       ) : !series.length ? (
         <div className="ctl-vacio" style={{ marginTop: 14 }}>No hay datos diarios.</div>

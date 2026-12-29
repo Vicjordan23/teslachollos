@@ -1,3 +1,4 @@
+import { horaMadridDe } from "@chollesla/core";
 import { sinRafagas, TIENDA_ROBOT } from "@/lib/robots";
 import { CHOLLOS, ULTIMA_REVISION } from "@/datos/chollos";
 import stock from "@/datos/stock.json";
@@ -70,7 +71,7 @@ export async function GET(req: Request) {
   for (const i of todos) if (!esResumen(i) && (ultimos[i.tienda] ?? "") < i.fecha) ultimos[i.tienda] = i.fecha;
 
   const horas = Array.from({ length: 24 }, () => 0);
-  for (const c of clics) horas[Number(new Date(c.creado).toLocaleString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" }))]!++;
+  for (const c of clics) horas[horaMadridDe(Date.parse(c.creado))]!++;
   const estados = Object.values((stock as { items: Record<string, { t?: string; deal?: object }> }).items);
 
   return respuesta({

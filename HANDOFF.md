@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 29/12/2026 - /central: que no falle y portada corta (elegido por Vic)
+
+- Causa de que saliera a medias: `toLocaleString` con zona horaria por cada fila de `clics_ir`. Con 6.000 filas eran unos 700 ms de CPU y el plan gratis de Cloudflare da 10. Ahora la hora de Madrid se calcula a mano (`packages/core/src/hora-madrid.ts`, comprobada hora a hora de 2025 a 2030). No volver a usar `toLocale…` dentro de bucles en el servidor.
+- Los días cerrados se guardan por tramos de 7 en la copia de Cloudflare (`lib/dias-web.ts`, `lib/copia.ts`): `/api/resumen` y la evolución solo leen ayer y hoy. Si cambia la forma de contar, subir el número de `dias:1:`.
+- `/api/admin/evolucion` va en dos partes (`?parte=amazon` y `?parte=series`). La curva de Chollesla cuenta ya solo clics a Amazon, como el resumen.
+- El navegador reintenta los fallos 5xx dos veces y, si no hay suerte, enseña la última cifra buena de hoy con su hora (`components/control/pedir.ts`). Al salir se borra.
+- Portada: totales, 4 webs, comisión del mes frente a 400 € y avisos. El resto, plegado (`Plegable.tsx`); no pide datos hasta que se abre y recuerda lo abierto.
+- Deshacer: revertir el PR.
+
 ## 29/12/2026 - Títulos y descripciones para Google (pedido de Vic)
 
 - Fichas: el título es el nombre del producto entero, sin precio (`lib/titulo-ficha.ts`). El precio sigue en la descripción.

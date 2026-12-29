@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { pedir } from "./pedir";
 import { DIAS_SEMANA, type resumirTrafico, type totales } from "@/lib/trafico";
 
 export type DatosTrafico = ReturnType<typeof resumirTrafico> & { recortado: boolean; anterior: ReturnType<typeof totales> };
@@ -24,10 +25,9 @@ export function useTrafico(token: string, refresco: number, web: "chollesla" | "
   const [datos, setDatos] = useState<(DatosTrafico & { periodo: string }) | null>(null);
   const [error, setError] = useState("");
   const cargar = useCallback(async () => {
-    const r = await fetch(`/api/admin/trafico?periodo=${periodo}${web === "chollesla" ? "" : `&web=${web}`}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-    const j = ((await r?.json().catch(() => ({}))) ?? {}) as DatosTrafico & { error?: string };
-    if (r?.ok) setDatos({ ...j, periodo });
-    setError(r?.ok ? "" : (j.error ?? "No se pudo cargar el tráfico."));
+    const r = await pedir<DatosTrafico>(`/api/admin/trafico?periodo=${periodo}${web === "chollesla" ? "" : `&web=${web}`}`, token);
+    if (r.datos) setDatos({ ...r.datos, periodo });
+    setError(r.datos ? "" : r.error || "No se pudo cargar el tráfico.");
   }, [periodo, token, web]);
   useEffect(() => {
     queueMicrotask(() => void cargar());

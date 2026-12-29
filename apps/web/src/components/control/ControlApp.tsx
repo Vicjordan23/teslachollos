@@ -1,5 +1,6 @@
 "use client";
 
+import { olvidar } from "./pedir";
 import { TodasWebs } from "./TodasWebs";
 import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/Enlace";
@@ -177,7 +178,10 @@ function Panel({ sesion }: { sesion: Session }) {
     queueMicrotask(() => void cargar());
   }, [cargar]);
 
-  const salir = () => void supabase()?.auth.signOut();
+  const salir = () => {
+    olvidar();
+    void supabase()?.auth.signOut();
+  };
 
   if (estado === "no-admin") {
     return (

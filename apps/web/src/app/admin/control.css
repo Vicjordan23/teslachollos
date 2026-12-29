@@ -64,8 +64,10 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 10px; padding: 4px; width: fit-content; }
 .ctl-seg button { border: 0; background: none; color: var(--c-muted); padding: 8px 14px; border-radius: 7px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
 .ctl-seg button[aria-pressed="true"] { background: var(--c-blanco-soft); color: var(--c-ink); }
-.ctl-pestanas { margin-bottom: 14px; width: 100%; }
-.ctl-pestanas button { flex: 1 1 auto; }
+/* Una sola fila que se desliza: en el móvil cada línea de botones quita sitio a las cifras */
+.ctl-pestanas { margin-bottom: 14px; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ctl-pestanas::-webkit-scrollbar { display: none; }
+.ctl-pestanas button { flex: 1 0 auto; padding: 8px 9px; letter-spacing: .03em; }
 .ctl-cols { display: flex; align-items: flex-end; gap: 2px; height: 120px; margin-top: 16px; }
 .ctl-cols.densa { gap: 0; }
 .ctl-cols span { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
@@ -264,3 +266,29 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-gra-barras i { position: absolute; width: 100%; max-width: 44px; min-height: 1px; background: var(--c-plata); border-radius: 3px 3px 0 0; }
 .ctl-gra-barras i.neg { border-radius: 0 0 3px 3px; }
 .ctl-gra-barras i.curso { background: var(--c-rojo); }
+
+/* Portada de «Todas las webs» y apartados plegados */
+.ctl-periodos { width: 100%; }
+.ctl-periodos button { flex: 1; white-space: nowrap; }
+@media (min-width: 900px) { .ctl-periodos { width: fit-content; } }
+.ctl-viejo { margin: 0; padding: 8px 12px; border: 1px solid var(--c-warn); border-radius: 10px; color: var(--c-warn); font-size: 13px; }
+.ctl-portada h2 .ctl-sub { text-transform: none; letter-spacing: 0; }
+.ctl-webs { margin-top: 12px; }
+.ctl-webs-fila { display: grid; grid-template-columns: minmax(0, 1fr) 58px 62px 48px; gap: 6px; align-items: center; width: 100%; padding: 8px 0; border: 0; border-top: 1px solid var(--c-line); background: none; font-size: 14px; text-align: right; }
+.ctl-webs-fila > :first-child { text-align: left; }
+.ctl-webs-fila b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.ctl-webs-fila.ctl-th { border-top: 0; padding: 4px 0; font-size: 10.5px; letter-spacing: .04em; }
+button.ctl-webs-fila { cursor: pointer; min-height: 38px; }
+button.ctl-webs-fila:hover, button.ctl-mes:hover { background: var(--c-blanco-soft); }
+.ctl-mes { display: block; width: 100%; margin: 0; padding: 11px 0 0; border: 0; border-top: 1px solid var(--c-line); background: none; text-align: left; }
+button.ctl-mes { cursor: pointer; }
+.ctl-mes b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctl-pleg { scroll-margin-top: 12px; }
+.ctl-pleg h2 { margin: 0; font-size: inherit; font-weight: inherit; }
+.ctl-pleg h2 button { font-family: var(--font-cuerpo), system-ui, sans-serif; letter-spacing: normal; text-transform: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-card); text-align: left; cursor: pointer; }
+.ctl-pleg h2 button:hover { border-color: var(--c-ink2); }
+.ctl-pleg h2 i { font-style: normal; color: var(--c-muted); width: 12px; }
+.ctl-pleg h2 b { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500; }
+.ctl-pleg h2 small { color: var(--c-muted); font-size: 12px; text-align: right; }
+.ctl-pleg-dentro { margin-top: 8px; }
+.ctl button:focus-visible, .ctl a:focus-visible, .ctl summary:focus-visible { outline: 2px solid var(--c-plata); outline-offset: 2px; }

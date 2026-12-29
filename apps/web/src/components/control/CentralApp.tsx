@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { Entrar, Icono, noMedir } from "./ControlApp";
+import { olvidar, pedir } from "./pedir";
 import { COLOR, PANEL, type Cifras, type Resumen, type Web } from "./Tablero";
 import { TodasWebs } from "./TodasWebs";
 import { Cifras as CifrasTrafico, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
@@ -15,7 +16,7 @@ import { Cifras as CifrasTrafico, Periodos, PestanaContenido, PestanaOrigen, Pes
  * /admin sigue siendo el panel de Chollesla.
  */
 
-const PESTANAS = [["todas", "Todas las webs"], ["chollesla", "Tráfico Chollesla"], ["recetas", "Tráfico Recetas"], ["voltio", "Tráfico Chollovoltio"], ["brico", "Tráfico Chollobrico"]] as const;
+const PESTANAS = [["todas", "Todas"], ["recetas", "Recetas"], ["chollesla", "Chollesla"], ["voltio", "Voltio"], ["brico", "Brico"]] as const;
 type Pestana = (typeof PESTANAS)[number][0];
 const pestanaDe = (hash: string): Pestana | null => PESTANAS.find(([id]) => `#${id}` === hash)?.[0] ?? null;
 /** Enlaces de «Todas las webs» que apuntan a pestañas de /admin: el tráfico de Chollesla está aquí; el resto abre /admin. */
@@ -56,14 +57,13 @@ function Panel({ sesion }: { sesion: Session }) {
   /** Resumen público de las 4 webs: sirve para comprobar que la cuenta es de administrador y para la pestaña de Recetas. */
   const cargar = useCallback(async () => {
     setErrorWebs("");
-    const r = await fetch("/api/admin/todas", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
-    if (r?.status === 403) return setAcceso("no-admin");
-    const j = ((await r?.json().catch(() => ({}))) ?? {}) as { webs?: Web[]; error?: string };
+    const r = await pedir<{ webs: Web[] }>("/api/admin/todas", token);
+    if (r.estado === 403) return setAcceso("no-admin");
     setAcceso("ok");
-    if (r?.ok && j.webs) {
-      setWebs(j.webs);
+    if (r.datos) {
+      setWebs(r.datos.webs);
       noMedir();
-    } else setErrorWebs(j.error ?? "No se pudieron leer las webs. Pulsa actualizar.");
+    } else setErrorWebs(r.error || "No se pudieron leer las webs. Pulsa actualizar.");
   }, [token]);
   useEffect(() => {
     queueMicrotask(() => void cargar());
@@ -79,7 +79,10 @@ function Panel({ sesion }: { sesion: Session }) {
     if (aqui) ir(aqui);
     else router.push(`/admin#${p}`);
   };
-  const salir = () => void supabase()?.auth.signOut();
+  const salir = () => {
+    olvidar();
+    void supabase()?.auth.signOut();
+  };
 
   if (acceso === "no-admin") {
     return (
