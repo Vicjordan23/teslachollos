@@ -1,0 +1,95 @@
+name: Publicar las webs
+
+# Construye y publica en Cloudflare Chollesla, Chollo Voltio y Chollobrico sin gastar los 3.000 minutos al mes de
+# Cloudflare (se agotaron el 28/12/2026). Sale solo después de «Importar catálogo oficial» (cada mañana, con los
+# precios del día ya guardados en los tres repositorios), y también a mano desde Actions.
+#
+# Necesita un solo secreto en este repositorio: CLOUDFLARE_API_TOKEN (permisos: Workers Scripts, Workers Routes y D1
+# en edición; Account Settings en lectura). Sin él construye las webs y ensaya la publicación, pero no publica.
+on:
+  workflow_run:
+    workflows: ["Importar catálogo oficial"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: publicar-webs
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - web: chollesla.es
+            repo: Vicjordan23/teslachollos
+            raiz: .
+            carpeta: apps/web
+          - web: chollovoltio.es
+            repo: Vicjordan23/chollovoltio
+            raiz: sitio
+            carpeta: sitio
+          - web: chollobrico.es
+            repo: Vicjordan23/chollobrico
+            raiz: sitio
+            carpeta: sitio
+    name: ${{ matrix.web }}
+    env:
+      NEXT_PUBLIC_INDEXAR: si
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.raiz }}/package-lock.json
+      - name: Datos públicos de Chollesla
+        # Los dos valores de Supabase son públicos (van en el código que descarga el navegador): se leen de la web
+        # publicada para no repetirlos aquí. Si no aparecen, se para antes de publicar una web sin cuentas.
+        if: matrix.web == 'chollesla.es'
+        run: |
+          curl -fsS https://chollesla.es/entrar -o /tmp/entrar.html
+          grep -oE '/_next/static/[^"\\ ]+\.js' /tmp/entrar.html | sort -u | while read -r u; do curl -fsS "https://chollesla.es$u"; echo; done > /tmp/todo.js
+          url=$(grep -oE 'https://[a-z]{20}\.supabase\.co' /tmp/todo.js | sort -u)
+          clave=$(grep -oE 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' /tmp/todo.js | sort -u)
+          if [ "$(printf '%s\n' "$url" | grep -c .)" != 1 ] || [ "$(printf '%s\n' "$clave" | grep -c .)" != 1 ]; then
+            echo "::error::No se han encontrado los datos públicos de Supabase en chollesla.es"; exit 1
+          fi
+          echo "::add-mask::$clave"
+          {
+            echo "NEXT_PUBLIC_SITIO=https://chollesla.es"
+            echo "NEXT_PUBLIC_LOGIN_GOOGLE=si"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$url"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$clave"
+          } >> "$GITHUB_ENV"
+      - run: npm ci
+        working-directory: ${{ matrix.raiz }}
+      - run: npm run cf:build
+        working-directory: ${{ matrix.carpeta }}
+      - name: Publicar
+        working-directory: ${{ matrix.carpeta }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN: solo se ensaya, no se publica."
+            npx wrangler deploy --dry-run
+            exit 0
+          fi
+          npx opennextjs-cloudflare deploy
+      - name: Comprobar la web publicada
+        env:
+          HAY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAY" != true ]; then exit 0; fi
+          sleep 10
+          for r in / /favicon.ico /sitemap.xml; do curl -fsS -o /dev/null -w "$r %{http_code}\n" "https://${{ matrix.web }}$r"; done
