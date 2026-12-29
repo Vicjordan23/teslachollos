@@ -4177,5 +4177,74 @@
       }
     ],
     "creada": "2026-12-28"
+  },
+  {
+    "slug": "review-soporte-magnetico-telefono-tesla-magsafe",
+    "titulo": "Análisis del soporte magnético para teléfono en Tesla",
+    "h1": "Análisis del soporte magnético para teléfono en Tesla",
+    "descripcion": "Analizamos el soporte magnético para móvil para Tesla Model 3, Model Y, Model X y Model S con rótula giratoria de 360° según el fabricante.",
+    "resumen": "Revisamos las características declaradas del soporte magnético para teléfono compatible con vehículos Tesla y Magsafe.",
+    "intro": [
+      "Este soporte magnético para teléfono para Magsafe está pensado para colocar el móvil en el habitáculo del coche. El fabricante destaca su fuerte sujeción magnética con fácil liberación y una rótula giratoria de 360° extremadamente flexible.",
+      "En corto: encaja para conductores de Tesla Model 3 2017-2023, Model 3 Highland o Model Y 2020-2024 que buscan fijar cualquier teléfono móvil mediante fijación magnética."
+    ],
+    "aviso": "No hemos probado este producto: las características son las que declara cada vendedor en su ficha (consultada el 29 de diciembre de 2026). El precio es el último revisado en nuestro catálogo.",
+    "comparativa": {
+      "slugs": [
+        "soporte-magnetico-para-telefono-tesla-modelo-y-para-magsafe-soporte-ma"
+      ],
+      "nombres": [
+        "Soporte magnético Tesla"
+      ],
+      "filas": [
+        [
+          "Modelos de Tesla compatibles",
+          "Model 3 2017-2023, Model 3 Highland, Model Y 2020-2024 (la ficha cita también Tesla Model 3 Y X S)"
+        ],
+        [
+          "Compatibilidad de dispositivos",
+          "Compatible con todos los teléfonos móviles y para Magsafe"
+        ],
+        [
+          "Ajuste y orientación",
+          "Diseño giratorio de 360° con rótula giratoria flexible"
+        ],
+        [
+          "Fijación declarada",
+          "Fuerte sujeción magnética y fácil liberación"
+        ],
+        [
+          "Para quién",
+          "Conductores de Tesla que buscan colocar su teléfono móvil con rotación de 360° y soporte magnético"
+        ]
+      ]
+    },
+    "tituloLista": "A favor y a tener en cuenta",
+    "comoElegir": [
+      "A favor: la rótula giratoria de 360° extremadamente flexible ayuda a colocar la pantalla en la posición deseada.",
+      "A favor: el vendedor declara una fuerte sujeción magnética con fácil liberación para todos los teléfonos móviles.",
+      "A tener en cuenta: en la ficha del producto no constan los materiales de construcción ni el peso del soporte."
+    ],
+    "bloques": [
+      {
+        "titulo": "Más soportes para Tesla",
+        "categoria": "soportes"
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Con qué coches de Tesla es compatible según la ficha?",
+        "respuesta": "La ficha detalla compatibilidad con Model 3 2017-2023, Model 3 Highland y Model Y 2020-2024, además de citar Tesla Model 3 Y X S."
+      },
+      {
+        "pregunta": "¿Qué tipo de rotación ofrece?",
+        "respuesta": "Cuenta con un diseño giratorio de 360° gracias a una rótula giratoria declarada como extremadamente flexible."
+      },
+      {
+        "pregunta": "¿Qué teléfonos se pueden utilizar con este soporte?",
+        "respuesta": "El vendedor afirma que es compatible con Magsafe y con todos los teléfonos móviles."
+      }
+    ],
+    "creada": "2026-12-29"
   }
 ]
