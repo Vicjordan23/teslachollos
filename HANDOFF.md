@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 29/12/2026 - /central: orden de la portada (pedido de Vic)
+
+- Tras las cifras de hoy van «Las 4 marcas de un vistazo» y «Evolución y reparto», desplegadas de entrada (`DE_ENTRADA` en `TodasWebs.tsx`). «Visitas que traen los reels» y «Requiere atención» van al final. Si se cierra un apartado, se recuerda en ese navegador.
+- Deshacer: revertir el PR.
+
 ## 29/12/2026 - /central: «6 reels sin salir» de Recetas era un falso aviso
 
 - El TikTok de Recetas solo publica los reels `video-…` (decisión de Vic del 24/12, `SOLO` en `publicar_tiktok.py` de recetas-telegram). El panel contaba como atrasados los demás. Ahora `soloTikTok` en `lib/marcas.ts` los descarta. Si cambia `SOLO` allí, cambiarlo aquí.
