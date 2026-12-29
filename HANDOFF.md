@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 29/12/2026 - Publicar las webs desde GitHub
+
+- Cloudflare agotó el 28/12 sus 3.000 minutos gratis al mes y dejó de publicar las tres webs. «Publicar las webs» (`publicar-webs.yml`) las construye y publica desde GitHub, gratis por ser repositorios públicos, cada mañana después de «Importar catálogo oficial» o a mano.
+- Un solo secreto, aquí: `CLOUDFLARE_API_TOKEN`. Sin él solo ensaya.
+- Chollo Voltio y Chollobrico: en Cloudflare, «Build watch paths» es ahora `sitio/*` y `catalogo.json`, para no gastar minutos con cada reel.
+- Deshacer: borrar el flujo y el secreto.
+
 ## 29/12/2026 - Todas las fichas abiertas a Google y /favicon.ico
 
 - Decisión de vic: las fichas de producto dejan de llevar `noindex` y entran todas en el sitemap (`TODAS_ABIERTAS` en `datos/textos.ts`). La puerta de calidad de antes se llama ahora `fichaConTexto` y solo ordena las fotos de las guías.
