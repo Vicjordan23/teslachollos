@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Comisiones } from "./Comisiones";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
 import { LogoRed, type RedSocial } from "./LogoRed";
+import { LogoWeb } from "./LogoWeb";
 import { guardar, pedir, ultima } from "./pedir";
 import { Plegable, useAbiertos } from "./Plegable";
-import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, MesAmazon, PANEL, Reparto, type Amazon, type Cifras, type Resumen, type Series, type Web } from "./Tablero";
+import { Accesos, Atencion, EvolucionDiaria, Ingresos, MesAmazon, PANEL, Reparto, type Amazon, type Cifras, type Resumen, type Series, type Web } from "./Tablero";
 import { VisitasReels } from "./VisitasReels";
 
 const PERIODOS = [["hoy", "Hoy"], ["ayer", "Ayer"], ["d7", "7 d"], ["d30", "30 d"]] as const;
@@ -30,11 +31,11 @@ function Cambio({ a, b }: { a: number; b: number }) {
   return <span className="ctl-sub" style={c ? { color: c > 0 ? "var(--c-ok)" : "var(--c-bad)" } : undefined}>{c > 0 ? "▲ +" : c < 0 ? "▼ " : "= "}{num(c)} %</span>;
 }
 
-function Bloque({ titulo, cifras, comp, enlace, panel, color, children, ancha }: { titulo: string; cifras: Cifras; comp?: { cur: Cifras; prev: Cifras } | null; enlace?: string; panel?: React.ReactNode; color?: string; children?: React.ReactNode; ancha?: boolean }) {
+function Bloque({ titulo, cifras, comp, enlace, panel, children, ancha }: { titulo: string; cifras: Cifras; comp?: { cur: Cifras; prev: Cifras } | null; enlace?: string; panel?: React.ReactNode; children?: React.ReactNode; ancha?: boolean }) {
   return (
     <section className={ancha ? "ctl-card ctl-ancha" : "ctl-card"}>
       <h2>
-        <span>{color && <i className="ctl-marca" style={{ background: color }} />}{titulo}</span>
+        <span>{titulo}</span>
         {(enlace || panel) && (
           <span className="ctl-botones">
             {enlace && <a className="ctl-boton" href={enlace} target="_blank" rel="noreferrer">Web ↗</a>}
@@ -91,7 +92,7 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
         <div className="ctl-tabla" role="table">
           <div className="ctl-tr ctl-th" role="row" style={{ gridTemplateColumns: columnas }}>
             <span />
-            {webs.map((w) => <span key={w.id} style={{ textAlign: "right" }}>{w.nombre}</span>)}
+            {webs.map((w) => <span key={w.id} style={{ textAlign: "right" }}><LogoWeb web={w.id} />{w.nombre}</span>)}
           </div>
           {filas.map(([t, f, redes]) => (
             <div className="ctl-tr" role="row" key={t} style={{ gridTemplateColumns: columnas }}>
@@ -170,7 +171,7 @@ function Portada({ titulo, total, comp, h, webs, periodo, compDe, mes, abrir }: 
           const x = compDe(w);
           return (
             <button type="button" key={w.id} className="ctl-webs-fila" onClick={() => abrir(w.id)}>
-              <span><i className="ctl-marca" style={{ background: COLOR[w.id] }} />{w.nombre}</span>
+              <span><LogoWeb web={w.id} />{w.nombre}</span>
               <b>{nn(c?.visitas)}</b>
               <span>{x && <Cambio a={x.cur.visitas} b={x.prev.visitas} />}</span>
               <b>{nn(c?.clics)}</b>
@@ -287,7 +288,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
         <Ingresos amazon={ganancias} clicsMes={webs.every((w) => w.datos) ? webs.reduce((s, w) => s + (w.datos?.d30.clics ?? 0), 0) : null} />
       </Plegable>
       {webs.map((w) => (
-        <Plegable key={w.id} {...pleg(w.id)} titulo={w.nombre} color={COLOR[w.id]} resumen="redes, reels y contenido">
+        <Plegable key={w.id} {...pleg(w.id)} titulo={w.nombre} web={w.id} resumen="redes, reels y contenido">
           <Bloque
             ancha
             titulo={titulo}

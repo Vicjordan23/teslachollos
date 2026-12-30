@@ -2,6 +2,7 @@
 
 /** Piezas del panel principal («Todas las webs»): accesos directos, avisos, ingresos de Amazon, evolución y reparto. */
 import { LogoRed } from "./LogoRed";
+import { LogoWeb } from "./LogoWeb";
 import { useState } from "react";
 import { proyectarMes, type MesIngresos } from "@chollesla/core";
 import { atrasadosDe, type DatosMarca } from "./FichaMarca";
@@ -39,14 +40,14 @@ const NOMBRE_MES_LARGO = (mes: string) => new Date(`${mes}-15T12:00:00Z`).toLoca
 
 /* ---------------------------------------------------------------- Accesos directos */
 
-const GRUPOS: { titulo: string; enlaces: { t: string; url: string; nota?: string }[] }[] = [
+const GRUPOS: { titulo: string; enlaces: { t: string; url: string; nota?: string; web?: string }[] }[] = [
   {
     titulo: "Paneles de cada web",
     enlaces: [
-      { t: "Recetas Airfryer", url: PANEL.recetas!, nota: "RAF Chollo" },
-      { t: "Chollesla", url: PANEL.chollesla!, nota: "tráfico completo" },
-      { t: "Chollo Voltio", url: PANEL.voltio!, nota: "con su clave" },
-      { t: "Chollobrico", url: PANEL.brico!, nota: "con su clave" },
+      { t: "Recetas Airfryer", url: PANEL.recetas!, nota: "RAF Chollo", web: "recetas" },
+      { t: "Chollesla", url: PANEL.chollesla!, nota: "tráfico completo", web: "chollesla" },
+      { t: "Chollo Voltio", url: PANEL.voltio!, nota: "con su clave", web: "voltio" },
+      { t: "Chollobrico", url: PANEL.brico!, nota: "con su clave", web: "brico" },
     ],
   },
   {
@@ -54,7 +55,7 @@ const GRUPOS: { titulo: string; enlaces: { t: string; url: string; nota?: string
     enlaces: [
       { t: "Search Console", url: "https://search.google.com/search-console" },
       { t: "Google Analytics", url: "https://analytics.google.com/" },
-      { t: "Estadísticas Jetpack", url: "https://wordpress.com/stats/day/recetasdeairfryer.com", nota: "Recetas" },
+      { t: "Estadísticas Jetpack", url: "https://wordpress.com/stats/day/recetasdeairfryer.com", nota: "Recetas", web: "recetas" },
     ],
   },
   {
@@ -68,7 +69,7 @@ const GRUPOS: { titulo: string; enlaces: { t: string; url: string; nota?: string
   {
     titulo: "Gestión",
     enlaces: [
-      { t: "WordPress Recetas", url: "https://recetasdeairfryer.com/wp-admin/" },
+      { t: "WordPress Recetas", url: "https://recetasdeairfryer.com/wp-admin/", web: "recetas" },
       { t: "Cloudflare", url: "https://dash.cloudflare.com/" },
       { t: "Supabase", url: "https://supabase.com/dashboard/projects" },
       { t: "GitHub", url: "https://github.com/Vicjordan23?tab=repositories" },
@@ -91,12 +92,12 @@ export function Accesos({ ir }: { ir: (pestana: string) => void }) {
             {g.enlaces.map((e) =>
               e.url.startsWith("#") ? (
                 <button key={e.t} type="button" className="ctl-acceso" onClick={() => ir(e.url.slice(1))}>
-                  <b>{e.t} →</b>
+                  <b>{e.web && <LogoWeb web={e.web} />}{e.t} →</b>
                   {e.nota && <small>{e.nota}</small>}
                 </button>
               ) : (
                 <a key={e.t} className="ctl-acceso" href={e.url} target="_blank" rel="noreferrer">
-                  <b>{e.t === "TikTok Studio" && <LogoRed red="TikTok" />}{e.t} ↗</b>
+                  <b>{e.web && <LogoWeb web={e.web} />}{e.t === "TikTok Studio" && <LogoRed red="TikTok" />}{e.t} ↗</b>
                   {e.nota && <small>{e.nota}</small>}
                 </a>
               ),
@@ -115,18 +116,18 @@ const ICONO: Record<Nivel, string> = { mal: "✗", ojo: "!", info: "i" };
 const ETIQUETA: Record<Nivel, string> = { mal: "Fallo", ojo: "Revisar", info: "Idea" };
 
 export function Atencion({ webs, marcas, amazon: az, leido, ir }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; amazon: Amazon | null | undefined; leido: boolean; ir: (p: string) => void }) {
-  const avisos: { nivel: Nivel; texto: string; enlace?: { t: string; url: string } }[] = [];
+  const avisos: { nivel: Nivel; web?: string; texto: string; enlace?: { t: string; url: string } }[] = [];
   for (const w of webs) {
     const m = marcas[w.id] ?? null;
-    if (!w.datos) avisos.push({ nivel: "mal", texto: `${w.nombre}: la web no da sus cifras ahora mismo.`, enlace: { t: "Abrir web", url: w.url } });
+    if (!w.datos) avisos.push({ nivel: "mal", web: w.id, texto: `${w.nombre}: la web no da sus cifras ahora mismo.`, enlace: { t: "Abrir web", url: w.url } });
     const a = atrasadosDe(m);
-    if (a) avisos.push({ nivel: "mal", texto: `${w.nombre}: ${a} reel${a === 1 ? "" : "s"} sin salir (suele ser un token caducado).` });
-    if (m?.meta?.error) avisos.push({ nivel: "mal", texto: `${w.nombre}: el token de Facebook e Instagram falla.`, enlace: { t: "Meta", url: "https://business.facebook.com/latest/home" } });
-    else if (m?.meta?.avisos && Object.keys(m.meta.avisos).length) avisos.push({ nivel: "ojo", texto: `${w.nombre}: Meta no da las vistas de los reels (faltan permisos de estadísticas en el token).` });
+    if (a) avisos.push({ nivel: "mal", web: w.id, texto: `${w.nombre}: ${a} reel${a === 1 ? "" : "s"} sin salir (suele ser un token caducado).` });
+    if (m?.meta?.error) avisos.push({ nivel: "mal", web: w.id, texto: `${w.nombre}: el token de Facebook e Instagram falla.`, enlace: { t: "Meta", url: "https://business.facebook.com/latest/home" } });
+    else if (m?.meta?.avisos && Object.keys(m.meta.avisos).length) avisos.push({ nivel: "ojo", web: w.id, texto: `${w.nombre}: Meta no da las vistas de los reels (faltan permisos de estadísticas en el token).` });
     const d = w.datos;
     if (d?.hoy_h && d.ayer_h && d.ayer_h.visitas >= 20 && d.hoy_h.visitas < d.ayer_h.visitas * 0.6)
-      avisos.push({ nivel: "ojo", texto: `${w.nombre}: hoy lleva ${num(d.hoy_h.visitas)} visitas frente a ${num(d.ayer_h.visitas)} ayer a esta hora.`, enlace: { t: "Panel", url: PANEL[w.id] ?? w.url } });
-    if (m?.contenido.propuestas) avisos.push({ nivel: "info", texto: `${w.nombre}: ${m.contenido.propuestas} propuesta${m.contenido.propuestas === 1 ? "" : "s"} en «Qué crear ahora».` });
+      avisos.push({ nivel: "ojo", web: w.id, texto: `${w.nombre}: hoy lleva ${num(d.hoy_h.visitas)} visitas frente a ${num(d.ayer_h.visitas)} ayer a esta hora.`, enlace: { t: "Panel", url: PANEL[w.id] ?? w.url } });
+    if (m?.contenido.propuestas) avisos.push({ nivel: "info", web: w.id, texto: `${w.nombre}: ${m.contenido.propuestas} propuesta${m.contenido.propuestas === 1 ? "" : "s"} en «Qué crear ahora».` });
   }
   if (az) {
     const dias = az.ultima ? Math.floor((Date.parse(`${az.hoy}T12:00:00Z`) - Date.parse(`${az.ultima}T12:00:00Z`)) / 864e5) : null;
@@ -143,7 +144,7 @@ export function Atencion({ webs, marcas, amazon: az, leido, ir }: { webs: Web[];
       {avisos.map((x) => (
         <div key={x.texto} className={`ctl-aviso ${x.nivel}`}>
           <span className="ctl-aviso-icono" aria-label={ETIQUETA[x.nivel]} title={ETIQUETA[x.nivel]}>{ICONO[x.nivel]}</span>
-          <span>{x.texto}</span>
+          <span>{x.web && <LogoWeb web={x.web} />}{x.texto}</span>
           {x.enlace && (x.enlace.url.startsWith("#") ? (
             <button type="button" className="ctl-enlace" style={{ margin: 0 }} onClick={() => ir(x.enlace!.url.slice(1))}>{x.enlace.t} →</button>
           ) : (
@@ -314,7 +315,7 @@ export function EvolucionDiaria({ webs, series: todas }: { webs: Web[]; series: 
         </div>
         {(unDia || series.length > 1) && (
           <div className="ctl-leyenda">
-            {(unDia ? webs : series.map((s) => s.w)).map((w) => <span key={w.id}><i style={{ background: COLOR[w.id] }} />{w.nombre}</span>)}
+            {(unDia ? webs : series.map((s) => s.w)).map((w) => <span key={w.id}><i style={{ background: COLOR[w.id] }} /><LogoWeb web={w.id} />{w.nombre}</span>)}
           </div>
         )}
       </div>
@@ -324,7 +325,7 @@ export function EvolucionDiaria({ webs, series: todas }: { webs: Web[]; series: 
             const v = w.datos?.[rango as "hoy" | "ayer"]?.[metrica];
             return (
               <div key={w.id} style={{ marginTop: 8 }}>
-                <div className="ctl-fila"><span>{w.nombre}</span><b>{v === undefined ? "—" : num(v)}</b></div>
+                <div className="ctl-fila"><span><LogoWeb web={w.id} />{w.nombre}</span><b>{v === undefined ? "—" : num(v)}</b></div>
                 <div className="ctl-pila" role="img" aria-label={`${w.nombre}: ${v === undefined ? "sin dato" : num(v)}`}>
                   {v ? <span style={{ flexGrow: v, background: COLOR[w.id] }} /> : null}
                   {v !== undefined && maxDia > v ? <span style={{ flexGrow: maxDia - v, background: "transparent" }} /> : null}
@@ -360,7 +361,7 @@ export function EvolucionDiaria({ webs, series: todas }: { webs: Web[]; series: 
             <div className="ctl-tip" style={{ left: `${(x(sobre) / W) * 100}%`, top: 0 }}>
               <b>{fechaCorta(dias[sobre]!)}</b>
               {series.map((s) => (
-                <div key={s.w.id}><i style={{ background: COLOR[s.w.id] }} />{s.w.nombre} <b>{num(valor(s, sobre))}</b></div>
+                <div key={s.w.id}><i style={{ background: COLOR[s.w.id] }} /><LogoWeb web={s.w.id} />{s.w.nombre} <b>{num(valor(s, sobre))}</b></div>
               ))}
             </div>
           )}
@@ -371,7 +372,7 @@ export function EvolucionDiaria({ webs, series: todas }: { webs: Web[]; series: 
           <summary>Ver tabla</summary>
           <div className="ctl-scroll">
             <div className="ctl-tabla" role="table" style={{ minWidth: 320 }}>
-              <div className="ctl-tr ctl-th" role="row" style={{ gridTemplateColumns: `1fr repeat(${series.length}, 1fr)` }}><span>Día</span>{series.map((s) => <span key={s.w.id} style={{ textAlign: "right" }}>{s.w.nombre}</span>)}</div>
+              <div className="ctl-tr ctl-th" role="row" style={{ gridTemplateColumns: `1fr repeat(${series.length}, 1fr)` }}><span>Día</span>{series.map((s) => <span key={s.w.id} style={{ textAlign: "right" }}><LogoWeb web={s.w.id} />{s.w.nombre}</span>)}</div>
               {[...dias].reverse().map((d) => {
                 const i = dias.indexOf(d);
                 return (
@@ -402,7 +403,7 @@ export function Reparto({ webs, periodo, titulo }: { webs: Web[]; periodo: "hoy"
     <section className="ctl-card ctl-ancha">
       <h2>Reparto entre webs · {titulo}</h2>
       <div className="ctl-leyenda" style={{ marginBottom: 8 }}>
-        {webs.map((w) => <span key={w.id}><i style={{ background: COLOR[w.id] }} />{w.nombre}</span>)}
+        {webs.map((w) => <span key={w.id}><i style={{ background: COLOR[w.id] }} /><LogoWeb web={w.id} />{w.nombre}</span>)}
       </div>
       {filas.map((f) => (
         <div key={f.k} style={{ marginTop: 10 }}>
@@ -413,7 +414,7 @@ export function Reparto({ webs, periodo, titulo }: { webs: Web[]; periodo: "hoy"
             ))}
           </div>
           <div className="ctl-fila ctl-eje">
-            {f.partes.map((p) => <span key={p.w.id}>{p.w.nombre} {pct(p.v, f.total)}</span>)}
+            {f.partes.map((p) => <span key={p.w.id}><LogoWeb web={p.w.id} />{p.w.nombre} {pct(p.v, f.total)}</span>)}
           </div>
         </div>
       ))}

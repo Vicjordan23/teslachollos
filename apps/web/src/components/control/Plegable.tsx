@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, useSyncExternalStore } from "react";
+import { LogoWeb } from "./LogoWeb";
 
 const LLAVE = "ctl-abiertos";
 const EVENTO = "ctl-abiertos";
@@ -43,14 +44,13 @@ export function useAbiertos(deEntrada: readonly string[] = []) {
 }
 
 /** Apartado que se abre y se cierra de un toque. Lo de dentro no se pinta ni pide datos hasta que se abre. */
-export function Plegable({ id, titulo, resumen, color, abierto, cambiar, children }: { id: string; titulo: string; resumen?: React.ReactNode; color?: string; abierto: boolean; cambiar: (id: string, abierto: boolean) => void; children: React.ReactNode }) {
+export function Plegable({ id, titulo, resumen, web, abierto, cambiar, children }: { id: string; titulo: string; resumen?: React.ReactNode; web?: string; abierto: boolean; cambiar: (id: string, abierto: boolean) => void; children: React.ReactNode }) {
   return (
     <section id={`p-${id}`} className="ctl-ancha ctl-pleg">
       <h2>
         <button type="button" aria-expanded={abierto} onClick={() => cambiar(id, !abierto)}>
           <i aria-hidden="true">{abierto ? "▾" : "▸"}</i>
-          {color && <span className="ctl-marca" style={{ background: color, margin: 0 }} />}
-          <b>{titulo}</b>
+          <b>{web && <LogoWeb web={web} />}{titulo}</b>
           {resumen && <small>{resumen}</small>}
         </button>
       </h2>

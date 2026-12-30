@@ -721,3 +721,7 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - `/central`: tarjetas nuevas en «Redes sociales» de cada marca, cuatro filas en «Las 4 marcas de un vistazo» y X y Pinterest en «Visitas que traen las redes». Datos de `reels/metricas_redes.json` de cada repo (`metricas_redes.py`, flujo «Métricas», dos veces al día).
 - X se lee por api.fxtwitter.com, servicio no oficial: si un día falla, la tarjeta enseña el último dato en rojo.
 - Deshacer: revertir el PR y lanzar «Publicar las webs».
+
+## 30/12/2026 - Logo de cada web en la central
+- `/central`: logo pequeño de Recetas, Chollesla, Chollo Voltio y Chollobrico junto a su nombre (menú, portada, comparativa, gráficos, fichas, accesos y avisos). `LogoWeb.tsx` e imágenes en `public/control/webs`. Web nueva: añadirla ahí.
+- Deshacer: revertir el PR y lanzar «Publicar las webs».

@@ -67,7 +67,7 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 /* Una sola fila que se desliza: en el móvil cada línea de botones quita sitio a las cifras */
 .ctl-pestanas { margin-bottom: 14px; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .ctl-pestanas::-webkit-scrollbar { display: none; }
-.ctl-pestanas button { flex: 1 0 auto; padding: 8px 9px; letter-spacing: .03em; }
+.ctl-pestanas button { flex: 1 0 auto; padding: 8px 6px; letter-spacing: .03em; }
 .ctl-cols { display: flex; align-items: flex-end; gap: 2px; height: 120px; margin-top: 16px; }
 .ctl-cols.densa { gap: 0; }
 .ctl-cols span { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
@@ -138,7 +138,6 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-botones { display: flex; gap: 6px; flex-wrap: wrap; }
 .ctl-boton { font: inherit; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--c-ink) !important; background: var(--c-card2); border: 1px solid var(--c-line); border-radius: 7px; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
 .ctl-boton:hover { border-color: var(--c-ink2); }
-.ctl-marca { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
 .ctl-accesos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 .ctl-acceso-grupo { display: flex; flex-direction: column; gap: 6px; }
 .ctl-acceso { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--c-ink) !important; text-decoration: none; background: var(--c-card2); border: 1px solid var(--c-line); border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: border-color .15s ease; }
@@ -184,6 +183,14 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-red-nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
 /* Logo de la red junto a su nombre: a la altura del texto, sin agrandar la fila */
 .ctl-logo-red { display: inline-block; width: 1.1em; height: 1.1em; margin-right: .45em; vertical-align: -.18em; overflow: visible; }
+/* Logo de cada web junto a su nombre: algo mayor que el de las redes, porque lleva más dibujo */
+.ctl-logo-web { display: inline-block; width: 1.5em; height: 1.5em; min-width: 18px; min-height: 18px; margin: -.2em .45em -.2em 0; vertical-align: -.3em; border-radius: 26%; object-fit: contain; }
+.ctl-logo-web.voltio, .ctl-logo-web.chollesla { border-radius: 50%; }
+.ctl-side button .ctl-logo-web { width: 20px; height: 20px; margin: 0; }
+.ctl-pestanas .ctl-logo-web { display: block; width: 20px; height: 20px; margin: 0 auto 4px; }
+@media (max-width: 699px) { .ctl-comp .ctl-th .ctl-logo-web { display: block; width: 20px; height: 20px; margin: 0 0 4px auto; } .ctl-eje .ctl-logo-web { display: block; margin: 0 0 3px; } }
+button.ctl-webs-fila > :first-child { display: flex; align-items: center; }
+button.ctl-webs-fila .ctl-logo-web { flex: none; }
 .ctl-red-nombre b { font-weight: 600; }
 .ctl-red-nombre small { color: var(--c-muted); font-size: 12px; overflow-wrap: anywhere; }
 .ctl-red-gente { margin: 10px 0 12px; color: var(--c-ink2); font-size: 13px; }
