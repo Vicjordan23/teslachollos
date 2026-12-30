@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { Entrar, Icono, noMedir } from "./ControlApp";
+import { LogoWeb } from "./LogoWeb";
 import { olvidar, pedir } from "./pedir";
-import { COLOR, PANEL, type Cifras, type Resumen, type Web } from "./Tablero";
+import { PANEL, type Cifras, type Resumen, type Web } from "./Tablero";
 import { TodasWebs } from "./TodasWebs";
 import { Cifras as CifrasTrafico, Periodos, PestanaContenido, PestanaOrigen, PestanaProductos, PestanaTrafico, useTrafico } from "./Trafico";
 
@@ -109,9 +110,9 @@ function Panel({ sesion }: { sesion: Session }) {
       <nav className="ctl-side" aria-label="Secciones y cuenta">
         {marca}
         {PESTANAS.map(([id, t]) => (
-          <button key={id} aria-current={pestana === id ? "page" : undefined} onClick={() => ir(id)}>{t}</button>
+          <button key={id} aria-current={pestana === id ? "page" : undefined} onClick={() => ir(id)}><LogoWeb web={id} />{t}</button>
         ))}
-        <Link className="ctl-enlace" href="/admin" style={{ marginTop: 12 }}>Panel de Chollesla →</Link>
+        <Link className="ctl-enlace" href="/admin" style={{ marginTop: 12 }}><LogoWeb web="chollesla" />Panel de Chollesla →</Link>
         <div className="ctl-pie">
           {sesion.user.email}
           <br />
@@ -128,7 +129,7 @@ function Panel({ sesion }: { sesion: Session }) {
         </header>
         <nav className="ctl-seg ctl-pestanas" aria-label="Secciones del panel">
           {PESTANAS.map(([id, t]) => (
-            <button key={id} aria-pressed={pestana === id} onClick={() => ir(id)}>{t}</button>
+            <button key={id} aria-pressed={pestana === id} onClick={() => ir(id)}><LogoWeb web={id} />{t}</button>
           ))}
         </nav>
         {pestana === "todas" && <TodasWebs token={token} refresco={version} ir={irDesdeTodas} />}
@@ -170,7 +171,7 @@ function TraficoWeb({ token, refresco, web }: { token: string; refresco: number;
       )}
       {(web === "voltio" || web === "brico") && (
         <p className="ctl-nota ctl-ancha">
-          Datos del panel de {web === "voltio" ? "chollovoltio.es" : "chollobrico.es"}, leídos con su clave. <a className="ctl-enlace" style={{ margin: 0 }} href={PANEL[web]} target="_blank" rel="noreferrer">Abrir su panel ↗</a>
+          <LogoWeb web={web} />Datos del panel de {web === "voltio" ? "chollovoltio.es" : "chollobrico.es"}, leídos con su clave. <a className="ctl-enlace" style={{ margin: 0 }} href={PANEL[web]} target="_blank" rel="noreferrer">Abrir su panel ↗</a>
         </p>
       )}
     </div>
@@ -217,7 +218,7 @@ function TraficoRecetas({ web, error, cargando }: { web: Web | null; error: stri
         <>
           <section className="ctl-card ctl-ancha">
             <h2>
-              <span><i className="ctl-marca" style={{ background: COLOR.recetas }} />Recetas Airfryer · {PER_RECETAS.find(([id]) => id === per)?.[1]}</span>
+              <span><LogoWeb web="recetas" />Recetas Airfryer · {PER_RECETAS.find(([id]) => id === per)?.[1]}</span>
               <span className="ctl-botones">
                 <a className="ctl-boton" href="https://recetasdeairfryer.com/" target="_blank" rel="noreferrer">Web ↗</a>
                 <a className="ctl-boton" href={PANEL.recetas} target="_blank" rel="noreferrer">Panel completo ↗</a>
