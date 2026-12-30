@@ -51,9 +51,31 @@ export interface MetricasMeta {
   avisos?: Record<string, string> | null;
 }
 
+/** Una red de reels/metricas_redes.json (metricas_redes.py, dos veces al día). Con `error`, las cifras son las últimas buenas. */
+export interface MetricaRed {
+  usuario?: string;
+  seguidores?: number | null;
+  /** Vídeos o pines publicados en total. */
+  publicaciones?: number | null;
+  vistas_total?: number | null;
+  /** Publicados en los últimos `dias` días, con sus vistas y «me gusta». */
+  recientes?: number;
+  vistas?: number;
+  me_gusta?: number;
+  ultimo?: string | null;
+  /** Pinterest: últimos pines leídos y veces que los han guardado. */
+  leidos?: number;
+  guardados?: number;
+  leido?: string;
+  error: string | null;
+}
+/** null = esa marca no tiene esa red. */
+export interface MetricasRedes { generado: string; dias: number; youtube: MetricaRed | null; x: MetricaRed | null; pinterest: MetricaRed | null }
+
 export interface DatosMarca {
   id: IdMarca;
   meta: MetricasMeta | null;
+  redes: MetricasRedes | null;
   telegram: DatosCanal | null;
   tiktok: { usuario: string; seguidores: number; videos: number; meGusta: number | null } | null;
   reels: EstadoReels | null;
@@ -80,6 +102,7 @@ const json = async <T>(url: string, init?: RequestInit): Promise<T | null> => ((
 const texto = async (url: string, init?: RequestInit) => (await traer(url, init))?.text().catch(() => null) ?? null;
 
 const metricasMeta = (m: Marca) => json<MetricasMeta>(`https://raw.githubusercontent.com/Vicjordan23/${m.repo}/main/reels/metricas.json`);
+const metricasRedes = (m: Marca) => json<MetricasRedes>(`https://raw.githubusercontent.com/Vicjordan23/${m.repo}/main/reels/metricas_redes.json`);
 
 async function reels(m: Marca): Promise<EstadoReels | null> {
   const base = `https://raw.githubusercontent.com/Vicjordan23/${m.repo}/main/reels`;
@@ -153,23 +176,27 @@ async function suscriptoresEmail(): Promise<number | null> {
 }
 
 /** Lo que no se puede leer sin un acceso nuevo de Vic. */
-function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null): string[] {
-  const comunes = !meta
+function faltan(id: IdMarca, detalle: Detalle | null, meta: MetricasMeta | null, redes: MetricasRedes | null): string[] {
+  const nuevas = redes?.generado
+    ? (["youtube", "x", "pinterest"] as const).flatMap((r) => (redes[r]?.error ? [`${{ youtube: "YouTube", x: "X", pinterest: "Pinterest" }[r]}: la última lectura ha fallado (${redes[r].error}).`] : []))
+    : ["YouTube, X y Pinterest: aún no hay reels/metricas_redes.json en el repo (lo crea el mismo flujo de métricas, dos veces al día)."];
+  const deMeta = !meta
     ? ["Facebook e Instagram: aún no hay reels/metricas.json en el repo (lo crea el flujo «Métricas de Facebook e Instagram» dos veces al día)."]
     : meta.error
       ? [`Facebook e Instagram: el token de Meta del repo falla (${meta.error}). Hay que renovarlo marcando las 3 páginas a la vez.`]
       : meta.avisos && Object.keys(meta.avisos).length
         ? ["Vistas de reels de Facebook e Instagram: al generar el token de Meta faltan los permisos read_insights e instagram_manage_insights."]
         : [];
+  const comunes = [...deMeta, ...nuevas];
   if (id === "recetas") return ["Productos y páginas más clicados: el plugin RAF Chollo necesita un endpoint con clave.", "Suscriptores de la newsletter (Jetpack): hace falta acceso a WordPress.com.", ...comunes];
   if (id === "voltio") return [...(detalle ? [] : ["Productos y páginas más clicados: pon la clave del panel de Chollo Voltio como secreto VOLTIO_ADMIN_CLAVE en el Worker de Chollesla."]), ...comunes];
-  return ["Vistas de YouTube: hace falta una clave de la API de YouTube.", ...comunes];
+  return comunes;
 }
 
 export async function datosMarca(id: IdMarca): Promise<DatosMarca | null> {
   const m = MARCAS.find((x) => x.id === id);
   if (!m) return null;
-  const [telegram, tt, rl, cont, detalle, email, meta] = await Promise.all([
+  const [telegram, tt, rl, cont, detalle, email, meta, redes] = await Promise.all([
     datosCanal(m.telegram, true).catch(() => null),
     tiktok(m.tiktok),
     reels(m),
@@ -177,6 +204,7 @@ export async function datosMarca(id: IdMarca): Promise<DatosMarca | null> {
     id === "chollesla" ? detalleChollesla() : id === "voltio" ? detalleVoltio() : null,
     id === "chollesla" ? suscriptoresEmail() : null,
     metricasMeta(m),
+    metricasRedes(m),
   ]);
-  return { id, meta, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, faltan: faltan(id, detalle, meta) };
+  return { id, meta, redes, telegram, tiktok: tt, reels: rl, contenido: cont, detalle, email, faltan: faltan(id, detalle, meta, redes) };
 }

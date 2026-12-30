@@ -70,7 +70,11 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
     ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores))],
     ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores))],
     ["TikTok (seguidores)", (_, m) => nn(m?.tiktok?.seguidores)],
+    ["YouTube (suscriptores)", (_, m) => nn(m?.redes?.youtube?.seguidores)],
+    ["X (seguidores)", (_, m) => nn(m?.redes?.x?.seguidores)],
+    ["Pinterest (seguidores)", (_, m) => nn(m?.redes?.pinterest?.seguidores)],
     ["Vistas reels FB+IG (7 d)", (_, m) => (m?.meta && !m.meta.error && (m.meta.facebook?.reels_leidos || m.meta.instagram?.reels_leidos) ? nn((m.meta.facebook?.vistas ?? 0) + (m.meta.instagram?.vistas ?? 0)) : "—")],
+    ["Vistas YouTube y X (7 d)", (_, m) => (m?.redes?.youtube || m?.redes?.x ? nn((m.redes.youtube?.vistas ?? 0) + (m.redes.x?.vistas ?? 0)) : "—")],
     ["Reels en 7 días", (_, m) => nn(reels7De(m))],
     ["Reels sin salir", (_, m) => {
       const a = atrasadosDe(m);
@@ -298,7 +302,7 @@ export function TodasWebs({ token, refresco, ir }: { token: string; refresco: nu
       <Plegable {...pleg("accesos")} titulo="Accesos directos" resumen="Amazon, Google, redes">
         <Accesos ir={ir} />
       </Plegable>
-      <Plegable {...pleg("reels")} titulo="Visitas que traen los reels" resumen={nombrePeriodo}>
+      <Plegable {...pleg("reels")} titulo="Visitas que traen las redes" resumen={nombrePeriodo}>
         <VisitasReels token={token} refresco={refresco} periodo={periodo} />
       </Plegable>
       <Atencion webs={leidas.datos.webs} marcas={marcas} amazon={ganancias} leido={IDS.every((id) => marcas[id])} ir={ir} />

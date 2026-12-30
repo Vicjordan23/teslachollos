@@ -22,6 +22,7 @@ const NOMBRES: [RegExp, string][] = [
   [/tiktok/, "TikTok"],
   [/youtube|youtu\.be/, "YouTube"],
   [/pinterest|pin\.it/, "Pinterest"],
+  [/^x$|^t\.co$|twitter|(^|\.)x\.com$/, "X"],
   [/chatgpt|openai|perplexity|claude|gemini|copilot/, "Asistentes de IA"],
   [/^directo$/, "Directo o sin dato"],
 ];
@@ -209,18 +210,19 @@ export function resumirTrafico(filas: Fila[], fechaDesde: string, fechaHasta: st
   };
 }
 
-export const REDES_REELS = ["Instagram", "Facebook", "TikTok", "YouTube"] as const;
+export const REDES_REELS = ["Instagram", "Facebook", "TikTok", "YouTube", "X", "Pinterest"] as const;
 
 /** Visitas que llegan de las redes de los reels y, según la campaña del enlace, de qué formato (22/12/2026). */
 export function visitasDeReels(d: { origenes: Cuenta; campanas: Cuenta }) {
-  const redes = Object.fromEntries(REDES_REELS.map((r) => [r, d.origenes.find((o) => o.nombre === r)?.n ?? 0])) as Record<(typeof REDES_REELS)[number], number>;
-  const formatos = { producto: 0, espacio: 0, bio: 0 };
+  const redes = Object.fromEntries(REDES_REELS.map((r) => [r, d.origenes.reduce((s, o) => s + (nombreOrigen(o.nombre) === r ? o.n : 0), 0)])) as Record<(typeof REDES_REELS)[number], number>;
+  const formatos = { producto: 0, espacio: 0, bio: 0, pin: 0 };
   for (const c of d.campanas) {
     const [red = "", campana = ""] = c.nombre.split(" · ");
-    if (!(REDES_REELS as readonly string[]).includes(red)) continue;
+    if (!(REDES_REELS as readonly string[]).includes(nombreOrigen(red))) continue;
     const limpia = campana.replace(/^comentario\./, "");
     if (limpia === "bio") formatos.bio += c.n;
     else if (limpia.startsWith("espacio-")) formatos.espacio += c.n;
+    else if (limpia.startsWith("pin-")) formatos.pin += c.n;
     else if (/^(real|video|voltio|brico)-/.test(limpia)) formatos.producto += c.n;
   }
   return { redes, formatos, total: REDES_REELS.reduce((s, r) => s + redes[r], 0) };
