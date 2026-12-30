@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { LogoDe } from "./LogoRed";
 import { pedir } from "./pedir";
 import { DIAS_SEMANA, type resumirTrafico, type totales } from "@/lib/trafico";
 
@@ -97,7 +98,7 @@ export function Cifras({ d, periodo }: { d: DatosTrafico; periodo: string }) {
   );
 }
 
-export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", nota, ancha }: { titulo: string; filas: { nombre: string; n: number; extra?: string }[]; vacio?: string; nota?: string; ancha?: boolean }) {
+export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", nota, ancha, redes }: { titulo: string; filas: { nombre: string; n: number; extra?: string }[]; vacio?: string; nota?: string; ancha?: boolean; redes?: boolean }) {
   const max = Math.max(1, ...filas.map((f) => f.n));
   const total = filas.reduce((a, f) => a + f.n, 0);
   return (
@@ -106,7 +107,7 @@ export function Lista({ titulo, filas, vacio = "Sin datos en este periodo.", not
       <div className="ctl-lista">
         {filas.map((f) => (
           <div className="ctl-li" key={f.nombre}>
-            <span style={{ overflowWrap: "anywhere" }}>{f.nombre}{f.extra && <small className="ctl-sub"> · {f.extra}</small>}</span>
+            <span style={{ overflowWrap: "anywhere" }}>{redes && <LogoDe origen={f.nombre.split(" · ")[0]!} />}{f.nombre}{f.extra && <small className="ctl-sub"> · {f.extra}</small>}</span>
             <b>{num(f.n)} <small className="ctl-sub">{Math.round((f.n / total) * 100)} %</small></b>
             <div className="ctl-bar rojo"><span style={{ "--v": f.n / max } as React.CSSProperties} /></div>
           </div>
@@ -173,12 +174,13 @@ export function PestanaOrigen({ d }: { d: DatosTrafico }) {
     <>
       <Lista
         ancha
+        redes
         titulo="De dónde llegan las visitas"
         filas={d.detalleOrigenes.map((o) => ({ nombre: o.nombre, n: o.n }))}
         nota="«Directo o sin dato» incluye quien escribe la dirección, los enlaces de bio sin marca y las apps que no dicen de dónde vienen."
       />
       <Lista titulo="Canales de Telegram que traen visitas" filas={d.telegram} vacio="Los enlaces a la web ya van marcados con su canal: aparecerán con las próximas publicaciones." nota="«sin canal» = enlaces antiguos o t.me sin marca. Los botones de compra van directos a la tienda y no pasan por la web." />
-      <Lista titulo="Campañas y canales" filas={d.campanas.slice(0, 20)} />
+      <Lista redes titulo="Campañas y canales" filas={d.campanas.slice(0, 20)} />
     </>
   );
 }

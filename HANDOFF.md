@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 30/12/2026 - /central: logo de cada red junto a su nombre (pedido de Vic)
+
+- `LogoRed.tsx`: logo a la altura del texto en «Las 4 marcas», las tarjetas de redes, «Visitas que traen las redes» y las listas de origen. Los textos no cambian de tamaño.
+- Deshacer: revertir el PR.
+
 ## 30/12/2026 - Pinterest (pedido de Vic)
 
 - Canales `/pinterest/{trucos,carga,averias,comparar,accesorios}.xml` (`apps/web/pinterest.mjs`, lee la rama `pines` de tesla-telegram) y textos en `/pines.json` (`lib/pines.ts`). Solo consejos de la web, sin fotos de Amazon ni precios.
