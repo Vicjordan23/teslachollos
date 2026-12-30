@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 30/12/2026 - Pinterest (pedido de Vic)
+
+- Canales `/pinterest/{trucos,carga,averias,comparar,accesorios}.xml` (`apps/web/pinterest.mjs`, lee la rama `pines` de tesla-telegram) y textos en `/pines.json` (`lib/pines.ts`). Solo consejos de la web, sin fotos de Amazon ni precios.
+- Las láminas las dibuja `pines.py` en tesla-telegram (workflow «Pins de Pinterest», 3 al día).
+- Deshacer: apagar ese workflow y quitar los canales en Pinterest.
+
 ## 29/12/2026 - /central: orden de la portada (pedido de Vic)
 
 - Tras las cifras de hoy van «Las 4 marcas de un vistazo» y «Evolución y reparto», desplegadas de entrada (`DE_ENTRADA` en `TodasWebs.tsx`). «Visitas que traen los reels» y «Requiere atención» van al final. Si se cierra un apartado, se recuerda en ese navegador.
