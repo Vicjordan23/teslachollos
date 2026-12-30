@@ -11,6 +11,6 @@ export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get("web") as IdMarca;
   if (!MARCAS.some((m) => m.id === id)) return respuesta({ error: "Web desconocida." }, 400);
   // Seis o más lecturas de fuera por marca: durante 5 minutos vale la misma.
-  const datos = await conCopia(`marca:1:${id}`, 300, () => datosMarca(id));
+  const datos = await conCopia(`marca:2:${id}`, 300, () => datosMarca(id));
   return datos ? respuesta({ generado: new Date().toISOString(), datos }) : respuesta({ error: "Sin datos." }, 503);
 }

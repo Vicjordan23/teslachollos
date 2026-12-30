@@ -5,8 +5,11 @@
 type Cuenta = { nombre: string; n: number }[];
 export interface EstadoRed { red: string; hoy: number; d7: number; ultimo: string | null; atrasados: number }
 interface RedMeta { seguidores: number | null; reels: number; reels_leidos: number; vistas: number }
+interface MetricaRed { usuario?: string; seguidores?: number | null; publicaciones?: number | null; vistas_total?: number | null; recientes?: number; vistas?: number; me_gusta?: number; ultimo?: string | null; leidos?: number; guardados?: number; leido?: string; error: string | null }
 export interface DatosMarca {
   id: string;
+  /** YouTube, X y Pinterest (null = esa marca no tiene esa red). */
+  redes?: { generado?: string; dias: number; youtube: MetricaRed | null; x: MetricaRed | null; pinterest: MetricaRed | null } | null;
   meta: { generado: string; dias: number; facebook: (RedMeta & { pagina: string | null }) | null; instagram: (RedMeta & { usuario: string | null }) | null; error: string | null; avisos?: Record<string, string> | null } | null;
   telegram: { usuario: string; suscriptores: number | null; vistas: number | null; posts: number } | null;
   tiktok: { usuario: string; seguidores: number; videos: number; meGusta: number | null } | null;
@@ -74,9 +77,14 @@ function Red({ nombre, usuario, gente, que, datos, reels }: { nombre: string; us
   );
 }
 
+/** Vídeos de los últimos días en YouTube o X. */
+const deVideos = (r: MetricaRed, dias: number): Dato[] =>
+  r.recientes === undefined ? [] : [[`Vídeos publicados en ${dias} días`, num(r.recientes)], ["Vistas de esos vídeos", num(r.vistas)], ["Me gusta de esos vídeos", num(r.me_gusta)], ["Último vídeo", cuando(r.ultimo ?? null)]];
+const deLectura = (r: MetricaRed): Dato[] => (r.error ? [["Lectura", <span key="e" style={mal}>✗ dato del {cuando(r.leido ?? null)}</span>]] : []);
+
 export function FichaMarca({ datos, error }: { datos: DatosMarca | null; error?: string }) {
   if (!datos) return <div className="ctl-vacio" style={{ marginTop: 14 }}>{error || "Cargando redes, reels y contenido…"}</div>;
-  const { telegram, tiktok, reels, contenido, detalle, meta } = datos;
+  const { telegram, tiktok, reels, contenido, detalle, meta, redes } = datos;
   const reelsDe = (red: string) => reels?.redes.find((r) => r.red === red);
   const caido = <span style={mal}>token caído</span>;
   const deMeta = (r: RedMeta | null | undefined): Dato[] => (r && !meta?.error ? [[`Vistas de sus ${r.reels} reels de ${meta!.dias} días`, vistas(r)]] : []);
@@ -103,10 +111,32 @@ export function FichaMarca({ datos, error }: { datos: DatosMarca | null; error?:
           datos={tiktok ? [["Me gusta en total", num(tiktok.meGusta)], ["Vídeos en total", num(tiktok.videos)]] : []}
           reels={reelsDe("tiktok")}
         />
+        {redes?.youtube && (
+          <Red
+            nombre="YouTube"
+            usuario={redes.youtube.usuario}
+            gente={num(redes.youtube.seguidores)}
+            que="suscriptores"
+            datos={[...deVideos(redes.youtube, redes.dias), ["Vistas en total", num(redes.youtube.vistas_total)], ["Vídeos en total", num(redes.youtube.publicaciones)], ...deLectura(redes.youtube)]}
+            reels={undefined}
+          />
+        )}
+        {redes?.x && <Red nombre="X" usuario={redes.x.usuario} gente={num(redes.x.seguidores)} que="seguidores" datos={[...deVideos(redes.x, redes.dias), ...deLectura(redes.x)]} reels={undefined} />}
+        {redes?.pinterest && (
+          <Red
+            nombre="Pinterest"
+            usuario={redes.pinterest.usuario}
+            gente={num(redes.pinterest.seguidores)}
+            que="seguidores"
+            datos={[["Pines en total", num(redes.pinterest.publicaciones)], [`Guardados de sus ${num(redes.pinterest.leidos)} últimos pines`, num(redes.pinterest.guardados)], ...deLectura(redes.pinterest)]}
+            reels={undefined}
+          />
+        )}
       </div>
       <div className="ctl-upd">
         {reels ? <>{reels.porSalir} {reels.porSalir === 1 ? "reel" : "reels"} en cola. «Sin salir» = tocaba hace más de 90 minutos; suele ser un token caducado. </> : "No se pudo leer la cola de reels. "}
-        {meta && !meta.error && <>Seguidores y vistas de Instagram y Facebook, leídos el {cuando(meta.generado)}.</>}
+        {meta && !meta.error && <>Seguidores y vistas de Instagram y Facebook, leídos el {cuando(meta.generado)}. </>}
+        {redes?.generado && <>YouTube, X y Pinterest, el {cuando(redes.generado)}.</>}
       </div>
 
       <div style={CELDAS}>

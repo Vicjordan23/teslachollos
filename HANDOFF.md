@@ -705,3 +705,8 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 28/12/2026: artículo automático «Análisis de la alfombrilla de maletero 3W para Tesla Model Y Juniper» (/guias/review-alfombrilla-maletero-3w-tesla-model-y-juniper). Workflow «Artículos automáticos».
 - 29/12/2026: artículo automático «Análisis del soporte magnético para teléfono en Tesla» (/guias/review-soporte-magnetico-telefono-tesla-magsafe). Workflow «Artículos automáticos».
 - 30/12/2026: artículo automático «Análisis de las alfombrillas QUEMAR para Tesla Model 3» (/guias/review-alfombrillas-quemar-tesla-model-3-borde-negro). Workflow «Artículos automáticos».
+
+## 30/12/2026 - YouTube, X y Pinterest en la central
+- `/central`: tarjetas nuevas en «Redes sociales» de cada marca, cuatro filas en «Las 4 marcas de un vistazo» y X y Pinterest en «Visitas que traen las redes». Datos de `reels/metricas_redes.json` de cada repo (`metricas_redes.py`, flujo «Métricas», dos veces al día).
+- X se lee por api.fxtwitter.com, servicio no oficial: si un día falla, la tarjeta enseña el último dato en rojo.
+- Deshacer: revertir el PR y lanzar «Publicar las webs».

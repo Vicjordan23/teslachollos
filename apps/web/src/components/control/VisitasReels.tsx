@@ -6,7 +6,7 @@ import { pedir } from "./pedir";
 import type { DatosTrafico } from "./Trafico";
 
 const WEBS = [["chollesla", "Chollesla"], ["voltio", "Chollo Voltio"], ["brico", "Chollobrico"]] as const;
-const FORMATOS = [["producto", "Enlace de un reel de producto"], ["espacio", "Enlace del reel del espacio"], ["bio", "Enlace de la bio"]] as const;
+const FORMATOS = [["producto", "Enlace de un reel de producto"], ["espacio", "Enlace del reel del espacio"], ["bio", "Enlace de la bio"], ["pin", "Enlace de un pin"]] as const;
 const DIAS: Record<string, string> = { hoy: "hoy", ayer: "ayer", d7: "7", d30: "30" };
 type Fila = ReturnType<typeof visitasDeReels> | { error: string };
 
@@ -40,7 +40,7 @@ export function VisitasReels({ token, refresco, periodo }: { token: string; refr
   const columnas = `minmax(0, 1.3fr) repeat(${WEBS.length}, minmax(0, 1fr))`;
   return (
     <section className="ctl-card ctl-ancha">
-      <h2>Visitas que traen los reels</h2>
+      <h2>Visitas que traen las redes</h2>
       <div className="ctl-comp">
         <div className="ctl-tabla" role="table">
           <div className="ctl-tr ctl-th" role="row" style={{ gridTemplateColumns: columnas }}>
@@ -57,7 +57,7 @@ export function VisitasReels({ token, refresco, periodo }: { token: string; refr
       </div>
       {errores.length > 0 && <p className="ctl-error">{errores.join(" · ")}</p>}
       <div className="ctl-upd">
-        Visitas que entran desde Instagram, Facebook, TikTok y YouTube. En Instagram y TikTok solo se puede pulsar el enlace de la bio, así que no se sabe de qué reel vienen; en Facebook sí, por el enlace del texto y del primer comentario. Quien escribe la dirección a mano sale como «directo». Recetas lo mide en su propio panel de WordPress.
+        Visitas que entran desde Instagram, Facebook, TikTok, YouTube, X y Pinterest. En Instagram y TikTok solo se puede pulsar el enlace de la bio, así que no se sabe de qué reel vienen; en Facebook, X y Pinterest sí, por el enlace de cada publicación. Quien escribe la dirección a mano sale como «directo». Recetas lo mide en su propio panel de WordPress.
       </div>
     </section>
   );
