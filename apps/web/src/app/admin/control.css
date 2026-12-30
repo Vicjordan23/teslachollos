@@ -182,6 +182,8 @@ html:has(.ctl), html:has(.ctl) body { background: #151618; }
 .ctl-redes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); margin-top: 8px; }
 .ctl-red { background: var(--c-card2); border: 1px solid var(--c-line); border-radius: 12px; padding: 14px; min-width: 0; }
 .ctl-red-nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+/* Logo de la red junto a su nombre: a la altura del texto, sin agrandar la fila */
+.ctl-logo-red { display: inline-block; width: 1.1em; height: 1.1em; margin-right: .45em; vertical-align: -.18em; overflow: visible; }
 .ctl-red-nombre b { font-weight: 600; }
 .ctl-red-nombre small { color: var(--c-muted); font-size: 12px; overflow-wrap: anywhere; }
 .ctl-red-gente { margin: 10px 0 12px; color: var(--c-ink2); font-size: 13px; }

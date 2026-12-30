@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Comisiones } from "./Comisiones";
 import { atrasadosDe, FichaMarca, reels7De, type DatosMarca } from "./FichaMarca";
+import { LogoRed, type RedSocial } from "./LogoRed";
 import { guardar, pedir, ultima } from "./pedir";
 import { Plegable, useAbiertos } from "./Plegable";
 import { Accesos, Atencion, COLOR, EvolucionDiaria, Ingresos, MesAmazon, PANEL, Reparto, type Amazon, type Cifras, type Resumen, type Series, type Web } from "./Tablero";
@@ -59,22 +60,22 @@ const nn = (v: number | null | undefined) => (v === null || v === undefined ? "�
 
 /** Las cifras clave de las 4 marcas una al lado de otra. */
 function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<string, DatosMarca | null>; periodo: Per }) {
-  const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode][] = [
+  const filas: [string, (w: Web, m: DatosMarca | null) => React.ReactNode, redes?: RedSocial[]][] = [
     ["Visitas", (w) => nn(w.datos?.[periodo]?.visitas)],
     ["Páginas vistas", (w) => nn(w.datos?.[periodo]?.paginas)],
     ["Clics a Amazon", (w) => nn(w.datos?.[periodo]?.clics)],
     ["A la cesta de Amazon", (w) => nn(w.datos?.[periodo]?.cestas)],
     ["Clics por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? `${(Math.round((c.clics / c.visitas) * 1000) / 10).toLocaleString("es-ES")} %` : "—"; }],
     ["Páginas por visita", (w) => { const c = w.datos?.[periodo]; return c?.visitas ? (Math.round((c.paginas / c.visitas) * 10) / 10).toLocaleString("es-ES") : "—"; }],
-    ["Telegram (suscriptores)", (_, m) => nn(m?.telegram?.suscriptores)],
-    ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores))],
-    ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores))],
-    ["TikTok (seguidores)", (_, m) => nn(m?.tiktok?.seguidores)],
-    ["YouTube (suscriptores)", (_, m) => nn(m?.redes?.youtube?.seguidores)],
-    ["X (seguidores)", (_, m) => nn(m?.redes?.x?.seguidores)],
-    ["Pinterest (seguidores)", (_, m) => nn(m?.redes?.pinterest?.seguidores)],
-    ["Vistas reels FB+IG (7 d)", (_, m) => (m?.meta && !m.meta.error && (m.meta.facebook?.reels_leidos || m.meta.instagram?.reels_leidos) ? nn((m.meta.facebook?.vistas ?? 0) + (m.meta.instagram?.vistas ?? 0)) : "—")],
-    ["Vistas YouTube y X (7 d)", (_, m) => (m?.redes?.youtube || m?.redes?.x ? nn((m.redes.youtube?.vistas ?? 0) + (m.redes.x?.vistas ?? 0)) : "—")],
+    ["Telegram (suscriptores)", (_, m) => nn(m?.telegram?.suscriptores), ["Telegram"]],
+    ["Facebook (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.facebook?.seguidores)), ["Facebook"]],
+    ["Instagram (seguidores)", (_, m) => (m?.meta?.error ? <span style={{ color: "var(--c-bad)" }}>token caído</span> : nn(m?.meta?.instagram?.seguidores)), ["Instagram"]],
+    ["TikTok (seguidores)", (_, m) => nn(m?.tiktok?.seguidores), ["TikTok"]],
+    ["YouTube (suscriptores)", (_, m) => nn(m?.redes?.youtube?.seguidores), ["YouTube"]],
+    ["X (seguidores)", (_, m) => nn(m?.redes?.x?.seguidores), ["X"]],
+    ["Pinterest (seguidores)", (_, m) => nn(m?.redes?.pinterest?.seguidores), ["Pinterest"]],
+    ["Vistas reels FB+IG (7 d)", (_, m) => (m?.meta && !m.meta.error && (m.meta.facebook?.reels_leidos || m.meta.instagram?.reels_leidos) ? nn((m.meta.facebook?.vistas ?? 0) + (m.meta.instagram?.vistas ?? 0)) : "—"), ["Facebook", "Instagram"]],
+    ["Vistas YouTube y X (7 d)", (_, m) => (m?.redes?.youtube || m?.redes?.x ? nn((m.redes.youtube?.vistas ?? 0) + (m.redes.x?.vistas ?? 0)) : "—"), ["YouTube", "X"]],
     ["Reels en 7 días", (_, m) => nn(reels7De(m))],
     ["Reels sin salir", (_, m) => {
       const a = atrasadosDe(m);
@@ -92,9 +93,9 @@ function Comparativa({ webs, marcas, periodo }: { webs: Web[]; marcas: Record<st
             <span />
             {webs.map((w) => <span key={w.id} style={{ textAlign: "right" }}>{w.nombre}</span>)}
           </div>
-          {filas.map(([t, f]) => (
+          {filas.map(([t, f, redes]) => (
             <div className="ctl-tr" role="row" key={t} style={{ gridTemplateColumns: columnas }}>
-              <span>{t}</span>
+              <span>{redes?.map((r) => <LogoRed key={r} red={r} />)}{t}</span>
               {webs.map((w) => <b key={w.id} style={{ textAlign: "right" }}>{f(w, marcas[w.id] ?? null)}</b>)}
             </div>
           ))}

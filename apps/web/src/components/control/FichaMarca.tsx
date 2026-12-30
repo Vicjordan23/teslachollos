@@ -2,6 +2,8 @@
 
 /** Ficha de una marca en «Todas las webs»: redes, reels, contenido, lo más clicado y lo que falta. */
 
+import { esRed, LogoDe, LogoRed } from "./LogoRed";
+
 type Cuenta = { nombre: string; n: number }[];
 export interface EstadoRed { red: string; hoy: number; d7: number; ultimo: string | null; atrasados: number }
 interface RedMeta { seguidores: number | null; reels: number; reels_leidos: number; vistas: number }
@@ -32,14 +34,14 @@ const vistas = (r: RedMeta) => (r.reels > 0 && r.reels_leidos === 0 ? <span styl
 export const atrasadosDe = (d: DatosMarca | null) => d?.reels?.redes.reduce((s, r) => s + r.atrasados, 0) ?? null;
 export const reels7De = (d: DatosMarca | null) => (d?.reels ? Math.max(0, ...d.reels.redes.map((r) => r.d7)) : null);
 
-function Lista({ titulo, filas, vacio }: { titulo: string; filas: Cuenta; vacio: string }) {
+function Lista({ titulo, filas, vacio, redes }: { titulo: string; filas: Cuenta; vacio: string; redes?: boolean }) {
   return (
     <div>
       <div className="ctl-th">{titulo}</div>
       <div className="ctl-lista" style={{ marginTop: 6 }}>
         {filas.map((f) => (
           <div className="ctl-fila" key={f.nombre}>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.nombre}</span>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{redes && <LogoDe origen={f.nombre} />}{f.nombre}</span>
             <b>{num(f.n)}</b>
           </div>
         ))}
@@ -68,7 +70,7 @@ function Red({ nombre, usuario, gente, que, datos, reels }: { nombre: string; us
   ];
   return (
     <div className="ctl-red">
-      <div className="ctl-red-nombre"><b>{nombre}</b>{usuario && <small>@{usuario}</small>}</div>
+      <div className="ctl-red-nombre"><b>{esRed(nombre) && <LogoRed red={nombre} />}{nombre}</b>{usuario && <small>@{usuario}</small>}</div>
       <div className="ctl-red-gente"><b>{gente}</b> <span>{que}</span></div>
       <dl>
         {filas.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}
@@ -161,7 +163,7 @@ export function FichaMarca({ datos, error }: { datos: DatosMarca | null; error?:
         <div style={CELDAS}>
           <Lista titulo="Más clicados en Amazon (7 d)" filas={detalle.productos} vacio="Sin clics esta semana." />
           <Lista titulo="Páginas más vistas (7 d)" filas={detalle.paginas} vacio="Sin visitas." />
-          <Lista titulo="De dónde vienen (7 d)" filas={detalle.origenes} vacio="Sin datos de origen." />
+          <Lista titulo="De dónde vienen (7 d)" filas={detalle.origenes} vacio="Sin datos de origen." redes />
         </div>
       )}
 

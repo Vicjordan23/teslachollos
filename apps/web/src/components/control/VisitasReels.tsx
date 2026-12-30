@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { REDES_REELS, visitasDeReels } from "@/lib/trafico";
+import { esRed, LogoRed } from "./LogoRed";
 import { pedir } from "./pedir";
 import type { DatosTrafico } from "./Trafico";
 
@@ -49,7 +50,7 @@ export function VisitasReels({ token, refresco, periodo }: { token: string; refr
           </div>
           {filas.map(([t, f]) => (
             <div className="ctl-tr" role="row" key={t} style={{ gridTemplateColumns: columnas }}>
-              <span>{t}</span>
+              <span>{esRed(t) && <LogoRed red={t} />}{t}</span>
               {WEBS.map(([id]) => <b key={id} style={{ textAlign: "right" }}>{celda(id, f)}</b>)}
             </div>
           ))}

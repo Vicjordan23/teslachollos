@@ -1,6 +1,7 @@
 "use client";
 
 /** Piezas del panel principal («Todas las webs»): accesos directos, avisos, ingresos de Amazon, evolución y reparto. */
+import { LogoRed } from "./LogoRed";
 import { useState } from "react";
 import { proyectarMes, type MesIngresos } from "@chollesla/core";
 import { atrasadosDe, type DatosMarca } from "./FichaMarca";
@@ -95,7 +96,7 @@ export function Accesos({ ir }: { ir: (pestana: string) => void }) {
                 </button>
               ) : (
                 <a key={e.t} className="ctl-acceso" href={e.url} target="_blank" rel="noreferrer">
-                  <b>{e.t} ↗</b>
+                  <b>{e.t === "TikTok Studio" && <LogoRed red="TikTok" />}{e.t} ↗</b>
                   {e.nota && <small>{e.nota}</small>}
                 </a>
               ),
