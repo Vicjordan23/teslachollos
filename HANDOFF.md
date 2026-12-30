@@ -704,3 +704,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 27/12/2026: artículo automático «Protector mate ASZSK vs pack Spigen para pantalla Tesla» (/guias/protectores-pantalla-tesla-model-3-highland-y-juniper-comparativa). Workflow «Artículos automáticos».
 - 28/12/2026: artículo automático «Análisis de la alfombrilla de maletero 3W para Tesla Model Y Juniper» (/guias/review-alfombrilla-maletero-3w-tesla-model-y-juniper). Workflow «Artículos automáticos».
 - 29/12/2026: artículo automático «Análisis del soporte magnético para teléfono en Tesla» (/guias/review-soporte-magnetico-telefono-tesla-magsafe). Workflow «Artículos automáticos».
+- 30/12/2026: artículo automático «Análisis de las alfombrillas QUEMAR para Tesla Model 3» (/guias/review-alfombrillas-quemar-tesla-model-3-borde-negro). Workflow «Artículos automáticos».
