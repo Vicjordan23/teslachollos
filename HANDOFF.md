@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 31/12/2026 - /central: cambio de los clics por web (pedido de Vic)
+
+- Portada «Hoy»: columna «Cambio» también a la derecha de «Clics» (clics de hoy frente a ayer a la misma hora), todo en una línea en el móvil. En Ayer, 7 d y 30 d no hay comparación y las columnas de cambio no salen.
+- Deshacer: revertir el PR.
+
 ## 30/12/2026 - /central: logo de cada red junto a su nombre (pedido de Vic)
 
 - `LogoRed.tsx`: logo a la altura del texto en «Las 4 marcas», las tarjetas de redes, «Visitas que traen las redes» y las listas de origen. Los textos no cambian de tamaño.
