@@ -164,8 +164,8 @@ function Portada({ titulo, total, comp, h, webs, periodo, compDe, mes, abrir }: 
           </div>
         ))}
       </div>
-      <div className="ctl-webs">
-        <div className="ctl-webs-fila ctl-th"><span>Web</span><span>Visitas</span><span>{comp ? "Cambio" : ""}</span><span>Clics</span></div>
+      <div className={comp ? "ctl-webs" : "ctl-webs sin-cambio"}>
+        <div className="ctl-webs-fila ctl-th"><span>Web</span><span>Visitas</span>{comp && <span>Cambio</span>}<span>Clics</span>{comp && <span>Cambio</span>}</div>
         {webs.map((w) => {
           const c = w.datos?.[periodo];
           const x = compDe(w);
@@ -173,8 +173,9 @@ function Portada({ titulo, total, comp, h, webs, periodo, compDe, mes, abrir }: 
             <button type="button" key={w.id} className="ctl-webs-fila" onClick={() => abrir(w.id)}>
               <span><LogoWeb web={w.id} />{w.nombre}</span>
               <b>{nn(c?.visitas)}</b>
-              <span>{x && <Cambio a={x.cur.visitas} b={x.prev.visitas} />}</span>
+              {comp && <span>{x && <Cambio a={x.cur.visitas} b={x.prev.visitas} />}</span>}
               <b>{nn(c?.clics)}</b>
+              {comp && <span>{x && <Cambio a={x.cur.clics} b={x.prev.clics} />}</span>}
             </button>
           );
         })}

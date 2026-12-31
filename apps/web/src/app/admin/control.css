@@ -284,10 +284,26 @@ button.ctl-webs-fila .ctl-logo-web { flex: none; }
 .ctl-viejo { margin: 0; padding: 8px 12px; border: 1px solid var(--c-warn); border-radius: 10px; color: var(--c-warn); font-size: 13px; }
 .ctl-portada h2 .ctl-sub { text-transform: none; letter-spacing: 0; }
 .ctl-webs { margin-top: 12px; }
-.ctl-webs-fila { display: grid; grid-template-columns: minmax(0, 1fr) 58px 62px 48px; gap: 6px; align-items: center; width: 100%; padding: 8px 0; border: 0; border-top: 1px solid var(--c-line); background: none; font-size: 14px; text-align: right; }
+.ctl-webs-fila { display: grid; grid-template-columns: minmax(0, 1fr) 58px 62px 48px 62px; gap: 6px; align-items: center; width: 100%; padding: 8px 0; border: 0; border-top: 1px solid var(--c-line); background: none; font-size: 14px; text-align: right; }
 .ctl-webs-fila > :first-child { text-align: left; }
 .ctl-webs-fila b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .ctl-webs-fila.ctl-th { border-top: 0; padding: 4px 0; font-size: 10.5px; letter-spacing: .04em; }
+.ctl-webs-fila > span { white-space: nowrap; }
+.sin-cambio .ctl-webs-fila { grid-template-columns: minmax(0, 1fr) 62px 48px; }
+/* Móvil: nombre, visitas, cambio, clics y cambio en una sola línea */
+@media (max-width: 520px) {
+  .ctl-webs:not(.sin-cambio) .ctl-webs-fila { grid-template-columns: minmax(0, 1fr) 42px 55px 32px 55px; gap: 4px; }
+  .ctl-webs:not(.sin-cambio) .ctl-webs-fila .ctl-sub { font-size: 11px; letter-spacing: -.02em; }
+  .ctl-webs:not(.sin-cambio) .ctl-th { font-size: 9.5px; letter-spacing: 0; }
+  .ctl-webs:not(.sin-cambio) .ctl-logo-web { margin-right: 6px; }
+}
+@media (max-width: 385px) {
+  .ctl-webs:not(.sin-cambio) .ctl-webs-fila { grid-template-columns: minmax(0, 1fr) 35px 52px 27px 52px; }
+  .ctl-webs:not(.sin-cambio) button.ctl-webs-fila { font-size: 12.5px; }
+  .ctl-webs:not(.sin-cambio) .ctl-webs-fila .ctl-sub { font-size: 10.5px; }
+  .ctl-webs:not(.sin-cambio) .ctl-webs-fila.ctl-th { font-size: 9px; }
+  .ctl-webs:not(.sin-cambio) .ctl-logo-web { margin-right: 4px; }
+}
 button.ctl-webs-fila { cursor: pointer; min-height: 38px; }
 button.ctl-webs-fila:hover, button.ctl-mes:hover { background: var(--c-blanco-soft); }
 .ctl-mes { display: block; width: 100%; margin: 0; padding: 11px 0 0; border: 0; border-top: 1px solid var(--c-line); background: none; text-align: left; }
