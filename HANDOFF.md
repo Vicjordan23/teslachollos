@@ -731,3 +731,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - `/central`: logo pequeño de Recetas, Chollesla, Chollo Voltio y Chollobrico junto a su nombre (menú, portada, comparativa, gráficos, fichas, accesos y avisos). `LogoWeb.tsx` e imágenes en `public/control/webs`. Web nueva: añadirla ahí.
 - Deshacer: revertir el PR y lanzar «Publicar las webs».
 - 31/12/2026: artículo automático «Alfombrillas QUEMAR vs TPE 8 Piezas para Tesla Model 3» (/guias/alfombrillas-quemar-vs-tpe-8-piezas-tesla-model-3-comparativa). Workflow «Artículos automáticos».
+- 01/01/2027: artículo automático «Cojín TPARTS vs Cobertura GAFAT para Tesla» (/guias/tparts-cojin-vs-gafat-cobertura-reposabrazos-tesla-comparativa). Workflow «Artículos automáticos».
