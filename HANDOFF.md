@@ -733,3 +733,11 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - 31/12/2026: artículo automático «Alfombrillas QUEMAR vs TPE 8 Piezas para Tesla Model 3» (/guias/alfombrillas-quemar-vs-tpe-8-piezas-tesla-model-3-comparativa). Workflow «Artículos automáticos».
 - 01/01/2027: artículo automático «Cojín TPARTS vs Cobertura GAFAT para Tesla» (/guias/tparts-cojin-vs-gafat-cobertura-reposabrazos-tesla-comparativa). Workflow «Artículos automáticos».
 - 02/01/2027: artículo automático «Alfombrillas QUEMAR vs GAFAT para Tesla Model 3» (/guias/quemar-vs-gafat-alfombrillas-tesla-model-3-comparativa). Workflow «Artículos automáticos».
+
+## 02/01/2027 - Páginas como archivos fijos: casi cero consumo en Cloudflare
+- `paginas-fijas.mjs` (igual en Chollesla, Chollo Voltio y Chollobrico) se ejecuta al final de `cf:build` y copia cada página generada a los archivos fijos. Cloudflare los sirve gratis, sin límite y sin CPU. Solo pasan por el Worker `/api`, `/ir`, `/buscar`, `/pinterest`, las redirecciones y las páginas que no existen.
+- `components/Enlace.tsx` es ahora un enlace normal. No importar `next/link`: pediría cada página dos veces.
+- `/api/populares` y `/api/destacado` se copian una hora. Las direcciones típicas de robots (`.php`, `/wp-…`, `/.env`) se contestan con 404 sin gastar CPU.
+- «Publicar las webs» mira cada hora si hay cambios (compara `/version.txt` con main) y publica solo la web que los tenga. Ya no hace falta que Cloudflare compile nada.
+- `scripts/www`: Worker mínimo `chollos-www` con el 301 de www en Voltio y Chollobrico (las páginas fijas ya no pasan por el Worker de la web). Publicarlo antes que esas webs.
+- Deshacer: quitar `&& node paginas-fijas.mjs` de `cf:build` en las tres webs y lanzar «Publicar las webs».
