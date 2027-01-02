@@ -741,3 +741,4 @@ Todo se activa solo cuando existen las variables; sin ellas la web sigue como an
 - «Publicar las webs» mira cada hora si hay cambios (compara `/version.txt` con main) y publica solo la web que los tenga. Ya no hace falta que Cloudflare compile nada.
 - `scripts/www`: Worker mínimo `chollos-www` con el 301 de www en Voltio y Chollobrico (las páginas fijas ya no pasan por el Worker de la web). Publicarlo antes que esas webs.
 - Deshacer: quitar `&& node paginas-fijas.mjs` de `cf:build` en las tres webs y lanzar «Publicar las webs».
+- 02/01/2027: el buscador instantáneo abre la ficha con una carga normal (antes la pedía dos veces).
