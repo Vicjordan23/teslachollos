@@ -1,5 +1,5 @@
 {
- "f": "2027-01-01",
+ "f": "2027-01-02",
  "items": {
   "B0GY6GB73J": {
    "t": "IN_STOCK",
@@ -28,7 +28,7 @@
   "B0DLLN9BJX": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 13
+   "max": 12
   },
   "B0DY7Z1J52": {
    "t": "IN_STOCK",
@@ -63,7 +63,7 @@
   "B09XF6HC5N": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 18
+   "max": 16
   },
   "B0CJD762WD": {
    "t": "IN_STOCK",
@@ -214,7 +214,7 @@
   "B0DTHYC2RD": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 6
+   "max": 9
   },
   "B0DYP2TK9T": {
    "t": "IN_STOCK",
@@ -272,9 +272,9 @@
    "max": 30
   },
   "B0GBVY3CKZ": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 7
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 5 en stock.",
+   "max": 5
   },
   "B0HDCWVX69": {
    "t": "IN_STOCK",
@@ -285,11 +285,6 @@
    "t": "IN_STOCK",
    "m": "En stock",
    "max": 30
-  },
-  "B0G7X65K5X": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 18
   },
   "B0DY6YQN1L": {
    "t": "IN_STOCK",
@@ -312,13 +307,13 @@
    "max": 30
   },
   "B0B83TK33H": {
-   "t": "LEADTIME",
-   "m": "Envío en 6 a 7 días",
+   "t": "IN_STOCK",
+   "m": "En stock",
    "max": 2
   },
   "B0B846S8SS": {
    "t": "LEADTIME",
-   "m": "Envío en 5 a 6 días",
+   "m": "Envío en 3 a 4 días",
    "max": 2
   },
   "B0B7P1H739": {
@@ -399,7 +394,7 @@
   "B0CN2Q246Y": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 37,
+   "max": 32,
    "ref": {
     "p": 9999,
     "t": "WAS_PRICE"
@@ -420,7 +415,7 @@
    },
    "deal": {
     "accessType": "ALL",
-    "badge": "Oferta flash",
+    "badge": "Finaliza en ",
     "endTime": "2027-01-02T23:00:00Z",
     "percentClaimed": 77,
     "startTime": "2026-12-20T23:00:00Z"
@@ -474,7 +469,7 @@
   "B0FCJT3Z69": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 18
+   "max": 17
   },
   "B0F3R8JR5B": {
    "t": "IN_STOCK",
@@ -484,7 +479,7 @@
   "B0CR2VVM6P": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 9
+   "max": 15
   },
   "B0FLQ76FVW": {
    "t": "IN_STOCK",
@@ -507,14 +502,13 @@
    "max": 30
   },
   "B0GTMMZZY5": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 1 en stock.",
-   "max": 1
+   "t": "AVAILABLE_DATE",
+   "max": 30
   },
   "B0GC5TXB1L": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 29
+   "max": 27
   },
   "B0GYV8X592": {
    "t": "IN_STOCK",
@@ -559,7 +553,7 @@
   "B0F2HLG2JD": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 29
+   "max": 27
   },
   "B0DZ5JB22G": {
    "t": "IN_STOCK",
@@ -579,7 +573,7 @@
   "B0GT2S77NF": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 27
+   "max": 26
   },
   "B0FN42767L": {
    "t": "IN_STOCK",
@@ -604,12 +598,7 @@
   "B0HF3WDLYH": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 22
-  },
-  "B0GT1S47NB": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 16
+   "max": 23
   },
   "B0FN4BD71Q": {
    "t": "IN_STOCK",
@@ -629,11 +618,7 @@
   "B0FVRTFD9Q": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21,
-   "ref": {
-    "p": 9999,
-    "t": "WAS_PRICE"
-   }
+   "max": 20
   },
   "B0FD2C1TDD": {
    "t": "IN_STOCK_SCARCE",
@@ -661,7 +646,7 @@
   "B0F3XVND3H": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 17
+   "max": 16
   },
   "B0G2SPBWSK": {
    "t": "IN_STOCK",
@@ -686,7 +671,7 @@
   "B0FQBN61P4": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 22
+   "max": 21
   },
   "B0H6FQWB8X": {
    "t": "IN_STOCK",
@@ -750,12 +735,12 @@
   "B0H6S8FSY2": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 18
+   "max": 14
   },
   "B0FJLR3HM6": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 19
+   "max": 17
   },
   "B0CB38TFHH": {
    "t": "IN_STOCK",
@@ -798,7 +783,7 @@
   "B0H44PCRQ7": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 20
+   "max": 19
   },
   "B0CP5BBBV3": {
    "t": "AVAILABLE_DATE",
@@ -807,7 +792,7 @@
   "B0HF458PQH": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 16
+   "max": 13
   },
   "B0CM3JJJGW": {
    "t": "IN_STOCK",
@@ -846,7 +831,7 @@
   "B0DYHG3VW5": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15
+   "max": 14
   },
   "B0FH6RN7VW": {
    "t": "IN_STOCK",
@@ -871,7 +856,7 @@
   "B0F1YLMMV2": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 20
+   "max": 17
   },
   "B0G7FMRNSZ": {
    "t": "IN_STOCK",
@@ -900,7 +885,7 @@
   },
   "B0DM5Y23SX": {
    "t": "AVAILABLE_DATE",
-   "max": 4
+   "max": 2
   },
   "B0GFW4DG3C": {
    "t": "AVAILABLE_DATE",
@@ -963,12 +948,12 @@
   "B0DXTPK8YD": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15
+   "max": 14
   },
   "B0FJMC7BX6": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 19
   },
   "B0FN42ZK3Z": {
    "t": "IN_STOCK",
@@ -998,7 +983,7 @@
   "B0CSZ8LQCM": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 20
   },
   "B0GRDHLWH8": {
    "t": "IN_STOCK",
@@ -1053,11 +1038,6 @@
    "m": "En stock",
    "max": 10
   },
-  "B0H71CHXH3": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 2 en stock.",
-   "max": 2
-  },
   "B0F2TJGTDV": {
    "t": "IN_STOCK_SCARCE",
    "m": "Sólo queda(n) 4 en stock.",
@@ -1071,7 +1051,7 @@
   "B0DRCZD8BZ": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 24
+   "max": 23
   },
   "B0BQR4CLCF": {
    "t": "IN_STOCK",
@@ -1096,7 +1076,7 @@
   "B0F9VZKH5X": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 30
+   "max": 29
   },
   "B0C3QF73RN": {
    "t": "IN_STOCK_SCARCE",
@@ -1126,7 +1106,7 @@
   "B0HFJ54C6B": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 29
   },
   "B0GY8KDL9C": {
    "t": "IN_STOCK",
@@ -1155,8 +1135,8 @@
   },
   "B0GFWFXD8Z": {
    "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 2 en stock.",
-   "max": 2
+   "m": "Sólo queda(n) 1 en stock.",
+   "max": 1
   },
   "B0GTQ63RKL": {
    "t": "IN_STOCK",
@@ -1166,7 +1146,7 @@
   "B0F2M3SSS9": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 16
+   "max": 15
   },
   "B0F2MGLRLB": {
    "t": "IN_STOCK",
@@ -1216,7 +1196,7 @@
   "B0GY7T6PGX": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 27
   },
   "B0FJ2C5GNM": {
    "t": "IN_STOCK",
@@ -1230,11 +1210,12 @@
   },
   "B0FT3823NN": {
    "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 4 en stock.",
-   "max": 4
+   "m": "Sólo queda(n) 3 en stock.",
+   "max": 3
   },
   "B0FQBWZCPG": {
-   "t": "AVAILABLE_DATE",
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 1 en stock.",
    "max": 1
   },
   "B0DZ6F17PL": {
@@ -1274,12 +1255,12 @@
   "B0DS7YVTY6": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 27
+   "max": 26
   },
   "B0GXFS3CBT": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 29
+   "max": 28
   },
   "B0CP5G8BSW": {
    "t": "IN_STOCK",
@@ -1294,12 +1275,12 @@
   "B0GZKK16F4": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 29
+   "max": 15
   },
   "B0DSBZK22W": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 13
+   "max": 10
   },
   "B0F3SXXYX9": {
    "t": "IN_STOCK",
@@ -1314,7 +1295,7 @@
   "B0F7LHL5XJ": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 20
   },
   "B0CT7XLR1D": {
    "t": "IN_STOCK",
@@ -1404,7 +1385,7 @@
   "B0H879RZCC": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 7
+   "max": 6
   },
   "B0FGD46KRC": {
    "t": "IN_STOCK",
@@ -1424,7 +1405,7 @@
   "B0FTXZZLPQ": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 26
+   "max": 25
   },
   "B0GL7VG29H": {
    "t": "IN_STOCK",
@@ -1479,11 +1460,6 @@
    "t": "IN_STOCK",
    "m": "En stock",
    "max": 15
-  },
-  "B0H6BQ3B1M": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 30
   },
   "B0F4KH638H": {
    "t": "IN_STOCK",
@@ -1590,7 +1566,7 @@
   "B0DKNH9MVF": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 16
+   "max": 17
   },
   "B0CL7B1VNP": {
    "t": "IN_STOCK",
@@ -1625,7 +1601,7 @@
   "B0DZ6BRHH9": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 10
+   "max": 9
   },
   "B0D86ZT6FG": {
    "t": "IN_STOCK",
@@ -1663,9 +1639,9 @@
    "max": 24
   },
   "B0H8SVJZJQ": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 6
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 5 en stock.",
+   "max": 5
   },
   "B0DXLFRXT6": {
    "t": "IN_STOCK_SCARCE",
@@ -1830,7 +1806,7 @@
   "B0F13CCCZB": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15,
+   "max": 14,
    "ref": {
     "p": 4999,
     "t": "LIST_PRICE"
@@ -1933,13 +1909,8 @@
   },
   "B0FB96JBS9": {
    "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 5 en stock.",
-   "max": 5
-  },
-  "B0H83GHJ5Q": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 1 en stock.",
-   "max": 1
+   "m": "Sólo queda(n) 4 en stock.",
+   "max": 4
   },
   "B0G19S5NGX": {
    "t": "IN_STOCK_SCARCE",
@@ -2043,7 +2014,7 @@
   "B0H833HBGP": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 24
+   "max": 20
   },
   "B0HFRHLRZW": {
    "t": "IN_STOCK",
@@ -2272,11 +2243,7 @@
   "B0HF8G2ZYC": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 30,
-   "ref": {
-    "p": 2599,
-    "t": "WAS_PRICE"
-   }
+   "max": 30
   },
   "B0FSJVXJ61": {
    "t": "IN_STOCK",
@@ -2416,7 +2383,7 @@
   "B0FD3JWN4C": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 26
   },
   "B0F3J95Y3P": {
    "t": "IN_STOCK",
@@ -2431,17 +2398,17 @@
   "B0HDZ8G5B2": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 22
+   "max": 20
   },
   "B0CRGXWXLH": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 27
   },
   "B0CND42K3D": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 27
   },
   "B0FK4VMZBF": {
    "t": "IN_STOCK",
@@ -2449,14 +2416,13 @@
    "max": 9
   },
   "B0GXJ4LCBV": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 1 en stock.",
-   "max": 1
+   "t": "AVAILABLE_DATE",
+   "max": 24
   },
   "B0B3HPTV64": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 22
+   "max": 26
   },
   "B0F66SBFVZ": {
    "t": "IN_STOCK",
@@ -2521,7 +2487,7 @@
   "B0CMTW6WS8": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 6
+   "max": 7
   },
   "B0BZ48ZNRM": {
    "t": "IN_STOCK",
@@ -2551,12 +2517,12 @@
   "B0CM95N4PF": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 10
+   "max": 6
   },
   "B09SWFCTFQ": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 11
+   "max": 9
   },
   "B09F3V52HB": {
    "t": "LEADTIME",
@@ -2646,7 +2612,7 @@
   "B0HB431W3G": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 24
+   "max": 23
   },
   "B0FYFLXX4X": {
    "t": "IN_STOCK",
@@ -2659,19 +2625,19 @@
    "max": 23
   },
   "B0HHK2P5SX": {
-   "t": "IN_STOCK",
-   "m": "En stock",
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 5 en stock (hay más unidades en camino).",
    "max": 30
   },
   "B0HHKDLX64": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 19
+   "max": 16
   },
   "B0HB49G4VK": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 23
+   "max": 22
   },
   "B0CJR8VWTH": {
    "t": "IN_STOCK",
@@ -2681,7 +2647,7 @@
   "B0D7ML1H4D": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 29
+   "max": 28
   },
   "B0BBQZRMH3": {
    "t": "IN_STOCK",
@@ -2696,7 +2662,7 @@
   "B0CJRBTMDX": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 8
+   "max": 11
   },
   "B0DT3RNMYG": {
    "t": "IN_STOCK",
@@ -2716,7 +2682,7 @@
   "B0FLDC7KTN": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 13
+   "max": 12
   },
   "B0G2S7Y82V": {
    "t": "IN_STOCK",
@@ -2731,7 +2697,7 @@
   "B0G2S73PD5": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 12
+   "max": 11
   },
   "B0GST2PJH8": {
    "t": "IN_STOCK",
@@ -2851,12 +2817,12 @@
   "B0HPFHJCCY": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 20
+   "max": 10
   },
   "B0F4KTZL38": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 28
+   "max": 30
   },
   "B0B45G45Y3": {
    "t": "IN_STOCK",
@@ -2864,9 +2830,9 @@
    "max": 30
   },
   "B0DRNJPJJC": {
-   "t": "IN_STOCK",
-   "m": "En stock",
-   "max": 9
+   "t": "IN_STOCK_SCARCE",
+   "m": "Sólo queda(n) 5 en stock.",
+   "max": 5
   },
   "B09NW2QZZN": {
    "t": "IN_STOCK",
@@ -2934,7 +2900,7 @@
   "B0CNQS655T": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 14
+   "max": 13
   },
   "B0CNQR5H7Y": {
    "t": "IN_STOCK",
@@ -2979,7 +2945,7 @@
   "B0HQD9NS3G": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 23
   },
   "B0CT4DC6Y3": {
    "t": "IN_STOCK",
@@ -3036,11 +3002,6 @@
    "m": "En stock",
    "max": 30
   },
-  "B0CQNWM7LB": {
-   "t": "IN_STOCK_SCARCE",
-   "m": "Sólo queda(n) 4 en stock.",
-   "max": 4
-  },
   "B0CXPZMM5C": {
    "t": "IN_STOCK",
    "m": "En stock",
@@ -3053,7 +3014,7 @@
   "B08XB311S7": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 21
   },
   "B0C1PD1P58": {
    "t": "IN_STOCK",
@@ -3063,7 +3024,7 @@
   "B0G8DLPLKY": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 24
   },
   "B0CRYX72YL": {
    "t": "IN_STOCK",
@@ -3098,7 +3059,7 @@
   "B0H11RFFVF": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 30
+   "max": 29
   },
   "B0FWQ6Z86B": {
    "t": "IN_STOCK",
@@ -3118,7 +3079,7 @@
   "B0DW19RXQZ": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 19
+   "max": 18
   },
   "B0DMVBYJG6": {
    "t": "IN_STOCK",
@@ -3143,7 +3104,7 @@
   "B0D98D97MK": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 14
+   "max": 13
   },
   "B0HPRM631T": {
    "t": "IN_STOCK",
@@ -3178,12 +3139,12 @@
   "B0DBHNYHH8": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 13
+   "max": 12
   },
   "B0DXTZNWFF": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 13
+   "max": 12
   },
   "B0GX5MZMGN": {
    "t": "IN_STOCK",
@@ -3208,12 +3169,12 @@
   "B0D5M8493Z": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 15
+   "max": 19
   },
   "B0H2DVDV1N": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 20
+   "max": 19
   },
   "B0BMGW299D": {
    "t": "IN_STOCK",
@@ -3236,13 +3197,13 @@
   },
   "B0BWQGCZPC": {
    "t": "LEADTIME",
-   "m": "Envío en 9 a 10 días",
-   "max": 4
+   "m": "Envío en 3 a 4 días",
+   "max": 2
   },
   "B0HJ2115VL": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 21
+   "max": 20
   },
   "B0HDPKMG84": {
    "t": "IN_STOCK",
@@ -3396,7 +3357,7 @@
   "B0F2TJ8J97": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 24
   },
   "B0FC2JMSRX": {
    "t": "IN_STOCK_SCARCE",
@@ -3461,7 +3422,7 @@
   "B0GD6JSX5T": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 25
+   "max": 21
   },
   "B0HJPH8YJQ": {
    "t": "IN_STOCK",
@@ -3647,7 +3608,7 @@
   "B0HKN9FK74": {
    "t": "IN_STOCK",
    "m": "En stock",
-   "max": 24
+   "max": 23
   },
   "B0F3SP5DS3": {
    "t": "IN_STOCK",
