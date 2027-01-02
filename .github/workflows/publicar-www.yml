@@ -1,0 +1,33 @@
+name: Publicar la redirección de www
+
+# Worker mínimo que manda www.chollovoltio.es y www.chollobrico.es a la dirección sin www (scripts/www).
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/www/**", ".github/workflows/publicar-www.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --config scripts/www/wrangler.jsonc
+      - name: Comprobar
+        run: |
+          sleep 15
+          for h in chollovoltio.es chollobrico.es; do
+            r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.$h/guias?a=1"); echo "$h: $r"
+            [ "$r" = "301 https://$h/guias?a=1" ] || exit 1
+          done

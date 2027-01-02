@@ -1,0 +1,38 @@
+name: Consumo de Cloudflare
+
+# Peticiones, errores y CPU de cada Worker en los últimos 7 días, para compararlos con el plan gratis
+# (100.000 peticiones al día y 10 ms de CPU por petición). Solo lee.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/consumo-cloudflare.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  consumo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          cat > consulta.py <<'PY'
+          import json, os, urllib.request, datetime as d
+          def pide(url, cuerpo=None):
+              r = urllib.request.Request("https://api.cloudflare.com/client/v4" + url, data=json.dumps(cuerpo).encode() if cuerpo else None,
+                  headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"], "Content-Type": "application/json"})
+              return json.load(urllib.request.urlopen(r))
+          cuenta = pide("/accounts")["result"][0]["id"]
+          desde = (d.datetime.now(d.timezone.utc) - d.timedelta(days=7)).strftime("%Y-%m-%dT00:00:00Z")
+          q = """query($c: string!, $d: Time!) { viewer { accounts(filter: {accountTag: $c}) { workersInvocationsAdaptive(limit: 1000, filter: {datetime_geq: $d}) {
+            sum { requests errors } quantiles { cpuTimeP50 cpuTimeP99 } dimensions { date scriptName status } } } } }"""
+          r = pide("/graphql", {"query": q, "variables": {"c": cuenta, "d": desde}})
+          if r.get("errors"):
+              print("::warning::La clave no puede leer el consumo:", r["errors"][0]["message"]); raise SystemExit
+          for f in sorted(r["data"]["viewer"]["accounts"][0]["workersInvocationsAdaptive"], key=lambda f: (f["dimensions"]["date"], f["dimensions"]["scriptName"])):
+              x = f["dimensions"]
+              print(x["date"], x["scriptName"], x["status"], "peticiones", f["sum"]["requests"], "CPU ms p50", f["quantiles"]["cpuTimeP50"] / 1000, "p99", f["quantiles"]["cpuTimeP99"] / 1000)
+          PY
+          python3 consulta.py

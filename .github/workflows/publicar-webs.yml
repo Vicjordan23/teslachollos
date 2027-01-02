@@ -2,7 +2,9 @@ name: Publicar las webs
 
 # Construye y publica en Cloudflare Chollesla, Chollo Voltio y Chollobrico sin gastar los 3.000 minutos al mes de
 # Cloudflare (se agotaron el 28/12/2026). Sale solo después de «Importar catálogo oficial» (cada mañana, con los
-# precios del día ya guardados en los tres repositorios), y también a mano desde Actions.
+# precios del día ya guardados en los tres repositorios), cada hora si hay algo nuevo en main, y a mano desde Actions.
+# A mano publica siempre las tres; en los demás casos solo las que tengan cambios que se vean en la web: compara
+# https://<web>/version.txt (lo escribe paginas-fijas.mjs) con main. Comprobarlo no gasta nada en Cloudflare.
 #
 # Necesita un solo secreto en este repositorio: CLOUDFLARE_API_TOKEN (permisos: Workers Scripts, Workers Routes y D1
 # en edición; Account Settings en lectura). Sin él construye las webs y ensaya la publicación, pero no publica.
@@ -11,6 +13,11 @@ on:
     workflows: ["Importar catálogo oficial"]
     types: [completed]
     branches: [main]
+  push:
+    branches: [main]
+    paths: ["apps/web/**", "packages/**", "package-lock.json"]
+  schedule:
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,25 +26,43 @@ permissions:
 concurrency: publicar-webs
 
 jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      webs: ${{ steps.webs.outputs.webs }}
+    steps:
+      - id: webs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TODAS: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          lista='[]'
+          mira() { # web, repositorio, raíz de npm, carpeta de la web, archivos que cambian la web
+            v=$(curl -fsS "https://$1/version.txt" | tr -d '[:space:]' || true)
+            if [ "$TODAS" = true ]; then motivo="pedido a mano"
+            elif ! [[ "$v" =~ ^[0-9a-f]{40}$ ]]; then motivo="no se sabe qué versión hay publicada"
+            elif ! cambios=$(gh api "repos/$2/compare/$v...main" --jq '.files[].filename'); then motivo="no se puede comparar"
+            elif [ "$(wc -l <<< "$cambios")" -ge 300 ]; then motivo="muchos cambios"
+            elif grep -E "$5" <<< "$cambios" | grep -vE '/scripts/articulos-|\.test\.mjs$' > /dev/null; then motivo="hay cambios"
+            else echo "$1: al día"; return; fi
+            echo "$1: se publica ($motivo)"
+            lista=$(jq -c --arg w "$1" --arg r "$2" --arg z "$3" --arg c "$4" '. + [{web: $w, repo: $r, raiz: $z, carpeta: $c}]' <<< "$lista")
+          }
+          mira chollesla.es Vicjordan23/teslachollos . apps/web '^(apps/web/|packages/|package(-lock)?\.json$)'
+          mira chollovoltio.es Vicjordan23/chollovoltio sitio sitio '^(sitio/|catalogo\.json$)'
+          mira chollobrico.es Vicjordan23/chollobrico sitio sitio '^(sitio/|catalogo\.json$)'
+          echo "webs=$lista" >> "$GITHUB_OUTPUT"
+
   publicar:
+    needs: mirar
+    if: needs.mirar.outputs.webs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - web: chollesla.es
-            repo: Vicjordan23/teslachollos
-            raiz: .
-            carpeta: apps/web
-          - web: chollovoltio.es
-            repo: Vicjordan23/chollovoltio
-            raiz: sitio
-            carpeta: sitio
-          - web: chollobrico.es
-            repo: Vicjordan23/chollobrico
-            raiz: sitio
-            carpeta: sitio
+        include: ${{ fromJSON(needs.mirar.outputs.webs) }}
     name: ${{ matrix.web }}
     env:
       NEXT_PUBLIC_INDEXAR: si
@@ -92,4 +117,4 @@ jobs:
         run: |
           if [ "$HAY" != true ]; then exit 0; fi
           sleep 10
-          for r in / /favicon.ico /sitemap.xml; do curl -fsS -o /dev/null -w "$r %{http_code}\n" "https://${{ matrix.web }}$r"; done
+          for r in / /favicon.ico /sitemap.xml /version.txt; do curl -fsS -o /dev/null -w "$r %{http_code}\n" "https://${{ matrix.web }}$r"; done
